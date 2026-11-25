@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分解的存在唯一性 · 四个定理与完整证明｜数值线性代数</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)']], displayMath: [['$$','$$']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.min.js"></script>
+<style>
+  :root{
+    --paper:#FAF9F6; --ink:#22303F; --cinn:#B04A2F; --steel:#2F5D8A;
+    --mut:#6B6A63; --line:#E2DCD0; --amber:#C8A15A; --green:#3F6B4F;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);
+    font:16px/1.75 -apple-system,"Segoe UI","Noto Sans SC",system-ui,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 18px 72px}
+  a{color:var(--steel);text-decoration:none;border-bottom:1px solid rgba(47,93,138,.28)}
+  a:hover{border-bottom-color:var(--steel)}
+  .nav{display:flex;gap:16px;font-size:13px;color:var(--mut);margin-bottom:22px;flex-wrap:wrap}
+  .mast{border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:20px}
+  .tag{display:inline-block;font:11px/1 ui-monospace,Consolas,monospace;letter-spacing:.14em;
+    color:var(--paper);background:var(--ink);padding:4px 7px;border-radius:2px;vertical-align:middle}
+  h1{font-size:27px;line-height:1.32;margin:12px 0 8px;letter-spacing:-.01em}
+  .sub{color:var(--mut);font-size:14.5px;max-width:820px;margin:0}
+  h2{font-size:20px;margin:42px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  h3{font-size:16px;margin:24px 0 8px}
+  h4{font-size:14px;margin:16px 0 6px;color:var(--mut);letter-spacing:.04em}
+  p{margin:10px 0}
+  ul,ol{margin:8px 0;padding-left:22px}
+  li{margin:6px 0}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em}
+
+  .toc{background:#FFFDF9;border:1px solid var(--line);border-radius:4px;padding:12px 16px;font-size:14px;columns:2;column-gap:28px}
+  .toc a{display:block;padding:2px 0;border:0;color:var(--ink)}
+  .toc a:hover{color:var(--cinn)}
+  .toc b{display:block;font-size:12px;color:var(--mut);letter-spacing:.08em;margin-bottom:4px;column-span:all}
+
+  .tw{overflow-x:auto;margin:12px 0}
+  table{width:100%;border-collapse:collapse;font-size:13.6px;margin:0}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:12px;color:var(--mut);font-weight:600;letter-spacing:.05em;background:#F6F3EA}
+  tbody tr:nth-child(even){background:#FCFAF4}
+  td.c{text-align:center}
+
+  .thm{border:1px solid var(--line);border-left:3px solid var(--cinn);background:#FFFDF9;
+    padding:11px 14px;margin:14px 0;border-radius:3px}
+  .thm .h{font:11.5px/1 ui-monospace,Consolas,monospace;color:var(--cinn);letter-spacing:.1em;margin-bottom:6px}
+  .thm .body{font-size:14.6px}
+
+  .v{border:1px solid var(--line);border-left:3px solid var(--steel);background:#FFFDF9;
+    padding:10px 14px;margin:12px 0;border-radius:3px;font-size:14.4px}
+  .v .vl{display:inline-block;font:10.5px/1 ui-monospace,Consolas,monospace;letter-spacing:.12em;
+    color:var(--paper);background:var(--steel);padding:3px 6px;border-radius:2px;margin-right:8px}
+  .v p{margin:6px 0}
+
+  details.pf2{border:1px solid var(--line);border-radius:3px;background:#FDFCF8;margin:10px 0;padding:9px 13px}
+  details.pf2>summary{cursor:pointer;font:11.5px/1.5 ui-monospace,Consolas,monospace;
+    color:var(--steel);letter-spacing:.06em;list-style:none}
+  details.pf2>summary::-webkit-details-marker{display:none}
+  details.pf2>summary:before{content:"▸ ";color:var(--steel)}
+  details.pf2[open]>summary:before{content:"▾ "}
+  details.pf2[open]>summary{margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+  details.pf2 p{font-size:14.4px;margin:8px 0}
+  details.pf2 ol{padding-left:20px}
+
+  .box{background:#FFFDF9;border:1px solid var(--line);border-left:3px solid var(--amber);
+    padding:11px 14px;margin:14px 0;font-size:14.2px}
+  .box b{color:#8A6A24}
+  .warn{background:#FDF6F3;border:1px solid #F0DCD3;border-left:3px solid var(--cinn);
+    padding:11px 14px;margin:14px 0;font-size:14.2px}
+  .warn b{color:var(--cinn)}
+  .eq{background:#FCFBF7;border:1px solid var(--line);border-radius:3px;padding:4px 10px;margin:12px 0;overflow-x:auto}
+
+  .btnbar{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-size:12.5px;color:var(--mut)}
+  .btnbar button{font:12.5px/1 inherit;padding:6px 11px;border:1px solid var(--line);
+    background:#FFF;border-radius:3px;cursor:pointer;color:var(--ink)}
+
+  footer{margin-top:46px;padding-top:14px;border-top:1px solid var(--line);
+    font:11.5px/1.6 ui-monospace,Consolas,monospace;color:var(--mut);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  mjx-container[jax="SVG"]{max-width:100%}
+  mjx-container[jax="SVG"][display="true"]{min-width:0!important;overflow-x:auto;overflow-y:hidden}
+  mjx-container[display="true"]{min-width:0!important}
+  @media (max-width:720px){
+    .toc{columns:1}
+    h1{font-size:22px}
+    .wrap{padding:18px 12px 56px}
+    th,td{padding:6px 6px;font-size:12.6px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <nav class="nav">
+    <a href="../index.html">← 数学可视化</a>
+    <a href="./index.html">数值线代目录</a>
+    <a href="./LU分解-消元步骤与L的构造.html">LU 分解</a>
+    <a href="./QR分解-Gram-Schmidt与Householder.html">QR 分解</a>
+    <a href="./SVD-几何与低秩近似.html">SVD</a>
+  </nav>
+
+  <header class="mast">
+    <span class="tag">UNIQ · 存在与唯一</span>
+    <h1>分解的存在唯一性：四个定理，每个给两个版本</h1>
+    <p class="sub">
+      「\(A=LU\)」这种写法几乎每节课都写，但很少完整回答两个问题：<b>什么时候写得出来</b>，以及<b>写出来是不是只有一种</b>。
+      两个问题的答案都不在分解算法里，而在<b>唯一的规范化选择</b>上 —— \(L\) 对角取 1、\(R\) 对角取正、\(\sigma\) 降序非负。
+      本页每个定理给两版：<b>考场版</b>（三五行，条件＋结论＋关键一步）和<b>完全证明</b>（可折叠，逐步到底）。
+      先读 §01 的三条引理 —— 四节的唯一性证明全部只用到它们。
+    </p>
+  </header>
+
+  <nav class="toc">
+    <b>目录</b>
+    <a href="#s0">§00 存在、唯一、唯一到什么程度</a>
+    <a href="#s1">§01 唯一性工具箱：三条引理</a>
+    <a href="#s2">§02 LU 分解（顺序主子式）</a>
+    <a href="#s3">§03 Cholesky（正定）</a>
+    <a href="#s4">§04 QR（列满秩 / 完全版不唯一）</a>
+    <a href="#s5">§05 SVD（奇异值唯一，向量只到相位）</a>
+    <a href="#s6">§06 极分解（唯一性要加条件的最好例证）</a>
+    <a href="#s7">§07 谱分解与 Schur</a>
+    <a href="#s8">§08 规范化清单 + 数值反例</a>
+    <a href="#s9">§09 自测</a>
+  </nav>
+
+<h2 id="s0">§00 存在、唯一、唯一到什么程度</h2>
+
+<p>三个层次必须分开，混在一起就会答错：</p>
+
+<div class="tw">
+<table>
+<thead><tr><th>层次</th><th>问题</th><th>答案的形状</th></tr></thead>
+<tbody>
+<tr><td><b>存在</b></td><td>给定 \(A\)，分解写不写得出来</td><td>通常是「某组主子式非零」或「正定」或<b>无条件</b>（SVD 就是无条件）</td></tr>
+<tr><td><b>唯一</b></td><td>有没有第二种写法</td><td>几乎总要先<b>规范化</b>；不规范化则必不唯一</td></tr>
+<tr><td><b>唯一到什么程度</b></td><td>不唯一时，自由度长什么样</td><td>「差一个酉变换」「差一个相位」「在子空间内任意」</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="box">
+<b>一句话总纲：</b>存在性来自<b>构造算法能跑完</b>（主元不为零 / 被开方数为正 / 最大值取得到）；
+唯一性来自<b>规范化 + 谱的唯一性</b>。所以问「唯一吗」之前，先问「按哪套规矩」。
+\(QR\) 不规定 \(R\) 对角为正就不唯一；Cholesky 不规定 \(L\) 对角为正就不唯一；SVD 不规定 \(\sigma\) 降序非负，连「哪个是第一个」都没定义。
+</div>
+
+<h3>速查表（细节在后续各节）</h3>
+
+<div class="tw">
+<table>
+<thead><tr><th>分解</th><th>存在条件</th><th>规范化</th><th>唯一性</th></tr></thead>
+<tbody>
+<tr><td>\(A=LU\)（无主元）</td><td>顺序主子式 \(\Delta_k\ne0,\ k=1..n\)</td><td>\(L\) 对角全 1</td><td><b>完全唯一</b></td></tr>
+<tr><td>\(PA=LU\)（部分主元）</td><td><b>无条件</b></td><td>\(P\) 由选主元规则定</td><td>无并列最大元时 \(P,U,L\) 唯一</td></tr>
+<tr><td>\(A=LL^{*}\)</td><td>\(A\) Hermite 正定</td><td>\(L\) 对角为正实数</td><td><b>完全唯一</b></td></tr>
+<tr><td>thin \(A=QR\)</td><td>\(\operatorname{rank}A=n\)</td><td>\(R\) 对角为正实数</td><td><b>完全唯一</b></td></tr>
+<tr><td>full \(A=QR\)</td><td>\(\operatorname{rank}A=n\)</td><td>—</td><td>\(Q\) 的后 \(m-n\) 列任意 → <b>不唯一</b></td></tr>
+<tr><td>\(A=U\Sigma V^{*}\)</td><td><b>无条件</b></td><td>\(\sigma_1\ge\cdots\ge0\)</td><td>\(\sigma\) 唯一；单奇异值时 \(u,v\) 唯一到相位</td></tr>
+<tr><td>\(A=QP\)（极分解）</td><td>方阵，<b>无条件</b></td><td>\(P\) 半正定</td><td>\(P\) 唯一；\(A\) 可逆时 \(Q\) 也唯一</td></tr>
+<tr><td>\(A=Q\Lambda Q^{*}\)（Hermite）</td><td>\(A\) 正规（含 Hermite）</td><td>—</td><td>特征子空间唯一，<b>基不唯一</b></td></tr>
+<tr><td>Schur \(A=QTQ^{*}\)</td><td><b>无条件</b>（复）</td><td>—</td><td>\(T\) 不唯一（顺序 / 向量选择）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s1">§01 唯一性工具箱：三条引理</h2>
+
+<p>后面四节的唯一性证明，剥掉细节后只剩这三条。它们都很短，先一次证完，后面直接引用。</p>
+
+<div class="thm">
+  <div class="h">引理 1.1（三角交集）</div>
+  <div class="body">
+    若 \(L\) 是单位下三角、\(U\) 是上三角，且 \(LU=I\)，则 \(L=U=I\)。<br>
+    等价说法：<b>单位下三角矩阵的集合与上三角矩阵的集合，交只有 \(\{I\}\)</b>。
+  </div>
+</div>
+
+<details class="pf2">
+  <summary>证明 · 引理 1.1</summary>
+  <p>由 \(LU=I\) 得 \(U=L^{-1}\)。单位下三角阵的逆仍是单位下三角（对角元取倒数仍为 1，且下三角性保持），所以 \(U\) 同时是上三角与单位下三角。</p>
+  <p>一个矩阵若既是上三角又是下三角，则它是对角阵；对角元又都是 1，故 \(U=I\)，从而 \(L=U^{-1}=I\)。∎</p>
+  <p style="color:#6B6A63">「上三角阵的逆是上三角」也可以这样看：\(L\) 的前 \(j\) 列张成 \(e_1,\dots,e_j\) 所在的空间，所以 \(L^{-1}e_j\) 落在这个空间里，即 \(L^{-1}\) 的第 \(j\) 列在 \(j\) 行以下全为 0。</p>
+</details>
+
+<div class="thm">
+  <div class="h">引理 1.2（上三角酉 ⇒ 对角）</div>
+  <div class="body">
+    若 \(M\in\mathbb{C}^{n\times n}\) 既是上三角又是酉矩阵，则 \(M\) 是对角阵，且每个对角元模为 1。
+  </div>
+</div>
+
+<details class="pf2">
+  <summary>证明 · 引理 1.2</summary>
+  <p>\(M\) 上三角 ⇒ \(M^{-1}\) 上三角（理由同引理 1.1 的注）。\(M\) 酉 ⇒ \(M^{-1}=M^{*}\)，而 \(M^{*}\) 是<b>下</b>三角。</p>
+  <p>于是 \(M^{*}\) 既上又下 ⇒ \(M^{*}\) 对角 ⇒ \(M\) 对角。再由 \(MM^{*}=I\) 得 \(|m_{ii}|^{2}=1\)。∎</p>
+</details>
+
+<div class="thm">
+  <div class="h">引理 1.3（半正定平方根唯一）</div>
+  <div class="body">
+    设 \(P\) Hermite 半正定。则存在<b>唯一</b>的 Hermite 半正定 \(S\) 使 \(S^{2}=P\)，记 \(S=P^{1/2}\)。
+  </div>
+</div>
+
+<details class="pf2">
+  <summary>证明 · 引理 1.3</summary>
+  <p><b>存在。</b>由谱定理 \(P=Q\Lambda Q^{*}\)，\(\Lambda=\mathrm{diag}(\lambda_i)\)，\(\lambda_i\ge0\)。取 \(S=Q\Lambda^{1/2}Q^{*}\)，则 \(S\) Hermite 半正定且 \(S^{2}=Q\Lambda Q^{*}=P\)。</p>
+  <p><b>唯一。</b>设 \(S\) 半正定且 \(S^{2}=P\)。先注意 \(S\) 与 \(P\) 交换：</p>
+  <div class="eq">$$SP=S\,S^{2}=S^{3}=S^{2}S=PS .$$</div>
+  <ol>
+    <li>\(S\) 与 \(P\) 交换 ⇒ \(S\) 把 \(P\) 的每个特征子空间 \(E_\lambda\) 映到自身（若 \(Px=\lambda x\)，则 \(P(Sx)=S(Px)=\lambda(Sx)\)）。</li>
+    <li>在 \(E_\lambda\) 上 \(S^{2}=\lambda I\)，且 \(S\) 自伴、保持 \(E_\lambda\)，故 \(S|_{E_\lambda}\) 的特征值只能是 \(\pm\sqrt{\lambda}\)。</li>
+    <li>\(S\) 半正定 ⇒ 特征值非负 ⇒ 只能是 \(+\sqrt{\lambda}\)；又 \(S|_{E_\lambda}\) 自伴可对角化，故 \(S|_{E_\lambda}=\sqrt{\lambda}\,I\)。</li>
+    <li>于是 \(S=\sum_\lambda \sqrt{\lambda}\,P_\lambda=Q\Lambda^{1/2}Q^{*}\)，与构造出的那一个相同。∎</li>
+  </ol>
+</details>
+
+<div class="btnbar">
+  <button id="expandAll">全部展开证明</button>
+  <button id="collapseAll">全部收起</button>
+  <span>（考场版永远显示，证明默认折叠）</span>
+</div>
+
+<h2 id="s2">§02 LU 分解</h2>
+
+<div class="thm">
+  <div class="h">定理 2.1（LU 的存在与唯一）</div>
+  <div class="body">
+    设 \(A\in\mathbb{F}^{n\times n}\)，\(\Delta_k=\det A(1\!:\!k,\,1\!:\!k)\) 为第 \(k\) 个顺序主子式（\(\Delta_0=1\)）。则<br>
+    <b>存在</b>单位下三角 \(L\) 与上三角 \(U\) 使 \(A=LU\) \(\iff\) \(\Delta_k\ne0\) 对 \(k=1,\dots,n\) 全成立；<br>
+    且此时分解<b>唯一</b>，主元为 \(u_{kk}=\Delta_k/\Delta_{k-1}\)。
+  </div>
+</div>
+
+<div class="v">
+  <span class="vl">考场版</span>
+  <p><b>必要性一句话：</b>若 \(A=LU\)，取前 \(k\) 行前 \(k\) 列的主子矩阵得 \(A_k=L_kU_k\)，于是
+  \(\Delta_k=\det L_k\det U_k=1\cdot u_{11}\cdots u_{kk}\ne0\)。</p>
+  <p><b>充分性一句话：</b>\(\Delta_1=a_{11}\ne0\)，可消第一列得 Schur 补 \(S=A_{22}-a_{*1}a_{1*}/a_{11}\)，
+  再用 \(\Delta_k(A)=a_{11}\Delta_{k-1}(S)\) 把「\(A\) 的主子式非零」翻译成「\(S\) 的主子式非零」，对阶数归纳。</p>
+  <p><b>唯一性一句话：</b>\(L_1U_1=L_2U_2\Rightarrow L_2^{-1}L_1=U_2U_1^{-1}\)，左边单位下三角、右边上三角，由<b>引理 1.1</b> 两边都是 \(I\)。</p>
+</div>
+
+<details class="pf2">
+  <summary>完全证明 · 必要性</summary>
+  <p>设 \(A=LU\)。把 \(L,U\) 按前 \(k\) 行/列分块：</p>
+  <div class="eq">$$A=\begin{pmatrix}L_{11}&0\\L_{21}&L_{22}\end{pmatrix}\begin{pmatrix}U_{11}&U_{12}\\0&U_{22}\end{pmatrix}
+  =\begin{pmatrix}L_{11}U_{11}&L_{11}U_{12}\\L_{21}U_{11}&*\end{pmatrix}.$$</div>
+  <p>左上 \(k\times k\) 块给出 \(A_k=L_{11}U_{11}\)，其中 \(L_{11}\) 是 \(k\) 阶单位下三角、\(U_{11}\) 是 \(k\) 阶上三角。取行列式：</p>
+  <div class="eq">$$\Delta_k=\det A_k=\det L_{11}\cdot\det U_{11}=1\cdot\prod_{i=1}^{k}u_{ii}.$$</div>
+  <p>右边是有限个数之积；要它为 0 必须某个 \(u_{ii}=0\)。但 \(U\) 可逆（\(A=LU\) 且 \(L\) 可逆），故 \(u_{ii}\ne0\)，于是 \(\Delta_k\ne0\)。∎</p>
+</details>
+
+<details class="pf2">
+  <summary>完全证明 · 充分性（归纳）</summary>
+  <p><b>基础。</b>\(n=1\)：\(\Delta_1=a_{11}\ne0\)，取 \(L=(1)\)、\(U=(a_{11})\) 即可。</p>
+  <p><b>归纳步。</b>设结论对 \(n-1\) 阶成立，\(A\) 为 \(n\) 阶且所有 \(\Delta_k\ne0\)。由 \(\Delta_1=a_{11}\ne0\) 可做一步消元。写成分块形式</p>
+  <div class="eq">$$A=\begin{pmatrix}a_{11}&a_{1*}\\a_{*1}&A_{22}\end{pmatrix}
+  =\begin{pmatrix}1&0\\ \ell&I\end{pmatrix}
+   \begin{pmatrix}a_{11}&a_{1*}\\0&S\end{pmatrix},\qquad
+  \ell=\frac{a_{*1}}{a_{11}},\quad S=A_{22}-\ell\,a_{1*}.$$</div>
+  <p>直接相乘可验证等式成立；\(S\) 就是第一步消元后的 Schur 补。</p>
+  <p><b>关键的尺寸关系。</b>对 \(k=2,\dots,n\)，\(A_k\) 的 Schur 补恰好是 \(S\) 的 \((k-1)\) 阶顺序主子矩阵 \(S_{k-1}\)（因为 \(A_k\) 与 \(A\) 的前一行一列分块完全一致）。用分块行列式公式 \(\det A_k=a_{11}\det S_{k-1}\)，即</p>
+  <div class="eq">$$\Delta_k(A)=a_{11}\,\Delta_{k-1}(S).$$</div>
+  <p>已知 \(\Delta_k(A)\ne0\) 且 \(a_{11}=\Delta_1\ne0\)，故 \(\Delta_{k-1}(S)\ne0\) 对 \(k-1=1,\dots,n-1\) 全成立。</p>
+  <p><b>用归纳假设。</b>对 \(n-1\) 阶的 \(S\) 存在单位下三角 \(L_S\) 与上三角 \(U_S\) 使 \(S=L_SU_S\)。代回：</p>
+  <div class="eq">$$A=\begin{pmatrix}1&0\\ \ell&I\end{pmatrix}
+  \begin{pmatrix}a_{11}&a_{1*}\\0&L_SU_S\end{pmatrix}
+  =\underbrace{\begin{pmatrix}1&0\\ \ell&L_S\end{pmatrix}}_{L}
+   \underbrace{\begin{pmatrix}a_{11}&a_{1*}\\0&U_S\end{pmatrix}}_{U}.$$</div>
+  <p>\(L\) 是单位下三角、\(U\) 是上三角，形状与要求一致。∎</p>
+</details>
+
+<details class="pf2">
+  <summary>完全证明 · 唯一性</summary>
+  <p>设 \(L_1U_1=L_2U_2=A\)，且 \(L_i\) 单位下三角、\(U_i\) 上三角。\(L_2\) 可逆（对角全 1），\(U_1\) 可逆（\(\Delta_n\ne0\)）。左乘 \(L_2^{-1}\)、右乘 \(U_1^{-1}\)：</p>
+  <div class="eq">$$L_2^{-1}L_1=U_2U_1^{-1}.$$</div>
+  <p>左边：单位下三角之积（单位下三角对乘法封闭）仍是单位下三角。右边：上三角之积仍是上三角。</p>
+  <p>由<b>引理 1.1</b>，两边都等于 \(I\)。于是 \(L_1=L_2\)、\(U_1=U_2\)。∎</p>
+</details>
+
+<div class="warn">
+<b>缺了 \(\Delta_k\ne0\) 会怎样：</b>\(A=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) 的 \(\Delta_1=0\)、\(\Delta_2=-1\)。
+若硬要 \(A=LU\)，则 \(u_{11}=0\)（由必要性），而 \(L\) 第一列只有 \(l_{11}=1\)，\(LU\) 的 (1,1) 元恒为 \(u_{11}=0\)，与 \(a_{11}=0\) 不矛盾 —— 但接着 \(l_{21}=a_{21}/u_{11}\) 要除以 0，算法在这里断掉。
+<b>换主元即可</b>：\(P=\begin{pmatrix}0&1\\1&0\end{pmatrix}\) 时 \(PA=I\)，分解是 \(L=U=I\)。
+</div>
+
+<h3>带主元的情形</h3>
+
+<p>\(PA=LU\) 对<b>任何</b>方阵都存在（选主元只是把「除以 0」换成「先换行」）。此时唯一性变成对 \((P,L,U)\) 三者的联合陈述：</p>
+<ul>
+<li>若第 \(k\) 列的最大元<b>唯一</b>，选主元规则（部分主元）唯一确定 \(P\)；</li>
+<li>出现并列最大元时 \(P\) 可以有多个选择，<b>分解不唯一</b>（但每个选择都给出合法的 \(PA=LU\)）；</li>
+<li>固定 \(P\) 之后，\(L,U\) 由定理 2.1 唯一确定。</li>
+</ul>
+
+<h2 id="s3">§03 Cholesky 分解</h2>
+
+<div class="thm">
+  <div class="h">定理 3.1（Cholesky 的存在与唯一）</div>
+  <div class="body">
+    设 \(A\) Hermite。则 \(A\) <b>正定</b> \(\iff\) 存在<b>唯一</b>的下三角 \(L\)（对角元为正实数）使 \(A=LL^{*}\)。
+  </div>
+</div>
+
+<div class="v">
+  <span class="vl">考场版</span>
+  <p><b>存在性：</b>\(a_{11}>0\)（取 \(x=e_1\) 即得），令 \(l_{11}=\sqrt{a_{11}}\)、\(\ell=a_{*1}/l_{11}\)，
+  消去第一列后剩下的 Schur 补是 \(S=A_{22}-\ell\ell^{*}\)。对 \(z\ne0\) 取 \(x=(t,z)\)（\(t=-a_{1*}z/a_{11}\)）
+  可算出 \(x^{*}Ax=z^{*}Sz>0\)，故 \(S\) 仍正定，对阶数归纳。</p>
+  <p><b>唯一性：</b>比较 \((1,1)\) 元得 \(l_{11}^{2}=m_{11}^{2}\)，由对角为正得 \(l_{11}=m_{11}\)；比较第一列得 \(\ell\) 相同；
+  剩下的 Schur 补相同，归纳。</p>
+</div>
+
+<details class="pf2">
+  <summary>完全证明 · 存在性</summary>
+  <p>对阶数 \(n\) 归纳。</p>
+  <p><b>基础。</b>\(n=1\)：\(A=(a_{11})\) 正定 ⇒ \(a_{11}>0\)，取 \(l_{11}=\sqrt{a_{11}}\)。</p>
+  <p><b>归纳步。</b>设 \(n\ge2\)，\(A\) Hermite 正定。由正定性取 \(x=e_1\) 得 \(a_{11}=e_1^{*}Ae_1>0\)，所以可以开方。记</p>
+  <div class="eq">$$l_{11}=\sqrt{a_{11}},\qquad \ell=\frac{a_{*1}}{l_{11}},\qquad S=A_{22}-\ell\ell^{*}.$$</div>
+  <p><b>第一步：分块分解成立。</b>展开右边：</p>
+  <div class="eq">$$\begin{pmatrix}l_{11}&0\\ \ell&I\end{pmatrix}\begin{pmatrix}1&0\\0&S\end{pmatrix}
+  \begin{pmatrix}l_{11}&\ell^{*}\\0&I\end{pmatrix}
+  =\begin{pmatrix}l_{11}&0\\ \ell&S\end{pmatrix}\begin{pmatrix}l_{11}&\ell^{*}\\0&I\end{pmatrix}
+  =\begin{pmatrix}l_{11}^{2}&l_{11}\ell^{*}\\ \ell\,l_{11}&\ell\ell^{*}+S\end{pmatrix}
+  =\begin{pmatrix}a_{11}&a_{1*}\\ a_{*1}&A_{22}\end{pmatrix}.$$</div>
+  <p>最后一步用了 \(l_{11}^{2}=a_{11}\)、\(l_{11}\ell^{*}=a_{1*}\)、\(\ell\ell^{*}+S=A_{22}\)（\(S\) 的定义）。</p>
+  <p><b>第二步：\(S\) 仍 Hermite。</b>\(A_{22}\) Hermite，\(\ell\ell^{*}\) Hermite，差仍 Hermite。</p>
+  <p><b>第三步：\(S\) 正定。</b>任取 \(z\in\mathbb{F}^{n-1}\)，\(z\ne0\)，令</p>
+  <div class="eq">$$t=-\frac{a_{1*}z}{a_{11}},\qquad x=\binom{t}{z}\ne0 .$$</div>
+  <p>把 \(x^{*}Ax\) 展开（\(a_{1*}\) 是行、\(a_{*1}\) 是列，\(a_{1*}=a_{*1}^{*}\)）：</p>
+  <div class="eq">$$x^{*}Ax=a_{11}|t|^{2}+\bar t\,a_{1*}z+z^{*}a_{*1}t+z^{*}A_{22}z .$$</div>
+  <p>代入 \(t\) 后 \(a_{11}|t|^{2}=|a_{1*}z|^{2}/a_{11}\)，而后两项各为 \(-|a_{1*}z|^{2}/a_{11}\)，三项相消，剩下</p>
+  <div class="eq">$$x^{*}Ax=z^{*}A_{22}z-\frac{|a_{1*}z|^{2}}{a_{11}}=z^{*}\Big(A_{22}-\frac{a_{*1}a_{1*}}{a_{11}}\Big)z=z^{*}Sz .$$</div>
+  <p>（因为 \(\ell\ell^{*}=a_{*1}a_{1*}/a_{11}\)。）\(A\) 正定且 \(x\ne0\) ⇒ 左边 \(>0\)，故 \(z^{*}Sz>0\)，\(S\) 正定。</p>
+  <p><b>第四步：拼装。</b>对 \(n-1\) 阶的 \(S\) 用归纳假设得 \(S=L_SL_S^{*}\)，代入第一步的分解：</p>
+  <div class="eq">$$A=\begin{pmatrix}l_{11}&0\\ \ell&L_S\end{pmatrix}
+  \begin{pmatrix}l_{11}&\ell^{*}\\0&L_S^{*}\end{pmatrix}=LL^{*},\qquad
+  L=\begin{pmatrix}l_{11}&0\\ \ell&L_S\end{pmatrix}.$$</div>
+  <p>\(L\) 下三角，对角元是 \(l_{11}>0\) 与 \(L_S\) 的正对角元，全部为正实数。∎</p>
+</details>
+
+<details class="pf2">
+  <summary>完全证明 · 唯一性</summary>
+  <p>设 \(LL^{*}=MM^{*}=A\)，\(L,M\) 下三角且对角为正实数。对阶数归纳。</p>
+  <ol>
+    <li><b>对角元。</b>比较 \((1,1)\) 元：\(|l_{11}|^{2}=|m_{11}|^{2}\)。两者都是正实数，故 \(l_{11}=m_{11}\)。</li>
+    <li><b>第一列。</b>比较 \((i,1)\) 元（\(i\ge2\)）：\((LL^{*})_{i1}=l_{i1}\overline{l_{11}}=l_{i1}l_{11}\)（对角为正实数，共轭等于自身）。同理 \((MM^{*})_{i1}=m_{i1}m_{11}\)。两者相等且 \(l_{11}=m_{11}>0\)，故 \(l_{i1}=m_{i1}\)。</li>
+    <li><b>收缩到子问题。</b>第一列相同 ⇒ \(\ell\) 相同 ⇒ Schur 补 \(S=A_{22}-\ell\ell^{*}\) 相同。删去第一行第一列：\(S=L_SL_S^{*}=M_SM_S^{*}\)，其中 \(L_S,M_S\) 是 \(L,M\) 的右下块（下三角、对角正）。由归纳假设 \(L_S=M_S\)。</li>
+    <li>合并 ⇒ \(L=M\)。∎</li>
+  </ol>
+  <p style="color:#6B6A63">唯一性的<b>全部</b>依赖「对角为正实数」。只要求下三角，则 \(L\) 与 \(L\,\mathrm{diag}(\pm1)\) 给出同一个 \(A\)（下面 §08 有数值例子）。</p>
+</details>
+
+<h2 id="s4">§04 QR 分解</h2>
+
+<div class="thm">
+  <div class="h">定理 4.1（thin QR 的存在与唯一）</div>
+  <div class="body">
+    设 \(A\in\mathbb{F}^{m\times n}\)，\(m\ge n\)，\(\operatorname{rank}A=n\)（列满秩）。则存在<b>唯一</b>的
+    \(Q\in\mathbb{F}^{m\times n}\)（列标准正交，\(Q^{*}Q=I_n\)）与上三角 \(R\in\mathbb{F}^{n\times n}\)（对角为正实数）使
+    \(A=QR\)。
+  </div>
+</div>
+
+<div class="v">
+  <span class="vl">考场版</span>
+  <p><b>存在：</b>Gram–Schmidt。列满秩保证每步 \(r_{jj}=\|v_j\|>0\)（若 \(v_j=0\)，则 \(a_j\) 落在前 \(j-1\) 列的张成里，与满秩矛盾），取 \(q_j=v_j/r_{jj}\)、\(r_{jj}=+\|v_j\|\)。</p>
+  <p><b>唯一：</b>\(Q_1R_1=Q_2R_2\Rightarrow M:=Q_2^{*}Q_1=R_2R_1^{-1}\)。左边 \(n\) 阶酉（列正交 ⇒ \(M^{*}M=I_n\)），右边上三角。
+  由<b>引理 1.2</b> \(M\) 对角且模 1；又 \(R_2,R_1\) 对角为正实数 ⇒ \(M\) 对角为正实数 ⇒ \(M=I\)。</p>
+</div>
+
+<details class="pf2">
+  <summary>完全证明 · 存在性（Gram–Schmidt）</summary>
+  <p>记 \(A\) 的列为 \(a_1,\dots,a_n\)。递归构造：</p>
+  <div class="eq">$$v_1=a_1,\quad r_{11}=\|v_1\|,\quad q_1=\frac{v_1}{r_{11}};$$</div>
+  <div class="eq">$$v_j=a_j-\sum_{i=1}^{j-1}r_{ij}q_i,\quad r_{ij}=q_i^{*}a_j,\quad
+  r_{jj}=\|v_j\|,\quad q_j=\frac{v_j}{r_{jj}}\quad (j\ge2).$$</div>
+  <p><b>\(r_{jj}>0\)。</b>反设 \(r_{jj}=0\)，即 \(v_j=0\)。则 \(a_j=\sum_{i&lt;j}r_{ij}q_i\in\operatorname{span}\{q_1,\dots,q_{j-1}\}=\operatorname{span}\{a_1,\dots,a_{j-1}\}\)，
+  与列满秩矛盾（\(a_j\) 不能由前 \(j-1\) 列线性表示）。所以 \(r_{jj}>0\)，可以取正号。</p>
+  <p><b>\(Q\) 列标准正交。</b>\(q_j=v_j/\|v_j\|\) 是单位向量；且 \(q_j\perp q_i\ (i&lt;j)\)，因为
+  \(q_i^{*}v_j=q_i^{*}a_j-\sum_{k&lt;j}r_{kj}q_i^{*}q_k=r_{ij}-r_{ij}=0\)（用了归纳的正交性 \(q_i^{*}q_k=\delta_{ik}\)）。</p>
+  <p><b>\(A=QR\)。</b>把 \(a_j=\sum_{i\le j}r_{ij}q_i\) 按列写出即得。\(R\) 上三角、对角 \(r_{jj}>0\)。∎</p>
+</details>
+
+<details class="pf2">
+  <summary>完全证明 · 唯一性</summary>
+  <p>设 \(A=Q_1R_1=Q_2R_2\)，两组都满足列正交 + \(R\) 上三角对角正。</p>
+  <p><b>(a) \(R_1,R_2\) 可逆。</b>对角元为正 ⇒ 行列式 \(>0\)。</p>
+  <p><b>(b) 造出 \(M\)。</b>由 \(Q_1R_1=Q_2R_2\) 得 \(Q_2^{*}Q_1=R_2R_1^{-1}\)。记 \(M=Q_2^{*}Q_1\)。</p>
+  <p><b>(c) \(M\) 是酉。</b>\(M^{*}M=Q_1^{*}Q_2Q_2^{*}Q_1=Q_1^{*}I_nQ_1=Q_1^{*}Q_1=I_n\)。注意这里用的是 \(Q_i^{*}Q_i=I_n\)（\(n\) 阶），所以 \(M\) 是 \(n\times n\) 酉阵。</p>
+  <p><b>(d) \(M\) 上三角。</b>\(R_2\) 上三角、\(R_1^{-1}\) 上三角，积上三角。</p>
+  <p><b>(e) 由引理 1.2 得 \(M\) 对角、\(|m_{ii}|=1\)。</b></p>
+  <p><b>(f) 定符号。</b>\(M=R_2R_1^{-1}\) 的对角元是 \(m_{ii}=(R_2)_{ii}(R_1^{-1})_{ii}=(R_2)_{ii}/(R_1)_{ii}>0\)（正实数之商）。又 \(|m_{ii}|=1\)，故 \(m_{ii}=1\)。</p>
+  <p><b>(g) 收尾。</b>\(M=I\) ⇒ \(Q_1=Q_2\)，再由 \(A=QR\) 与 \(R\) 可逆得 \(R_1=R_2\)。∎</p>
+</details>
+
+<h3>完全（full）QR 为什么不唯一</h3>
+
+<p>full 版要求 \(Q\in\mathbb{F}^{m\times m}\) 是<b>酉</b>矩阵、\(R=\begin{pmatrix}R_{\text{thin}}\\0\end{pmatrix}\)。多出来的 \(m-n\) 列只需要与已定的 \(n\) 列正交归一并落在它们的正交补里：</p>
+
+<div class="eq">$$Q=\big[\,Q_{\text{thin}}\ \big|\ Q_\perp\,\big],\qquad Q_\perp\ \text{是 }(m-n)\ \text{列任意标准正交基}.$$</div>
+
+<div class="box">
+<b>所以：</b>full QR 的 \(Q_\perp\) 有 \(\dim U(m-n)\) 个自由度 —— 取任意酉阵 \(W\)，\(\big[Q_{\text{thin}}\ |\ Q_\perp W\big]\) 都是合法的。
+<b>thin 的部分仍然唯一</b>，唯一性没有丢，只是落在「前 \(n\) 列 + \(R\)」上。
+</div>
+
+<p>数值例（\(A=\begin{pmatrix}1\\0\end{pmatrix}\)，\(m=2,n=1\)）：\(R_{\text{thin}}=(1)\)、\(Q_{\text{thin}}=\begin{pmatrix}1\\0\end{pmatrix}\) 固定，而</p>
+
+<div class="eq">$$Q=\begin{pmatrix}1&0\\0&1\end{pmatrix}\ \text{与}\ Q'=\begin{pmatrix}1&0\\0&-1\end{pmatrix}$$</div>
+
+<p>都给出 \(A=QR\)（\(R=(1;0)\)）。两者的差别全在最后一列。</p>
+
+<h2 id="s5">§05 SVD</h2>
+
+<div class="thm">
+  <div class="h">定理 5.1（SVD 的存在）</div>
+  <div class="body">
+    任意 \(A\in\mathbb{F}^{m\times n}\) 都存在 \(U\in\mathbb{F}^{m\times m}\) 酉、\(V\in\mathbb{F}^{n\times n}\) 酉、
+    \(\Sigma\in\mathbb{R}^{m\times n}\)（只在对角线上有非负数 \(\sigma_1\ge\cdots\ge\sigma_{\min(m,n)}\ge0\)），使
+    $$A=U\Sigma V^{*}.$$    <b>对 \(A\) 没有任何条件</b> —— 不要求方阵、不要求满秩、不要求实对称。这是四个分解里唯一无条件的。
+  </div>
+</div>
+
+<div class="v">
+  <span class="vl">考场版</span>
+  <p><b>存在：</b>取 \(\sigma_1=\max_{\|x\|=1}\|Ax\|\) 的最优点 \(v_1\)，令 \(u_1=Av_1/\sigma_1\)。
+  可证 \(A^{*}Av_1=\sigma_1^{2}v_1\)，于是 \(A^{*}u_1=\sigma_1v_1\)，从而 \(A\) 把 \(v_1^{\perp}\) 映进 \(u_1^{\perp}\) —— 维数各降 1，归纳。</p>
+  <p><b>唯一性：</b>\(\sigma_i^{2}\) 是 \(A^{*}A\) 的特征值 ⇒ 奇异值多重集唯一（降序后完全确定）。
+  单奇异值时 \(v_i\) 是对应特征子空间（1 维）的单位向量，唯一到相位；重奇异值时子空间唯一、<b>基不唯一</b>；零奇异值对应的列<b>完全任意</b>。</p>
+</div>
+
+<details class="pf2">
+  <summary>完全证明 · 存在性（变分 + 归纳）</summary>
+  <p>只需处理 \(A\ne0\)；\(A=0\) 时任取酉阵 \(U,V\)、\(\Sigma=0\) 即可。</p>
+  <p><b>第一步：最大值取得到。</b>函数 \(x\mapsto\|Ax\|\) 在紧集 \(\{x:\|x\|=1\}\) 上连续，故最大值取到。记</p>
+  <div class="eq">$$\sigma_1=\max_{\|x\|=1}\|Ax\|>0,\qquad v_1=\text{取到最大值的单位向量},\qquad u_1=\frac{Av_1}{\sigma_1}.$$</div>
+  <p>由定义 \(\|u_1\|=1\)。</p>
+  <p><b>第二步：\(A^{*}Av_1=\sigma_1^{2}v_1\)。</b>任取单位向量 \(u\perp v_1\)，令 \(x(t)=(v_1+tu)/\|v_1+tu\|\)。因为 \(v_1\perp u\)，有 \(\|v_1+tu\|^{2}=1+t^{2}\)，且</p>
+  <div class="eq">$$\|A(v_1+tu)\|^{2}=\|Av_1\|^{2}+2t\,\mathrm{Re}\langle Av_1,Au\rangle+t^{2}\|Au\|^{2}.$$</div>
+  <p>由 \(\|Ax(t)\|^{2}\le\sigma_1^{2}=\|Av_1\|^{2}\)，乘以 \(1+t^{2}\) 得</p>
+  <div class="eq">$$t^{2}\big(\sigma_1^{2}-\|Au\|^{2}\big)-2t\,\mathrm{Re}\langle Av_1,Au\rangle\ \ge\ 0\qquad\text{对一切 }t\in\mathbb{R}.$$</div>
+  <p>这是关于 \(t\) 的二次式在 0 附近非负，故一次项系数必须为 0：\(\mathrm{Re}\langle Av_1,Au\rangle=0\)。</p>
+  <p>复情形再把 \(u\) 换成 \(iu\)：\(\mathrm{Re}\langle Av_1,A(iu)\rangle=\mathrm{Re}\big(-\mathrm{i}\langle Av_1,Au\rangle\big)=\mathrm{Im}\langle Av_1,Au\rangle=0\)。
+  实部虚部都为 0 ⇒ \(\langle Av_1,Au\rangle=0\)，即 \(\langle A^{*}Av_1,u\rangle=0\) 对一切 \(u\perp v_1\)。</p>
+  <p>于是 \(A^{*}Av_1\) 与 \(v_1^{\perp}\) 正交，只能平行于 \(v_1\)：\(A^{*}Av_1=\lambda v_1\)。两边与 \(v_1\) 作内积定出 \(\lambda=\|Av_1\|^{2}=\sigma_1^{2}\)。</p>
+  <p><b>第三步：\(A^{*}u_1=\sigma_1v_1\)。</b>由第二步</p>
+  <div class="eq">$$A^{*}u_1=\frac{A^{*}Av_1}{\sigma_1}=\frac{\sigma_1^{2}v_1}{\sigma_1}=\sigma_1v_1 .$$</div>
+  <p><b>第四步：正交补之间的映射。</b>设 \(x\perp v_1\)，则</p>
+  <div class="eq">$$\langle Ax,u_1\rangle=\langle x,A^{*}u_1\rangle=\sigma_1\langle x,v_1\rangle=0 .$$</div>
+  <p>所以 \(A\) 把 \(v_1^{\perp}\)（\(n-1\) 维）映进 \(u_1^{\perp}\)（\(m-1\) 维）。把它看作这两个子空间之间的线性映射，对 \(\min(m,n)-1\) 归纳，得到 \(v_1^{\perp}\) 的一组标准正交基 \(v_2,\dots\) 与 \(u_1^{\perp}\) 的一组 \(u_2,\dots\)，使 \(Av_j=\sigma_j u_j\)。</p>
+  <p><b>第五步：拼。</b>\(\{v_i\}\) 是 \(\mathbb{F}^{n}\) 的标准正交基、\(\{u_i\}\) 是 \(\mathbb{F}^{m}\) 的标准正交基，且 \(Av_j=\sigma_j u_j\)（补零后 \(j&gt;\min(m,n)\) 时 \(\sigma_j=0\)）。
+  于是对任意 \(x=\sum c_jv_j\)，\(Ax=\sum\sigma_jc_ju_j\)，即 \(A=U\Sigma V^{*}\)。∎</p>
+</details>
+
+<details class="pf2">
+  <summary>完全证明 · 唯一性（唯一到什么程度）</summary>
+  <p><b>(a) 奇异值唯一。</b>由 \(A=U\Sigma V^{*}\) 得 \(A^{*}A=V\Sigma^{*}\Sigma V^{*}=V\,\mathrm{diag}(\sigma_i^{2})\,V^{*}\)。
+  所以 \(\sigma_i^{2}\) 是 \(A^{*}A\) 的特征值。\(A^{*}A\) 由 \(A\) 唯一确定，其特征多项式唯一确定，故特征值多重集唯一，从而 \(\{\sigma_i\}\) 作为<b>多重集</b>唯一（降序排列后逐个相同）。</p>
+  <p><b>(b) 单奇异值时向量唯一到相位。</b>设 \(\sigma\) 是 \(A^{*}A\) 的<b>单</b>特征值。对应特征子空间是 1 维，故 \(v\) 只能是该方向上的单位向量：\(v\) 与 \(v'\) 相差一个模 1 的标量 \(e^{\mathrm{i}\theta}\)（实情形为 \(\pm1\)）。
+  而 \(u=Av/\sigma\) 随之确定，相位相同：\(u'=Au/\sigma\) 也跟着乘 \(e^{\mathrm{i}\theta}\)。</p>
+  <p><b>(c) 重奇异值时只有子空间唯一。</b>设 \(\sigma\) 的重数为 \(t\)，对应特征子空间 \(E_\sigma\) 维数 \(t\)。\(E_\sigma\) 本身由 \(A^{*}A\) 唯一确定，但其中的<b>标准正交基有无穷多组</b>：任取 \(t\) 阶酉阵 \(W\)，\((v_1,\dots,v_t)\mapsto(v_1,\dots,v_t)W\) 给出另一组合法选择，对应的 \((u_i)\) 也同步换成 \((u_i)W\)，而 \(A=U\Sigma V^{*}\) 保持不变。</p>
+  <p><b>(d) 零奇异值部分完全任意。</b>若 \(\operatorname{rank}A=r&lt;\min(m,n)\)，则 \(V\) 的后 \(n-r\) 列只需是 \(\ker A\) 的标准正交基（任意一组），\(U\) 的后 \(m-r\) 列只需是 \((\operatorname{range}A)^{\perp}\) 的标准正交基（任意一组）。这两组基的选取与 \(A\) 的值完全无关。</p>
+  <div class="box" style="margin:10px 0 0">
+  <b>结论分三层：</b>奇异值 → 唯一；单奇异值的向量对 → 唯一到相位；重奇异值或零奇异值 → 只唯一到「子空间」。
+  </div>
+</details>
+
+<p>最简单的反例：\(A=I_2\)。\(\sigma_1=\sigma_2=1\)（二重），任意正交 \(U=V\) 都给出 \(A=U\Sigma V^{*}=UU^{\top}=I\)。
+例如取 \(\theta=30^\circ\) 的旋转 \(R\)，\(U=V=R\) 与 \(U=V=I\) 都是合法 SVD —— 数值上 \(RR^{\top}=I\) 已核验。</p>
+
+<h2 id="s6">§06 极分解：唯一性要加条件的最好例证</h2>
+
+<div class="thm">
+  <div class="h">定理 6.1（极分解）</div>
+  <div class="body">
+    设 \(A\in\mathbb{C}^{n\times n}\)。则存在酉 \(Q\) 与半正定 \(P\) 使 \(A=QP\)。
+    其中 \(P=\sqrt{A^{*}A}\) <b>总是唯一</b>；\(Q\) <b>当且仅当 \(A\) 可逆时唯一</b>。
+  </div>
+</div>
+
+<div class="v">
+  <span class="vl">考场版</span>
+  <p><b>存在：</b>把 SVD 拆开。\(A=U\Sigma V^{*}=(UV^{*})(V\Sigma V^{*})\)，取 \(Q=UV^{*}\)（酉）、\(P=V\Sigma V^{*}\)（半正定）。</p>
+  <p><b>唯一：</b>\(A^{*}A=P^{2}\)，由<b>引理 1.3</b> 半正定平方根唯一 ⇒ \(P\) 唯一。
+  \(A\) 可逆 ⇒ \(P\) 正定可逆 ⇒ \(Q=AP^{-1}\) 唯一。\(A\) 奇异时 \(P\) 不可逆，\(Q\) 在 \(\ker A\) 上的作用不受约束。</p>
+</div>
+
+<details class="pf2">
+  <summary>完全证明</summary>
+  <p><b>存在性。</b>取 \(A=U\Sigma V^{*}\)（定理 5.1）。令 \(Q=UV^{*}\)、\(P=V\Sigma V^{*}\)。</p>
+  <ul>
+    <li>\(Q\) 酉：\(Q^{*}Q=VU^{*}UV^{*}=VV^{*}=I\)。</li>
+    <li>\(P\) Hermite 半正定：\(P^{*}=V\Sigma^{*}V^{*}=V\Sigma V^{*}=P\)；且 \(x^{*}Px=(V^{*}x)^{*}\Sigma(V^{*}x)=\sum\sigma_i|(V^{*}x)_i|^{2}\ge0\)。</li>
+    <li>\(QP=UV^{*}V\Sigma V^{*}=U\Sigma V^{*}=A\) ✓</li>
+  </ul>
+  <p><b>\(P\) 唯一。</b>若 \(A=QP\) 且 \(Q\) 酉，则 \(A^{*}A=P^{*}Q^{*}QP=P^{2}\)。由引理 1.3，半正定的 \(P\) 由 \(P^{2}=A^{*}A\) 唯一确定，故 \(P=\sqrt{A^{*}A}\) 与分解的选取无关。</p>
+  <p><b>\(A\) 可逆时的 \(Q\)。</b>\(A\) 可逆 ⇒ \(\det A^{*}A=|\det A|^{2}\ne0\) ⇒ \(P\) 的特征值全正 ⇒ \(P\) 可逆。于是 \(Q=AP^{-1}\) 被 \(A\) 与 \(P\) 唯一确定。</p>
+  <p><b>\(A\) 奇异时 \(Q\) 可以不同。</b>取 \(A=0\)（\(n\ge1\)）。则 \(P=\sqrt{0}=0\)，而 \(A=QP\) 对<b>任意</b>酉 \(Q\) 都成立 —— 无穷多个解。</p>
+  <p>更一般地：\(A\) 奇异时 \(\ker A\ne\{0\}\)，\(Q\) 在 \(\ker A\) 上只要把该子空间酉地映到 \((\operatorname{range}A)^{\perp}\) 即可，具体取哪个酉映射不影响 \(QP=A\)。所以此时 \(Q\) 不唯一，而 \(P\) 仍唯一。∎</p>
+</details>
+
+<div class="warn">
+<b>这个定理是「唯一性需要附加条件」的教科书例子：</b>同一个分解 \(A=QP\)，两个因子的唯一性<b>不同</b>。
+\(P\) 无条件唯一（因为它被 \(A^{*}A\) 和半正定性钉死），\(Q\) 只在可逆时唯一。
+写作业时若不加「\(A\) 可逆」，结论就错了。
+</div>
+
+<h2 id="s7">§07 谱分解与 Schur</h2>
+
+<h3>7.1 特征值分解</h3>
+
+<p>\(A=X\Lambda X^{-1}\)（\(X\) 可逆、\(\Lambda\) 对角）。</p>
+<ul>
+<li><b>存在：</b>\(\iff\) \(A\) 有 \(n\) 个线性无关的特征向量（可对角化）。判据：最小多项式无重根；充分条件：\(n\) 个互异特征值。</li>
+<li><b>\(\Lambda\) 唯一到排列：</b>对角元就是特征值，多重集由特征多项式确定。</li>
+<li><b>\(X\) 不唯一：</b>每列可乘任意非零标量；重特征值时对应列可在该特征子空间内任意取（每列仍必须是特征向量，只是子空间内的基可以换）。</li>
+</ul>
+
+<h3>7.2 Hermite 的谱分解（酉对角化）</h3>
+
+<div class="thm">
+  <div class="h">定理 7.1</div>
+  <div class="body">
+    \(A\) Hermite \(\iff\) 存在酉 \(Q\) 与实对角 \(\Lambda\) 使 \(A=Q\Lambda Q^{*}\)。
+    此时<b>特征子空间唯一</b>（由 \(A\) 决定），但每个子空间内的标准正交基<b>不唯一</b>；特征值互异时 \(Q\) 唯一到每列乘 \(\pm1\)（复情形为模 1 标量）。
+  </div>
+</div>
+
+<details class="pf2">
+  <summary>证明要点</summary>
+  <p><b>⇒</b> 用 Schur 形：\(A=QTQ^{*}\)，\(T\) 上三角。\(A^{*}=A\) ⇒ \(T^{*}=T\)，上三角又 Hermite ⇒ \(T\) 实对角（上三角的共轭转置是下三角，两者相等只能是「对角且实」）。</p>
+  <p><b>⇐</b> \(A^{*}=(Q\Lambda Q^{*})^{*}=Q\Lambda^{*}Q^{*}=Q\Lambda Q^{*}=A\)（\(\Lambda\) 实）。</p>
+  <p><b>子空间唯一。</b>\(\lambda\) 的特征子空间 \(E_\lambda=\ker(A-\lambda I)\) 由 \(A\) 唯一确定。\(Q\) 的哪些列落在 \(E_\lambda\) 里也是确定的（只是这些列之间可以任意正交变换）。</p>
+  <p><b>互异时唯一到相位。</b>每个 \(E_\lambda\) 是 1 维 ⇒ 每个特征向量唯一到模 1 标量。这正是 §05(b) 的同一件事在正规矩阵上的特例。∎</p>
+</details>
+
+<h3>7.3 Schur 形</h3>
+
+<p>任何复方阵都有 \(A=QTQ^{*}\)（\(Q\) 酉、\(T\) 上三角，对角是特征值）。</p>
+<ul>
+<li><b>存在：无条件。</b>归纳 + 「复矩阵必有特征值」（代数基本定理），取一个特征向量 \(q_1\)，在 \(q_1^{\perp}\) 上对压缩映射归纳。</li>
+<li><b>\(T\) 不唯一：</b>特征值的排列可任意（通过置换型酉阵）；重根时上三角部分还可能变。</li>
+<li><b>实矩阵的实 Schur 形：</b>\(T\) 是块上三角，对角块为 \(1\times1\)（实特征值）或 \(2\times2\)（复共轭对）。此时连「对角」都做不到 —— 只能做到块。</li>
+</ul>
+
+<div class="box">
+<b>为什么必须发明 SVD：</b>Schur 已经保证「无条件酉三角化」，但 \(T\) 不是对角；Hermite 条件太强（要求 \(A=A^{*}\)）。
+SVD 的取舍是 —— <b>放弃「两侧同一个酉阵」，换取「对角」</b>：
+\(A=U\Sigma V^{*}\)，\(U\ne V\) 一般成立，但对角化是无条件的。这也解释了为什么非正规矩阵只能有 SVD，没有正交特征分解。
+</div>
+
+<h2 id="s8">§08 规范化清单 + 数值反例</h2>
+
+<h3>8.1 每个分解靠什么拿到唯一</h3>
+
+<div class="tw">
+<table>
+<thead><tr><th>分解</th><th>规范化条件</th><th>去掉这条会怎样</th></tr></thead>
+<tbody>
+<tr><td>\(A=LU\)</td><td>\(L\) 对角全 1</td><td>\(L\to LD\)、\(U\to D^{-1}U\)（\(D\) 可逆对角）给出同一 \(A\)</td></tr>
+<tr><td>\(A=LL^{*}\)</td><td>\(L\) 对角 \(>0\)</td><td>对角乘 \(D=\mathrm{diag}(\pm1)\) 仍成立</td></tr>
+<tr><td>thin \(A=QR\)</td><td>\(R\) 对角 \(>0\)</td><td>\(Q\to -Q\)、\(R\to -R\)（整列）仍成立</td></tr>
+<tr><td>\(A=U\Sigma V^{*}\)</td><td>\(\sigma\) 降序、非负</td><td>不排序则「第一奇异值」无定义；允许负则 \(u\) 可翻符号</td></tr>
+<tr><td>\(A=QP\)</td><td>\(P\) 半正定</td><td>\(Q\to QW\)、\(P\to W^{*}P\)（\(W\) 酉且与 \(P\) 交换）可能给出另一组解</td></tr>
+<tr><td>\(A=Q\Lambda Q^{*}\)</td><td>—</td><td>本来就只能在子空间内唯一</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>8.2 四个能手算的反例</h3>
+
+<div id="uniqNums" hidden data-nums='{"cholA":[[4,2],[2,2]],"L1":[[2,0],[1,1]],"L2":[[-2,0],[-1,-1]],"qrA":[[1,0],[0,1]],"qrQ2":[[-1,0],[0,-1]],"fqA":[[1],[0]],"fqR":[[1],[0]],"fqQ2":[[1,0],[0,-1]],"rotDeg":30,"npA":[[0,1],[1,0]]}'></div>
+
+<p><b>(a) Cholesky 不规范化就两解。</b>\(A=\begin{pmatrix}4&2\\2&2\end{pmatrix}\)，</p>
+
+<div class="eq">$$L_1=\begin{pmatrix}2&0\\1&1\end{pmatrix}\ \Rightarrow\ L_1L_1^{\top}=\begin{pmatrix}4&2\\2&2\end{pmatrix},\qquad
+L_2=\begin{pmatrix}-2&0\\-1&-1\end{pmatrix}\ \Rightarrow\ L_2L_2^{\top}=\begin{pmatrix}4&2\\2&2\end{pmatrix}.$$</div>
+
+<p>差别就是第一列整体乘 \(-1\)。要求对角为正只留下 \(L_1\)。</p>
+
+<p><b>(b) QR 不规范化就两解。</b>\(A=\begin{pmatrix}1&0\\0&1\end{pmatrix}\)：\((Q,R)=(I,I)\) 与 \((-I,-I)\) 都给 \(A\)。要求 \(R\) 对角为正只留下第一组。</p>
+
+<p><b>(c) 重奇异值的 SVD 基任意。</b>\(A=I_2\)，\(\theta=30^{\circ}\) 的旋转 \(R=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}\)，</p>
+
+<div class="eq">$$R\,R^{\top}=\begin{pmatrix}1&0\\0&1\end{pmatrix}=I_2 ,$$</div>
+
+<p>所以 \(U=V=R\)、\(\Sigma=I\) 是一个合法 SVD；\(U=V=I\) 也是。两者给出同一个 \(A\)。</p>
+
+<p><b>(d) 无主元 LU 的存在性可以真崩。</b>\(A=\begin{pmatrix}0&1\\1&0\end{pmatrix}\)，\(\Delta_1=0\)，由定理 2.1 不存在 \(LU\) 分解；带主元后 \(PA=I\)，\(L=U=I\)。</p>
+
+<h2 id="s9">§09 自测</h2>
+
+<ol>
+<li>\(A=\begin{pmatrix}1&2\\2&4\end{pmatrix}\) 有没有 LU？有没有 Cholesky？分别用哪条判据回答。</li>
+<li>证明：若 \(A\) 可逆且有 \(LU\) 分解，则所有 \(\Delta_k\ne0\)。（提示：\(\det A_k=\prod_{i\le k}u_{ii}\)，而 \(u_{ii}\ne0\) 来自 \(U\) 可逆。）</li>
+<li>thin QR 的唯一性证明里，哪一步用到了「\(R\) 对角为正」？如果只要求 \(R\) 对角非零实数，唯一性还成立吗？</li>
+<li>\(A=\begin{pmatrix}0&1\\0&0\end{pmatrix}\) 的 SVD，奇异值是什么？\(U,V\) 各有多少自由度？</li>
+<li>极分解中 \(A\) 奇异时，为什么 \(P\) 仍然唯一而 \(Q\) 不唯一？用 \(\ker A\) 说明。</li>
+<li>为什么 Schur 形不能做到 \(T\) 对角？举一个 \(2\times2\) 非正规矩阵的例子，并说明它的 SVD 为什么仍然存在。</li>
+</ol>
+
+<div class="box">
+<b>和其他页的关系：</b>
+<a href="./LU分解-消元步骤与L的构造.html">LU 分解</a> 给消元步骤与 \(L\) 的构造；
+<a href="./QR分解-Gram-Schmidt与Householder.html">QR 分解</a> 给三种算法与正交性实测；
+<a href="./SVD-几何与低秩近似.html">SVD</a> 给几何与低秩近似；
+<a href="./直接法-高斯消元主元与Cholesky.html">直接法</a> 给主元与 Cholesky 的实际算法。
+本页只回答「写不写得出来、写得出来是否只有一种」，算法细节不重复。
+</div>
+
+  <footer>
+    <span>UNIQ · 存在与唯一 · 数值线性代数</span>
+    <span>四条引理支撑全部唯一性证明</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var all = document.querySelectorAll('details.pf2');
+  function set(open){
+    for (var i = 0; i < all.length; i++) all[i].open = open;
+  }
+  var a = document.getElementById('expandAll');
+  var b = document.getElementById('collapseAll');
+  if (a) a.addEventListener('click', function(){ set(true); });
+  if (b) b.addEventListener('click', function(){ set(false); });
+  window.__uniq = { count: all.length, setAll: set };
+})();
+</script>
+</body>
+</html>

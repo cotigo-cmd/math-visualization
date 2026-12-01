@@ -107,6 +107,7 @@ ul.tight li{margin:6px 0}
 <a href="#norm">乘 u：L² 估计</a>
 <a href="#gronwall">Gronwall 与松紧</a>
 <a href="#uses">三种用途</a>
+<a href="#twoways">两法对照</a>
 <a href="#exam">卷面模板</a>
 <a href="#trap">陷阱</a>
 <a href="#cheat">速查</a>
@@ -319,6 +320,7 @@ ul.tight li{margin:6px 0}
 <div class="step"><div class="n">2</div><div class="b"><b>造能量</b>按方程类型写 \(E_w\)。波动用 \(E_w=\frac12\int(u_t^2+a^2u_x^2)\)，热用 \(E_w=\frac12\|w\|^2\)。</div></div>
 <div class="step"><div class="n">3</div><div class="b"><b>三条一夹</b>\(E_w\ge0\)、\(E_w(0)=0\)、\(E_w'\le0\) ⇒ \(E_w\equiv0\)。</div></div>
 <div class="step"><div class="n">4</div><div class="b"><b>收口</b>\(E_w=0\) 说明 \(w_t=w_x=0\)（或 \(w=0\)），结合零初值得 \(w\equiv0\)。</div></div>
+<p>同样的结论也能用极值原理三行写出（\(L(\pm w)\ge0\) 各用一次），两条路的取舍见下面的 <a href="#twoways">§05 两法对照</a>；极值原理那一侧的完整证明（含 \(c=0\) 的漏洞与扰动函数）在 <a href="./调和方程-定解问题与极值原理.html#general">调和方程页 §07</a>。</p>
 
 <h3>4.2 稳定性（连续依赖初值）</h3>
 <p>同一台机器，只是不用 \(E(0)=0\) 而是 \(E(0)\le\delta\)：若能量满足 \(E'\le\kappa E\)，则 \(E(t)\le e^{\kappa t}E(0)\le e^{\kappa T}\delta\)。这就是"\(L^2\) 稳定"的完整证明，只用了两行。</p>
@@ -340,8 +342,52 @@ ul.tight li{margin:6px 0}
 <p><strong>能量衰减 \(\ne\) 解的衰减。</strong>无阻尼时 \(E\) 恒定，但某一点的 \(|u(x,t)|\) 可以一会儿大一会儿小（能量在模态间来回"搬运"）。要把能量衰减翻译成逐点衰减，必须额外假设"解由有限个模态组成"或"耗散满足某种强形式"，否则只能得到平均意义下的结论。</p>
 </div>
 
+<!-- ============ 04.5 两法对照 ============ -->
+<h2 id="twoways"><span class="no">05</span>同一结论的两条路：与极值原理对照</h2>
+<p>「解唯一」这件事有三种证法，考场上只能选一条走到底。最容易混的是能量法与极值原理：它们都靠一个「非负量 + 单调」的论证骨架，但一个在 \(L^2\) 意义下工作、一个在逐点意义下工作，条件与产出都不一样。</p>
+
+<table>
+<thead><tr><th>维度</th><th>能量法</th><th>极值原理</th></tr></thead>
+<tbody>
+<tr><td>适用方程</td><td>任意阶，只要能把导数的乘积<strong>分部积分移项</strong></td><td>二阶椭圆/抛物，且 \(c\le0\)、\((a_{ij})\) 半正定</td></tr>
+<tr><td>起动量</td><td>能量 \(E=\frac12\int(u_t^2+a^2|\nabla u|^2)\) 或范数 \(\|u\|^2\)</td><td>内部极大点 \(+\) Hessian 半负定</td></tr>
+<tr><td>关键一步</td><td>\(\varepsilon\)-不等式吸收交叉项，再 Gronwall</td><td>迹不等式 \(\operatorname{tr}(AH)\le0\)</td></tr>
+<tr><td>产出</td><td>\(L^2\) 唯一性、稳定性常数、<strong>衰减速率</strong></td><td>\(L^\infty\) 唯一性、<strong>比较原理</strong>、最大模估计</td></tr>
+<tr><td>给不了</td><td>逐点最大在哪里（只能给平均意义）</td><td>衰减多快（只知道不超边界值）</td></tr>
+<tr><td>失效场景</td><td>一阶方程、无守恒结构的方程</td><td>\(c&gt;0\)、三阶以上、无界区域上的增长解</td></tr>
+</tbody>
+</table>
+
+<h3>5.1 同一个题，两种写法</h3>
+<p>以 \(\Omega\) 上的 Dirichlet 问题 \(Lu=0\)、\(u|_{\partial\Omega}=0\)（\(L=\sum a_{ij}\partial_{ij}+\sum b_i\partial_i+c\)，\(c\le0\)）为例，证 \(u\equiv0\)：</p>
+
+<div class="card">
+<b>能量法</b>　两边乘 \(u\) 积分，分部积分并用 \(u|_{\partial\Omega}=0\) 消边界项：
+$$0=\int_\Omega uLu=\int_\Omega c\,u^2-\int_\Omega\sum_{i,j}a_{ij}u_{x_i}u_{x_j}-\int_\Omega\sum_ib_iu_{x_i}u .$$
+若 \(b_i\equiv0\)，右端两项同号（\(\le0\)），只能 \(\int c u^2=0\)、\(\int a_{ij}u_{x_i}u_{x_j}=0\)，由正定性（\(c&lt;0\) 或 \(\sum a_{ij}u_{x_i}u_{x_j}\ge\alpha|\nabla u|^2\)）得 \(u\equiv0\)。<br>
+<b>注意</b>：\(b_i
+e0\) 时交叉项 \(\int b_iu_{x_i}u\) 无定号，要先吸收（这正是 §02 的 \(\varepsilon\)-不等式），或改乘 \(u\) 再配一个权和。
+</div>
+
+<div class="card">
+<b>极值原理</b>　\(Lu=0\) 同时满足 \(L(\pm u)\ge0\)，对 \(u\) 与 \(-u\) 各用一次弱极值原理：
+$$\max_{\overline\Omega}u\le\max_{\partial\Omega}u^+=0,\qquad \max_{\overline\Omega}(-u)\le0 .$$
+两式合起来 \(u\equiv0\)。<b>三行写完</b>，代价是要有 \(c\le0\) 与二阶结构。
+</div>
+
+<div class="note"><b>结论</b>：能选的时候，<b>极值原理更省力</b>（三行 vs 一页），但它只给「不大于边界」；一旦题目要「衰减率」「稳定性常数」「先验估计」，就只剩能量法一条路。反过来，若方程有一阶项且符号不定、或 \(c\) 变号，能量法要加权的功夫会超过极值原理的可行性——所以卷面上看到 \(\sum b_iu_{x_i}\) 且题目只要唯一性时，优先想极值原理。</div>
+
+<h3>5.2 三十秒决策</h3>
+<ol>
+<li><b>题目要「速率 / 估计式 / 稳定性常数」吗？</b>要 → 能量法，别犹豫（极值原理给不出速率）。</li>
+<li><b>方程是二阶、且 \(c\le0\) 吗？</b>是 → 若只证唯一性或比较，极值原理最快。</li>
+<li><b>两项都不满足</b>（一阶方程、或含不可控低阶项）→ 一阶走特征线；其余先找守恒量/单调量，找不到再考虑加权能量。</li>
+</ol>
+
+<div class="warn"><b>别混用的两处。</b>① 不要用能量法去证「最大值在边界上」——能量只控制积分，某个点可以很大而积分很小（振荡抵消）。② 不要用极值原理去求衰减率——它只给「不超过初值/边界值」的静态界，没有任何时间信息。这两句话在卷面上写反了，阅卷一眼就能看出来。</div>
+
 <!-- ============ 05 ============ -->
-<h2 id="exam"><span class="no">05</span>卷面模板：20 分怎么落笔</h2>
+<h2 id="exam"><span class="no">06</span>卷面模板：20 分怎么落笔</h2>
 
 <p>能量法大题的评分点几乎固定为四块：<strong>能量定义（3 分）+ 求导与分部积分（8 分）+ 边界项处理（5 分）+ 结论收口（4 分）</strong>。按下面的顺序写，每一块都独立得分：</p>
 
@@ -355,7 +401,7 @@ ul.tight li{margin:6px 0}
 <p>如果题目要的是"先验估计"而不是"唯一性"，第三、四段换成：写出 \(y'=\ldots\le\lambda y+F\) 的形式 → 声明"由 Gronwall 不等式" → 写出最终界。**不要重新证一遍 Gronwall**，那是教科书的活，考场上引用即可（除非题目明确要求）。</p>
 
 <!-- ============ 06 ============ -->
-<h2 id="trap"><span class="no">06</span>陷阱清单</h2>
+<h2 id="trap"><span class="no">07</span>陷阱清单</h2>
 
 <table>
 <thead><tr><th>陷阱</th><th>后果</th><th>正确做法</th></tr></thead>
@@ -370,7 +416,7 @@ ul.tight li{margin:6px 0}
 </table>
 
 <!-- ============ 07 ============ -->
-<h2 id="cheat"><span class="no">07</span>速查</h2>
+<h2 id="cheat"><span class="no">08</span>速查</h2>
 
 <h4>三种方程的能量与耗散</h4>
 <table>

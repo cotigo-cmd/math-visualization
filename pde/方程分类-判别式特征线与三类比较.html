@@ -113,6 +113,7 @@ ul.tight li{margin:6px 0}
 <a href="#map">本章地图</a>
 <a href="#classify">判别式与标准形</a>
 <a href="#charlines">特征线与化简</a>
+<a href="#stdform">手算标准形</a>
 <a href="#tricomi">混合型</a>
 <a href="#chartheory">特征理论</a>
 <a href="#compare">三类比较</a>
@@ -255,6 +256,7 @@ $$u=\varphi(\xi)+\psi(\eta)=\varphi(x+at)+\psi(x-at) \tag{1.19}$$
 <button class="e2p" data-p="heat">热传导（抛物）</button>
 <button class="e2p" data-p="laplace">调和（椭圆）</button>
 <button class="e2p" data-p="obl">u_xx+2u_xy=0（双曲·非正交）</button>
+<button class="e2p" data-p="alpha">含参 α=1：u_xx−2u_xy−3u_yy+…</button>
 </div>
 <canvas id="e2c" class="plot" width="840" height="420"></canvas>
 <div class="kv">
@@ -273,6 +275,57 @@ $$u=\varphi(\xi)+\psi(\eta)=\varphi(x+at)+\psi(x-at) \tag{1.19}$$
 <div class="sf" data-t="ell"><b>椭圆 (1.17)</b><span class="f">u_ξξ + u_ηη = A u_ξ + B u_η + C u + D</span></div>
 </div>
 <div class="note"><b>实测备注（verify_readout_pde4.js）：</b>四个预设的 \((\bar a_{11},\bar a_{12},\bar a_{22})\) 依次为 弦振动 <b>(0, −2, 0)</b>、热传导 <b>(0, 0, −1)</b>、调和 <b>(1, 0, 1)</b>、\(u_{xx}+2u_{xy}=0\) <b>(0, −2, 0)</b>——前两个的 \(\bar a_{11},\bar a_{22}\) 精确为 0（数值导数误差 \(&lt;10^{-8}\)），与 (1.6) 的手算完全一致；椭圆情形 \(\bar a_{11}=\bar a_{22}=1\)、\(\bar a_{12}=0\)，正对应 (1.17) 的 \(u_{\xi\xi}+u_{\eta\eta}\)。<b>注意热传导那一列：</b>特征线是 \(y=\text{常数}\)，所以必须取 \(\xi=y\)（不是 \(\xi=x\)）；取错方向 \(\bar a_{11}\) 会是 \(-1\)，方程化不到 (1.13)。</div>
+
+<!-- ============ 02.5 手算标准形 ============ -->
+<h2 id="stdform"><span class="no">02·5</span>手算标准形：含参 α 的完整算例</h2>
+<p>上一节的机器只回答「\(\bar a_{11}\) 是不是 0」，考卷要的是把方程真正写出来——<b>连同低阶项</b>。流程固定三步：判类型 → 取特征坐标为 \(\xi,\eta\) → 用链式法则把<b>所有</b>系数换掉。</p>
+
+<div class="card">
+<b>链式法则三式</b>（\(a_{12}\) 是 \(u_{xy}\) 系数的一半，与判据 \(\Delta=a_{12}^2-a_{11}a_{22}\) 同一约定）
+$$\bar a_{11}=a_{11}\xi_x^2+2a_{12}\xi_x\xi_y+a_{22}\xi_y^2$$
+$$2\bar a_{12}=2\big[a_{11}\xi_x\eta_x+a_{12}(\xi_x\eta_y+\xi_y\eta_x)+a_{22}\xi_y\eta_y\big]$$
+$$\bar a_{22}=a_{11}\eta_x^2+2a_{12}\eta_x\eta_y+a_{22}\eta_y^2$$
+当 \(\xi\)（或 \(\eta\)）取成特征函数时，对应的二次型恰为零——这就是「特征坐标把 \(\bar a_{11}\) 清零」的全部内容。
+</div>
+
+<h3>2.5.1 算例：一个含参方程走完五步</h3>
+<div class="eq">$$u_{xx}-2\alpha\,u_{xy}-3\alpha^2u_{yy}+\alpha\,u_x+u_y=0$$</div>
+
+<p><b>第一步（判类型）</b>　\(a_{11}=1,\ a_{12}=-\alpha,\ a_{22}=-3\alpha^2\)，故</p>
+<div class="eq">$$\Delta=a_{12}^2-a_{11}a_{22}=\alpha^2+3\alpha^2=4\alpha^2\ge0 .$$</div>
+<p>\(\alpha\ne0\) 时恒为双曲型（<b>不存在椭圆情形</b>），\(\alpha=0\) 时退化抛物。这一步不产生分数，但决定后面取几族特征线。</p>
+
+<p><b>第二步（特征斜率）</b>　解 \(a_{11}s^2-2a_{12}s+a_{22}=0\)，即 \(s^2+2\alpha s-3\alpha^2=0\)，得 \(s_1=\alpha,\ s_2=-3\alpha\)。两族特征线</p>
+<div class="eq">$$y-\alpha x=c_1,\qquad y+3\alpha x=c_2\ \Longrightarrow\ \xi=y-\alpha x,\ \ \eta=y+3\alpha x .$$</div>
+
+<p><b>第三步（二阶系数）</b>　\(\xi_x=-\alpha,\ \xi_y=1,\ \eta_x=3\alpha,\ \eta_y=1\)。代入三式：</p>
+<div class="eq">$$\bar a_{11}=1\cdot\alpha^2+2(-\alpha)(-\alpha)(1)+(-3\alpha^2)(1)=0 ,$$</div>
+<div class="eq">$$\bar a_{22}=1\cdot9\alpha^2+2(-\alpha)(3\alpha)(1)+(-3\alpha^2)(1)=9\alpha^2-6\alpha^2-3\alpha^2=0 ,$$</div>
+<div class="eq">$$2\bar a_{12}=2\big[-3\alpha^2-2\alpha^2-3\alpha^2\big]=-16\alpha^2 .$$</div>
+<p>前两个为零是必然的（\(\xi,\eta\) 取自两族特征线），第三个才是要算的——它等于 \(-16\alpha^2\) 而不是「某个常数」，说明标准形前的系数也依赖参数。</p>
+
+<p><b>第四步（低阶项）</b>　链式法则同样要换 \(u_x,u_y\)：</p>
+<div class="eq">$$u_x=-\alpha\,u_\xi+3\alpha\,u_\eta,\qquad u_y=u_\xi+u_\eta ,$$</div>
+<div class="eq">$$\alpha u_x+u_y=(1-\alpha^2)\,u_\xi+(3\alpha^2+1)\,u_\eta .$$</div>
+
+<p><b>第五步（写标准形）</b>　把三、四步代回，方程变成</p>
+<div class="eq">$$-16\alpha^2u_{\xi\eta}+(1-\alpha^2)u_\xi+(3\alpha^2+1)u_\eta=0 ,$$</div>
+<p>两边除以 \(-16\alpha^2\) 得双曲标准形</p>
+<div class="eq">$$u_{\xi\eta}-\frac{1-\alpha^2}{16\alpha^2}\,u_\xi-\frac{3\alpha^2+1}{16\alpha^2}\,u_\eta=0 .$$</div>
+<p>取 \(\alpha=1\) 就是 \(u_{\xi\eta}=\tfrac14u_\eta\)——系数干净到可以口算检验。</p>
+
+<h3>2.5.2 怎么确认自己没算错</h3>
+<p>标准形对不对，有一个不依赖任何中间步骤的判据：<b>标准形的一般解，拉回原变量后必须满足原方程</b>。对 \(\alpha=1\) 的 \(u_{\xi\eta}=\tfrac14u_\eta\)，代入 \(u=e^{\xi/4+b\eta}\)（\(b\) 任意）检验：\(\xi\eta\) 系数给 \(\tfrac{b}{4}\)，右端给 \(\tfrac14\cdot b\)，两边相等，故对<b>每个</b> \(b\) 都成立。</p>
+<div class="note"><b>实测</b>（\(\texttt{verify\_readout\_pde4.js}\) 新增两组）：把 \(u=e^{(y-x)/4+b(y+3x)}\) 代回原方程，\(b=0.3,\ 1,\ -2\) 三组的残差均 \(&lt;10^{-10}\)；把标准形里的 \(\tfrac14\) 换成 \(\tfrac12\)，残差立刻升到 \(O(1)\)（\(b=1\) 时约 0.5）——系数错一个常数，残差不会「小一点」，而是整体不成立。</div>
+
+<p>页面上的另一条对账路径：把 §02 的沙盘切到「含参 α=1」预设，它按 (1.6) 用数值导数重算，读数应为</p>
+<div class="eq">$$(\bar a_{11},\ \bar a_{12},\ \bar a_{22})=(0,\ -8,\ 0),$$</div>
+<p>中间那个数就是 \(\bar a_{12}\)（按 \(\bar a_{11}u_{\xi\xi}+2\bar a_{12}u_{\xi\eta}+\bar a_{22}u_{\eta\eta}\) 的写法，它是 \(u_{\xi\eta}\) 系数的<b>一半</b>）：\(\bar a_{12}=\tfrac12(-16\alpha^2)\big|_{\alpha=1}=-8\)，而 \(u_{\xi\eta}\) 的系数是 \(2\bar a_{12}=-16\)，与手算一致。<b>读数时别把这一半当全部</b>。</p>
+
+<h3>2.5.3 抛物型的快速对照</h3>
+<p>同一条流程用在 \(u_{xx}+2u_{xy}+u_{yy}=0\) 上：\(\Delta=0\)，特征方程有重根 \(s=1\)，只有一族特征线 \(y-x=c\)。取 \(\xi=y-x\)、\(\eta=y\)（任意与 \(\xi\) 函数无关的量），代入三式得 \((\bar a_{11},\bar a_{12},\bar a_{22})=(0,0,1)\)，标准形 \(u_{\eta\eta}=0\)。<b>注意 \(\eta\) 的选法不唯一</b>，换一个 \(\eta\) 只会让标准形的低阶项变形，\(\bar a_{22}\ne0\)、\(\bar a_{11}=\bar a_{12}=0\) 的结构不变。</p>
+
+<div class="warn"><b>四个失分点。</b>① 交叉项因子 2：\(2\bar a_{12}\) 的公式里已经带了一个 2，再乘一次就整体差一倍（\(-16\alpha^2\) 会写成 \(-32\alpha^2\)）。② \(\xi,\eta\) 必须取自<b>不同</b>族特征线；取自同一族时 \(\Delta_{\xi\eta}=0\)，变换不可逆。③ 只换二阶项、把 \(u_x+u_y\) 原样留着——低阶项同样要走链式法则。④ \(\alpha=0\) 时 \(\Delta=0\) 且两条特征线重合，不能沿用双曲公式除以 \(\alpha^2\)，必须按抛物路线重取 \(\eta\)。</div>
 
 <!-- ============ 03 Tricomi ============ -->
 <h2 id="tricomi"><span class="no">03</span>混合型：Tricomi 方程与跨音速流（§1.3 末 + 例 2）</h2>
@@ -687,7 +740,10 @@ var E2P = {
   laplace: { a11: 1, a12: 0, a22: 1, nm: "u_xx + u_yy = 0", xi: "ξ = x", eta: "η = y",
     fx: function(x, y){ return x; }, fy: function(x, y){ return y; } },
   obl: { a11: 1, a12: 1, a22: 0, nm: "u_xx + 2u_xy = 0", xi: "ξ = y − 2x", eta: "η = y",
-    fx: function(x, y){ return y - 2 * x; }, fy: function(x, y){ return y; } }
+    fx: function(x, y){ return y - 2 * x; }, fy: function(x, y){ return y; } },
+  alpha: { a11: 1, a12: -1, a22: -3, nm: "u_xx − 2u_xy − 3u_yy + u_x + u_y = 0（含参 α=1）",
+    xi: "ξ = y − x", eta: "η = y + 3x",
+    fx: function(x, y){ return y - x; }, fy: function(x, y){ return y + 3 * x; } }
 };
 var E2 = { p: "wave", X0: 0.3, Y0: 0.2 };
 function e2Deriv(f, x, y, axis){

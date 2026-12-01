@@ -118,6 +118,7 @@ ul.tight li{margin:6px 0}
 <nav><div class="wrap">
 <a href="#map">本章地图</a>
 <a href="#reduce">降阶：高阶 → 一阶</a>
+<a href="#single">单方程特征线</a>
 <a href="#char">特征方程与分类</a>
 <a href="#diag">对角化与不变量</a>
 <a href="#cauchy">柯西问题</a>
@@ -267,6 +268,33 @@ $$u(x,t)=\varphi_0(0)+\int_{(0,0)}^{(x,t)}p\,\mathrm dx+q\,\mathrm dt \tag{1.9}$
 </div>
 
 <p>实验 01 的第三格预设值得多看一眼。线性情形 \(\sigma'(p)\equiv a^2\) 是常数，特征速度 \(\lambda_\pm=\pm a\) 与解无关，特征线是直线族；非线性情形 \(\lambda_\pm=\pm\sqrt{\sigma'(p(x,t))}\) <b>随解变化</b>，特征线因此弯曲——这就是「拟线性」三个字在几何上的全部含义。教材 (1.5) 式把 \(\sigma(p)\) 原样留着、不做线性化，正是为了不丢掉这一点。</p>
+
+<!-- ============ 01.5 单方程特征线 ============ -->
+<h2 id="single"><span class="no">01·5</span>单方程的特征线：本章的 \(1\times1\) 特例</h2>
+<p>把 \(N\) 取成 1，整章的机器立刻退化成考卷上最常见的那道小题。先把它单独说清，再看方程组就只是"同一件事做了 \(N\) 遍"。</p>
+
+<p>一阶线性方程（\(a,b,c,f\) 都是 \((x,t)\) 的光滑函数）</p>
+<div class="eq">$$a(x,t)\,u_x+b(x,t)\,u_t+c(x,t)\,u=f(x,t)$$</div>
+<p>沿曲线 \(x=x(\tau),t=t(\tau)\) 求全导数 \(\frac{du}{d\tau}=u_x x'+u_t t'\)，与方程对齐系数即得特征方程组</p>
+<div class="eq">$$\frac{dx}{a}=\frac{dt}{b}=\frac{du}{f-cu}$$</div>
+<p>前一个等号给出<b>特征线</b>（在 \((x,t)\) 平面里的一条曲线），后一个等号把 PDE 沿该曲线降成一阶线性 ODE。特别地，若 \(b\equiv1\)（时间方向已规范化），特征线由 \(dx/dt=a\) 给出，沿其有</p>
+<div class="eq">$$\frac{du}{dt}+c\,u=f\ \Longrightarrow\ u=\Big(\varphi(x_0)+\int_0^t f e^{\int_0^s c}\,ds\Big)e^{-\int_0^t c}$$</div>
+
+<table>
+<tr><th>方程</th><th>特征线与解</th></tr>
+<tr><td>\(u_t+u_x=0\)</td><td>特征线 \(x-t=\text{const}\)，沿其 \(du/dt=0\)：\(u=\varphi(x-t)\)，初值原样平移</td></tr>
+<tr><td>\(u_t+u_x+\beta u=0\)</td><td>同一条特征线，\(du/dt=-\beta u\)：\(u=\varphi(x-t)e^{-\beta t}\)</td></tr>
+<tr><td>\(u_t+u_x=u\)</td><td>同一条特征线，\(du/dt=u\)：\(u=\varphi(x-t)e^{t}\)，沿特征线指数增长</td></tr>
+<tr><td>\(u_t+a\,u_x=0\)</td><td>特征线 \(x-at=\text{const}\)：\(u=\varphi(x-at)\)，右行波</td></tr>
+</table>
+
+<div class="warn">
+<p><b>两个必错点。</b>① 右端含 \(u\) 时 <b>不能</b>写成 \(\varphi(x-t)\)——沿特征线 \(u\) 不是常数，必须解那个 ODE（第三行 \(e^{t}\) 就是从这来的）。② 平移方向看的是 \(dx/dt=a\) 的符号：\(u_t+u_x=0\) 给 \(\varphi(x-t)\)（向右传播），写成 \(\varphi(x+t)\) 就是解另一道题了。</p>
+</div>
+
+<div class="note">
+<p><b>与本章的关系。</b>把单方程写成 \(U_t+AU_x+\cdots=0\)，则 \(A=(a)\) 是 \(1\times1\) 矩阵，§2 的特征方程 \(\det(a_{ij}t'-\delta_{ij}x')=0\) 退化成 \(x'=a\,t'\)，即 \(dx/dt=a\)——和上面完全一致。所以"特征线"在本章不是新概念，只是把同一个方向推广到 \(N\) 个耦合通道；§2.3 的对角化就是"把 \(N\) 个方程各自沿自己的特征线解耦"。</p>
+</div>
 
 <!-- ============ 02 特征方程与分类 ============ -->
 <h2 id="char"><span class="no">02</span>§2 特征方程与分类：类型只由矩阵 A 的谱决定</h2>

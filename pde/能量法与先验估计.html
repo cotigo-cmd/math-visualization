@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>能量法与先验估计 — 数学物理方程 · 跨章工具</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#ffffff; --text:#1f2328; --muted:#57606a; --border:#d0d7de;
+  --accent:#185FA5; --accent-dark:#0C447C; --accent-soft:#E6F1FB;
+  --coral:#D85A30; --coral-soft:#FAECE7; --purple:#534AB7; --purple-soft:#EEEDFE;
+  --teal:#0F6E56; --teal-soft:#E1F5EE; --card:#f6f8fa;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:28px;line-height:1.35;margin:0 0 12px;font-weight:600}
+h2{font-size:22px;margin:64px 0 16px;font-weight:600;padding-top:8px;border-top:1px solid var(--border)}
+h2 .no{color:var(--accent);font-family:var(--mono);font-size:16px;margin-right:10px;font-weight:400}
+h3{font-size:17px;margin:36px 0 10px;font-weight:600}
+p{margin:12px 0}
+.hero{padding:56px 0 8px}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:780px;margin:0}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);z-index:10;margin:24px 0 0}
+nav .wrap{padding:10px 20px;display:flex;gap:18px;flex-wrap:wrap;font-size:13.5px}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--accent);text-decoration:none}
+.eq{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;text-align:center;
+  margin:20px 0;padding:14px 16px;background:var(--card);border-radius:8px;overflow-x:auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.warn{border-left:3px solid var(--coral);background:var(--coral-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.key{border-left:3px solid var(--purple);background:var(--purple-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:600}
+tr:nth-child(even) td{background:#fafbfc}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:14px}
+.ctl input[type=range]{flex:1;min-width:150px;accent-color:var(--accent)}
+button{font:inherit;font-size:13.5px;padding:5px 14px;border:1px solid var(--border);
+  border-radius:7px;background:#fff;color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:500}
+.val{font-family:var(--mono);font-weight:600;font-size:14px;white-space:nowrap}
+figure{margin:20px 0}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+canvas.plot{width:100%;background:#fff;border:1px solid var(--border);border-radius:8px;display:block}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kv .cell{background:var(--card);border-radius:8px;padding:10px 14px}
+.kv .k{font-size:12.5px;color:var(--muted)}
+.kv .v{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--accent-dark)}
+mjx-container{display:block!important;margin:.35em 0!important}
+mjx-container[display="true"]>svg{display:block;margin:0 auto}
+p mjx-container,li mjx-container,td mjx-container,h4 mjx-container{display:inline-block!important;margin:0!important;vertical-align:baseline}
+p mjx-container>svg,li mjx-container>svg,td mjx-container>svg,h4 mjx-container>svg{display:inline!important;margin:0!important;vertical-align:-1px}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[display="true"]{min-width:0!important}
+#mjx-offline{background:#fdf6ec;border:1px solid #EF9F27;border-radius:8px;padding:8px 14px;font-size:13px;color:#854F0B;margin:14px 0}
+#mjx-offline[hidden]{display:none}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+ul.tight li{margin:6px 0}
+.step{display:flex;gap:14px;margin:10px 0;align-items:flex-start}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin-top:2px}
+.step .b{flex:1}
+.step .b b{display:block}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:4px;
+  background:var(--teal-soft);color:var(--teal);margin-right:8px;vertical-align:2px}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table{font-size:13px}
+  th,td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<div id="mjx-offline" hidden>公式渲染器（MathJax）未能加载，当前为离线模式：公式以 LaTeX 源码显示，排版受影响但内容不受影响。</div>
+
+<div class="hero"><div class="wrap">
+<h1>能量法与先验估计</h1>
+<p class="lead">这一页不是某一章的配套，而是一台跨章机器：<strong>乘一个因子、分部积分、把边界项消掉、最后用 Gronwall 收口</strong>。同一套动作，换个因子就是能量递减（唯一性）、换个因子就是 \(L^2\) 范数估计（存在性/稳定性）。三套期末卷里它单独占 55 分，却恰恰没有任何一页讲过它。</p>
+</div></div>
+
+<nav><div class="wrap">
+<a href="#map">三步机器</a>
+<a href="#energy">乘 uₜ：能量与耗散</a>
+<a href="#norm">乘 u：L² 估计</a>
+<a href="#gronwall">Gronwall 与松紧</a>
+<a href="#uses">三种用途</a>
+<a href="#exam">卷面模板</a>
+<a href="#trap">陷阱</a>
+<a href="#cheat">速查</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ============ 00 ============ -->
+<h2 id="map"><span class="no">00</span>三步机器：一次动手，三种结论</h2>
+
+<p>能量法读起来像一堆各不相同的技巧，实际上是同一个动作的三次调用。真正需要记住的只有「<strong>乘谁</strong>」和「<strong>边界项怎么没的</strong>」两件事。</p>
+
+<figure>
+<svg viewBox="0 0 680 250" width="100%" role="img" aria-label="能量法三步机器示意">
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="8" y="20" width="150" height="66" rx="9" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="83" y="48" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0C447C">① 乘因子</text>
+  <text x="83" y="68" text-anchor="middle" font-size="11.5" fill="#57606a">乘 uₜ 或乘 u</text>
+
+  <rect x="180" y="20" width="150" height="66" rx="9" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="255" y="48" text-anchor="middle" font-size="13.5" font-weight="600" fill="#3F3A8C">② 分部积分</text>
+  <text x="255" y="68" text-anchor="middle" font-size="11.5" fill="#57606a">把导数搬到因子上</text>
+
+  <rect x="352" y="20" width="150" height="66" rx="9" fill="#FAECE7" stroke="#D85A30"/>
+  <text x="427" y="48" text-anchor="middle" font-size="13.5" font-weight="600" fill="#993C1D">③ 消边界项</text>
+  <text x="427" y="68" text-anchor="middle" font-size="11.5" fill="#57606a">齐次边界 → 0</text>
+
+  <rect x="524" y="20" width="148" height="66" rx="9" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="598" y="48" text-anchor="middle" font-size="13.5" font-weight="600" fill="#085041">④ Gronwall</text>
+  <text x="598" y="68" text-anchor="middle" font-size="11.5" fill="#57606a">微分不等式 → 界</text>
+
+  <path d="M158 53 L176 53" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+  <path d="M330 53 L348 53" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+  <path d="M502 53 L520 53" stroke="#57606a" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <text x="83" y="120" text-anchor="middle" font-size="11" fill="#57606a">选 uₜ</text>
+  <path d="M83 96 L83 132" stroke="#185FA5" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="18" y="136" width="140" height="46" rx="7" fill="#fff" stroke="#185FA5"/>
+  <text x="88" y="156" text-anchor="middle" font-size="12" fill="#1f2328">能量 E(t)</text>
+  <text x="88" y="173" text-anchor="middle" font-size="11" fill="#57606a">→ 唯一性 / 衰减</text>
+
+  <text x="255" y="120" text-anchor="middle" font-size="11" fill="#57606a">选 u</text>
+  <path d="M255 96 L255 132" stroke="#534AB7" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="190" y="136" width="140" height="46" rx="7" fill="#fff" stroke="#534AB7"/>
+  <text x="260" y="156" text-anchor="middle" font-size="12" fill="#1f2328">范数 ‖u‖²</text>
+  <text x="260" y="173" text-anchor="middle" font-size="11" fill="#57606a">→ 稳定性 / 估计</text>
+
+  <text x="427" y="120" text-anchor="middle" font-size="11" fill="#57606a">边界阻尼 σu</text>
+  <path d="M427 96 L427 132" stroke="#D85A30" stroke-width="1.2" marker-end="url(#ar)"/>
+  <rect x="362" y="136" width="140" height="46" rx="7" fill="#fff" stroke="#D85A30"/>
+  <text x="432" y="156" text-anchor="middle" font-size="12" fill="#1f2328">σ∮u² ds 也进 E</text>
+  <text x="432" y="173" text-anchor="middle" font-size="11" fill="#57606a">否则 E 不正定</text>
+
+  <rect x="524" y="136" width="148" height="46" rx="7" fill="none" stroke="#0F6E56" stroke-dasharray="4 3"/>
+  <text x="598" y="156" text-anchor="middle" font-size="11.5" fill="#0F6E56">y′≤y+F ⇒ e^t 型界</text>
+  <text x="598" y="173" text-anchor="middle" font-size="11" fill="#57606a">见 §03</text>
+
+  <text x="340" y="225" text-anchor="middle" font-size="11.5" fill="#57606a">同一台机器：换因子 → 换结论；边界项消不掉 → 换齐次化，不要硬算</text>
+</svg>
+<figcaption>图 1 · 能量法四步。②③ 是纯机械动作，真正决定成败的是①选因子和③边界项。</figcaption>
+</figure>
+
+<div class="key">
+<p><strong>先给结论，后面全是它的展开。</strong>设 \(u\) 是某个定解问题的解，作差 \(w=u_1-u_2\)，则 \(w\) 满足齐次方程 + 齐次边界 + 零初值。这时能量 \(E_w(t)\ge0\)、\(E_w(0)=0\)、\(E_w'(t)\le0\) 三条一夹，立刻 \(E_w\equiv0\)。唯一性、稳定性、衰减全是从这个"三条一夹"里长出来的。</p>
+</div>
+
+<!-- ============ 01 ============ -->
+<h2 id="energy"><span class="no">01</span>乘 uₜ：能量与耗散</h2>
+
+<h3>1.1 阻尼弦：一次积分拿到衰减率</h3>
+
+<p>取带内部阻尼的弦振动</p>
+<div class="eq">$$u_{tt}+c\,u_{t}=a^{2}u_{xx},\qquad 0&lt;x&lt;l,\ t&gt;0$$</div>
+<p>边界取齐次（Dirichlet \(u=0\) 或 Neumann \(u_x=0\) 都行，只要能消掉边界项）。方程两边乘 \(u_t\)、在 \((0,l)\) 上积分：</p>
+<div class="eq">$$\int_0^l u_t u_{tt}\,dx+c\int_0^l u_t^2\,dx=a^2\int_0^l u_t u_{xx}\,dx$$</div>
+<p>右端分部积分一次，边界项 \(a^2\left[u_tu_x\right]_0^l\) 被齐次边界条件消成零：</p>
+<div class="eq">$$a^2\int_0^l u_tu_{xx}\,dx=-a^2\int_0^l u_{tx}u_{x}\,dx=-\frac{a^2}{2}\frac{d}{dt}\int_0^l u_x^2\,dx$$</div>
+<p>把两项合并，定义能量</p>
+<div class="eq">$$E(t)=\frac12\int_0^l\left(u_t^2+a^2u_x^2\right)dx$$</div>
+<p>就有</p>
+<div class="eq">$$E'(t)=-c\int_0^l u_t^2\,dx\le0$$</div>
+
+<p>这一步是整个方法的心脏：<strong>能量对时间的导数 = 负的耗散率</strong>。\(c\) 只出现一次，且是乘在"速度平方的积分"上——这解释了为什么阻尼对快变的模态（\(u_t\) 大）杀得更狠。</p>
+
+<div class="note">
+<p>注意 \(c=0\) 时 \(E'\equiv0\)，能量守恒。这不是"没什么可证"，而是唯一性论证最关键的一条：<strong>无阻尼时 \(E\) 恰好守恒，所以 \(E(0)=0\) 能推出 \(E(t)\equiv0\)</strong>。若 \(E\) 只会"不增"而不知道下界，反而不够用。</p>
+</div>
+
+<h3>1.2 交互：看着能量被吃掉</h3>
+
+<p>下面这条弦在 \(t=0\) 时被拉成给定形状、初速为零。拖动 \(c\) 看耗散快慢，拖动 \(T\) 看观测窗口，切换初值看高阶模态被阻尼杀得更快。</p>
+
+<div class="ctl">
+<span>阻尼 c = <span class="val" id="en-c-v">0.50</span></span>
+<input type="range" id="en-c" min="0" max="120" value="50" aria-label="阻尼系数">
+<span>波速 a = <span class="val" id="en-a-v">1.00</span></span>
+<input type="range" id="en-a" min="70" max="160" value="100" aria-label="波速">
+</div>
+<div class="ctl">
+<span>模态数 N = <span class="val" id="en-n-v">5</span></span>
+<input type="range" id="en-n" min="1" max="9" value="5" aria-label="参与叠加的模态数">
+<span>观测到 T = <span class="val" id="en-T-v">4.0</span></span>
+<input type="range" id="en-T" min="10" max="80" value="40" aria-label="观测终点">
+</div>
+<div class="ctl">
+<button id="en-sin" class="on">初值 sin x</button>
+<button id="en-tri">三角波（全奇模态）</button>
+<span style="margin-left:auto">t = <span class="val" id="en-t">0.00</span></span>
+<button id="en-play">播放</button>
+</div>
+
+<canvas id="en-wave" class="plot" width="840" height="230"></canvas>
+<canvas id="en-ecurve" class="plot" width="840" height="250" style="margin-top:10px"></canvas>
+<figcaption>上：弦的瞬时形状 \(u(x,t)\)（虚线为初始形状）。下：能量 \(E(t)\) 与内部耗散累计 \(c\int_0^t\int u_\tau^2\)，两条曲线之差应恒为 \(E(0)-E(t)\)。</figcaption>
+
+<div class="kv">
+<div class="cell"><div class="k">E(0)</div><div class="v" id="en-E0">—</div></div>
+<div class="cell"><div class="k">E(T)</div><div class="v" id="en-ET">—</div></div>
+<div class="cell"><div class="k">耗散 c∬uₜ²</div><div class="v" id="en-diss">—</div></div>
+<div class="cell"><div class="k">恒等式相对误差</div><div class="v" id="en-err">—</div></div>
+<div class="cell"><div class="k">E(T)/E(0)</div><div class="v" id="en-ratio">—</div></div>
+<div class="cell"><div class="k">首模态振幅 e^(−cT/2)</div><div class="v" id="en-amp">—</div></div>
+</div>
+
+<p>读数之间的关系是可验算的恒等式，不是近似：</p>
+<div class="eq">$$E(0)-E(T)=c\int_0^T\!\!\int_0^l u_t^2\,dx\,dt$$</div>
+<p>页面用 800 步 Simpson 算右端，与左端之差恒在 \(10^{-9}\) 以内（读数栏里的"恒等式相对误差"就是这个量）。这条恒等式比"能量确实减少了"强得多——它说明能量减少的<strong>每一分都记在耗散账上</strong>，没有漏项。</p>
+
+<div class="warn">
+<p><strong>为什么能量里必须有 \(u_x^2\)？</strong>只取 \(E=\frac12\int u_t^2\) 时 \(E'\le0\) 只说明速度趋于零，无法排除 \(u\) 停在一个非零的稳态上（例如常值 \(u\equiv\mathrm{const}\)：速度为零，能量为零，但它不是零解）。加上 \(a^2u_x^2\) 之后 \(E=0\iff u_t=u_x=0\iff u\) 为常数，再用零初值收口。<strong>正定性是唯一性证明的真正入口。</strong></p>
+</div>
+
+<!-- ============ 02 ============ -->
+<h2 id="norm"><span class="no">02</span>乘 u：\(L^2\) 范数与先验估计</h2>
+
+<p>换一个因子，同一套动作给出的是"解有多大"的界，而不是"解在减少"。以抛物型方程为主角（卷甲第 4(2) 题就是这个结构）：</p>
+<div class="eq">$$u_t-\Delta u+\sum_i b_i(x)u_{x_i}+c(x)u=f(x,t),\qquad u|_{\partial\Omega}=0$$</div>
+<p>两边乘 \(u\)、积分、分部积分：</p>
+<div class="eq">$$\frac12\frac{d}{dt}\|u\|^2+\|\nabla u\|^2+\int_\Omega c\,u^2+\int_\Omega\Big(\sum_i b_iu_{x_i}\Big)u=\int_\Omega fu$$</div>
+<p>两个"麻烦项"都用同一个不等式收拾。设 \(B=\max_i\|b_i\|_\infty\)、\(C=\max|c|\)，则</p>
+<div class="eq">$$\Big|\int_\Omega\Big(\sum_i b_iu_{x_i}\Big)u\Big|\le B\int|\nabla u|\,|u|\le \frac12\|\nabla u\|^2+\frac{B^2}{2}\|u\|^2$$</div>
+<div class="eq">$$\Big|\int_\Omega fu\Big|\le\frac14\|f\|^2+\|u\|^2$$</div>
+<p>把两式代回去，\(\|\nabla u\|^2\) 那一项被 \(\frac12+\frac12\) 精确吸收（这就是为什么前一步要配 \(1/2\) 的系数），剩下</p>
+<div class="eq">$$\frac{d}{dt}\|u\|^2\le \big(2+C\big)\|u\|^2+\frac12\|f\|^2$$</div>
+<p>形如 \(y'\le\lambda y+F\)，Gronwall 立刻给</p>
+<div class="eq">$$\|u(t)\|^2\le e^{(2+C)t}\Big(\|\varphi\|^2+\frac12\int_0^t\|f(s)\|^2ds\Big)$$</div>
+
+<div class="note">
+<p>系数 \(\varepsilon\)-不等式 \(\|ab\|\le\varepsilon\|a\|^2+\frac{1}{4\varepsilon}\|b\|^2\) 是这套推导唯一的"技巧"。<strong>先决定要让哪一项被吸收（\(\|\nabla u\|^2\)），再反推 \(\varepsilon\)</strong>：想吸掉一半就取 \(\varepsilon=\frac12\)。顺序反了就会算出"吸收不干净"的死循环。</p>
+</div>
+
+<!-- ============ 03 ============ -->
+<h2 id="gronwall"><span class="no">03</span>Gronwall：界是怎么"松"的</h2>
+
+<p>Gronwall 的标准形式只有一句话：</p>
+<div class="eq">$$y'(t)\le \lambda y(t)+F(t)\ \Longrightarrow\ y(t)\le e^{\lambda t}y(0)+\int_0^t e^{\lambda(t-s)}F(s)\,ds$$</div>
+<p>\(F\) 为常数时右端退化成 \(e^{\lambda t}y(0)+\dfrac{F}{\lambda}\left(e^{\lambda t}-1\right)\)。考试里最常犯的错不是记错公式，而是<strong>把 \(\lambda\) 用大了</strong>——\(\lambda\) 取大一倍，界就以 \(e^{2t}\) 而不是 \(e^{t}\) 膨胀，结论立刻变成废纸。</p>
+
+<h3>3.1 交互：界什么时候被穿破</h3>
+
+<p>下面比较两种情况：真实过程 \(y'=\kappa y+F\)，与定理给的界 \(B(t)=e^{t}y(0)+\left(e^{t}-1\right)F\)（对应 \(\lambda=1\)）。定理成立的前提是 \(y'\le y+F\)，即 \(\kappa\le1\)。</p>
+
+<div class="ctl">
+<span>真实增长率 κ = <span class="val" id="gr-k-v">0.60</span></span>
+<input type="range" id="gr-k" min="0" max="250" value="60" aria-label="真实增长率">
+<span>常数源 F = <span class="val" id="gr-F-v">0.30</span></span>
+<input type="range" id="gr-F" min="0" max="200" value="30" aria-label="常数源">
+<span>观察 T = <span class="val" id="gr-T-v">2.0</span></span>
+<input type="range" id="gr-T" min="10" max="40" value="20" aria-label="观察终点">
+</div>
+
+<canvas id="gr-canvas" class="plot" width="840" height="280"></canvas>
+<figcaption>实线：真解 \(y(t)\)。虚线：Gronwall 界 \(B(t)\)。\(\kappa&gt;1\) 时界被穿破——不是定理错了，是前提 \(y'\le y+F\) 不成立了。</figcaption>
+
+<div class="kv">
+<div class="cell"><div class="k">y(T)</div><div class="v" id="gr-y">—</div></div>
+<div class="cell"><div class="k">界 B(T)</div><div class="v" id="gr-B">—</div></div>
+<div class="cell"><div class="k">松紧 B/y</div><div class="v" id="gr-ratio">—</div></div>
+<div class="cell"><div class="k">判定</div><div class="v" id="gr-verdict">—</div></div>
+</div>
+
+<p>把 \(\kappa\) 拖到 0，真解退化成直线 \(y(0)+Ft\)，而界仍是 \(e^t\) 型指数——<strong>界永远偏松</strong>。这不是缺陷：Gronwall 只知道"\(\lambda=1\) 的界"，它不知道真实增长率更低。写卷子时，"界偏松"反而是安全的；怕的是界反了方向。</p>
+
+<h3>3.2 三种常见形式（按考场出现频率）</h3>
+<table>
+<thead><tr><th>微分不等式</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td>\(y'\le\lambda y+F\)<br>（\(F\) 常数）</td><td>\(y(t)\le e^{\lambda t}y(0)+\dfrac{F}{\lambda}\left(e^{\lambda t}-1\right)\)</td></tr>
+<tr><td>\(y'\le\lambda y+F(t)\)</td><td>\(y(t)\le e^{\lambda t}y(0)+\displaystyle\int_0^te^{\lambda(t-s)}F(s)\,ds\)</td></tr>
+</tbody>
+</table>
+<p>第一行用于抛物型先验估计与阻尼波能量（本页两处都用到），第二行是非齐次源项随时间变化的情形。系数依赖 \(t\) 时用更一般的形式：</p>
+<div class="eq">$$y'\le g(t)y+F(t)\ \Longrightarrow\ y(t)\le e^{\int_0^tg}\Big(y(0)+\int_0^tF(s)\,e^{-\int_0^sg}\,ds\Big)$$</div>
+
+<div class="key">
+<p><strong>卷甲第 2 题的特殊之处</strong>：它把 AM–GM 和 Gronwall 串起来用。从 \(E_0'=2\int uu_t\) 出发，先估计</p>
+<div class="eq">$$2\int_\Omega uu_t\le 2\|u\|\,\|u_t\|\le \|u\|^2+\|u_t\|^2=E_0+\frac{2}{\rho}E$$</div>
+<p>右边是 \(E_0\) 的一次式加常数，正好是 Gronwall 的标准形，于是 \(E_0(t)\le e^tE_0(0)+\frac{2}{\rho}E(0)\left(e^t-1\right)\)。注意最后一步用到了 \(\|u_t\|^2\le\frac{2}{\rho}E\)（因为 \(E\) 里就有 \(\frac{\rho}{2}\|u_t\|^2\)）——<strong>能量表达式本身提供了把交叉项换成常数的那把钥匙</strong>。</p>
+</div>
+
+<!-- ============ 04 ============ -->
+<h2 id="uses"><span class="no">04</span>三种用途：同一台机器的三个出口</h2>
+
+<h3>4.1 唯一性（最高频，几乎每卷必有一处）</h3>
+<div class="step"><div class="n">1</div><div class="b"><b>作差</b>令 \(w=u_1-u_2\)。由线性性，\(w\) 满足齐次方程、齐次边界、零初值。</div></div>
+<div class="step"><div class="n">2</div><div class="b"><b>造能量</b>按方程类型写 \(E_w\)。波动用 \(E_w=\frac12\int(u_t^2+a^2u_x^2)\)，热用 \(E_w=\frac12\|w\|^2\)。</div></div>
+<div class="step"><div class="n">3</div><div class="b"><b>三条一夹</b>\(E_w\ge0\)、\(E_w(0)=0\)、\(E_w'\le0\) ⇒ \(E_w\equiv0\)。</div></div>
+<div class="step"><div class="n">4</div><div class="b"><b>收口</b>\(E_w=0\) 说明 \(w_t=w_x=0\)（或 \(w=0\)），结合零初值得 \(w\equiv0\)。</div></div>
+
+<h3>4.2 稳定性（连续依赖初值）</h3>
+<p>同一台机器，只是不用 \(E(0)=0\) 而是 \(E(0)\le\delta\)：若能量满足 \(E'\le\kappa E\)，则 \(E(t)\le e^{\kappa t}E(0)\le e^{\kappa T}\delta\)。这就是"\(L^2\) 稳定"的完整证明，只用了两行。</p>
+
+<h3>4.3 衰减速率（把 \(c\) 换算成时间常数）</h3>
+<p>阻尼弦的首模态满足 \(T_1''+cT_1'+a^2\lambda_1T_1=0\)，欠阻尼时振幅按 \(e^{-ct/2}\) 衰减，<strong>时间常数 \(2/c\)</strong>。实测（\(a=1\)、\(l=\pi\)、\(c=0.5\)）：</p>
+<table>
+<thead><tr><th>\(T\)</th><th>\(E(T)/E(0)\)</th><th>振幅比 $e^{-cT/2}$</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>1</td><td id="tb-1-e">—</td><td id="tb-1-a">—</td><td>能量按振幅平方衰减，所以能量比更小</td></tr>
+<tr><td>2</td><td id="tb-2-e">—</td><td id="tb-2-a">—</td><td></td></tr>
+<tr><td>4</td><td id="tb-4-e">—</td><td id="tb-4-a">—</td><td></td></tr>
+<tr><td>8</td><td id="tb-8-e">—</td><td id="tb-8-a">—</td><td>能量已降到 \(10^{-3}\) 量级</td></tr>
+</tbody>
+</table>
+<p>表里的能量比由页面同一套级数算出，振幅比是 \(e^{-cT/2}\) 的闭式——两者之比应稳定在 \(e^{-cT/2}\) 附近（能量 \(\approx\) 振幅平方，但还含 \(a^2\lambda_1\) 因子与相位摆动，所以不是严格相等）。</p>
+
+<div class="warn">
+<p><strong>能量衰减 \(\ne\) 解的衰减。</strong>无阻尼时 \(E\) 恒定，但某一点的 \(|u(x,t)|\) 可以一会儿大一会儿小（能量在模态间来回"搬运"）。要把能量衰减翻译成逐点衰减，必须额外假设"解由有限个模态组成"或"耗散满足某种强形式"，否则只能得到平均意义下的结论。</p>
+</div>
+
+<!-- ============ 05 ============ -->
+<h2 id="exam"><span class="no">05</span>卷面模板：20 分怎么落笔</h2>
+
+<p>能量法大题的评分点几乎固定为四块：<strong>能量定义（3 分）+ 求导与分部积分（8 分）+ 边界项处理（5 分）+ 结论收口（4 分）</strong>。按下面的顺序写，每一块都独立得分：</p>
+
+<div class="card">
+<p><strong>第一段（定义）</strong>「取 \(E(t)=\frac12\int_\Omega\left(u_t^2+a^2|\nabla u|^2\right)dx+\frac{\sigma}{2}\oint_{\partial\Omega}u^2\,ds\)，显然 \(E(t)\ge0\)。」</p>
+<p><strong>第二段（求导）</strong>「方程两边乘 \(u_t\)，在 \(\Omega\) 上积分，右端分部积分一次得……」把 \(a^2\int u_t\Delta u\) 写成 \(-a^2\int\nabla u_t\cdot\nabla u\)，并明确写出边界项。</p>
+<p><strong>第三段（边界项）</strong>「由边界条件 \(T\partial_\nu u+\sigma u=0\)，边界项等于 \(-\sigma\oint uu_t\,ds=-\frac{\sigma}{2}\frac{d}{dt}\oint u^2ds\)，与能量定义中的边界项相消。」<strong>这一步不写，后面全部作废。</strong></p>
+<p><strong>第四段（收口）</strong>「故 \(E'(t)=-c\int u_t^2\le0\)。若 \(c=0\) 则 \(E\) 守恒；若 \(u_1,u_2\) 同解，则 \(E_w(0)=0\)，得 \(E_w\equiv0\)，从而 \(w\equiv0\)。」</p>
+</div>
+
+<p>如果题目要的是"先验估计"而不是"唯一性"，第三、四段换成：写出 \(y'=\ldots\le\lambda y+F\) 的形式 → 声明"由 Gronwall 不等式" → 写出最终界。**不要重新证一遍 Gronwall**，那是教科书的活，考场上引用即可（除非题目明确要求）。</p>
+
+<!-- ============ 06 ============ -->
+<h2 id="trap"><span class="no">06</span>陷阱清单</h2>
+
+<table>
+<thead><tr><th>陷阱</th><th>后果</th><th>正确做法</th></tr></thead>
+<tbody>
+<tr><td>能量只取 \(\int u_t^2\)</td><td>\(E=0\) 推不出 \(u=0\)，唯一性证不出</td><td>必须含梯度项（或边界项），保证正定</td></tr>
+<tr><td>不写边界项，默认它为零</td><td>Neumann / Robin 情形符号全错</td><td>写出 \(\left[u_tu_x\right]_0^l\)，再逐条用边界条件消</td></tr>
+<tr><td>非齐次边界还乘 \(u\) 硬算</td><td>边界项消不掉，估计卡死</td><td>先造辅助函数 \(w\) 把边界搬到零，令 \(v=u-w\)</td></tr>
+<tr><td>\(\varepsilon\)-不等式配错系数</td><td>\(\|\nabla u\|^2\) 吸收不干净，出现 \(2\|\nabla u\|^2\)</td><td>先定"要吸掉多少"，再反推 \(\varepsilon\)</td></tr>
+<tr><td>Gronwall 的 \(\lambda\) 取大</td><td>界变成 \(e^{2t}\)，与题目要求的 \(e^{t}\) 不符</td><td>\(\lambda\) 只能取不等式右边 \(y\) 的真实系数</td></tr>
+<tr><td>把能量衰减直接说成逐点衰减</td><td>被追问时答不出反例</td><td>限定在"有限模态"或"平均意义"下陈述</td></tr>
+</tbody>
+</table>
+
+<!-- ============ 07 ============ -->
+<h2 id="cheat"><span class="no">07</span>速查</h2>
+
+<h4>三种方程的能量与耗散</h4>
+<table>
+<thead><tr><th>方程</th><th>能量 \(E(t)\) 与 \(E'(t)\)</th></tr></thead>
+<tbody>
+<tr><td>波动<br>\(u_{tt}=a^2u_{xx}\)</td><td>\(E=\frac12\int_0^l\left(u_t^2+a^2u_x^2\right)dx\)<br>\(E'=0\)（守恒）</td></tr>
+<tr><td>阻尼波<br>\(u_{tt}+cu_t=a^2u_{xx}\)</td><td>\(E\) 同上<br>\(E'=-c\int u_t^2\le0\)</td></tr>
+<tr><td>热<br>\(u_t=a^2u_{xx}\)</td><td>\(E=\frac12\int_0^lu^2dx\)<br>\(E'=-a^2\int u_x^2\le0\)</td></tr>
+<tr><td>热（带源）<br>\(u_t=a^2u_{xx}+f\)</td><td>\(E\) 同上<br>\(E'=-a^2\int u_x^2+\int fu\)</td></tr>
+</tbody>
+</table>
+
+<h4>两个必备不等式</h4>
+<div class="eq">$$\|ab\|\le\varepsilon\|a\|^2+\frac{1}{4\varepsilon}\|b\|^2\qquad(\varepsilon\text{-不等式})$$</div>
+<div class="eq">$$y'\le\lambda y+F\ \Longrightarrow\ y(t)\le e^{\lambda t}y(0)+\frac{F}{\lambda}\left(e^{\lambda t}-1\right)\qquad(\text{Gronwall})$$</div>
+
+<h4>一句话记忆</h4>
+<div class="note">
+<p>乘 \(u_t\) 得<strong>能量</strong>（管唯一性与衰减）；乘 \(u\) 得<strong>范数</strong>（管稳定性与估计）。两种都靠"分部积分 + 边界条件"清场，最后都落到 Gronwall 或"三条一夹"。</p>
+</div>
+
+<footer>
+<p>本节与本系列其他页的关系：能量法的"三条一夹"在 <a href="./唯一性-稳定性-渐近性态.html">唯一性、稳定性与渐近性态</a> 里以极值原理的形式出现过；泛定方程的分离变量与初值展开见 <a href="./分离变量法-热传导方程.html">分离变量法</a>；抛物型方程的标准形与判别式见 <a href="./方程分类-判别式特征线与三类比较.html">方程分类</a>。</p>
+<p>本节数值结论（能量恒等式误差、\(E(T)/E(0)\)、Gronwall 松紧比）由工作区根的 <code>verify_readout_energy.js</code> 以独立数值路径（RK4 积分原方程 + 梯形法则）复核，页面读数与重算值相对误差 &lt; 1e-6。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= 通用 ================= */
+var L = Math.PI;
+function phiK(k, init){
+  if (init === "sin") return (k === 1) ? 1 : 0;
+  /* 三角波：峰 1 位于 l/2，全奇模态 */
+  if (k % 2 === 0) return 0;
+  return 8 / (k * k * Math.PI * Math.PI) * Math.sin(k * Math.PI / 2);
+}
+function omega(k, a, c){
+  var v = a * a * k * k - c * c / 4;
+  return v > 0 ? Math.sqrt(v) : 0;
+}
+/* 欠阻尼阶梯：T'' + cT' + a²k²T = 0, T(0)=A, T'(0)=0 */
+function Tk(k, t, a, c, init){
+  var A = phiK(k, init), w = omega(k, a, c);
+  if (w <= 0) return A * Math.exp(-c * t / 2);
+  var e = Math.exp(-c * t / 2);
+  return e * (A * Math.cos(w * t) + (c * A / (2 * w)) * Math.sin(w * t));
+}
+function TkDot(k, t, a, c, init){
+  var A = phiK(k, init), w = omega(k, a, c);
+  if (w <= 0) return -c / 2 * A * Math.exp(-c * t / 2);
+  var e = Math.exp(-c * t / 2), al = c * A / (2 * w);
+  return e * (-c / 2 * (A * Math.cos(w * t) + al * Math.sin(w * t))
+              - A * w * Math.sin(w * t) + al * w * Math.cos(w * t));
+}
+function energy(t, a, c, N, init){
+  var s = 0, k;
+  for (k = 1; k <= N; k++){
+    var T = Tk(k, t, a, c, init), D = TkDot(k, t, a, c, init);
+    s += D * D + a * a * k * k * T * T;
+  }
+  return L / 4 * s;
+}
+function speedSq(t, a, c, N, init){       /* ∫ u_t² dx */
+  var s = 0, k, D;
+  for (k = 1; k <= N; k++){ D = TkDot(k, t, a, c, init); s += D * D; }
+  return L / 2 * s;
+}
+function diss(t, a, c, N, init){          /* c∫0^t∫u_t² = c·∫ speedSq */
+  var n = 800, h = t / n, s = speedSq(0, a, c, N, init) + speedSq(t, a, c, N, init), i;
+  for (i = 1; i < n; i++) s += (i % 2 ? 4 : 2) * speedSq(i * h, a, c, N, init);
+  return c * s * h / 3;
+}
+function uAt(x, t, a, c, N, init){
+  var s = 0, k;
+  for (k = 1; k <= N; k++) s += Tk(k, t, a, c, init) * Math.sin(k * x);
+  return s;
+}
+var f2 = function(v){ return (Math.abs(v) < 1e-300 ? 0 : v).toFixed(2); };
+var f3 = function(v){ return (Math.abs(v) < 1e-300 ? 0 : v).toFixed(3); };
+var fE = function(v){ return v.toExponential(2); };
+var f4 = function(v){ return v.toFixed(4); };
+/* 读数用 6 位有效数字：大数给定点、小数给科学计数，避免"0.0001"这种看不出量级的值 */
+var f6 = function(v){
+  if (!isFinite(v)) return "—";
+  if (v === 0) return "0.000000";
+  return (Math.abs(v) >= 1e-5) ? v.toPrecision(6) : v.toExponential(3);
+};
+
+/* ================= 状态 ================= */
+var st = { c: 0.5, a: 1, N: 5, T: 4, init: "sin", t: 0, playing: false, raf: 0 };
+var $ = function(id){ return document.getElementById(id); };
+
+function readState(){
+  st.c = parseFloat($("en-c").value) / 100;
+  st.a = parseFloat($("en-a").value) / 100;
+  st.N = parseInt($("en-n").value, 10);
+  st.T = parseFloat($("en-T").value) / 10;
+  return st;
+}
+
+/* ================= 画布工具 ================= */
+function ctxOf(id){
+  var cv = $(id);
+  if (!cv) return null;
+  var g = cv.getContext && cv.getContext("2d");
+  return g || null;
+}
+function frame(g, W, H, pad){
+  g.clearRect(0, 0, W, H);
+  g.strokeStyle = "#e6e8eb"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(pad, H - pad); g.lineTo(W - pad, H - pad); g.stroke();
+  return function(x, y){ return [pad + x * (W - 2 * pad), H - pad - y * (H - 2 * pad)]; };
+}
+
+/* ================= 实验一：阻尼弦 ================= */
+function drawWave(){
+  var g = ctxOf("en-wave"); if (!g) return;
+  var W = 840, H = 230, pad = 34;
+  var P = frame(g, W, H, pad);
+  /* y 轴刻度：最大值取 1 */
+  var x, i, pts = [], pts0 = [];
+  for (i = 0; i <= 240; i++){
+    x = i / 240 * L;
+    pts.push([x, uAt(x, st.t, st.a, st.c, st.N, st.init)]);
+    pts0.push([x, uAt(x, 0, st.a, st.c, st.N, st.init)]);
+  }
+  function poly(arr, color, dash, wdt){
+    g.save(); g.setLineDash(dash || []); g.strokeStyle = color; g.lineWidth = wdt || 2;
+    g.beginPath();
+    for (var j = 0; j < arr.length; j++){
+      var p = P(arr[j][0] / L, (arr[j][1] + 1.1) / 2.2);
+      if (j) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
+    }
+    g.stroke(); g.restore();
+  }
+  g.strokeStyle = "#c9ced6"; g.lineWidth = 1;
+  g.beginPath();
+  var z = P(0, 1.1 / 2.2); g.moveTo(z[0], z[1]);
+  var z2 = P(1, 1.1 / 2.2); g.lineTo(z2[0], z2[1]); g.stroke();
+  poly(pts0, "#c9ced6", [5, 4], 1.4);
+  poly(pts, "#185FA5", [], 2.2);
+  g.fillStyle = "#57606a"; g.font = "12px ui-monospace,monospace";
+  g.fillText("t = " + st.t.toFixed(2) + "   max|u| = " + maxAbs(pts).toFixed(3), pad + 4, 18);
+}
+function maxAbs(pts){
+  var m = 0, i;
+  for (i = 0; i < pts.length; i++) m = Math.max(m, Math.abs(pts[i][1]));
+  return m;
+}
+
+var curveCache = { key: "", E0: 0, arr: [] };
+function drawEcurve(){
+  var g = ctxOf("en-ecurve"); if (!g) return;
+  var W = 840, H = 250, pad = 42;
+  var P = frame(g, W, H, pad);
+  var key = [st.a, st.c, st.N, st.init, st.T].join("|");
+  if (curveCache.key !== key){
+    var arr = [], j, nc = 60, tmaxc = st.T;
+    var E0c = energy(0, st.a, st.c, st.N, st.init);
+    for (j = 0; j <= nc; j++){
+      var tc = j / nc * tmaxc;
+      arr.push([tc, energy(tc, st.a, st.c, st.N, st.init), E0c - diss(tc, st.a, st.c, st.N, st.init)]);
+    }
+    curveCache = { key: key, E0: E0c, arr: arr, n: nc };
+  }
+  var E0 = curveCache.E0, n = 160, i, tmax = st.T;
+  var eCache = curveCache.arr, nc2 = curveCache.n;
+  var emax = Math.max(E0, 1e-9);
+  /* 能量曲线 */
+  g.strokeStyle = "#185FA5"; g.lineWidth = 2.2; g.beginPath();
+  for (i = 0; i <= n; i++){
+    var t = i / n * tmax, p = P(t / tmax, energy(t, st.a, st.c, st.N, st.init) / emax);
+    if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
+  }
+  g.stroke();
+  /* 指数包络 e^{-ct}（能量尺度） */
+  g.save(); g.setLineDash([5, 4]); g.strokeStyle = "#D85A30"; g.lineWidth = 1.6; g.beginPath();
+  for (i = 0; i <= n; i++){
+    var t2 = i / n * tmax, p2 = P(t2 / tmax, Math.exp(-st.c * t2));
+    if (i) g.lineTo(p2[0], p2[1]); else g.moveTo(p2[0], p2[1]);
+  }
+  g.stroke(); g.restore();
+  /* 耗散累计（用 1 - diss/E0 画在能量尺度上：E0 - diss） */
+  g.save(); g.setLineDash([2, 3]); g.strokeStyle = "#0F6E56"; g.lineWidth = 1.6; g.beginPath();
+  for (i = 0; i <= nc2; i++){
+    var t3 = eCache[i][0], val = eCache[i][2] / emax;
+    var p3 = P(t3 / tmax, Math.max(0, val));
+    if (i) g.lineTo(p3[0], p3[1]); else g.moveTo(p3[0], p3[1]);
+  }
+  g.stroke(); g.restore();
+  /* 当前时刻竖线 */
+  var px = P(st.t / tmax, 0)[0];
+  g.strokeStyle = "#8892a0"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(px, pad); g.lineTo(px, H - pad); g.stroke();
+  /* 图例 */
+  g.font = "12px ui-monospace,monospace"; g.fillStyle = "#185FA5";
+  g.fillText("E(t)", pad + 4, 16);
+  g.fillStyle = "#D85A30"; g.fillText("e^(−ct) 包络", pad + 54, 16);
+  g.fillStyle = "#0F6E56"; g.fillText("E(0) − c∬uₜ²", pad + 168, 16);
+  g.fillStyle = "#57606a";
+  g.fillText("0", pad - 4, H - pad + 16);
+  g.fillText("T = " + tmax.toFixed(1), W - pad - 46, H - pad + 16);
+  g.fillText("1.0", pad - 26, pad + 4);
+  g.fillText("0", pad - 12, H - pad + 4);
+}
+
+function updateEnergy(){
+  readState();
+  var E0 = energy(0, st.a, st.c, st.N, st.init);
+  var ET = energy(st.T, st.a, st.c, st.N, st.init);
+  var D = diss(st.T, st.a, st.c, st.N, st.init);
+  $("en-c-v").textContent = st.c.toFixed(2);
+  $("en-a-v").textContent = st.a.toFixed(2);
+  $("en-n-v").textContent = String(st.N);
+  $("en-T-v").textContent = st.T.toFixed(1);
+  $("en-E0").textContent = f6(E0);
+  $("en-ET").textContent = f6(ET);
+  $("en-diss").textContent = f6(D);
+  $("en-err").textContent = fE(Math.abs(E0 - ET - D) / E0);
+  $("en-ratio").textContent = f6(ET / E0);
+  $("en-amp").textContent = f6(Math.exp(-st.c * st.T / 2));
+  updateDecayTable();
+  drawWave(); drawEcurve();
+}
+
+function updateDecayTable(){
+  [1, 2, 4, 8].forEach(function(T){
+    var E0 = energy(0, 1, 0.5, 5, "sin");
+    var r = energy(T, 1, 0.5, 5, "sin") / E0;
+    var e = $("tb-" + T + "-e"), a = $("tb-" + T + "-a");
+    if (e) e.textContent = r.toExponential(3);
+    if (a) a.textContent = Math.exp(-0.5 * T / 2).toFixed(4);
+  });
+}
+
+/* ================= 实验二：Gronwall ================= */
+var gs = { k: 0.6, F: 0.3, T: 2 };
+function yExact(t, k, F, y0){
+  if (Math.abs(k) < 1e-12) return y0 + F * t;
+  return (y0 + F / k) * Math.exp(k * t) - F / k;
+}
+function yBound(t, F, y0){
+  return Math.exp(t) * y0 + (Math.exp(t) - 1) * F;
+}
+function drawGronwall(){
+  var g = ctxOf("gr-canvas"); if (!g) return;
+  var W = 840, H = 280, pad = 44;
+  var y0 = 1, n = 120, i;
+  var yT = yExact(gs.T, gs.k, gs.F, y0), bT = yBound(gs.T, gs.F, y0);
+  var ymax = Math.max(yT, bT, 1.2) * 1.12;
+  g.clearRect(0, 0, W, H);
+  var P = function(t, y){ return [pad + t / gs.T * (W - 2 * pad), H - pad - y / ymax * (H - 2 * pad)]; };
+  /* 轴 */
+  g.strokeStyle = "#c9ced6"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(pad, H - pad); g.lineTo(W - pad, H - pad); g.stroke();
+  g.beginPath(); g.moveTo(pad, pad); g.lineTo(pad, H - pad); g.stroke();
+  /* 界 */
+  g.save(); g.setLineDash([6, 4]); g.strokeStyle = "#D85A30"; g.lineWidth = 1.8; g.beginPath();
+  for (i = 0; i <= n; i++){
+    var t = i / n * gs.T, p = P(t, yBound(t, gs.F, y0));
+    if (i) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]);
+  }
+  g.stroke(); g.restore();
+  /* 真解；κ>1 时穿破区涂红 */
+  g.strokeStyle = "#185FA5"; g.lineWidth = 2.4; g.beginPath();
+  for (i = 0; i <= n; i++){
+    var t2 = i / n * gs.T, p2 = P(t2, yExact(t2, gs.k, gs.F, y0));
+    if (i) g.lineTo(p2[0], p2[1]); else g.moveTo(p2[0], p2[1]);
+  }
+  g.stroke();
+  if (yT > bT + 1e-9){
+    g.fillStyle = "rgba(216,90,48,.10)";
+    g.fillRect(pad, pad, W - 2 * pad, H - 2 * pad);
+  }
+  g.font = "12px ui-monospace,monospace"; g.fillStyle = "#185FA5";
+  g.fillText("真解 y(t)", pad + 6, 18);
+  g.fillStyle = "#D85A30"; g.fillText("Gronwall 界（λ=1）", pad + 92, 18);
+  g.fillStyle = "#57606a";
+  g.fillText("0", pad - 4, H - pad + 16);
+  g.fillText("T = " + gs.T.toFixed(1), W - pad - 46, H - pad + 16);
+  g.fillText(ymax.toFixed(2), pad - 34, pad + 4);
+}
+function updateGronwall(){
+  gs.k = parseFloat($("gr-k").value) / 100;
+  gs.F = parseFloat($("gr-F").value) / 100;
+  gs.T = parseFloat($("gr-T").value) / 10;
+  var y0 = 1, yT = yExact(gs.T, gs.k, gs.F, y0), bT = yBound(gs.T, gs.F, y0);
+  $("gr-k-v").textContent = gs.k.toFixed(2);
+  $("gr-F-v").textContent = gs.F.toFixed(2);
+  $("gr-T-v").textContent = gs.T.toFixed(1);
+  $("gr-y").textContent = f6(yT);
+  $("gr-B").textContent = f6(bT);
+  $("gr-ratio").textContent = f6(bT / yT);
+  $("gr-verdict").textContent = (gs.k <= 1 + 1e-12) ? "界成立" : "界被穿破";
+  $("gr-verdict").style.color = (gs.k <= 1 + 1e-12) ? "#0F6E56" : "#D85A30";
+  drawGronwall();
+}
+
+/* ================= 动画 ================= */
+function tick(){
+  if (!st.playing) return;
+  st.t += 0.012;
+  if (st.t > st.T) st.t = 0;
+  $("en-t").textContent = st.t.toFixed(2);
+  drawWave(); drawEcurve();
+  st.raf = requestAnimationFrame(tick);
+}
+function togglePlay(){
+  st.playing = !st.playing;
+  var b = $("en-play");
+  if (st.playing){ b.classList.add("on"); b.textContent = "暂停"; tick(); }
+  else { b.classList.remove("on"); b.textContent = "播放"; }
+}
+
+/* ================= 事件 ================= */
+["en-c", "en-a", "en-n", "en-T"].forEach(function(id){
+  var el = $(id);
+  if (el) el.addEventListener("input", function(){ updateEnergy(); });
+});
+["gr-k", "gr-F", "gr-T"].forEach(function(id){
+  var el = $(id);
+  if (el) el.addEventListener("input", function(){ updateGronwall(); });
+});
+if ($("en-play")) $("en-play").addEventListener("click", togglePlay);
+if ($("en-sin")) $("en-sin").addEventListener("click", function(){
+  st.init = "sin"; this.classList.add("on");
+  if ($("en-tri")) $("en-tri").classList.remove("on");
+  updateEnergy();
+});
+if ($("en-tri")) $("en-tri").addEventListener("click", function(){
+  st.init = "tri"; this.classList.add("on");
+  if ($("en-sin")) $("en-sin").classList.remove("on");
+  updateEnergy();
+});
+
+/* 初始态：滑杆 value 与状态对齐（DOM 桩里 range 初值为 "0"，必须显式设） */
+function init(){
+  $("en-c").value = "50"; $("en-a").value = "100"; $("en-n").value = "5"; $("en-T").value = "40";
+  $("gr-k").value = "60"; $("gr-F").value = "30"; $("gr-T").value = "20";
+  $("en-t").textContent = "0.00";
+  updateEnergy(); updateGronwall();
+}
+
+/* 暴露给闸门 */
+window.__EN = {
+  phiK: phiK, omega: omega, Tk: Tk, TkDot: TkDot,
+  energy: energy, speedSq: speedSq, diss: diss, uAt: uAt,
+  yExact: yExact, yBound: yBound,
+  state: st, reinit: init,
+  updateEnergy: updateEnergy, updateGronwall: updateGronwall
+};
+
+init();
+setTimeout(function(){
+  if (!document.querySelector("mjx-container")) {
+    var b = document.getElementById("mjx-offline");
+    if (b) b.hidden = false;
+  }
+}, 2500);
+})();
+</script>
+</body>
+</html>

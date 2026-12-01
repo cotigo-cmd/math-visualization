@@ -79,6 +79,7 @@ ul.tight li{margin:6px 0}
   display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin-top:2px}
 .step .b{flex:1}
 .step .b b{display:block}
+.th{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -96,6 +97,7 @@ ul.tight li{margin:6px 0}
 <a href="#robin">第三类边界</a>
 <a href="#roots">图解法求根</a>
 <a href="#compare">与弦振动对比</a>
+<a href="#eig">固有值总表</a>
 <a href="#disk">圆板扩展</a>
 <a href="#summary">小结</a>
 </div></nav>
@@ -294,8 +296,40 @@ u(x,t)=\sum_{k=1}^{\infty}\frac{e^{-a^2\lambda_k t}}{M_k}\int_0^l \varphi(\xi)\s
 </table>
 <p>在「模态实验室」里切换波动方程模式可以直接看到：同样的 \(\sin(kx)\) 骨架，时间因子从坠落的指数变成振荡的余弦。</p>
 
+<!-- ============ 4.5 固有值总表 ============ -->
+<h2 id="eig"><span class="no">05</span>四种齐次边界：固有值总表</h2>
+<p>前面只走了热方程的两类边界。卷面上真正的变化只有两处：<b>边界换个花样</b>、<b>方程换成波动</b>。两者都不改五步法，只改第 3 步查的表和第 5 步定几个系数。</p>
+
+<ul class="tight">
+<li><b>\(u(0)=u(l)=0\)</b>（两端固定 / Dirichlet）：\(X_k=\sin(k\pi x/l)\)，\(\lambda_k=(k\pi/l)^2\)，\(k\ge1\)。</li>
+<li><b>\(u'(0)=u'(l)=0\)</b>（两端绝热 / Neumann）：\(X_k=\cos(k\pi x/l)\)，\(\lambda_k=(k\pi/l)^2\)，\(k\ge0\)（含常数模态）。</li>
+<li><b>\(u(0)=u'(l)=0\)</b>（一端固定一端自由）：\(X_k=\sin\frac{(2k+1)\pi x}{2l}\)，\(\lambda_k=\left(\frac{(2k+1)\pi}{2l}\right)^2\)，\(k\ge0\)。</li>
+<li><b>\(u'(0)=u(l)=0\)</b>（一端绝热一端固定）：\(X_k=\cos\frac{(2k+1)\pi x}{2l}\)，\(\lambda_k\) 同上，\(k\ge0\)。</li>
+<li><b>周期条件</b> \(u(0)=u(l),\ u'(0)=u'(l)\)：\(X_k=\sin(2k\pi x/l)\)、\(\cos(2k\pi x/l)\)，\(\lambda_k=(2k\pi/l)^2\)。</li>
+</ul>
+
+<div class="warn">
+<p><b>三个失分点。</b>① 混合边界的固有值是 \((2k+1)^2\pi^2/4l^2\)，不是 \(k^2\pi^2/l^2\)——写成后者等于悄悄换回了 Dirichlet 问题。② Neumann 的 \(k\) 从 <b>0</b> 开始，且 \(k=0\) 那一项是常数 1，它的系数公式分母差一个 2（\(b_0=\frac1l\int_0^lf\,dx\)）。③ 叠加式里每个模态的系数分母是 \(\int_0^lX_k^2dx\)（正弦、余弦都是 \(l/2\)，常数模态是 \(l\)）。</p>
+</div>
+
+<h3>5.1 换成波动方程：只多一个系数</h3>
+<p>同样的固有函数、同样的 \(\lambda_k\)，只有时间方程从一阶变二阶：\(T''+\lambda_k a^2T=0\)。于是</p>
+<div class="eq">$$T_k(t)=A_k\cos\big(a\sqrt{\lambda_k}\,t\big)+B_k\sin\big(a\sqrt{\lambda_k}\,t\big)$$</div>
+<p>两个自由度，正好被两个初值定住：</p>
+<div class="eq">$$A_k=\frac{2}{l}\int_0^l\varphi(x)X_k(x)\,dx,\qquad B_k=\frac{2}{al\sqrt{\lambda_k}}\int_0^l\psi(x)X_k(x)\,dx$$</div>
+<p>其中 \(u(x,0)=\varphi\)、\(u_t(x,0)=\psi\)。以最常考的混合边界 \(u(0,t)=u_x(l,t)=0\) 为例，\(\sqrt{\lambda_k}=\frac{(2k+1)\pi}{2l}\)，于是各模态以频率 \(\omega_k=\frac{(2k+1)\pi a}{2l}\) 振荡，<b>不是</b> \(\frac{k\pi a}{l}\)。热方程只有一个初值，所以只有一个系数 \(b_k\)——这是"五步法"第 5 步唯一的差别。</p>
+
+<h3>5.2 带常数源：先减稳态，再展开</h3>
+<p>方程右端多一个不依赖 \(t\) 的常数 \(g\)（或只依赖 \(x\) 的 \(f(x)\)）时，直接按初值展开会失败：本征展开的特解是常数，级数在 \(t=0\) 处给出的不是零初值。正确顺序是先解稳态问题</p>
+<div class="eq">$$-a^2w''=g,\qquad w(0)=0,\ w'(l)=0\ \Longrightarrow\ w(x)=\frac{g}{a^2}\Big(lx-\frac{x^2}{2}\Big)$$</div>
+<p>再令 \(v=u-w\)。此时 \(v\) 满足齐次方程，初值变成 \(v(x,0)=-w(x)\)、\(v_t(x,0)=\psi(x)\)，可以放心展开。<b>稳态解 \(w\) 一定满足原来的边界条件</b>（这里 \(w'(l)=0\) 正好对上 \(u_x(l,t)=0\)），这一点要在卷面上显式验一句。</p>
+
+<div class="note">
+<p>若右端是 \(g(x,t)\) 而不是常数，稳态化就失效（没有"稳态"可言），只能走齐次化原理\(u=v+\int_0^tW(\tau)d\tau\)，或按 \(X_k\) 展开后用常数变易法解 \(T_k\) 的受迫方程。判据很简单：<b>右端与 \(t\) 无关才能减稳态</b>。</p>
+</div>
+
 <!-- ============ 5 圆板 ============ -->
-<h2 id="disk"><span class="no">05</span>扩展：圆板热传导（教材「扩展阅读」）</h2>
+<h2 id="disk"><span class="no">06</span>扩展：圆板热传导（教材「扩展阅读」）</h2>
 <p>上下绝热、外周恒温为零的圆板，分离变量后遇到的是极坐标下的 Helmholtz 方程。再做一次 \(V(r,\theta)=R(r)\Theta(\theta)\) 分离：单值性要求 \(\mu=n^2\)，径向方程化为 \(n\) 阶 Bessel 方程，固有值由 \(J_n\) 的零点 \(\mu_m^{(n)}\) 决定：</p>
 <div class="eq">$$u(r,\theta,t)=\sum_{n=0}^{\infty}\sum_{m=1}^{\infty} e^{-\left(\mu_m^{(n)}/R\right)^2 a^2 t}\left(a_{nm}\cos n\theta+b_{nm}\sin n\theta\right) J_n\!\left(\mu_m^{(n)}\frac{r}{R}\right)$$</div>
 <p>同样的结构：固有函数系（Bessel × 三角函数，按权 \(r\) 正交完备）替换了正弦系，衰减因子原样保留。下图是前几阶 Bessel 函数及其零点——它们就是圆板的「正弦函数」：</p>
@@ -333,7 +367,7 @@ u(x,t)=\sum_{k=1}^{\infty}\frac{e^{-a^2\lambda_k t}}{M_k}\int_0^l \varphi(\xi)\s
 </figure>
 
 <!-- ============ 6 小结 ============ -->
-<h2 id="summary"><span class="no">06</span>小结</h2>
+<h2 id="summary"><span class="no">07</span>小结</h2>
 <table>
 <tr><th style="width:170px">条目</th><th>Dirichlet（教材 2.1）</th><th>Robin 第三类（教材 2.13）</th></tr>
 <tr><td>边界条件</td><td>\(u(0,t)=u(l,t)=0\)</td><td>\(u(0,t)=0,\ u_x(l,t)+h u(l,t)=0\)</td></tr>

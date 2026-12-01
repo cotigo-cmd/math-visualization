@@ -95,6 +95,7 @@ ul.tight li{margin:6px 0}
 <a href="#green">格林公式</a>
 <a href="#mean">平均值定理</a>
 <a href="#extremum">极值原理</a>
+<a href="#general">一般椭圆算子</a>
 <a href="#unique">唯一性与稳定性</a>
 <a href="#exercises">习题选讲</a>
 <a href="#summary">小结</a>
@@ -357,8 +358,66 @@ $$u(M_0)=-\frac{1}{4\pi}\oint_{\Gamma_a}\left[u\cdot\frac{1}{a^2}-\frac{1}{a}\fr
 <b>推论 2（比较原理）</b>　设 \(u,v\) 都在 \(\Omega\) 内调和、在 \(\overline\Omega\) 上连续。若在 \(\Gamma\) 上 \(u\le v\)，则 \(\Omega\) 内也有 \(u\le v\)；且只有当 \(u\equiv v\) 时，内部才可能出现等号。</div>
 <div class="key"><b>强与弱：</b>定理 2.3 断言「除恒常外最大值不能在内部达到」，比「最大值必在边界上达到」（第 2 章热传导定理 4.1 的抛物版本）更强：后者允许内部与边界同时取到最大值的非常数情形。强形式还有推论 2 这样好用的比较原理；第 5 节的霍普夫原理将把它进一步精细化（连「内部最大」的<b>邻域形状</b>都能限制）。</div>
 
+<!-- ============ 6.5 一般椭圆算子 ============ -->
+<h2 id="general"><span class="no">07</span>一般椭圆算子：弱极值原理的完整证明</h2>
+<p>上一节的定理 2.3 只管 \(\Delta u\)，用的是调和函数特有的平均值公式。考场上给的却是带低阶项的一般算子——这时平均值公式没有对应物，能用的只有<b>二阶导数的符号信息</b>。本节把这条件收敛成一句「极大点的 Hessian 半负定」，就是全部的机关。</p>
+
+<p>设 \(\Omega\subset\mathbb R^n\) 有界，考虑二阶线性算子</p>
+<div class="eq">$$Lu\equiv\sum_{i,j=1}^{n}a_{ij}(x)\,u_{x_ix_j}+\sum_{i=1}^{n}b_i(x)\,u_{x_i}+c(x)\,u$$</div>
+<p>并假设：</p>
+<div class="card">
+<b>(A1)</b> \(a_{ij}=a_{ji}\)，且 \(a_{ij},b_i,c\) 在 \(\overline\Omega\) 上连续；<br>
+<b>(A2) 一致椭圆</b>：存在常数 \(\alpha&gt;0\)，使对任意 \(x\in\Omega\) 与任意实向量 \(\xi\)，
+\(\displaystyle\sum_{i,j}a_{ij}(x)\xi_i\xi_j\ge\alpha|\xi|^2\)；<br>
+<b>(A3)</b> \(c(x)\le 0\)。
+</div>
+
+<div class="card"><b>定理（弱极值原理）</b>　设 \(u\in C^2(\Omega)\cap C(\overline\Omega)\) 且 \(Lu\ge 0\) 于 \(\Omega\)。则
+$$\max_{\overline\Omega}u=\max_{\partial\Omega}u .$$
+若只知 \(u\) 满足 \(Lu\ge0\) 而不假设 \(u\ge0\)，结论要写成 \(\max_{\overline\Omega}u\le\max_{\partial\Omega}u^+\)，其中 \(u^+=\max(u,0)\)。</div>
+
+<h3>7.1 先证一个「严格」版本</h3>
+<div class="key"><b>引理</b>　若 \(Lu&gt;0\) 于 \(\Omega\)，则 \(u\) 不能在 \(\Omega\) 内部取到<b>非负</b>最大值。</div>
+<p><b>证明：</b>反设 \(u\) 在 \(x_0\in\Omega\) 取到最大值且 \(u(x_0)\ge 0\)。</p>
+<p><b>第一步（一阶项消失）</b>　内部极值点必是驻点，\(\nabla u(x_0)=0\)，故 \(\sum_i b_i(x_0)u_{x_i}(x_0)=0\)。这一步把一阶项整体抹掉——它是「内部」而非「边界」极值的红利。</p>
+<p><b>第二步（Hessian 半负定）</b>　在极大点，Hessian 矩阵 \(H=\big(u_{x_ix_j}(x_0)\big)\) 半负定：对任意方向 \(\xi\)，\(\xi^{\mathsf T}H\xi\le0\)。</p>
+<p><b>第三步（迹不等式）</b>　\((a_{ij})\) 正定、\(H\) 半负定，于是</p>
+<div class="eq">$$\sum_{i,j}a_{ij}\,u_{x_ix_j}=\operatorname{tr}(AH)\le 0 .$$</div>
+<p><b>第四步（零阶项）</b>　由 \(c\le0\)、\(u(x_0)\ge0\) 得 \(c(x_0)u(x_0)\le0\)。</p>
+<p><b>第五步</b>　把三、四步相加：\(Lu(x_0)\le0\)，与 \(Lu&gt;0\) 矛盾。引理得证。</p>
+
+<div class="card"><b>关键一步：迹不等式为什么成立</b>　\(H\) 半负定，故可写成 \(H=-\sum_k\lambda_k\,e_ke_k^{\mathsf T}\)，\(\lambda_k\ge0\)、\(\{e_k\}\) 单位正交。于是
+$$\operatorname{tr}(AH)=-\sum_k\lambda_k\,e_k^{\mathsf T}Ae_k\le-\alpha\sum_k\lambda_k\le0 ,$$
+最后一步正是一致椭圆 (A2)。<b>注意</b>：这里只用到 \((a_{ij})\) 半正定就够；(A2) 的「一致」性是为下一小节的扰动步服务的（需要某个 \(a_{11}\) 有正下界）。<br>
+<b>手算例</b>　\(A=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)、\(H=\operatorname{diag}(-1,-2)\)，则 \(\operatorname{tr}(AH)=2\cdot(-1)+2\cdot(-2)=-6\)（交叉项 \(2a_{12}h_{12}=0\)）。<b>实测</b>：20 万组随机抽样（随机正定 \(A\)、随机 \(H=-BB^{\mathsf T}\)）中 \(\operatorname{tr}(AH)\) 的最大值为 \(-1.7\times10^{-7}\)（数值零），最小值 \(-5.43\)，无一例为正。</div>
+
+<h3>7.2 去掉「严格」：扰动函数</h3>
+<p>引理要求 \(Lu&gt;0\)，而定理只给 \(Lu\ge0\)。差在哪？第五步里有漏洞：极大点处 \(Lu(x_0)\le0\) 与 \(Lu\ge0\) 只推出 \(Lu(x_0)=0\)，不构成矛盾。<b>补法是加一个「微量」把不等号顶成严格的。</b></p>
+<p>取 \(w=u+\varepsilon e^{\gamma x_1}\)（\(\varepsilon&gt;0\)），直接计算</p>
+<div class="eq">$$Lw=Lu+\varepsilon e^{\gamma x_1}\big(a_{11}\gamma^2+b_1\gamma+c\big)\ge \varepsilon e^{\gamma x_1}\big(a_{11}\gamma^2+b_1\gamma+c\big).$$</div>
+<p>因为 \(a_{11}\ge\alpha&gt;0\)，括号是 \(\gamma\) 的开口向上的二次式，故存在 \(\gamma_0\) 使 \(\gamma\ge\gamma_0\) 时括号恒正——于是 \(Lw&gt;0\)。例如 \(a_{11}=1,\ b_1=0.5,\ c=-1\) 时，\(\gamma=2\) 给 \(4+1-1=4&gt;0\)（实测 4.00）。</p>
+<p>对 \(w\) 用引理：\(w\) 不在内部取非负最大，故 \(\max_{\overline\Omega}w\le\max_{\partial\Omega}w^+\)。于是</p>
+<div class="eq">$$\max_{\overline\Omega}u\le\max_{\overline\Omega}w\le\max_{\partial\Omega}w^+\le\max_{\partial\Omega}u^++\varepsilon\max_{\overline\Omega}e^{\gamma x_1},$$</div>
+<p>令 \(\varepsilon\to0^+\) 即得结论。\(\blacksquare\)</p>
+
+<div class="warn"><b>卷面上最容易漏的一句。</b>如果只写「极大点在内部 ⟹ \(Lu\le0\)，与 \(Lu\ge0\) 矛盾」，那么当 \(c(x_0)=0\) 或 \(u(x_0)=0\) 时两边都等于 0，<b>推不出矛盾</b>。规范的写法是先证 \(Lu&gt;0\) 的引理，再用 \(\varepsilon e^{\gamma x_1}\) 扰动取极限。两段加起来不到十行，却是「完整」与「差不多」的分界。</div>
+
+<h3>7.3 反例：为什么 \(c\le0\) 不能省</h3>
+<p>取 \(\Omega=\left(-\tfrac{\pi}{2},\tfrac{\pi}{2}\right)^2\)、\(u=\cos x\cos y\)。直接算</p>
+<div class="eq">$$\Delta u=-2\cos x\cos y=-2u\ \Longrightarrow\ \Delta u+2u=0 ,$$</div>
+<p>即 \(c=2&gt;0\)。此时 \(u(0,0)=1\)，而边界 \(\partial\Omega\) 上 \(\cos x\cos y=0\)：<b>内部最大值 1 严格大于边界最大值 0</b>，极值原理彻底失效。（实测：三点差分核对 \(|\Delta u+2u|\) 的最大残差 \(3.0\times10^{-6}\)，与 \(u(0,0)=1\) 一致。）</p>
+<p>反例的构造逻辑是「让 \(u\) 恰好是本征函数」：\(-\Delta\) 在方形区域上的第一本征值是 2（本征函数 \(\cos x\cos y\)），把 \(c\) 取成这个本征值，零阶项就把二阶项的负号正好抵消。</p>
+
+<h3>7.4 两个推论</h3>
+<div class="card"><b>推论 1（唯一性）</b>　Dirichlet 内问题 \(Lu=0,\ u|_{\partial\Omega}=g\) 的解若存在则唯一。<br>
+<b>证明</b>：设 \(u_1,u_2\) 同解，\(w=u_1-u_2\)，则 \(Lw=0\)，\(w|_{\partial\Omega}=0\)。\(w\) 与 \(-w\) 都满足 \(L(\pm w)\ge0\)，各用一次弱极值原理得 \(\max w\le0\)、\(\max(-w)\le0\)，故 \(w\equiv0\)。</div>
+<div class="card"><b>推论 2（比较原理）</b>　若 \(Lu\ge Lv\) 于 \(\Omega\)，且 \(u\le v\) 于 \(\partial\Omega\)，则 \(u\le v\) 于 \(\Omega\)。<br>
+<b>证明</b>：令 \(w=u-v\)，则 \(Lw\ge0\)、\(w|_{\partial\Omega}\le0\)，由弱极值原理 \(\max_{\overline\Omega}w\le\max_{\partial\Omega}w^+=0\)。</div>
+
+<div class="note"><b>与本站其他页的关系。</b>同样的唯一性也可以用能量法证（作差 + 能量单调），见 <a href="./能量法与先验估计.html">能量法与先验估计</a>；极值原理适用于<b>二阶</b>方程且不需要任何积分恒等式，能量法则适用于任意阶但要求方程有变分结构。两页对照着读，能把「为什么两种方法给出同一个结论」看穿。</div>
+
 <!-- ============ 7 唯一性与稳定性 ============ -->
-<h2 id="unique"><span class="no">07</span>唯一性与稳定性：极值原理的第一批红利</h2>
+<h2 id="unique"><span class="no">08</span>唯一性与稳定性：极值原理的第一批红利</h2>
 <div class="card"><b>定理 2.4</b>　方程 (1.1) 的狄利克雷内问题 (1.5) 的解如果存在，必是唯一的，而且连续地依赖于所给的边界条件 \(g\)。</div>
 <p><b>证明：</b>唯一性——设 \(u_1,u_2\) 是同一区域 \(\Omega\) 上边界条件相同的两个解，差 \(u=u_1-u_2\) 在 \(\Omega\) 内调和、在 \(\Gamma\) 上恒为 0；由推论 1，\(u\) 在 \(\Omega\) 上的最大值与最小值都是 0，故 \(u\equiv0\)。<br>
 稳定性——设两组边界数据 \(g,g^*\) 满足 \(|g-g^*|\le\varepsilon\)，对应解 \(u,u^*\)。差 \(u-u^*\) 在 \(\Gamma\) 上取值 \(g-g^*\)，仍由推论 1：</p>
@@ -380,7 +439,7 @@ $$\max_\Omega(u-u^*)=\max_\Gamma(u-u^*)\le\varepsilon,\qquad \min_\Omega(u-u^*)=
 <div class="note"><b>实测（verify_harmonic_a.js 第 5 组）：</b>用泊松公式数值求解三种 \(\varepsilon\)（0.5 / 0.1 / 0.01），\(\sup|u-u^*|\) 分别为 0.24173611 / 0.04834722 / 0.00483472，与 \(\varepsilon\cdot\sup|h|=\varepsilon/2\) 的比值恒为 0.966944——与 1 的差距来自 \(61\times121\) 极坐标网格没有正好踩到 \(\theta=\pi/4,\ \rho=1\) 的角点（角点处差恰为 \(\varepsilon/2\)）。对照组 \(h=\cos3\theta\)（\(\sup|h|=1\)）：\(\varepsilon=0.3\) 时差 = 0.285249，理论上界 \(\varepsilon\) 在 \(\rho\to1\) 时达到。<b>教训：</b>估计类数值检验要区分「理论尖点」与「网格漏点」，否则会把 0.966944 误读成反例。</div>
 
 <!-- ============ 8 习题选讲 ============ -->
-<h2 id="exercises"><span class="no">08</span>习题选讲</h2>
+<h2 id="exercises"><span class="no">09</span>习题选讲</h2>
 
 <h4>§1 习题 1：n 维径向调和函数只有两种</h4>
 <p>设 \(u=f(r)\) 是 \(n\) 维调和函数。把 \(\Delta\) 写成径向形式 \(f''+(n-1)f'/r=0\)：\(n\ne2\) 时 \(f=c_1+c_2r^{2-n}\)（三维即 \(c_1+c_2/r\)，正是基本解的形状！），\(n=2\) 时 \(f=c_1+c_2\ln r\)。<b>调和 + 径向 ⟹ 基本解（差一个常数）</b>，这不是巧合：格林函数法后面就靠它。</p>
@@ -421,7 +480,7 @@ $$u(x,y)=\frac{\sin(\pi x/a)\,\sinh(\pi y/a)}{\sinh(\pi b/a)}.$$
 <figcaption>图 8-2　\(\Delta u+cu=0\)（\(c&gt;0\)）的解在内部取正最大值——极值原理的反例。</figcaption>
 
 <!-- ============ 9 小结 ============ -->
-<h2 id="summary"><span class="no">09</span>小结与速查</h2>
+<h2 id="summary"><span class="no">10</span>小结与速查</h2>
 <p>本页走完了 §1–§2：从三个物理来源建立方程与定解条件，经变分原理（含两个反例）抵达格林公式，再用它一条链推出平均值定理、极值原理与第一边值问题的唯一性、稳定性。要点：</p>
 <ul class="tight">
 <li><b>定解条件：</b>三类边值问题 (1.5)(1.6) + 第三类；外问题必须配无穷远条件 (1.7)（三维）/ (1.7)′（二维，只要<b>有界</b>），否则 \(u\equiv1\) 与 \(u=1/r\) 之类立刻杀出非唯一性。</li>

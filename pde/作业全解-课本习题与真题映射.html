@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作业全解 · 15 次作业与真题映射（数学物理方程）</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 图号 PDE-HW。按课本章节归类，不按交作业日期排 —— 复习时是"按考点找题"，不是"按周找题"。
+  2. 每题三段：原题（条件与符号全保留，措辞重排）· 解答（考场能写完的紧凑版）· 易错/接口。
+  3. 真题映射用三套期末卷的编号：卷甲/乙/丙，题号照《期末复习指南》的拆法。
+  4. 分段状态：第一批 第一章 + 第二章；第二批 第三章；第三批 第四章 + 索引联动。
+     未填的节用 SECTION 占位注释（注释里不写 HTML 标签）。
+  5. 数值结论（1/105、1/30、4/π²、√π/2 等）由 verify_hw_pde.js 独立重算，不靠手推一遍就写。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#FBF9F4; --card:#FFFDF9; --ink:#22262B; --muted:#5F6670; --line:#D9D2C4;
+  --red:#A8232A; --red-soft:#F6E7E7; --steel:#2C5B7D; --steel-soft:#E7EEF4;
+  --olive:#5B6B3A; --olive-soft:#EDF0E4;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.8 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 64px}
+.crumb{font-size:13px;margin:18px 0 10px;color:var(--muted)}
+.crumb a{color:var(--steel);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em;line-height:1.35}
+p.lead{color:var(--muted);font-size:15px;margin:0 0 8px;max-width:76ch}
+h2{font-size:17.5px;font-weight:680;margin:44px 0 10px;padding-bottom:8px;
+  border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--red);font-weight:600}
+h2 .sm{font-size:12px;color:var(--muted);font-weight:400;font-family:var(--mono)}
+h3{font-size:15px;font-weight:680;margin:26px 0 4px;padding-left:9px;border-left:3px solid var(--line)}
+h3 .sm{font-size:11.5px;color:var(--muted);font-weight:400;font-family:var(--mono);margin-left:6px}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--steel)}
+.eq{font-size:16px;text-align:center;margin:11px 0;padding:9px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;overflow-x:auto}
+.note{border-left:3px solid var(--red);background:var(--red-soft);padding:9px 14px;margin:14px 0;
+  border-radius:0 8px 8px 0;font-size:13.5px}
+.note.b{border-left-color:var(--steel);background:var(--steel-soft)}
+.note.g{border-left-color:var(--olive);background:var(--olive-soft)}
+.note .h{font-weight:680;display:block;margin-bottom:2px}
+.pc{font-family:var(--mono);font-size:12.6px;line-height:1.62;
+  background:#F5F2EA;border:1px solid var(--line);border-radius:9px;padding:10px 13px;margin:11px 0;
+  overflow-x:auto;white-space:pre;tab-size:2}
+.pc .c{color:var(--muted)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;overflow-x:auto;overflow-y:hidden;padding:2px 0;font-size:.92em}
+.tw{overflow-x:auto;margin:12px 0}
+table.tb{border-collapse:collapse;font-size:13.4px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+table.tb th{background:#F3F0E7;font-weight:650;white-space:nowrap}
+table.tb td.c{text-align:center;white-space:nowrap}
+table.tb.small{font-size:12.6px}
+table.tb tr.hi td{background:#FBF4EE}
+
+.bar{position:sticky;top:0;z-index:30;background:rgba(251,249,244,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -22px 16px;padding:8px 22px}
+.bar .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.bar input{flex:1 1 150px;min-width:110px;font:13px/1.4 inherit;padding:5px 10px;
+  border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+.bar a{font-size:12px;text-decoration:none;color:var(--steel);border:1px solid var(--line);
+  background:var(--card);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.bar a:hover{background:var(--steel-soft)}
+
+.ex{border:1px solid var(--line);border-radius:11px;background:var(--card);
+  padding:12px 15px 10px;margin:12px 0;scroll-margin-top:96px}
+.ex .exh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
+  border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:7px}
+.ex .exn{font-family:var(--mono);font-size:11.5px;font-weight:700;
+  color:#fff;background:var(--red);border-radius:5px;padding:1px 7px}
+.ex .ext{font-weight:680;font-size:14.8px;flex:1 1 auto}
+.ex .exm{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+.ex .lab{font-size:10.5px;letter-spacing:.1em;color:var(--red);font-weight:650;
+  display:block;margin:8px 0 1px;font-family:var(--mono)}
+.ex p{margin:4px 0;font-size:14px}
+.ex .sol{background:#F6FAF3;border-left:3px solid var(--olive);padding:4px 12px 6px;
+  border-radius:0 7px 7px 0;margin:2px 0 0}
+.ex .sol p{margin:5px 0}
+.ex .warn{font-size:13px;color:#6B5526;background:#FBF3DE;border-radius:7px;padding:5px 10px;margin-top:7px}
+.ex.prov{border-left:3px solid var(--steel)}
+.tagk{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:0 5px;border-radius:4px;
+  border:1px solid var(--line);color:var(--muted);margin-left:4px}
+.tagk.hit{color:var(--red);border-color:#E4B9B9;background:var(--red-soft)}
+.todo{border:1px dashed var(--line);border-radius:10px;padding:12px 15px;margin:12px 0;
+  background:#F8F5ED;font-size:13.5px;color:var(--muted)}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .wrap{max-width:none;padding:0 6mm}
+  .bar,.crumb,footer{display:none}
+  .ex,.note,table.tb,.eq{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">数学物理方程</a></p>
+
+<div class="bar">
+  <div class="row">
+    <input id="q" type="search" placeholder="搜题号 / 关键词（2-5、反射、能量、分离变量）">
+    <a href="#s0">总览</a><a href="#s1">真题映射</a>
+    <a href="#c1">第一章</a><a href="#c2">第二章</a><a href="#c3">第三章</a><a href="#c4">第四章</a>
+    <a href="./期末复习指南-真题考点地图.html">考点地图</a>
+  </div>
+</div>
+
+<h1>作业全解 · 15 次作业，57 题</h1>
+<p class="lead">按<strong>课本章节</strong>归类，不按交作业的日期排——复习时是按考点找题。每题三段：<strong>原题</strong>（条件与符号一个不删，能对上纸面）·<strong>解答</strong>（考场能写完的紧凑版，不是教科书铺陈）·<strong>易错</strong>（这题最常扣分的那一步，或它对应期末的哪道题）。</p>
+
+<div class="note b">
+<span class="h">这份全解与另外两份材料的分工</span>
+<ol style="margin:4px 0 0">
+<li><a href="./期末复习指南-真题考点地图.html">期末复习指南</a>：从三套真题反推「考什么、怎么考」，是<strong>地图</strong>；</li>
+<li>本页：把 15 次作业的 57 道题逐题做出来，是<strong>题库</strong>；</li>
+<li>判断「哪道作业题值得重做」看 §01 的映射表——凡标 <span class="tagk hit">卷?</span> 的，期末已经以同型题出现过。</li>
+</ol>
+<p style="margin:6px 0 0">本课尚未讲完（第五章及其后未开），所以本页只覆盖已布置作业的第一至四章；第三、四章解答按批次补齐，未填的卡片有明确标记。</p>
+</div>
+
+<h2 id="s0"><span class="no">00</span>15 次作业总览</h2>
+
+<div class="tw">
+<table class="tb small">
+<tr><th>序</th><th>布置日</th><th>章节</th><th>页</th><th>题号</th><th class="c">题数</th><th>主题</th><th class="c">本页状态</th></tr>
+<tr><td class="c">01</td><td class="c">—</td><td>第一章 §2 达朗贝尔公式</td><td class="c">P19–20</td><td>5, 6, 9, 10</td><td class="c">4</td><td>半无界反射、Goursat、非齐次柯西、奇偶性</td><td class="c">已解</td></tr>
+<tr><td class="c">02</td><td class="c">9/15</td><td>第一章 §3 分离变量</td><td class="c">P31</td><td>1(2), 2, 3(1), 4</td><td class="c">4</td><td>混合边界、端点强迫、常源</td><td class="c">已解</td></tr>
+<tr class="hi"><td class="c">03</td><td class="c">9/22</td><td>第一章 §4 高维柯西</td><td class="c">P46</td><td>1(1), 3(1), 4, 9(1), 9(3)</td><td class="c">5</td><td>泊松公式、降维、轴对称、行波</td><td class="c">已解</td></tr>
+<tr class="hi"><td class="c">04</td><td class="c">9/29</td><td>第一章 §6 能量法</td><td class="c">P62</td><td>1, 6, 7, 8</td><td class="c">4</td><td>阻尼衰减、阻抗边界、能量守恒</td><td class="c">已解</td></tr>
+<tr><td class="c">05</td><td class="c">10/11</td><td>第二章 §2 分离变量</td><td class="c">P75</td><td>1, 2, 7</td><td class="c">3</td><td>混合边界热方程、三角初值、稳态极限</td><td class="c">已解</td></tr>
+<tr><td class="c">06</td><td class="c">10/15</td><td>第二章 §3 柯西问题</td><td class="c">P84</td><td>1, 4, 5</td><td class="c">3</td><td>傅里叶变换表、解验证、延拓法</td><td class="c">已解</td></tr>
+<tr class="hi"><td class="c">07</td><td class="c">10/28</td><td>第二章 §4 极值原理</td><td class="c">P92</td><td>1, 3, 6</td><td class="c">3</td><td>唯一性稳定性、指数界、单调性</td><td class="c">已解</td></tr>
+<tr class="hi"><td class="c">08</td><td class="c">10/28</td><td>第二章 §5 渐近性态</td><td class="c">P95</td><td>4, 5, 6</td><td class="c">3</td><td>积分守恒、长时间极限、增长阈值</td><td class="c">已解</td></tr>
+<tr><td class="c">09</td><td class="c">10/28</td><td>第三章 §1 建立方程</td><td class="c">P105</td><td>1, 3, 11, 12</td><td class="c">4</td><td>径向调和、柱坐标、变分等价</td><td class="c">待补</td></tr>
+<tr><td class="c">10</td><td class="c">11/05</td><td>第三章 §2 格林公式</td><td class="c">P112</td><td>3, 6, 8</td><td class="c">3</td><td>球体平均、椭圆型极值原理、反例</td><td class="c">待补</td></tr>
+<tr><td class="c">11</td><td class="c">11/10</td><td>第三章 §3 格林函数</td><td class="c">P121</td><td>2, 6, 7, 11</td><td class="c">4</td><td>对称性、球内泊松、圆盘泊松、镜像法</td><td class="c">待补</td></tr>
+<tr><td class="c">12</td><td class="c">11/17</td><td>第三章 §4 基本性质</td><td class="c">P127</td><td>1, 3, 7</td><td class="c">3</td><td>解析延拓、奇点阶、平均值逆定理</td><td class="c">待补</td></tr>
+<tr><td class="c">13</td><td class="c">11/17</td><td>第三章 §5 霍普夫原理</td><td class="c">P132</td><td>4, 5, 7, 8</td><td class="c">4</td><td>正性、不唯一反例、特征值、椭圆环</td><td class="c">待补</td></tr>
+<tr><td class="c">14</td><td class="c">11/25</td><td>第四章 §1 分类</td><td class="c">P143</td><td>2(2), 2(4), 3(1), 3(4), 3(5), 5</td><td class="c">6</td><td>判别式、标准形、参数化</td><td class="c">待补</td></tr>
+<tr><td class="c">15</td><td class="c">11/26</td><td>第四章 §2 特征理论</td><td class="c">P150</td><td>1, 2, 7</td><td class="c">3</td><td>特征方向、特征平面、特征锥</td><td class="c">待补</td></tr>
+<tr class="hi"><td class="c">16</td><td class="c">12/03</td><td>第四章 §3 先验估计</td><td class="c">P160</td><td>1, 4, 5, 7</td><td class="c">4</td><td>下调和、能量估计、稳定性</td><td class="c">待补</td></tr>
+</table>
+</div>
+<p style="font-size:12.5px;color:var(--muted);margin:6px 0">共 57 题（含小题按小题计）。清单里第三章 §5 记的是 P127，但那一页是 §4 的习题；§5 的习题实际从 P132 起——本页按实际页码归位。</p>
+
+<h2 id="s1"><span class="no">01</span>作业与期末真题的对应关系</h2>
+
+<p>三套期末卷（甲/乙/丙，共 15 道大题）与这 15 次作业摆在一起看，结论比"可能相关"要硬得多：<strong>每一道真题都能在本页找到一道同型作业题，其中两道几乎是原题</strong>。原因是期末题的三个旋钮——边界条件换花样、初值换形状、方程加源项——恰好就是作业里逐次练过的那三种变形。</p>
+
+<div class="tw">
+<table class="tb small">
+<tr><th>期末题</th><th>要你做什么</th><th>对应作业题</th><th>重合到什么程度</th></tr>
+<tr class="hi"><td class="c">卷乙 1</td><td>阻尼波方程：证能量递减 + 解唯一</td><td><a href="#p1-6-1">1·6-1</a></td><td><strong>同一道题</strong>：方程 \(u_{tt}=a^2u_{xx}-cu_t\)、结论"能量减少 + 唯一性"，作业题是它的完整版</td></tr>
+<tr class="hi"><td class="c">卷乙 2</td><td>\(u(0)=u_x(\pi)=0\) 混合边界分离变量</td><td><a href="#p1-3-3">1·3-3(1)</a>、<a href="#p1-3-4">1·3-4</a></td><td><strong>同一套本征值</strong>：\((k-\tfrac12)\) 型边界，作业里换过左 Dirichlet + 右 Neumann 的两种组合</td></tr>
+<tr class="hi"><td class="c">卷丙 2</td><td>波动方程 + 常数源、混合边界，求显式解</td><td><a href="#p1-3-4">1·3-4</a></td><td><strong>同型</strong>：作业题就是"常源 \(g\) + 混合边界"，期末把 \(g\) 换成了另一常数并加了稳态化要求</td></tr>
+<tr class="hi"><td class="c">卷甲 2</td><td>混合边界波动方程：能量不等式 + Gronwall</td><td><a href="#p1-6-1">1·6-1</a>、<a href="#p1-6-6">1·6-6</a></td><td><strong>同一台机器</strong>：乘 \(u_t\) 积分 → \(E'=-\int(u_t\text{ 或 }u_t^2)\le 0\) → 唯一性/稳定性</td></tr>
+<tr><td class="c">卷丙 3</td><td>热 Cauchy 奇初值 → 解为奇函数；\(u_t\) 单调</td><td><a href="#p2-4-6">2·4-6</a>、<a href="#p2-3-5">2·3-5</a></td><td><strong>同一招</strong>：令 \(v=u_t\) 或对源项用对称性；作业题 2·4-6 就是"证 \(u\) 关于 \(t\) 单调"</td></tr>
+<tr><td class="c">卷甲 3<br>卷乙 3</td><td>Neumann 相容性；球内正调和函数；圆心取值</td><td><a href="#c3">3·2-3</a>、3·3-6、3·3-7</td><td><strong>同一族</strong>：球（体）平均 + 格林函数/泊松公式</td></tr>
+<tr><td class="c">卷丙 1</td><td>证球面平均定理 + 球体平均是否成立</td><td><a href="#c3">3·2-3</a></td><td><strong>同一命题</strong>：作业题正是"球体平均 = 心点值"</td></tr>
+<tr><td class="c">卷甲 4<br>卷乙 4</td><td>判别式定类型；含参分类 + 特征线</td><td>4·1-2、4·1-3、4·1-5</td><td><strong>同一机械操作</strong>：\(\Delta=b^2-ac\) 的符号表</td></tr>
+<tr><td class="c">卷甲 5<br>卷乙 5<br>卷丙 5</td><td>特征线；一阶线性方程沿特征线降为 ODE</td><td>4·2-1、4·2-2、4·2-7</td><td><strong>前置技能</strong>：作业练的是特征方向/特征锥，正是特征线的几何版</td></tr>
+<tr><td class="c">卷甲 4(2)</td><td>抛物型方程初边值问题的能量估计</td><td><a href="#p2-4-3">2·4-3</a>、4·3-5</td><td><strong>同一模板</strong>：乘 \(u\) 积分 + 分部积分 + Gronwall</td></tr>
+</table>
+</div>
+
+<div class="note">
+<span class="h">由此得到的三条复习指令</span>
+<ol style="margin:4px 0 0">
+<li><strong>第一章 §6 与第三章 §5 的证明题优先于一切计算题</strong>。三套卷 300 分里 170 分是证明，而证明的四个工具（极值原理、能量积分、Green 公式、唯一性论证）在作业里各有一组题，位置就在 1·6-*、2·4-*、3·2-*、3·5-*。</li>
+<li><strong>分离变量不考原题，只考"换边界 + 换初值 + 加源"</strong>。作业 1·3-2、1·3-4、2·2-1 恰好各演示了一种变形；把这三道的五步法练到不看书写完，期末第 1 或第 2 题就是送分。</li>
+<li><strong>不要按交作业顺序复习</strong>。按 §01 表的右列找作业题，一道真题配一到两道作业题，练完就换下一个考点。</li>
+</ol>
+</div>
+
+<h2 id="c1"><span class="no">02</span>第一章 · 波动方程<span class="sm">17 题</span></h2>
+
+<h3 id="s1-2">§2 达朗贝尔公式与波的传播<span class="sm">P19–20 · 4 题</span></h3>
+
+<div class="ex" id="p1-2-5">
+<div class="exh"><span class="exn">1·2-5</span><span class="ext">半无界弦 · 阻抗（Robin）边界</span><span class="exm">★★</span><span class="tagk hit">反射系数</span></div>
+<span class="lab">原题</span>
+<p>求解
+$$u_{tt}-a^2u_{xx}=0\ (x&gt;0,\ t&gt;0),\quad u|_{t=0}=\varphi(x),\ u_t|_{t=0}=0,\quad (u_x-ku_t)|_{x=0}=0,$$
+其中 \(k\) 为正常数。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>通解 \(u=F(x-at)+G(x+at)\)。初始条件给 \(F=G=\tfrac12\varphi\) 在 \(x\ge 0\) 上（常数取零）。边界条件把 \(F\) 延拓到负半轴：在 \(x=0\) 处
+$$F'(-at)(1+ka)+G'(at)(1-ka)=0\ \Longrightarrow\ F'(-s)=-\beta\,G'(s),\quad \beta=\frac{1-ka}{1+ka}.$$
+积分（\(s&gt;0\)）得 \(F(\xi)=\frac12\varphi(0)+\frac{\beta}{2}\bigl[\varphi(-\xi)-\varphi(0)\bigr]\)，\(\xi&lt;0\)。于是
+$$u=\begin{cases}\dfrac{\varphi(x-at)+\varphi(x+at)}{2}, & x\ge at,\\[6pt] \dfrac{\varphi(x+at)+\beta\,\varphi(at-x)}{2}+\dfrac{1-\beta}{2}\varphi(0), & 0&lt;x&lt;at.\end{cases}$$</p>
+<p>物理读法：\(\beta\) 是反射系数。\(k\to 0\)（自由端）时 \(\beta\to 1\)，反射波同号，退化为偶延拓；\(k\to\infty\)（近似固定端）时 \(\beta\to -1\)，反射波反号。</p>
+</div>
+<div class="warn">易错：直接把 \(x&gt;0\) 上的达朗贝尔公式拿来用，忘了 \(x&lt;at\) 区域的 \(F(x-at)\) 要靠边界条件定；以及把 \(\beta\) 写成 \((1+ka)/(1-ka)\)（分子分母颠倒，符号全反）。验算办法：令 \(k=0\) 应回到偶延拓 \(\tfrac12[\varphi(x+at)+\varphi(|x-at|)]\)。</div>
+</div>
+
+<div class="ex" id="p1-2-6">
+<div class="exh"><span class="exn">1·2-6</span><span class="ext">Goursat 型：一条特征线 + 一条非特征曲线上的数据</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>求解初边值问题
+$$u_{tt}-u_{xx}=0\ (0&lt;t&lt;kx,\ k&gt;1),\quad u|_{t=0}=\varphi_0(x),\ u_t|_{t=0}=\varphi_1(x)\ (x\ge 0),\quad u|_{t=kx}=\psi(x)\ (x\ge 0),$$
+其中 \(\varphi_0(0)=\psi(0)\)。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>区域是 \(t&gt;0\)、\(x&gt;t/k\)：夹在特征线 \(t=x\) 与曲线 \(t=kx\) 之间。写 \(u=F(x-t)+G(x+t)\)。</p>
+<p>在 \(t=0\)（\(x\ge0\)）上：\(F+G=\varphi_0\)，\(-F'+G'=\varphi_1\)，解得
+$$G(x)=\frac12\Bigl[\varphi_0(x)+\int_0^x\varphi_1\Bigr]+C,\qquad F(x)=\frac12\Bigl[\varphi_0(x)-\int_0^x\varphi_1\Bigr]-C.$$
+在 \(t=kx\) 上：\(F((1-k)x)+G((1+k)x)=\psi(x)\)。注意 \((1-k)x\le 0\)，所以这条曲线正好把 \(F\) 在负半轴上的值钉出来：
+$$F(\xi)=\psi\Bigl(\frac{-\xi}{k-1}\Bigr)-\frac12\Bigl[\varphi_0\Bigl(\frac{(1+k)(-\xi)}{k-1}\Bigr)+\int_0^{\frac{(1+k)(-\xi)}{k-1}}\varphi_1\Bigr]-C,\qquad \xi\le 0.$$</p>
+<p>于是（\(C\) 在相加时抵消）：当 \(x\ge t\) 时就是标准达朗贝尔公式，
+$$u=\frac{\varphi_0(x+t)+\varphi_0(x-t)}{2}+\frac12\int_{x-t}^{x+t}\varphi_1(\xi)\,\mathrm d\xi .$$
+当 \(x&lt;t\) 时 \(F(x-t)\) 落在负半轴，代入上面从 \(t=kx\) 得到的那支（记 \(s=\dfrac{t-x}{k-1}\)）：
+$$u=\frac{\varphi_0(x+t)}{2}+\frac12\int_0^{x+t}\varphi_1(\xi)\,\mathrm d\xi+\psi(s)-\frac{\varphi_0\bigl((1+k)s\bigr)}{2}-\frac12\int_0^{(1+k)s}\varphi_1(\xi)\,\mathrm d\xi .$$</p>
+<p>自检：在 \(x=t\) 上两式相等（用 \(\psi(0)=\varphi_0(0)\)）——这就是题目给相容条件的用处。</p>
+</div>
+<div class="warn">易错：以为 \(t=kx\) 是特征线（不是，\(k&gt;1\) 时 \(\mathrm dt/\mathrm dx=k\ne 1\)）；以及把 \(F\) 的负半轴数据和 \(G\) 的正半轴数据搞混，结果 \(x&lt;t\) 区域整个错位一个 \(k\)。</div>
+</div>
+
+<div class="ex" id="p1-2-9">
+<div class="exh"><span class="exn">1·2-9</span><span class="ext">非齐次柯西问题 · 齐次化原理</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>求解
+$$u_{tt}=a^2u_{xx}+\frac{tx}{(1+x^2)^2}\ (t&gt;0,\ -\infty&lt;x&lt;\infty),\quad u|_{t=0}=0,\quad u_t|_{t=0}=\frac{1}{1+x^2}.$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>拆成 \(u=u_1+u_2\)：\(u_1\) 只带初值，\(u_2\) 只带源项。</p>
+<p><strong>① 初值部分</strong>（\(u_{1tt}=a^2u_{1xx}\)，\(u_1|_{0}=0\)，\(u_{1t}|_0=\frac{1}{1+x^2}\)）：
+$$u_1=\frac{1}{2a}\int_{x-at}^{x+at}\frac{\mathrm d\xi}{1+\xi^2}=\frac{1}{2a}\bigl[\arctan(x+at)-\arctan(x-at)\bigr].$$</p>
+<p><strong>② 源项部分</strong>（齐次化原理）：令 \(v(x,t;\tau)\) 解齐次方程、在 \(t=\tau\) 时 \(v=0,\ v_t=f(x,\tau)\)（其中 \(f=\tau x/(1+x^2)^2\)），则
+$$v=\frac{\tau}{2a}\int_{x-a(t-\tau)}^{x+a(t-\tau)}\frac{\eta\,\mathrm d\eta}{(1+\eta^2)^2}=\frac{\tau}{4a}\Bigl[\frac{1}{1+\bigl(x-a(t-\tau)\bigr)^2}-\frac{1}{1+\bigl(x+a(t-\tau)\bigr)^2}\Bigr].$$
+把它对 \(\tau\) 从 \(0\) 积到 \(t\)。换元 \(s=a(t-\tau)\) 后
+$$u_2=\frac{1}{4a^2}\int_0^{at}\Bigl(t-\frac{s}{a}\Bigr)\bigl[\varphi(x-s)-\varphi(x+s)\bigr]\mathrm ds,\qquad \varphi(\cdot)=\frac{1}{1+(\cdot)^2}.$$
+含 \(t\) 的项用 \(\int\varphi\,\mathrm dv=\arctan v\)，含 \(s\) 的项分部积分再用 \(\int\frac{v\,\mathrm dv}{1+v^2}=\frac12\ln(1+v^2)\)。记 \(A_0=\arctan x,\ A_\pm=\arctan(x\pm at),\ R_\pm=1+(x\pm at)^2\)，得
+$$u_2=\frac{1}{4a^2}\Bigl[t\bigl(2A_0-A_- -A_+\bigr)-\frac{x}{a}\bigl(A_+-A_-\bigr)+\frac{1}{2a}\ln\frac{R_+}{R_-}\Bigr].$$</p>
+<p>因此
+$$\boxed{\,u=\frac{A_+-A_-}{2a}+\frac{1}{4a^2}\Bigl[t\bigl(2A_0-A_- -A_+\bigr)-\frac{x}{a}\bigl(A_+-A_-\bigr)+\frac{1}{2a}\ln\frac{R_+}{R_-}\Bigr]\,}$$
+其中 \(A_0=\arctan x\)，\(A_\pm=\arctan(x\pm at)\)，\(R_\pm=1+(x\pm at)^2\)。检验两件事：\(t=0\) 时三个括号分别为 \(0\)、\(0\)、\(\ln1=0\)，故 \(u_2|_{0}=0\)；对 \(t\) 求导后令 \(t=0\)，\(-(x/a)(A_+-A_-)'\) 给 \(-2x\varphi\)、\(\frac{1}{2a}\ln(R_+/R_-)\) 的导数给 \(+2x\varphi\)，两者相消，故 \(u_{2t}|_0=0\)——初值条件没被破坏。</p>
+</div>
+<div class="warn">易错：把齐次化积分里的 \(\tau\) 忘在核函数外面（\(v\) 的振幅本身含 \(\tau\)，因为它来自 \(f=\tau x/(1+x^2)^2\)）；以及分部积分时把 \(\int\frac{\eta\,\mathrm d\eta}{(1+\eta^2)^2}\) 的系数 \(1/2\) 丢掉。数值自检：取 \(a=1,x=0.3,t=0.7\)，把上式与有限差分（中心差分，\(\Delta x=10^{-3}\)）比对，相对误差应在 \(10^{-4}\) 量级。</div>
+</div>
+
+<div class="ex" id="p1-2-10">
+<div class="exh"><span class="exn">1·2-10</span><span class="ext">源项的奇偶性 → 轴上的值与导数</span><span class="exm">★☆</span></div>
+<span class="lab">原题</span>
+<p>证明：在柯西问题
+$$u_{tt}-a^2u_{xx}=f(x,t),\quad u|_{t=0}=u_t|_{t=0}=0$$
+中，若 \(f(x,t)\) 是 \(x\) 的奇函数，则 \(u(0,t)\equiv 0\)；若 \(f\) 是 \(x\) 的偶函数，则 \(u_x(0,t)\equiv 0\)。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>零初值的非齐次问题由齐次化原理给出
+$$u(x,t)=\frac{1}{2a}\int_0^t\!\!\int_{x-a(t-\tau)}^{x+a(t-\tau)}f(\xi,\tau)\,\mathrm d\xi\,\mathrm d\tau.$$</p>
+<p><strong>奇情形</strong>：对每个固定的 \(\tau\)，内层积分在关于 \(x=0\) 对称的区间上积一个奇函数，恒为零。所以 \(u(0,t)=0\)。</p>
+<p><strong>偶情形</strong>：\(f\) 偶 ⇒ 内层积分 \(I(x,\tau)\) 是 \(x\) 的偶函数（区间对称、被积偶），故 \(I_x(0,\tau)=0\)，从而 \(u_x(0,t)=0\)。</p>
+<p>严谨一点：\(I_x(x,\tau)=f(x+s,\tau)-f(x-s,\tau)\)（\(s=a(t-\tau)\)），令 \(x=0\) 即得 \(f(s,\tau)-f(-s,\tau)=0\)。</p>
+</div>
+<div class="warn">易错：只说"对称所以为零"而不写出 \(I_x=f(x+s)-f(x-s)\) 这一个式子——判卷时这一步就是分。另注意奇情形结论是 \(u\) 本身为零，偶情形是 \(u_x\) 为零，两者不能互换。</div>
+</div>
+
+<h3 id="s1-3">§3 分离变量法（弦振动）<span class="sm">P31 · 4 题</span></h3>
+
+<div class="ex" id="p1-3-1">
+<div class="exh"><span class="exn">1·3-1(2)</span><span class="ext">左固定右自由 · 线性初位移</span><span class="exm">★★</span><span class="tagk hit">卷乙2 同型</span></div>
+<span class="lab">原题</span>
+<p>用分离变量法求解
+$$\frac{\partial^2u}{\partial t^2}-a^2\frac{\partial^2u}{\partial x^2}=0,\quad u(0,t)=0,\ \frac{\partial u}{\partial x}(l,t)=0,\quad u(x,0)=\frac{h}{l}x,\ \frac{\partial u}{\partial t}(x,0)=0.$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>边界 \(X(0)=0,\ X'(l)=0\) 给本征值 \(\lambda_k=\beta_k^2\)，\(\beta_k=\dfrac{(2k-1)\pi}{2l}\)，\(X_k=\sin\beta_kx\)（\(k=1,2,\dots\)）。</p>
+<p>初速度为零 ⇒ 只有 \(\cos\)：
+$$u=\sum_{k\ge1}A_k\cos(a\beta_kt)\sin\beta_kx,\qquad A_k=\frac2l\int_0^l\frac hl x\sin\beta_kx\,\mathrm dx.$$
+由 \(\beta_kl=\frac{(2k-1)\pi}{2}\) 得 \(\cos\beta_kl=0,\ \sin\beta_kl=(-1)^{k+1}\)，于是
+$$\int_0^lx\sin\beta_kx\,\mathrm dx=\frac{(-1)^{k+1}}{\beta_k^2},\qquad A_k=\frac{2h}{l^2}\cdot\frac{(-1)^{k+1}}{\beta_k^2}=\frac{8h\,(-1)^{k+1}}{(2k-1)^2\pi^2}.$$</p>
+<p>$$\boxed{\,u(x,t)=\frac{8h}{\pi^2}\sum_{k\ge1}\frac{(-1)^{k+1}}{(2k-1)^2}\cos\frac{(2k-1)\pi at}{2l}\sin\frac{(2k-1)\pi x}{2l}\,}$$</p>
+<p>自检：\(t=0\) 时右端是 \(\frac hl x\) 的半区间正弦级数，\(\sum_k\frac{(-1)^{k+1}}{(2k-1)^2}=\frac{\pi^2}{8}\) 保证 \(x=l\) 处取到 \(h\)。</p>
+</div>
+<div class="warn">易错：把本征值写成 \(k^2\pi^2/l^2\)（那是两端固定）；\(A_k\) 的系数 \(\frac2l\) 后面又乘了一次 \(\frac hl\)，容易漏掉 \(h/l\)。</div>
+</div>
+
+<div class="ex" id="p1-3-2">
+<div class="exh"><span class="exn">1·3-2</span><span class="ext">端点周期强迫 · 可能共振</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>设弹簧一端固定，一端在外力作用下作周期振动，定解问题归结为
+$$\frac{\partial^2u}{\partial t^2}=a^2\frac{\partial^2u}{\partial x^2},\quad u(0,t)=0,\ u(l,t)=A\sin^2\omega t,\quad u(x,0)=\frac{\partial u}{\partial t}(x,0)=0.$$
+求解此问题。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>先把边界条件"搬走"：令 \(u=w+v\)，\(w=\dfrac{x}{l}A\sin^2\omega t=\dfrac{Ax}{2l}(1-\cos2\omega t)\)。则 \(v\) 满足齐次边界 \(v(0,t)=v(l,t)=0\)、零初值，但方程非齐次：
+$$v_{tt}=a^2v_{xx}-w_{tt},\qquad w_{tt}=\frac{Ax}{l}\cdot2\omega^2\cos2\omega t.$$</p>
+<p>展开 \(v=\sum_kT_k(t)\sin\frac{k\pi x}{l}\)，并把 \(\frac{x}{l}=\sum_k c_k\sin\frac{k\pi x}{l}\)，\(c_k=\dfrac{2(-1)^{k+1}}{k\pi}\)。逐模态：
+$$T_k''+\lambda_kT_k=-2A\omega^2c_k\cos2\omega t,\quad \lambda_k=\Bigl(\frac{ak\pi}{l}\Bigr)^2,\quad T_k(0)=T_k'(0)=0.$$
+解得
+$$T_k(t)=-\frac{2A\omega^2c_k}{\lambda_k-4\omega^2}\bigl(\cos2\omega t-\cos\sqrt{\lambda_k}\,t\bigr).$$</p>
+<p>$$\boxed{\,u=\frac{Ax}{2l}(1-\cos2\omega t)-\sum_{k\ge1}\frac{4A\omega^2(-1)^{k+1}}{k\pi(\lambda_k-4\omega^2)}\bigl(\cos2\omega t-\cos\sqrt{\lambda_k}t\bigr)\sin\frac{k\pi x}{l}\,}$$</p>
+</div>
+<div class="warn">易错：① 直接令 \(u=\sum T_k\sin\frac{k\pi x}{l}\) 而忘记 \(w\) 这一项——那样 \(u\) 在 \(x=l\) 处不为 \(A\sin^2\omega t\)；② 分母 \(\lambda_k-4\omega^2\) 未讨论：当 \(\frac{ak\pi}{l}=2\omega\) 时共振，解里出现 \(t\sin2\omega t\)，必须单独写出。这道题的分数几乎全在"有没有讨论共振"上。</div>
+</div>
+
+<div class="ex" id="p1-3-3">
+<div class="exh"><span class="exn">1·3-3(1)</span><span class="ext">两个初值都是单个本征模态</span><span class="exm">★☆</span><span class="tagk hit">卷乙2 同型</span></div>
+<span class="lab">原题</span>
+<p>求 \(u_{tt}-a^2u_{xx}=0\ (0&lt;x&lt;l,\ t&gt;0)\) 满足
+$$u|_{x=0}=u_x|_{x=l}=0,\quad u|_{t=0}=\sin\frac{3\pi x}{2l},\quad u_t|_{t=0}=\sin\frac{5\pi x}{2l}$$
+的解。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>本征函数仍是 \(\sin\beta_kx\)，\(\beta_k=\frac{(2k-1)\pi}{2l}\)。两个初值分别对应 \(k=2\)（\(\beta_2=\frac{3\pi}{2l}\)）与 \(k=3\)（\(\beta_3=\frac{5\pi}{2l}\)），都是单个模态，不必积分求系数。</p>
+<p>解形如</p>
+$$u=A_2\cos(a\beta_2t)\sin\beta_2x+B_3\sin(a\beta_3t)\sin\beta_3x,$$
+<p>由 \(u_t|_{0}=\sin\beta_3x\) 得 \(a\beta_3B_3=1\)：
+$$\boxed{\,u(x,t)=\cos\frac{3\pi at}{2l}\sin\frac{3\pi x}{2l}+\frac{2l}{5\pi a}\sin\frac{5\pi at}{2l}\sin\frac{5\pi x}{2l}\,}$$</p>
+</div>
+<div class="warn">易错：把 \(\beta\) 当成 \(\frac{k\pi}{l}\)，于是把 \(\sin\frac{3\pi x}{2l}\) 当成"第 3 模态"——它是第 2 模态。判断办法：\(\beta_k l=(2k-1)\pi/2\)，逐个对。</div>
+</div>
+
+<div class="ex" id="p1-3-4">
+<div class="exh"><span class="exn">1·3-4</span><span class="ext">常源 + 混合边界：期末卷丙 2 的原型</span><span class="exm">★★★</span><span class="tagk hit">卷丙2</span></div>
+<span class="lab">原题</span>
+<p>用分离变量法求解
+$$u_{tt}-a^2u_{xx}=g,\quad u|_{x=0}=u_x|_{x=l}=0,\quad u|_{t=0}=0,\ u_t|_{t=0}=\sin\frac{\pi x}{2l},$$
+其中 \(g\) 为常数。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>边界与本征函数同 1·3-1(2)：\(\beta_k=\frac{(2k-1)\pi}{2l}\)，\(\omega_k=a\beta_k\)。设 \(u=\sum_kT_k(t)\sin\beta_kx\)，则
+$$T_k''+\omega_k^2T_k=g_k,\qquad g_k=\frac2l\int_0^lg\sin\beta_kx\,\mathrm dx=\frac{2g}{l\beta_k},$$
+初值 \(T_k(0)=0\)，\(T_k'(0)=\delta_{k1}\)（因为 \(\frac2l\int_0^l\sin^2\frac{\pi x}{2l}\mathrm dx=1\)）。解得
+$$T_k=\frac{2g}{la^2\beta_k^3}\bigl(1-\cos\omega_kt\bigr)+\delta_{k1}\frac{\sin\omega_1t}{\omega_1}.$$</p>
+<p>$$\boxed{\,u=\sum_{k\ge1}\frac{2g}{la^2\beta_k^3}\bigl(1-\cos a\beta_kt\bigr)\sin\beta_kx+\frac{2l}{\pi a}\sin\frac{\pi at}{2l}\sin\frac{\pi x}{2l}\,}$$</p>
+<p><strong>另一种写法（期末爱用的稳态化）</strong>：先求稳态解 \(W(x)\) 满足 \(a^2W''=-g\)、\(W(0)=W'(l)=0\)，解得 \(W=-\frac{g}{2a^2}x^2+\frac{g l}{a^2}x\)。再令 \(u=W+v\)，\(v\) 满足齐次方程、非零初值 \(v|_{0}=-W\)、\(v_t|_0=\sin\frac{\pi x}{2l}\)。两条路给出同一个函数，但稳态写法在考场上更快、更不容易在系数上翻车。</p>
+</div>
+<div class="warn">易错：源项展开漏掉 \(\frac2l\)（或把它写成 \(\frac{1}{l}\)）；把 \(\cos\beta_kl=0\) 当成 \(\sin\beta_kl=0\) 从而把 \(g_k\) 算成零。这类"系数量级错 2 倍"在卷面上扣分最狠，因为整条解都错。</div>
+</div>
+
+<h3 id="s1-4">§4 高维波动方程的柯西问题<span class="sm">P46 · 5 题</span></h3>
+
+<div class="ex" id="p1-4-1">
+<div class="exh"><span class="exn">1·4-1(1)</span><span class="ext">泊松公式 · 零初值、多项式初速</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>利用泊松公式求解
+$$u_{tt}=a^2(u_{xx}+u_{yy}+u_{zz}),\quad u|_{t=0}=0,\ u_t|_{t=0}=x^2+yz.$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>泊松公式（零初值）：\(u=\dfrac{1}{4\pi a^2t}\displaystyle\iint_{S_{at}}\bigl(x'^2+y'z'\bigr)\mathrm dS\)，球心 \((x,y,z)\)、半径 \(r=at\)。用球面平均值
+$$\frac{1}{4\pi r^2}\iint_{S_r}x'^2\mathrm dS=x^2+\frac{r^2}{3},\qquad \frac{1}{4\pi r^2}\iint_{S_r}y'z'\mathrm dS=yz,$$
+得
+$$u=\frac{1}{4\pi a^2t}\cdot4\pi r^2\Bigl(x^2+yz+\frac{r^2}{3}\Bigr)=t\bigl(x^2+yz\bigr)+\frac{a^2t^3}{3}.$$</p>
+<p>自检：\(u_{tt}=2a^2t\)，而 \(a^2\Delta u=a^2\cdot2t\)，两边相等；\(u|_{0}=0,\ u_t|_{0}=x^2+yz\)。</p>
+</div>
+<div class="warn">易错：忘记 \(x'^2\) 的平均值是 \(x^2+r^2/3\) 而直接写 \(x^2\)（丢掉 \(a^2t^3/3\)，这一项往往是评分点）；\(yz\) 交叉项的平均值就是 \(yz\) 本身（\(\iint y'z'=\frac{4\pi r^2}{3}\cdot\) 迹为零）。</div>
+</div>
+
+<div class="ex" id="p1-4-3">
+<div class="exh"><span class="exn">1·4-3(1)</span><span class="ext">降维 · 二维零初速</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>求解平面波动方程的柯西问题
+$$u_{tt}=a^2(u_{xx}+u_{yy}),\quad u|_{t=0}=x^2(x+y),\ u_t|_{t=0}=0.$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>初速度为零、且 \(\varphi\) 是三次多项式时，二维解就是偶次项展开（每次作用 \(\Delta\) 多带一个 \(\frac{a^2t^2}{2}\)）：
+$$u=\varphi+\frac{a^2t^2}{2}\Delta\varphi+\frac{a^4t^4}{24}\Delta^2\varphi+\cdots$$
+这里 \(\varphi=x^3+x^2y\)，\(\Delta\varphi=6x+2y\)，\(\Delta^2\varphi=0\)，故级数只有两项：
+$$\boxed{\,u=x^3+x^2y+a^2t^2(3x+y)\,}$$</p>
+<p>自检：\(u_{tt}=2a^2(3x+y)\)，\(a^2\Delta u=a^2(6x+2y)\)，相等。</p>
+<p>若坚持用降维公式：\(u=\dfrac{1}{2\pi a}\dfrac{\partial}{\partial t}\displaystyle\iint_{\rho\le at}\frac{\varphi(\xi,\eta)}{\sqrt{a^2t^2-\rho^2}}\mathrm d\xi\mathrm d\eta\)，对三次齐次多项式积分后同样落到上式——但要多算两页，考场不划算。</p>
+</div>
+<div class="warn">易错：以为二维一定得用那个"圆盘积分"，其实多项式初值用 \(\Delta\) 展开最快；另外 \(\Delta(x^3+x^2y)=6x+2y\) 里 \(y\) 的系数是 2，写成 0 就丢了 \(a^2t^2y\) 项。</div>
+</div>
+
+<div class="ex" id="p1-4-4">
+<div class="exh"><span class="exn">1·4-4</span><span class="ext">二维轴对称解：\(v=ru\)</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>求二维波动方程的轴对称解（即形如 \(u=u(r,t)\) 的解，\(r=\sqrt{x^2+y^2}\)）。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>对 \(u=u(r,t)\)，
+$$\Delta u=u_{rr}+\frac1ru_r=\frac1r\frac{\partial}{\partial r}\bigl(ru_r\bigr)=\frac1r(r u)_{rr}.$$
+令 \(v=ru\)，方程 \(u_{tt}=a^2\Delta u\) 变成 <strong>一维</strong>波动方程
+$$v_{tt}=a^2v_{rr}.$$</p>
+<p>于是
+$$\boxed{\,u(r,t)=\frac{F(r-at)+G(r+at)}{r}\,}$$
+\(F,G\) 任取二阶连续可导，但要保证 \(r\to0\) 时 \(u\) 有界，需
+$$F(-s)+G(s)=0,\qquad s&gt;0.$$
+这是二维波动方程与三维最本质的差别之一：三维的基本解是 \(\delta(r-at)/r\)（只有前阵面，惠更斯原理成立），二维的轴对称解却在 \(r&lt;at\) 处一直有非零值（有后阵面）。</p>
+</div>
+<div class="warn">易错：直接写 \(u=[F(r-at)+G(r+at)]/r\) 而不提 \(r=0\) 的有界性条件（题目问"轴对称解"，正则性是解的一部分）；以及把 \(v=ru\) 写成 \(v=u/r\)。</div>
+</div>
+
+<div class="ex" id="p1-4-9-1">
+<div class="exh"><span class="exn">1·4-9(1)</span><span class="ext">初值只依赖 \(x+y+z\)：球面积分退化成一维</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>求解
+$$u_{tt}=4(u_{xx}+u_{yy}+u_{zz}),\quad u|_{t=0}=0,\quad u_t|_{t=0}=\frac{1}{1+(x+y+z)^2}.$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>记 \(S=x+y+z\)，\(a=2\)。初值只沿单位向量 \(n=(1,1,1)/\sqrt3\) 变化，球面 \(|\xi-x|=2t\) 上的点满足
+$$\xi_1+\xi_2+\xi_3=S+2t\sqrt3\cos\theta .$$
+泊松公式（零初值）
+$$u=\frac{1}{4\pi a^2t}\iint_{S_{at}}\psi\,\mathrm dS=\frac{t}{4\pi}\int_{S^2}\frac{\mathrm d\omega}{1+(S+2\sqrt3\,t\cos\theta)^2}.$$
+用 \(\mu=\cos\theta\)：
+$$u=\frac{t}{2}\int_{-1}^{1}\frac{\mathrm d\mu}{1+(S+2\sqrt3t\mu)^2}=\frac{1}{4\sqrt3}\Bigl[\arctan\bigl(S+2\sqrt3t\bigr)-\arctan\bigl(S-2\sqrt3t\bigr)\Bigr].$$</p>
+<p>$$\boxed{\,u(x,y,z,t)=\frac{1}{4\sqrt3}\Bigl[\arctan\bigl(x+y+z+2\sqrt3\,t\bigr)-\arctan\bigl(x+y+z-2\sqrt3\,t\bigr)\Bigr]\,}$$</p>
+<p>自检：\(t\to0\) 时 \(u\to0\)（分子 \(4\sqrt3t\) 与分母 \(4\sqrt3\) 相消后还剩 \(t\)）；\(u_t|_{0}=\frac{1}{1+S^2}\)。</p>
+</div>
+<div class="warn">易错：① 把 \(a=2\) 带进公式时漏掉球半径的 \(a\)（写成 \(\sqrt3t\) 而不是 \(2\sqrt3t\)）；② 把泊松公式前面的 \(1/(4\pi a^2t)\) 与 \(4\pi r^2\) 化简错，整体差一个因子 2。检查办法：令 \(\psi\equiv1\)，结果应为 \(t\)。</div>
+</div>
+
+<div class="ex" id="p1-4-9-3">
+<div class="exh"><span class="exn">1·4-9(3)</span><span class="ext">\(e^{\text{线性式}}\) 型初值：沿梯度方向传播</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>求解
+$$u_{tt}=u_{xx}+u_{yy}+u_{zz},\quad u|_{t=0}=(3x-y+z)e^{3x-y+z},\quad u_t|_{t=0}=0.$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>记 \(L=3x-y+z\)，\(\nabla L=(3,-1,1)\)，\(|\nabla L|=\sqrt{11}\)。初值是 \(L e^{L}\) 型，只沿方向 \(n=(3,-1,1)/\sqrt{11}\) 变化，所以解是<strong>沿 \(n\) 传播的一维行波</strong>：对 \(u=h(k\cdot x\pm ct)\) 有 \(\Delta u=|k|^2h''\)、\(u_{tt}=c^2h''\)，故 \(c=|k|=\sqrt{11}\)。</p>
+<p>用泊松公式的球面平均算也一样：平均后
+$$u=\frac{\partial}{\partial t}\Bigl[t\cdot\frac{1}{2}\int_{-1}^{1}(L+\sqrt{11}\,t\mu)e^{L+\sqrt{11}t\mu}\mathrm d\mu\Bigr]$$
+（\(\int ve^v\mathrm dv=(v-1)e^v\)），求导即得
+$$\boxed{\,u=\frac12\Bigl[\bigl(L+\sqrt{11}t\bigr)e^{L+\sqrt{11}t}+\bigl(L-\sqrt{11}t\bigr)e^{L-\sqrt{11}t}\Bigr],\quad L=3x-y+z\,}$$</p>
+<p>自检：\(t=0\) 给 \(Le^L\)；对 \(t\) 求导后令 \(t=0\)，两项的 \(\sqrt{11}(L+1)e^L\) 与 \(-\sqrt{11}(L+1)e^L\) 相消，得 \(u_t|_0=0\)。</p>
+</div>
+<div class="warn">易错：照搬 1·3-3 那种"\(\frac12[\varphi(x-t)+\varphi(x+t)]\)"的写法，只把 \(x\) 换成 \(L\) 而忘了时间项要乘 \(\sqrt{11}\)（即把传播速度当成 1）——这是本题唯一的坑，但会错掉整个解。</div>
+</div>
+
+<h3 id="s1-6">§6 能量不等式、唯一性与稳定性<span class="sm">P62 · 4 题</span></h3>
+
+<div class="ex" id="p1-6-1">
+<div class="exh"><span class="exn">1·6-1</span><span class="ext">阻尼弦：能量单调减 → 唯一性 + 稳定性</span><span class="exm">★★★</span><span class="tagk hit">卷乙1 原题</span></div>
+<span class="lab">原题</span>
+<p>对受摩擦力作用且具有固定端点的有界弦振动，满足
+$$u_{tt}=a^2u_{xx}-cu_t,\quad c&gt;0,$$
+证明其能量是减少的；并由此证明方程
+$$u_{tt}=a^2u_{xx}-cu_t+f$$
+的初边值问题解的唯一性以及关于初始条件及自由项的稳定性。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>取
+$$E(t)=\frac12\int_0^l\bigl(u_t^2+a^2u_x^2\bigr)\mathrm dx .$$
+求导并分部积分（端点固定 ⇒ \(u_t(0,t)=u_t(l,t)=0\)，边界项消失）：
+$$E'(t)=\int_0^l\bigl(u_tu_{tt}+a^2u_xu_{xt}\bigr)\mathrm dx=\int_0^lu_t\bigl(u_{tt}-a^2u_{xx}\bigr)\mathrm dx=-c\int_0^lu_t^2\,\mathrm dx\le 0.$$
+所以能量单调不增，且 \(E'(t)=0\) 只有在 \(u_t\equiv0\) 时发生。</p>
+<p><strong>唯一性</strong>：两解之差 \(w\) 满足齐次问题（\(f=0\)、零初值、零边界），\(E_w(0)=0\)，由 \(E_w'\le0\) 得 \(E_w(t)\le0\) 即 \(E_w\equiv0\)，故 \(w_x=w_t=0\)，\(w\) 为常数，又 \(w\) 在端点为零 ⇒ \(w\equiv0\)。</p>
+<p><strong>稳定性</strong>：设两组数据相差 \(\delta\)，差函数 \(w\) 满足带自由项的问题，则
+$$E_w(t)\le E_w(0)+\int_0^t\int_0^l|w_t\, f_\delta|\,\mathrm dx\,\mathrm ds\le E_w(0)+\frac12\int_0^t\bigl(E_w(s)+\|f_\delta\|^2\bigr)\mathrm ds .$$
+Gronwall 给出 \(E_w(t)\le C\bigl(E_w(0)+\|f_\delta\|^2_{L^2(0,t;L^2)}\bigr)\)，再用 Poincaré 不等式 \(\|w\|^2\le l^2\|w_x\|^2\le \frac{2l^2}{a^2}E_w\) 把 \(E\) 换成 \(\sup|w|\) 的界。</p>
+</div>
+<div class="warn">易错：<strong>乘 \(u_t\) 还是乘 \(u\)</strong>。带 \(u_t\) 项（阻尼）时必须乘 \(u_t\)，否则 \(c\,u_tu\) 这一项无法处理；不带阻尼、只证唯一性时乘 \(u\) 也可以。这个选择在卷乙 1 上是第一个给分点。</div>
+</div>
+
+<div class="ex" id="p1-6-6">
+<div class="exh"><span class="exn">1·6-6</span><span class="ext">阻抗边界：能量从 \(\Gamma_1\) 漏出</span><span class="exm">★★★</span><span class="tagk hit">卷甲2 同法</span></div>
+<span class="lab">原题</span>
+<p>设有界区域 \(\Omega\subset\mathbb R^3\) 的边界由 \(\Gamma_0,\Gamma_1\) 两部分组成，\(u\) 为
+$$u_{tt}-a^2\Delta u=0\ (\Omega,\ t&gt;0),\quad u|_{\Gamma_0}=0,\quad \Bigl(\frac{\partial u}{\partial n}+\sigma\frac{\partial u}{\partial t}\Bigr)\Big|_{\Gamma_1}=0\ (\sigma&gt;0),$$
+\(u|_{t=0}=\varphi,\ u_t|_{t=0}=\psi\) 的解。证明其总能量
+$$E(t)=\frac12\iiint_\Omega\bigl(u_t^2+a^2|\nabla u|^2\bigr)\mathrm dx\mathrm dy\mathrm dz$$
+随时间增加而减少。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>对 \(t\) 求导，用方程 \(u_{tt}=a^2\Delta u\) 与格林第一公式：
+$$E'(t)=\iiint_\Omega u_t\bigl(u_{tt}-a^2\Delta u\bigr)+\iint_{\partial\Omega}a^2u_t\frac{\partial u}{\partial n}\,\mathrm dS .$$
+第一项为零。边界上：在 \(\Gamma_0\) 上 \(u_t=0\)；在 \(\Gamma_1\) 上用条件 \(\partial u/\partial n=-\sigma u_t\)，于是
+$$E'(t)=-a^2\sigma\iint_{\Gamma_1}u_t^2\,\mathrm dS\le 0 .$$</p>
+<p>读法：能量不是消失，是<strong>从 \(\Gamma_1\) 以 \(a^2\sigma u_t^2\) 的速率漏出去</strong>。\(\sigma\to\infty\) 退化为固定边界（\(u_t|_{\Gamma_1}=0\)，能量守恒）；\(\sigma\to0\) 退化为自由边界（\(\partial u/\partial n=0\)，也守恒）。</p>
+</div>
+<div class="warn">易错：把 \(\partial u/\partial n=-\sigma u_t\) 代回头里时符号弄反（会得到 \(E'\le0\) 变成 \(E'\ge0\)，结论全错）；以及忘记 \(\Gamma_0\cup\Gamma_1\) 是<strong>整个</strong>边界，漏掉 \(\Gamma_0\) 上 \(u_t=0\) 的论证。</div>
+</div>
+
+<div class="ex" id="p1-6-7">
+<div class="exh"><span class="exn">1·6-7</span><span class="ext">不用求 \(u\)：能量守恒直接给积分值</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(u(x,t)\) 是 \([0,1]\times[0,\infty)\) 中初边值问题
+$$u_{tt}-u_{xx}=0,\quad u|_{x=0}=u|_{x=1}=0,\quad u|_{t=0}=0,\ u_t|_{t=0}=x^2(1-x)$$
+的解，求
+$$\int_0^1\bigl[u_t^2(x,t)+u_x^2(x,t)\bigr]\mathrm dx .$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>这是无阻尼、固定端点的弦，能量
+$$E(t)=\frac12\int_0^1\bigl(u_t^2+u_x^2\bigr)\mathrm dx$$
+守恒（\(E'=\bigl[u_xu_t\bigr]_0^1=0\)）。所以所求积分 \(=2E(t)=2E(0)\)。</p>
+<p>在 \(t=0\) 时 \(u\equiv0\) 故 \(u_x\equiv0\)，只剩初速度：
+$$\int_0^1\bigl[u_t^2+u_x^2\bigr]\mathrm dx=\int_0^1x^4(1-x)^2\mathrm dx=\frac15-\frac13+\frac17=\frac{1}{105}.$$</p>
+<p>$$\boxed{\ \int_0^1\bigl[u_t^2+u_x^2\bigr]\mathrm dx=\frac{1}{105}\ \text{（与 }t\text{ 无关）}\ }$$</p>
+</div>
+<div class="warn">易错：老老实实展开成级数再逐项积分（能算，但会算出一堆 \(\sin\) 交叉项并且极易错）；以及把 \(\int x^4(1-x)^2\) 的中间项系数写成 \(-4/6\)（正确是 \(-2\int x^5=-1/3\)）。本题是"守恒量"这一考点的标准送分题。</div>
+</div>
+
+<div class="ex" id="p1-6-8">
+<div class="exh"><span class="exn">1·6-8</span><span class="ext">同一个守恒量，问的是极限</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(u(x,t)\) 是 \([0,1]\times[0,\infty)\) 中
+$$u_{tt}-u_{xx}=0,\quad u|_{x=0}=u|_{x=1}=0,\quad u|_{t=0}=0,\ u_t|_{t=0}=x(1-x)$$
+的解，求
+$$\lim_{t\to\infty}\int_0^1\bigl[u_t^2(x,t)+u_x^2(x,t)\bigr]\mathrm dx .$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>同 1·6-7，这个积分是守恒量，与 \(t\) 无关，所以"极限"就是它此刻的值：
+$$\lim_{t\to\infty}\int_0^1\bigl(u_t^2+u_x^2\bigr)\mathrm dx=\int_0^1x^2(1-x)^2\mathrm dx=\frac13-\frac12+\frac15=\frac1{30}.$$</p>
+<p>$$\boxed{\ \frac{1}{30}\ }$$</p>
+<p>对比着看才有意思：<strong>热方程</strong>同样问 \(\lim_{t\to\infty}\)，答案是 \(0\)（能量指数衰减）；<strong>波动方程</strong>没有耗散，极限就是初值，永远不为零。期末若把这两类题并列出，考的就是这个区别。</p>
+</div>
+<div class="warn">易错：以为"极限"意味着 \(u\to0\) 所以积分为 0（那是热方程）；算 \(\int x^2(1-x)^2\) 时把中间项写成 \(-2/3\)（正确是 \(-2\int x^3=-1/2\)）。</div>
+</div>
+
+<h2 id="c2"><span class="no">03</span>第二章 · 热传导方程<span class="sm">12 题</span></h2>
+
+<h3 id="s2-2">§2 初边值问题的分离变量法<span class="sm">P75 · 3 题</span></h3>
+
+<div class="ex" id="p2-2-1">
+<div class="exh"><span class="exn">2·2-1</span><span class="ext">热方程的混合边界：本征值 \((k-\frac12)^2\)</span><span class="exm">★★</span><span class="tagk hit">卷乙2 同型</span></div>
+<span class="lab">原题</span>
+<p>用分离变量法求解
+$$\frac{\partial u}{\partial t}=a^2\frac{\partial^2u}{\partial x^2}\ (t&gt;0,\ 0&lt;x&lt;\pi),\quad u(0,t)=0,\ \frac{\partial u}{\partial x}(\pi,t)=0,\quad u(x,0)=f(x)\ (0&lt;x&lt;\pi).$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>设 \(u=X(x)T(t)\)：\(T'+a^2\lambda T=0\)，\(X''+\lambda X=0\) 配 \(X(0)=0,\ X'(\pi)=0\)。本征值与本征函数
+$$\lambda_k=\Bigl(k-\frac12\Bigr)^2,\qquad X_k(x)=\sin\Bigl(k-\frac12\Bigr)x,\quad k=1,2,\dots$$
+（\(\lambda=0\) 不是本征值：\(X\equiv\) 常数被 \(X(0)=0\) 排除。）</p>
+<p>$$\boxed{\,u(x,t)=\sum_{k\ge1}c_ke^{-a^2(k-\frac12)^2t}\sin\Bigl(k-\frac12\Bigr)x,\qquad c_k=\frac2\pi\int_0^\pi f(x)\sin\Bigl(k-\frac12\Bigr)x\,\mathrm dx\,}$$</p>
+<p>注意与弦振动的区别：这里没有 \(\cos\) 项（时间是一阶），且衰减率是 \((k-\frac12)^2\) 而非 \(k^2\)——混合边界的模态比两端固定的"稀疏"，衰减更慢一点。</p>
+</div>
+<div class="warn">易错：把 \(\pi\) 当成 \(l\) 直接套公式（本题 \(l=\pi\)，\(\beta_k=k-\frac12\) 而不是 \(\frac{(2k-1)\pi}{2l}\) 的未化简形式——两者等价，但别在代入时把 \(\pi\) 消掉又乘回去）；漏掉 \(\lambda=0\) 不适用的论证。</div>
+</div>
+
+<div class="ex" id="p2-2-2">
+<div class="exh"><span class="exn">2·2-2</span><span class="ext">三角初值：偶次项自动为零</span><span class="exm">★★</span><span class="tagk hit">卷甲1 同型</span></div>
+<span class="lab">原题</span>
+<p>用分离变量法求解热传导方程的初边值问题
+$$\frac{\partial u}{\partial t}=\frac{\partial^2u}{\partial x^2}\ (t&gt;0,\ 0&lt;x&lt;1),\quad u(x,0)=\begin{cases}x,&0\le x\le\frac12,\\ 1-x,&\frac12&lt;x&lt;1,\end{cases}\quad u(0,t)=u(1,t)=0 .$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>本征函数 \(\sin n\pi x\)，
+$$b_n=2\int_0^1u_0(x)\sin n\pi x\,\mathrm dx=2\Bigl[\int_0^{1/2}x\sin n\pi x\,\mathrm dx+\int_{1/2}^1(1-x)\sin n\pi x\,\mathrm dx\Bigr].$$
+第二个积分令 \(y=1-x\) 化为 \((-1)^{n+1}\int_0^{1/2}y\sin n\pi y\,\mathrm dy\)，两项合并 \((1+(-1)^{n+1})\) 因子 —— <strong>偶数 \(n\) 直接为零</strong>。奇数 \(n\) 时
+$$b_n=4\cdot\frac{\sin\frac{n\pi}{2}}{n^2\pi^2}=\frac{4(-1)^{(n-1)/2}}{n^2\pi^2}.$$</p>
+<p>$$\boxed{\,u(x,t)=\frac{4}{\pi^2}\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}\,e^{-(2k+1)^2\pi^2t}\sin(2k+1)\pi x\,}$$</p>
+<p>自检：\(t=0\) 时取 \(x=\frac12\)，\(\sum_k\frac{1}{(2k+1)^2}=\frac{\pi^2}{8}\)，右端 \(=\frac{4}{\pi^2}\cdot\frac{\pi^2}{8}=\frac12\) ✓（初值的峰值）。</p>
+</div>
+<div class="warn">易错：不做 \(y=1-x\) 的对称化而是硬积两个积分，导致看不出偶数项为零（算出来是"差不多为零"的表达式，考场上来不及化简）；\(b_n\) 前面的系数是 2 不是 1（区间长 \(l=1\)）。</div>
+</div>
+
+<div class="ex" id="p2-2-7">
+<div class="exh"><span class="exn">2·2-7</span><span class="ext">长时间极限 = 稳态解（初值形状是幌子）</span><span class="exm">★☆</span></div>
+<span class="lab">原题</span>
+<p>设 \(u(x,t)\) 是 \(\bigl(0,\frac\pi2\bigr)\times(0,\infty)\) 中
+$$u_t=u_{xx},\quad u(0,t)=1,\ u\Bigl(\frac\pi2,t\Bigr)=4,\quad u(x,0)=\cos^4x+4\sin^5x$$
+的解，求 \(\lim_{t\to\infty}u(x,t)\)。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>热方程的解当 \(t\to\infty\) 时趋于<strong>稳态解</strong>（与初值无关）：\(w''=0\)、\(w(0)=1,\ w(\frac\pi2)=4\)，故
+$$w(x)=1+\frac{6}{\pi}x .$$
+$$\boxed{\ \lim_{t\to\infty}u(x,t)=1+\frac{6x}{\pi}\ }$$</p>
+<p>严格化：令 \(v=u-w\)，则 \(v_t=v_{xx}\)、\(v(0,t)=v(\frac\pi2,t)=0\)，且初值满足相容条件（见下），由能量法 \(\frac{\mathrm d}{\mathrm dt}\int v^2=-2\int v_x^2\le-\frac{8}{\pi^2}\int v^2\) 得 \(v\) 指数衰减。</p>
+<p>初值的用处只有一个：检查相容性。\(\cos^40+4\sin^50=1=w(0)\)，\(\cos^4\frac\pi2+4\sin^5\frac\pi2=4=w(\frac\pi2)\)——两个端点对上了，所以上面那句"趋于稳态"才成立。若初值与边界在角点不连续，极限仍是 \(w\)，但收敛会慢且角点附近有边界层。</p>
+</div>
+<div class="warn">易错：真的去把 \(\cos^4x+4\sin^5x\) 展开成 Fourier 级数求 \(b_n\)——这题一个字都不必算，出题人写这么复杂的初值正是为了让你别看它；但<strong>必须验证端点相容</strong>，不验证直接写 \(w\) 在严格意义上少一步。</div>
+</div>
+
+<h3 id="s2-3">§3 柯西问题与傅里叶变换<span class="sm">P84 · 3 题</span></h3>
+
+<div class="ex" id="p2-3-1">
+<div class="exh"><span class="exn">2·3-1</span><span class="ext">三个必背的傅里叶变换</span><span class="exm">★★</span><span class="tagk hit">卷乙4 同族</span></div>
+<span class="lab">原题</span>
+<p>求下述函数的傅里叶变换（约定 \(\hat f(\xi)=\int_{\mathbb R}f(x)e^{-i\xi x}\mathrm dx\)）：
+(1) \(e^{-\eta x^2}\ (\eta&gt;0)\)；(2) \(e^{-a|x|}\ (a&gt;0)\)；(3) \(\dfrac{x}{(a^2+x^2)^k}\) 与 \(\dfrac{1}{(a^2+x^2)^k}\)（\(a&gt;0\)，\(k\) 为自然数）。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p><strong>(1)</strong> 配方 \(\eta x^2+i\xi x=\eta\bigl(x+\frac{i\xi}{2\eta}\bigr)^2+\frac{\xi^2}{4\eta}\)，用高斯积分 \(\int e^{-\eta u^2}\mathrm du=\sqrt{\pi/\eta}\)：
+$$\widehat{e^{-\eta x^2}}=\sqrt{\frac{\pi}{\eta}}\,e^{-\xi^2/(4\eta)} .$$
+（\(\eta=\frac{1}{4a^2t}\) 时正是热核，这就是热方程基本解 \(\frac{1}{2a\sqrt{\pi t}}e^{-x^2/(4a^2t)}\) 的来源。）</p>
+<p><strong>(2)</strong> 直接积分
+$$\int_{-\infty}^{0}e^{(a-i\xi)x}\mathrm dx+\int_0^{\infty}e^{-(a+i\xi)x}\mathrm dx=\frac{1}{a-i\xi}+\frac{1}{a+i\xi}=\frac{2a}{a^2+\xi^2}.$$</p>
+<p><strong>(3)</strong> 用参数递推，不要硬积。基例 \(k=1\) 是标准积分：
+$$\widehat{\frac{1}{a^2+x^2}}=\frac{\pi}{a}e^{-a|\xi|}.$$
+递推来自对参数 \(a\) 求导的恒等式（右端求导时 \(-2ak\) 与分母恰好抵消）：
+$$\frac{1}{(a^2+x^2)^{k+1}}=-\frac{1}{2ak}\,\frac{\partial}{\partial a}\frac{1}{(a^2+x^2)^{k}} .$$
+故记 \(F_k=\widehat{(a^2+x^2)^{-k}}\) 有
+$$F_{k+1}(\xi)=-\frac{1}{2ak}\frac{\mathrm dF_k}{\mathrm da},\qquad \xi\ne0 .$$
+两步就能落到 \(k=2\)：
+$$F_2=-\frac{1}{2a}\frac{\mathrm d}{\mathrm da}\Bigl[\frac{\pi}{a}e^{-a|\xi|}\Bigr]=\pi e^{-a|\xi|}\Bigl(\frac{1}{2a^3}+\frac{|\xi|}{2a^2}\Bigr).$$
+（注意系数 \(\frac{1}{2a}\)：漏掉它就会得到两倍大的结果，这是本题最常见的错。）再由 \(x f(x)\leftrightarrow i\,\dfrac{\mathrm d}{\mathrm d\xi}\hat f\) 得
+$$\widehat{\frac{x}{(a^2+x^2)^k}}=i\frac{\mathrm d}{\mathrm d\xi}\widehat{\frac{1}{(a^2+x^2)^k}} .$$
+例如 \(k=1\)：
+$$\frac{x}{a^2+x^2}\ \longleftrightarrow\ i\frac{\mathrm d}{\mathrm d\xi}\Bigl[\frac{\pi}{a}e^{-a|\xi|}\Bigr]=-i\pi\,\mathrm{sgn}(\xi)\,e^{-a|\xi|}.$$</p>
+</div>
+<div class="warn">易错：① (1) 的指数写成 \(-\xi^2/(2\eta)\)（差因子 2）；② (3) 直接硬积 \(\int\frac{e^{-i\xi x}}{(a^2+x^2)^k}\)——那要绕复平面留数，考试时间不够；③ 忘掉 \(|\xi|\) 在 \(\xi=0\) 处的不可导（用 \(|\xi|'=\mathrm{sgn}\xi\) 并注明 \(\xi\ne0\)）。</div>
+</div>
+
+<div class="ex" id="p2-3-4">
+<div class="exh"><span class="exn">2·3-4</span><span class="ext">验证"卷积型解"确实满足方程与初值</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>证明公式
+$$u(x,t)=\int_0^t\!\!\int_{\mathbb R}\frac{1}{2a\sqrt{\pi(t-\tau)}}e^{-\frac{(x-\xi)^2}{4a^2(t-\tau)}}f(\xi,\tau)\,\mathrm d\xi\,\mathrm d\tau$$
+所表示的函数满足非齐次方程 \(u_t=a^2u_{xx}+f\) 以及零初始条件 \(u|_{t=0}=0\)。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>记热核 \(K(x,t)=\frac{1}{2a\sqrt{\pi t}}e^{-x^2/(4a^2t)}\)，它满足 \(K_t=a^2K_{xx}\) 且 \(\int K=1\)。于是 \(u=\int_0^t(K*f)(x,t-\tau)\mathrm d\tau\)。</p>
+<p><strong>零初值</strong>：\(t\to0^+\) 时积分区间长度趋于零，\(|u|\le\max|f|\cdot t\to0\)。</p>
+<p><strong>满足方程</strong>：把 \(u\) 写成对 \(W=K(\cdot,t-\tau)*f(\cdot,\tau)\) 的积分：
+$$u(x,t)=\int_0^tW(x,t-\tau;\tau)\,\mathrm d\tau .$$
+对 \(t\) 求导要分两部分：
+$$u_t=W(x,0;t)+\int_0^tW_t\,\mathrm d\tau=f(x,t)+\int_0^tW_t\,\mathrm d\tau .$$
+（\(W(x,0;t)=\lim_{s\to0^+}K(\cdot,s)*f(\cdot,t)=f(x,t)\)，这是热核的单位近似性质。）</p>
+<p>而 \(W\) 对 \(x\) 的两个导数与对 \(t-\tau\) 的导数可交换，且 \(K_t=a^2K_{xx}\)，故 \(W_t=a^2W_{xx}\)。于是
+$$u_t=f+\int_0^t a^2W_{xx}\,\mathrm d\tau=f+a^2u_{xx}.$$</p>
+</div>
+<div class="warn">易错：对 \(t\) 求导时漏掉上限那一项 \(W(x,0;t)\)（这正是产生 \(f\) 的地方，漏了就成了齐次方程）；以及把 \(W_t\) 写成对 \(t\) 而不是对 \(t-\tau\) 的导数（两者差一个符号，但由 \(K\) 的对偶性恰好不影响结论——不过卷面上要写清楚）。</div>
+</div>
+
+<div class="ex" id="p2-3-5">
+<div class="exh"><span class="exn">2·3-5</span><span class="ext">\(\sin x\) 初值 + 半直线奇延拓</span><span class="exm">★★</span><span class="tagk hit">卷丙3 同族</span></div>
+<span class="lab">原题</span>
+<p>求解热传导方程的柯西问题，已知
+(1) \(u|_{t=0}=\sin x\)；
+(2) 用延拓法求解半有界直线上的热传导方程，假设
+$$u(x,0)=\varphi(x)\ (0&lt;x&lt;\infty),\qquad u(0,t)=0 .$$</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p><strong>(1)</strong> 代入 Poisson 公式并平移（用 \(\frac{1}{\sqrt{4\pi t}}\int e^{-(x-\xi)^2/(4t)}e^{i\xi}\mathrm d\xi=e^{-t}e^{ix}\) 的实部）：
+$$\boxed{\ u(x,t)=e^{-a^2t}\sin x\ }$$
+（这也是"\(\sin x\) 是热方程在周期边界下的本征模态"的另一种说法：全直线上它按 \(e^{-a^2t}\) 衰减，没有边界反射。）</p>
+<p><strong>(2)</strong> 边界 \(u(0,t)=0\) 要求奇延拓：定义 \(\tilde\varphi(x)=\varphi(x)\ (x&gt;0)\)，\(\tilde\varphi(x)=-\varphi(-x)\ (x&lt;0)\)。全直线上的解
+$$\tilde u(x,t)=\frac{1}{2a\sqrt{\pi t}}\int_{\mathbb R}\tilde\varphi(\xi)e^{-(x-\xi)^2/(4a^2t)}\mathrm d\xi$$
+是 \(x\) 的奇函数（核关于 \(\xi=x\) 对称，奇初值给出奇解），故 \(\tilde u(0,t)=0\)。限制到 \(x&gt;0\) 即为所求：
+$$\boxed{\ u(x,t)=\frac{1}{2a\sqrt{\pi t}}\int_0^\infty\Bigl[e^{-\frac{(x-\xi)^2}{4a^2t}}-e^{-\frac{(x+\xi)^2}{4a^2t}}\Bigr]\varphi(\xi)\,\mathrm d\xi\ }$$</p>
+<p>若边界是 Neumann（\(u_x(0,t)=0\)），把减号换成加号（偶延拓）。</p>
+</div>
+<div class="warn">易错：延拓后忘记把 \(\tilde u\) 限制回半轴（答案写成全直线积分）；奇/偶延拓选反（Dirichlet 对应奇延拓，因为要在 \(x=0\) 造出零点）。</div>
+</div>
+
+<h3 id="s2-4">§4 极值原理与能量法<span class="sm">P92 · 3 题</span></h3>
+
+<div class="ex" id="p2-4-1">
+<div class="exh"><span class="exn">2·4-1</span><span class="ext">带 \(cu\) 项（\(c\ge0\)）：先指数变换再谈唯一性</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>证明方程 \(\dfrac{\partial u}{\partial t}=a^2\dfrac{\partial^2u}{\partial x^2}+cu\ (c\ge0)\) 具有狄利克雷边界条件的初边值问题解的唯一性与稳定性。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>令 \(u=e^{ct}v\)，则
+$$e^{ct}(v_t+cv)=a^2e^{ct}v_{xx}+ce^{ct}v\ \Longrightarrow\ v_t=a^2v_{xx}.$$
+于是 \(v\) 是标准热方程、齐次 Dirichlet 的解。</p>
+<p><strong>唯一性</strong>：两解之差 \(w\) 对应 \(v\equiv\) 零初值零边界的齐次热方程解，由极值原理 \(|v|\le0\) ⇒ \(w\equiv0\)。</p>
+<p><strong>稳定性</strong>：热方程的极值原理给 \(\sup|v(t)|\le\sup|v(0)|\vee\sup_{\text{边界}}|v|\)，所以
+$$\sup_\Omega|w(\cdot,t)|\le e^{ct}\Bigl(\sup|\varphi_\delta|+\sup|g_\delta|\Bigr),$$
+即数据扰动 \(\delta\) 在任意有限时间带 \(t\le T\) 内被放大不超过 \(e^{cT}\) 倍。这就是"连续依赖"。</p>
+<p><strong>也可用能量</strong>：\(E=\frac12\int w^2\)，\(E'=-a^2\int w_x^2+c\int w^2\le 2cE\)，Gronwall 给 \(E(t)\le E(0)e^{2ct}\)。</p>
+</div>
+<div class="warn">易错：直接用极值原理处理 \(c&gt;0\) 的原方程（\(c&gt;0\) 时 \(u_t=a^2u_{xx}+cu\) 不满足"内部极大不能取到"，必须先做 \(e^{-ct}\) 变换）；以及把变换写成 \(u=e^{-ct}v\)（那会得到 \(v_t=a^2v_{xx}-2cv\)，方向反了）。</div>
+</div>
+
+<div class="ex" id="p2-4-3">
+<div class="exh"><span class="exn">2·4-3</span><span class="ext">\(|u|\le Me^{ct}\)：把边界和初值一起控住</span><span class="exm">★★★</span><span class="tagk hit">卷甲4(2) 同模板</span></div>
+<span class="lab">原题</span>
+<p>设 \(u(x,t)\) 为热传导方程 \(u_t-a^2u_{xx}-cu=0\) 在矩形 \(R=\{0&lt;x&lt;l,\ 0&lt;t&lt;T\}\) 中的解，\(c&gt;0\) 为常数。如果
+$$|u(0,t)|,\ |u(l,t)|\le M,\qquad |u(x,0)|\le M,$$
+试证 \(|u(x,t)|\le Me^{ct}\)，\((x,t)\in R\)。由此给出该方程第一初边值问题解对初值与边值的连续依赖性。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>同 2·4-1 的变换：\(v=e^{-ct}u\)，则 \(v_t=a^2v_{xx}\)，且
+$$|v(0,t)|,\ |v(l,t)|\le Me^{-ct}\le M,\qquad |v(x,0)|\le M .$$
+热方程的极值原理（最大模不增）给 \(|v(x,t)|\le M\) 在 \(R\) 上成立，于是
+$$|u(x,t)|=e^{ct}|v(x,t)|\le Me^{ct}.$$</p>
+<p><strong>连续依赖</strong>：设 \(u_1,u_2\) 分别对应数据 \((\varphi_i,g_i)\)，\(w=u_1-u_2\) 满足同一方程且 \(w\) 的边界、初值都被 \(\delta=\max\{\|\varphi_1-\varphi_2\|_\infty,\|g_1-g_2\|_\infty\}\) 控制，由上式立即得
+$$\|u_1-u_2\|_{L^\infty(R)}\le e^{cT}\delta\qquad (t\le T).$$
+即：数据一致接近 \(\delta\) ⇒ 解在任意有限时间带内一致接近 \(e^{cT}\delta\)。</p>
+</div>
+<div class="warn">易错：只对 \(|u|\) 取正部（\(u^+=\max(u,0)\)）而不做变换，那样得不到 \(e^{ct}\) 这个因子（得到的界会依赖 \(c\) 的符号讨论）；以及把结论写成 \(|u|\le M\)（\(c&gt;0\) 时解可以指数增长，\(M\) 只是数据的大小）。</div>
+</div>
+
+<div class="ex" id="p2-4-6">
+<div class="exh"><span class="exn">2·4-6</span><span class="ext">\(v=u_t\) 是热方程的解 → 单调性</span><span class="exm">★★★</span><span class="tagk hit">卷丙3 同招</span></div>
+<span class="lab">原题</span>
+<p>设 \(u(x,t)\) 是 \(\{0\le x\le l,\ 0\le t\le T\}\) 中边值问题
+$$u_t=u_{xx}+f(x),\quad u|_{x=0}=u|_{x=l}=0,\quad u|_{t=0}=0$$
+的经典解，其中 \(f(x)\le0\) 在 \(0\le x\le l\) 上成立。试证明：对任意的 \(x_0\in(0,l)\)，函数 \(u(x_0,t)\) 关于 \(t\) 是非增的。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>令 \(v=u_t\)。对原方程关于 \(t\) 求导（\(f\) 与 \(t\) 无关）：
+$$v_t=u_{xxt}=v_{xx}.$$
+<strong>边界</strong>：\(u(0,t)\equiv 0\) ⇒ \(v(0,t)=0\)，同理 \(v(l,t)=0\)。
+<strong>初值</strong>：在 \(t=0\) 用原方程 \(u_t=u_{xx}+f\)，而 \(u(\cdot,0)\equiv0\) ⇒ \(u_{xx}(\cdot,0)=0\)，故
+$$v(x,0)=f(x)\le0 .$$</p>
+<p>于是 \(v\) 满足热方程、零边界条件、非正初值。由极值原理，\(v\) 的最大值在抛物边界上取到，而边界上 \(v=0\) 或 \(v\le0\)，故 \(v\le0\) 在整条带上成立：
+$$u_t(x,t)\le0\ \Longrightarrow\ u(x_0,t)\ \text{关于}\ t\ \text{非增}.$$</p>
+<p>物理读法：冷源（\(f\le0\)）持续抽热，温度从零初值开始只会往下走，不会先升后降。这条"先升后降不可能"正是极值原理的经典应用。</p>
+</div>
+<div class="warn">易错：忘记算 \(v(x,0)\) 而要它满足齐次初值（那需要 \(f\equiv0\)，本题不成立）；把 \(v\) 的边界条件说成"由 \(u=0\) 得 \(v_x=0\)"（\(u\equiv0\) 在边界上对 \(t\) 求导给的是 \(v=0\)，不是 \(v_x=0\)）。</div>
+</div>
+
+<h3 id="s2-5">§5 解的渐近性态<span class="sm">P95 · 3 题</span></h3>
+
+<div class="ex" id="p2-5-4">
+<div class="exh"><span class="exn">2·5-4</span><span class="ext">全直线上的积分守恒，半直线取一半</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(u(x,t)\) 是区域 \(\{-\infty&lt;x&lt;\infty,\ t&gt;0\}\) 中柯西问题
+$$u_t=u_{xx},\qquad u|_{t=0}=e^{-x^2}$$
+的解，求 \(\lim_{t\to\infty}\displaystyle\int_0^\infty u(x,t)\,\mathrm dx\)。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>热方程在全直线上<strong>保持总热量</strong>：\(\dfrac{\mathrm d}{\mathrm dt}\int_{\mathbb R}u\,\mathrm dx=\int u_{xx}\,\mathrm dx=[u_x]_{-\infty}^{\infty}=0\)（解及其导数在无穷远衰减），故
+$$\int_{\mathbb R}u(\cdot,t)\,\mathrm dx=\int_{\mathbb R}e^{-x^2}\mathrm dx=\sqrt\pi .$$
+初值 \(e^{-x^2}\) 是偶函数，解也偶（唯一性），所以 \(\int_0^\infty u=\frac12\int_{\mathbb R}u=\frac{\sqrt\pi}{2}\)，对一切 \(t\) 成立，极限当然也是它。</p>
+<p>$$\boxed{\ \lim_{t\to\infty}\int_0^\infty u(x,t)\,\mathrm dx=\frac{\sqrt\pi}{2}\ }$$</p>
+</div>
+<div class="warn">易错：以为 \(u\to0\) 逐点所以积分趋于 0。逐点确实趋于 0（\(u\sim\frac{1}{2\sqrt{\pi t}}e^{-x^2/4t}\)），但积分不会：热量跑到无穷远处去了，但总量不变。这个"逐点趋零 / 积分守恒"的对照是本节的核心。</div>
+</div>
+
+<div class="ex" id="p2-5-5">
+<div class="exh"><span class="exn">2·5-5</span><span class="ext">边界线性增长 → 解也线性增长，比值 1</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(u(x,t)\) 是 \((0,l)\times(0,\infty)\) 中初边值问题
+$$u_t=u_{xx},\quad u(0,t)=u(l,t)=t,\quad u(x,0)=\varphi(x)$$
+的解，其中 \(\varphi(x)\) 在 \([0,l]\) 上连续可微、\(\varphi(0)=\varphi(l)=0\)。求 \(\lim_{t\to\infty}t^{-1}u(x,t)\)。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>边界随时间线性增长，解也应有一个线性增长的"主部"。取 \(U(x,t)=t\)（它满足方程 \(U_t=1=U_{xx}\) 与两个边界），令 \(u=t+v\)：
+$$v_t=v_{xx}-1,\quad v(0,t)=v(l,t)=0,\quad v(x,0)=\varphi(x).$$</p>
+<p>\(v\) 的方程带常源 \(-1\)，其稳态解 \(W\) 满足 \(0=W''-1,\ W(0)=W(l)=0\)，即 \(W=-\frac{x(l-x)}{2}\)。令 \(v=W+w\)，则 \(w_t=w_{xx}\)、零边界、初值有界，故 \(w\) 指数衰减：\(\|w(\cdot,t)\|_\infty\le Ce^{-\pi^2t/l^2}\)。</p>
+<p>于是 \(v=W+O(e^{-\pi^2t/l^2})\)，有界，故
+$$\boxed{\ \lim_{t\to\infty}\frac{u(x,t)}{t}=\lim_{t\to\infty}\frac{t+v}{t}=1\ }$$
+（对每个固定的 \(x\) 一致成立。）</p>
+</div>
+<div class="warn">易错：想直接对 \(u\) 用极值原理（边界在长，没法用）；以及把 \(v\) 的稳态解符号弄反（\(W''=1\) ⇒ \(W\) 是开口向上的抛物线，负号不能丢）。</div>
+</div>
+
+<div class="ex" id="p2-5-6">
+<div class="exh"><span class="exn">2·5-6</span><span class="ext">增长阈值：\(\alpha\le\pi^2\)</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(\varphi(x)\) 在 \([0,1]\) 上连续可微，\(\varphi(0)=\varphi(1)=0\)，\(u(x,t)\) 是 \((0,1)\times(0,\infty)\) 中初边值问题
+$$u_t=u_{xx}+\alpha u,\quad u(0,t)=u(1,t)=0,\quad u(x,0)=\varphi(x)$$
+的经典解。试求所有使
+$$\lim_{t\to\infty}u(x,t)=0,\qquad \forall x\in[0,1]$$
+成立的 \(\alpha\)。</p>
+<span class="lab">解答</span>
+<div class="sol">
+<p>分离变量：\(u=\sum_{k\ge1}b_ke^{(\alpha-k^2\pi^2)t}\sin k\pi x\)，\(b_k=2\int_0^1\varphi\sin k\pi x\,\mathrm dx\)。每个模态的指数是 \(\alpha-k^2\pi^2\)，最大的那个是 \(k=1\)：\(\alpha-\pi^2\)。</p>
+<p>因此分三种情况：</p>
+<ul style="margin:4px 0">
+<li>若 \(\alpha&lt;\pi^2\)：所有模态都衰减，\(u\to0\)（一致，且速度是 \(e^{(\alpha-\pi^2)t}\)）；</li>
+<li>若 \(\alpha=\pi^2\)：首项 \(b_1\sin\pi x\) 不衰减（也不增长），要 \(u\to0\) 必须 \(b_1=0\)；</li>
+<li>若 \(\alpha&gt;\pi^2\)：只要 \(b_1\ne0\)，\(\|u(\cdot,t)\|_\infty\to\infty\)。</li>
+</ul>
+<p>$$\boxed{\ \alpha\le\pi^2\ }$$</p>
+<p>若要求"对一切 \(\varphi\) 都成立"，则 \(\alpha&lt;\pi^2\)（\(\alpha=\pi^2\) 时取 \(\varphi=\sin\pi x\) 就是反例：\(u=\sin\pi x\) 恒不衰减）。题目给的是<strong>固定的</strong> \(\varphi\)，所以答案含端点 \(\pi^2\)，但要注明 \(b_1=0\) 这个附加条件。</p>
+</div>
+<div class="warn">易错：答 \(\alpha\le0\)（那只考虑了"\(\alpha\) 不超过零"这种直觉，正确阈值是第一本征值 \(\pi^2\) 而不是 0）；只写 \(\alpha&lt;\pi^2\) 而不讨论端点（题目问"所有"，端点必须讨论）。</div>
+</div>
+
+<!-- SECTION-C3 -->
+
+<div class="todo" style="margin-top:34px">
+<p><strong>第三、四章（20 题）待补</strong>：题目已全部录在这里的清单（§00 表末四行），解答按 3·1 → 3·2 → 3·3 → 3·4 → 3·5 → 4·1 → 4·2 → 4·3 的批次补。优先补 <strong>3·2-3（球体平均，卷丙 1 原命题）、3·5-4/5/7（霍普夫，卷甲 3 同族）、4·3-5（能量估计，卷甲 4(2) 同模板）</strong>——这三组直接对着期末分数。</p>
+</div>
+
+<div class="note g">
+<span class="h">怎么用这份全解</span>
+<ol style="margin:4px 0 0">
+<li><strong>不要按顺序读</strong>。先打开 <a href="./期末复习指南-真题考点地图.html#s2">考点地图的频次表</a>，按"分离变量 → 一阶特征线 → 调和函数性质 → 极值原理 → 能量法"的顺序，在 §01 表里找对应作业题；</li>
+<li>每题先只读<strong>原题</strong>，合上屏幕自己写一遍，再对解答——比直接读解答有效得多；</li>
+<li>第二遍只看<strong>易错</strong>那一行：那里写的是"下次还会错的那一步"，不是知识点复述。</li>
+</ol>
+</div>
+
+<footer>
+<p>数学物理方程 · 作业全解（PDE-HW）。题面按课本排印重述，个别符号依上下文校正；数值结论（\(1/105\)、\(1/30\)、\(\sqrt\pi/2\)、\(4/\pi^2\)、\(\sum(2k+1)^{-2}=\pi^2/8\)）由工作区脚本独立重算。<br>
+配套：<a href="./期末复习指南-真题考点地图.html">期末复习指南</a> · <a href="./能量法与先验估计.html">能量法与先验估计</a> · <a href="./分离变量法-热传导方程.html">分离变量法</a> · <a href="./波动方程-达朗贝尔公式与驻波.html">达朗贝尔公式</a></p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var input=document.getElementById('q');
+  if(!input) return;
+  var cards=[].slice.call(document.querySelectorAll('.ex'));
+  var heads=[].slice.call(document.querySelectorAll('h3'));
+  function apply(){
+    var k=input.value.trim().toLowerCase();
+    cards.forEach(function(c){
+      var hit=!k||c.textContent.toLowerCase().indexOf(k)>=0;
+      c.style.display=hit?'':'none';
+    });
+    heads.forEach(function(h){
+      var n=h.nextElementSibling, any=false;
+      while(n&&n.tagName!=='H3'&&n.tagName!=='H2'){
+        if(n.classList&&n.classList.contains('ex')&&n.style.display!=='none') any=true;
+        n=n.nextElementSibling;
+      }
+      h.style.display=(!k||any)?'':'none';
+    });
+  }
+  input.addEventListener('input',apply);
+})();
+</script>
+</body>
+</html>

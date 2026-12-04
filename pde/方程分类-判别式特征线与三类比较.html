@@ -73,6 +73,7 @@ canvas.plot{width:100%;background:#fff;border:1px solid var(--border);border-rad
 #e3c{height:420px}
 #e4c{height:320px}
 #e5c{height:330px}
+.ctl[hidden]{display:none}
 .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
 .kv .cell{background:var(--card);border-radius:8px;padding:10px 14px}
 .kv .k{font-size:12.5px;color:var(--muted)}
@@ -216,7 +217,12 @@ $$a_{11}\,\mathrm dy^2-2a_{12}\,\mathrm dx\,\mathrm dy+a_{22}\,\mathrm dx^2=0 \t
 <button class="e1p" data-p="wave">弦振动（双曲）</button>
 <button class="e1p" data-p="heat">热传导（抛物）</button>
 <button class="e1p" data-p="obl">斜特征（双曲·非正交）</button>
-<button class="e1p" data-p="tri">Tricomi 在 y=1（椭圆）</button>
+<button class="e1p" data-p="tri">Tricomi（拖 y₀ 看类型翻转）</button>
+</div>
+<div class="ctl" id="e1-trirow" hidden>
+<span class="lb" style="white-space:nowrap">Tricomi 的 y₀</span>
+<input id="e1-y" type="range" min="-20" max="20" step="1" value="10"><span class="val" id="e1-yv">y₀ = 1.0</span>
+<span class="lb" id="e1-yhint">a₁₁ = y₀，a₁₂ = 0，a₂₂ = 1</span>
 </div>
 <canvas id="e1c" class="plot" width="840" height="360"></canvas>
 <div class="kv">
@@ -233,6 +239,7 @@ $$a_{11}\,\mathrm dy^2-2a_{12}\,\mathrm dx\,\mathrm dy+a_{22}\,\mathrm dx^2=0 \t
 <div class="sf" data-t="ell"><b>椭圆型标准形 (1.17)</b><span class="f">u_ξξ + u_ηη = A u_ξ + B u_η + C u + D</span></div>
 </div>
 <div class="note"><b>读法：</b>把 \(a_{12}\) 从 0 往上推，\(\Delta\) 从负穿过零变正：二次曲线从椭圆（\(Q=1\) 是闭合的）经退化抛物线裂成双曲线，物理平面上「一条实特征线」也随之裂成两条。\(a_{11}\) 或 \(a_{22}\) 过零会让 \(\Delta\) 变号（因为它们是乘积项），所以「系数变小」与「类型改变」不是同一件事——只有 \(a_{12}^2\) 与 \(a_{11}a_{22}\) 的<b>大小关系</b>说了算。</div>
+<div class="note"><b>Tricomi 预设怎么用：</b>选它后多出一根 \(y_0\) 滑杆，三个系数就按 \(a_{11}=y_0,\ a_{12}=0,\ a_{22}=1\) 实时代入。\(y_0&gt;0\) 是椭圆、\(y_0=0\) 退化（\(Q=m^2=1\)，两条平行直线，物理平面只剩一族竖直特征线 \(x=c\)）、\(y_0&lt;0\) 是双曲——<b>一根滑杆把三种类型走完</b>，这正是 §03 里混合型的代数来源。<b>注意 \(y_0=1\) 时图与「调和」预设完全重合，不是没加载：</b>\(y_0=1\) 处 Tricomi 的主部就是 \(u_{\xi\xi}+u_{\eta\eta}\)，与拉普拉斯逐项相同。</div>
 
 <!-- ============ 02 特征线与化简 ============ -->
 <h2 id="charlines"><span class="no">02</span>特征线与化简：三种类型的三条路（§1.2–§1.4）</h2>
@@ -585,6 +592,9 @@ function e1Slopes(a11, a12, a22){
     else if (d >= -1e-12){ out.push(a12 / a11); }
   } else if (Math.abs(a12) > 1e-12){
     out.push(a22 / (2 * a12)); out.push(Infinity);
+  } else if (Math.abs(a22) > 1e-12){
+    /* a11=a12=0（如 y·u_xx+u_yy=0 取 y=0）：u_yy=0，特征线竖直 x=c */
+    out.push(Infinity);
   }
   return out;
 }
@@ -630,7 +640,7 @@ function e1Draw(){
   }
   c.stroke(); c.restore();
   p1.done(c);
-  lab(c, p1.x0 + 6, p1.y0 + 14, "方向空间 (l, m)：蓝线 Q=1，珊瑚虚线 Q=0", "#57606a", 11);
+  labBox(c, p1.x0 + 6, p1.y0 + 14, "方向空间 (l, m)：蓝线 Q=1，珊瑚虚线 Q=0", "#57606a", 11);
   lab(c, p1.X(2.16), p1.Y(0) - 6, "l", "#57606a", 12);
   lab(c, p1.X(0) + 6, p1.Y(2.18), "m", "#57606a", 12);
 
@@ -661,8 +671,9 @@ function e1Draw(){
     }
   }
   p2.done(c);
-  lab(c, p2.x0 + 6, p2.y0 + 14, t === "ell" ? "物理平面：无实特征线（虚线 = 复特征的实/虚部）"
-    : "物理平面：特征线族 y = s·x + c", "#57606a", 11);
+  labBox(c, p2.x0 + 6, p2.y0 + 14, t === "ell" ? "物理平面：无实特征线（虚线 = 复特征的实/虚部）"
+    : (ss.length === 1 && !isFinite(ss[0]) ? "物理平面：一族竖直特征线 x = c（a₁₁ = a₁₂ = 0）"
+      : "物理平面：特征线族 y = s·x + c"), "#57606a", 11);
   lab(c, p2.X(2.16), p2.Y(0) - 6, "x", "#57606a", 12);
   lab(c, p2.X(0) + 6, p2.Y(2.18), "y", "#57606a", 12);
   /* 中间：从代数到几何的一支箭头 */
@@ -682,9 +693,16 @@ function e1Update(){
   $("e1-a11v").textContent = nf(a11, 1);
   $("e1-a12v").textContent = nf(a12, 1);
   $("e1-a22v").textContent = nf(a22, 1);
+  if (!$("e1-trirow").hidden){
+    $("e1-yv").textContent = "y₀ = " + nf(a11, 1);
+    $("e1-yhint").textContent = "a₁₁ = y₀ = " + nf(a11, 1) + "，Δ = −y₀ = " + nf(-a11, 1)
+      + (a11 > 1e-12 ? "（上半平面：椭圆型）" : (a11 < -1e-12 ? "（下半平面：双曲型）" : "（y₀=0：抛物分界）"));
+  }
   $("e1-d").textContent = nf(d, 3);
   $("e1-type").textContent = t === "hyp" ? "双曲型（Δ > 0）" : (t === "ell" ? "椭圆型（Δ < 0）" : "抛物型（Δ = 0）");
-  $("e1-conic").textContent = t === "hyp" ? "双曲线" : (t === "ell" ? "椭圆" : "退化抛物线");
+  $("e1-conic").textContent = t === "hyp" ? "双曲线"
+    : (t === "ell" ? "椭圆"
+      : (a11 + a22 > 1e-12 ? "两条平行直线（退化）" : "空集（Q ≤ 0，无实点）"));
   $("e1-s").textContent = ss.length ? ss.map(function(v){ return isFinite(v) ? nf(v, 3) : "∞"; }).join(" , ") : "无实解";
   $("e1-n").textContent = ns.length ? ns.map(function(v){ return isFinite(v) ? nf(v, 3) : "∞"; }).join(" , ") : "无实解";
   $("e1-eig").textContent = isFinite(ev[0]) ? (nf(ev[0], 2) + " , " + nf(ev[1], 2)) : "复共轭";
@@ -697,15 +715,23 @@ function e1Update(){
     l1: ev[0], l2: ev[1], nslopes: ss.length };
 }
 var E1P = { lap: [1, 0, 1], wave: [-1, 0, 1], heat: [-1, 0, 0], obl: [1, 1, 0] };
+var E1Tri = 1;   /* Tricomi：a11 = y₀，a12 = 0，a22 = 1 */
 function e1Preset(k){
-  var v = E1P[k]; if (!v) return;
+  var tri = (k === "tri");
+  $("e1-trirow").hidden = !tri;
+  var v = tri ? [E1Tri, 0, 1] : E1P[k];
+  if (!v) return;
   E1.a11 = v[0]; E1.a12 = v[1]; E1.a22 = v[2];
   $("e1-a11").value = String(Math.round(v[0] * 10));
   $("e1-a12").value = String(Math.round(v[1] * 10));
   $("e1-a22").value = String(Math.round(v[2] * 10));
   e1Update();
 }
-$("e1-a11").addEventListener("input", function(){ E1.a11 = Number(this.value) / 10; e1Update(); });
+$("e1-a11").addEventListener("input", function(){
+  E1.a11 = Number(this.value) / 10;
+  if (!$("e1-trirow").hidden){ E1Tri = E1.a11; $("e1-y").value = this.value; }
+  e1Update();
+});
 $("e1-a12").addEventListener("input", function(){ E1.a12 = Number(this.value) / 10; e1Update(); });
 $("e1-a22").addEventListener("input", function(){ E1.a22 = Number(this.value) / 10; e1Update(); });
 Array.prototype.forEach.call(qsa(".e1p"), function(b){
@@ -713,6 +739,12 @@ Array.prototype.forEach.call(qsa(".e1p"), function(b){
     Array.prototype.forEach.call(qsa(".e1p"), function(x){ x.classList.remove("on"); });
     b.classList.add("on"); e1Preset(b.getAttribute("data-p"));
   });
+});
+$("e1-y").addEventListener("input", function(){
+  E1Tri = Number(this.value) / 10;
+  E1.a11 = E1Tri; E1.a12 = 0; E1.a22 = 1;
+  $("e1-a11").value = this.value; $("e1-a12").value = "0"; $("e1-a22").value = "10";
+  e1Update();
 });
 
 /* ==================== 实验 2：特征线族与标准形对账 ==================== */
@@ -1178,7 +1210,10 @@ $("e5-t").addEventListener("input", function(){ E5.t = Number(this.value) / 100;
 e1Update(); e2Update(); e3Update(); e4Update(); e5Update();
 
 window.PDE4 = {
-  E1: { set: function(a11, a12, a22){ E1.a11 = a11; E1.a12 = a12; E1.a22 = a22; return e1Update(); }, get: function(){ return e1Update(); } },
+  E1: { set: function(a11, a12, a22){ E1.a11 = a11; E1.a12 = a12; E1.a22 = a22; return e1Update(); }, get: function(){ return e1Update(); },
+    tri: function(y){ E1Tri = y; $("e1-trirow").hidden = false; $("e1-y").value = String(Math.round(y * 10));
+      E1.a11 = y; E1.a12 = 0; E1.a22 = 1; return e1Update(); },
+    preset: function(k){ e1Preset(k); return e1Update(); } },
   E2: { set: function(p){ E2.p = p; return e2Update(); }, get: function(){ return e2Update(); } },
   E3: { set: function(x, y){ E3.x = x; E3.y = y; return e3Update(); }, get: function(){ return e3Update(); } },
   E4: { set: function(p, a){ E4.p = p; if (a !== undefined) E4.a = a; return e4Update(); }, get: function(){ return e4Update(); } },

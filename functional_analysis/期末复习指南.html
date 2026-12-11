@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末复习指南 · 泛函分析</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 本页 = 泛函分析复习件第 1 页（图号 FA-R1），素材是 2024 卷 A 与 2025 卷 A 两份期末卷，
+     各 7 题 100 分，共 14 题。页内只写「章节 + 题号」，不写学校、院系、任课教师（脱敏硬规则）。
+  2. 组织逻辑：§00 逐题对照 → §01 题量分布 → §02 十二类证明骨架 → §03 定理依赖链
+     → §04 反例清单 → §05 时间表 → §06 判定红线。四层：考什么 / 怎么证 / 背什么 / 哪里会错。
+  3. 数值结论全部由工作区根 verify_fa_guide.js 实测（20 项），改数字前先跑它：
+       · ‖T‖=1 对 p=1,2,∞ 三种诱导范数分别核对（截断 400 的 σ_max 幂迭代 = 1.000000000000000）
+       · ‖Tⁿ‖=1/n! 由矩阵直接相乘核对 n=1..4；表里 (1/n!)^(1/n) 是闭式，不是拟合
+       · ∫₀¹s²e^{2πins}ds = 1/(2πin)+1/(2π²n²) 由复合 Simpson(20000) 核对
+  4. 版式身份「靛纸」沿用 FA-01–04。本页无实验台（复习件不需要交互），
+     只有一张 CSS 条形图与一张 SVG 依赖图，不引 canvas，因此没有读数闸门，只需过公式闸门与标签闸门。
+  5. 易错（改内容前先读）：
+     · 「2024 卷」指 2024—2025 学年第 1 学期 A 卷，「2025 卷」指 2025—2026 学年第 1 学期 A 卷，
+       不是「2024 年考的那份」。页内一律写「2024 卷 A / 2025 卷 A」。
+     · 2025 卷三(1) 的例子必须用 e^{2πins}，不能用 n^{1/p}1_{[0,1/n]}：
+       后者的弱收敛速率是 n^{1/p−1/q}，p=q=2 时指数为 0，根本不是弱零列。
+     · 2024 卷三 T 的 ‖Tⁿ‖ 是 1/n! 而不是 1/n^n：T^n 的系数是 1/Π_{j=m}^{m+n−1} j，m=1 取最大。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+.tag{display:inline-block;font-size:11.5px;font-family:var(--mono);
+ border-radius:5px;padding:1px 8px;margin-right:8px;vertical-align:2px;font-weight:500;
+ background:var(--indigo-soft);color:var(--indigo)}
+.tag.v{background:var(--violet-soft);color:var(--violet)}
+.tag.a{background:var(--amber-soft);color:var(--amber)}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:22px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.eq{font-size:16.5px;text-align:center;margin:16px 0;padding:12px 14px;background:var(--card);
+ border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+/* 表格 */
+table.tb{border-collapse:collapse;margin:14px 0;font-size:13.6px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:13px;color:#232a4e}
+table.tb tr.hi td{background:var(--indigo-soft)}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+table.tb .q{font-family:var(--mono);white-space:nowrap;color:var(--indigo);font-weight:600}
+table.tb.sm{font-size:12.8px}
+/* 条形图 */
+.chart{margin:16px 0 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:16px 18px}
+.chart .lg{display:flex;gap:18px;font-size:12px;color:var(--ink2);margin:0 0 12px}
+.chart .lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chart .lg .s24{background:var(--indigo)}
+.chart .lg .s25{background:var(--violet)}
+.crow{display:grid;grid-template-columns:156px 1fr 26px 30px;gap:8px;align-items:center;
+ padding:6px 0;border-bottom:1px dotted var(--grid)}
+.crow:last-child{border-bottom:none}
+.crow .nm{font-size:13px;line-height:1.45}
+.crow .bars{display:flex;flex-direction:column;gap:3px}
+.crow .bar{height:9px;border-radius:2px}
+.crow .bar.b24{background:var(--indigo)}
+.crow .bar.b25{background:var(--violet)}
+.crow .zero{height:9px;width:14px;border:1px dashed var(--line2);border-radius:2px;opacity:.7}
+.crow .cnt{display:flex;flex-direction:column;gap:3px;font-family:var(--mono);
+ font-size:10.5px;color:var(--ink2)}
+.crow .cnt span{height:9px;display:flex;align-items:center;justify-content:flex-end}
+.crow .tot{font-family:var(--mono);font-size:14px;font-weight:700;text-align:right}
+/* 骨架卡 */
+.tpl{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:18px 0;padding:16px 20px 18px}
+.tpl-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 4px}
+.tpl-h .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);
+ border-radius:4px;padding:2px 8px;letter-spacing:.05em}
+.tpl-h .t{font-size:15.5px;font-weight:680}
+.tpl-h .src{font-family:var(--mono);font-size:11.5px;color:var(--violet);
+ background:var(--violet-soft);border-radius:4px;padding:1px 7px}
+.tpl ol{margin:8px 0;padding-left:22px}
+.tpl ol li{margin:6px 0}
+.tpl .pit{border-left:3px solid var(--amber);background:var(--amber-soft);padding:8px 14px;
+ margin:12px 0 0;border-radius:0 7px 7px 0;font-size:13.4px}
+.tpl .pit b{color:var(--amber)}
+.tpl .key{border-left:3px solid var(--indigo);background:var(--indigo-soft);padding:8px 14px;
+ margin:12px 0 0;border-radius:0 7px 7px 0;font-size:13.4px}
+/* SVG 图 */
+.fig{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 10px 6px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:12.4px;color:var(--ink2);padding:6px 8px 8px;line-height:1.7}
+/* 反例卡 */
+.exc{border-left:3px solid var(--violet);background:#faf8fd;border-radius:0 8px 8px 0;
+ padding:10px 15px 11px;margin:10px 0}
+.exc-q{font-size:14px;font-weight:680;margin:0 0 4px;color:#2b2450}
+.exc-a,.exc-w{font-size:13.3px;margin:3px 0;line-height:1.75}
+.exc-a b,.exc-w b{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+ color:#fff;background:var(--violet);border-radius:3px;padding:1px 5px;margin-right:7px;
+ vertical-align:1.5px;font-weight:600}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+ font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media print{
+ h2{page-break-after:avoid}
+ .tpl,table.tb,.eq,.fig,.chart{page-break-inside:avoid}
+}
+@media(max-width:640px){
+ .crow{grid-template-columns:104px 1fr 30px}
+ .crow .nm{font-size:12px}
+ table.tb{font-size:12.4px}
+ table.tb td,table.tb th{padding:5px 6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-R1</p></div>
+ <div class="cell" style="flex:2 1 240px"><p class="k">主题</p><p class="v">期末复习指南</p></div>
+ <div class="cell"><p class="k">素材</p><p class="v">两卷 14 题</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>从两份卷子倒推复习顺序</h1>
+<p class="lead">两卷各 7 题、各 100 分，合起来 14 题。按考点归并之后只剩 <strong>12 类</strong>，而且分布极不均匀：<strong>11 题是「算子」题</strong>（有界性、对偶、谱、紧、Hilbert 结构），<strong>3 题是「空间」题</strong>（可分、包含、弱收敛）。这一页按四层组织——考什么（逐题对照）、怎么证（12 个骨架）、背什么（定理依赖链）、哪里会错（判定红线）。骨架只给关键一步，剩下的字自己补一遍才算复习过。</p>
+<p class="hint">页内所有数值由 <span class="mono">verify_fa_guide.js</span> 实测（20 项，含三种诱导范数、‖Tⁿ‖=1/n!、弱收敛例子的内积衰减）。</p>
+
+<div class="note b">
+<p style="margin:0"><strong>一句话判断：</strong>这两卷不考计算，考的是「你会不会用四个大定理」。Baire 纲（一致有界、开映射、闭图像）、Hahn–Banach、Riesz 表示、紧算子的 Riesz–Schauder——14 题里 11 题的证明都是这四件工具的直接调用。把四个定理的<em>用法</em>练熟，比背定义有用得多。</p>
+</div>
+
+<h2><span class="no">00</span>逐题对照：两卷到底考了什么</h2>
+
+<p>先看 2024 卷 A。它几乎是一份「算子论」卷：七题里六题在算子的性质上打转，只有第一题回到空间本身。</p>
+
+<table class="tb">
+<tr><th class="c" style="width:46px">题</th><th class="c" style="width:38px">分</th><th>考什么</th><th style="width:170px">真正用到的工具</th></tr>
+<tr><td class="q">一(1)</td><td class="c">—</td><td>\(C[0,1]\) 在 \(\sup\) 范数下可分</td><td>Weierstrass 逼近 + 有理系数可数</td></tr>
+<tr><td class="q">一(2)</td><td class="c">—</td><td>\(C^1\) 中 \(\|\cdot\|_1\) 有界集在 \(C\) 中列紧</td><td>Arzelà–Ascoli（一致有界 + 等度连续）</td></tr>
+<tr><td class="q">一(3)</td><td class="c">—</td><td>\(\ell^2\) 中有界不列紧集</td><td>正交基两两距离 \(\sqrt2\)</td></tr>
+<tr class="hi"><td class="q">二</td><td class="c">15</td><td>有界 \(\Leftrightarrow\) 闭算子 \(\Leftrightarrow\) 图形闭</td><td>闭图像定理（Baire）+ 极限唯一</td></tr>
+<tr class="hi"><td class="q">三</td><td class="c">20</td><td>加权移位 \(Tx=(0,x_1,x_2/2,\dots)\)：\(\|T\|\)、\(\sigma_p\)、\(\sigma\)</td><td>算子范数 + 谱半径公式 \(\|T^n\|^{1/n}\)</td></tr>
+<tr class="hi"><td class="q">四</td><td class="c">10</td><td>\(T\) 下有界 \(\Rightarrow\) 每个 \(F\in X'\) 都能写成 \(f\circ T\)</td><td>Hahn–Banach 延拓 + 良定义靠单射</td></tr>
+<tr class="hi"><td class="q">五</td><td class="c">10</td><td>自反空间上紧算子的范数可达</td><td>Banach–Alaoglu（弱紧）+ 紧性升强收敛</td></tr>
+<tr class="hi"><td class="q">六</td><td class="c">12</td><td>\(\|Tx\|=\|T^*x\|\) \(\Rightarrow\) 正规 / 特征向量正交 / \(T^*=UT\)</td><td>极化恒等式 + 等距延拓</td></tr>
+<tr class="hi"><td class="q">七</td><td class="c">8</td><td>\(\{\limsup\|T_nx\|&lt;\infty\}\) 要么第一纲要么全空间</td><td>Baire：闭集列之并</td></tr>
+</table>
+
+<p>2025 卷 A 的重心挪了一点：前三题全是空间与拓扑，后四题才是算子。但算子部分考得更深——多了正算子与 Fredholm 型刻画。</p>
+
+<table class="tb">
+<tr><th class="c" style="width:46px">题</th><th class="c" style="width:38px">分</th><th>考什么</th><th style="width:170px">真正用到的工具</th></tr>
+<tr><td class="q">一</td><td class="c">15</td><td>\(\ker f\) 闭；存在 \(x_0\) 使 \(\{x_0\}\cup\ker f\) 张成 \(X\)</td><td>\(f\) 连续 \(\Rightarrow\) 核闭；\(X/\ker f\cong\mathbb{C}\)</td></tr>
+<tr><td class="q">二</td><td class="c">15</td><td>\(\ell^p\subset\ell^q\)（\(p&lt;q\)）；\(\ell^p\) 是 \(\ell^q\) 中第一纲集</td><td>分段估计 + Baire（Fatou 给闭性）</td></tr>
+<tr><td class="q">三</td><td class="c">20</td><td>\(L^p\) 中弱收敛不强收敛的例子；弱收敛的积分判据</td><td>Riemann–Lebesgue + 一致有界 + 阶梯逼近</td></tr>
+<tr class="hi"><td class="q">四</td><td class="c">15</td><td>紧算子：\(Te_n\to0\)；\(\|x_n\|=1\) 而 \(Tx_n\to0\)</td><td>Bessel + Riesz 引理（反证）</td></tr>
+<tr class="hi"><td class="q">五</td><td class="c">10</td><td>\(T\) 连续 \(\Leftrightarrow\) \(\forall\varphi\in Y'\)，\(\varphi\circ T\) 连续</td><td>闭图像 + \(Y'\) 分离点</td></tr>
+<tr class="hi"><td class="q">六</td><td class="c">15</td><td>正算子 \(\Leftrightarrow\) 自伴且 \(\sigma\subset[0,\infty)\)；双射判据</td><td>极化 + 近似特征值 + 下有界 \(\Rightarrow\) 值域闭</td></tr>
+<tr class="hi"><td class="q">七</td><td class="c">10</td><td>\(N(T)\) 有限维且 \(R(T)\) 闭 \(\Leftrightarrow\) 紧扰动下有下界</td><td>紧算子 + 商掉核后下有界</td></tr>
+</table>
+
+<div class="note a">
+<p style="margin:0"><strong>重合度最高的一条：</strong>紧算子。2024 卷一(2)(3) 与五、2025 卷四与七，两卷各占两题、合计约 40 分，而且两卷都要求「自己造一列」——这是唯一一个两卷都考到构造性内容的专题。若只剩一天，先把它练到能默写。</p>
+</div>
+
+<h2><span class="no">01</span>题量分布：哪几块是主战场</h2>
+
+<p>按「小问」计数（一大题里两小问算两个），两卷合计 25 个小问，落到 10 个专题上。蓝色是 2024 卷 A（12 小问），紫色是 2025 卷 A（13 小问），右列合计。</p>
+
+<div class="chart">
+<div class="lg"><span><i class="s24"></i>2024 卷 A（12 小问）</span><span><i class="s25"></i>2025 卷 A（13 小问）</span></div>
+
+<div class="crow"><div class="nm">紧算子 / 列紧性</div>
+ <div class="bars"><div class="bar b24" style="width:75%"></div><div class="bar b25" style="width:100%"></div></div>
+ <div class="cnt"><span>3</span><span>4</span></div><div class="tot">7</div></div>
+
+<div class="crow"><div class="nm">谱论（\(\sigma\)、\(\sigma_p\)、谱半径）</div>
+ <div class="bars"><div class="bar b24" style="width:50%"></div><div class="bar b25" style="width:50%"></div></div>
+ <div class="cnt"><span>2</span><span>2</span></div><div class="tot">4</div></div>
+
+<div class="crow"><div class="nm">对偶 / Hahn–Banach</div>
+ <div class="bars"><div class="bar b24" style="width:25%"></div><div class="bar b25" style="width:50%"></div></div>
+ <div class="cnt"><span>1</span><span>2</span></div><div class="tot">3</div></div>
+
+<div class="crow"><div class="nm">Hilbert 算子结构</div>
+ <div class="bars"><div class="bar b24" style="width:50%"></div><div class="zero"></div></div>
+ <div class="cnt"><span>2</span><span>—</span></div><div class="tot">2</div></div>
+
+<div class="crow"><div class="nm">Baire 纲 / 一致有界</div>
+ <div class="bars"><div class="bar b24" style="width:25%"></div><div class="bar b25" style="width:25%"></div></div>
+ <div class="cnt"><span>1</span><span>1</span></div><div class="tot">2</div></div>
+
+<div class="crow"><div class="nm">闭图像 / 有界 \(\Leftrightarrow\) 连续</div>
+ <div class="bars"><div class="bar b24" style="width:25%"></div><div class="bar b25" style="width:25%"></div></div>
+ <div class="cnt"><span>1</span><span>1</span></div><div class="tot">2</div></div>
+
+<div class="crow"><div class="nm">弱拓扑 / 弱收敛</div>
+ <div class="bars"><div class="zero"></div><div class="bar b25" style="width:50%"></div></div>
+ <div class="cnt"><span>—</span><span>2</span></div><div class="tot">2</div></div>
+
+<div class="crow"><div class="nm">可分 / 度量空间列紧</div>
+ <div class="bars"><div class="bar b24" style="width:25%"></div><div class="zero"></div></div>
+ <div class="cnt"><span>1</span><span>—</span></div><div class="tot">1</div></div>
+
+<div class="crow"><div class="nm">算子范数与有界性</div>
+ <div class="bars"><div class="bar b24" style="width:25%"></div><div class="zero"></div></div>
+ <div class="cnt"><span>1</span><span>—</span></div><div class="tot">1</div></div>
+
+<div class="crow"><div class="nm">空间包含 \(\ell^p\subset\ell^q\)</div>
+ <div class="bars"><div class="zero"></div><div class="bar b25" style="width:25%"></div></div>
+ <div class="cnt"><span>—</span><span>1</span></div><div class="tot">1</div></div>
+</div>
+
+<p class="hint">读法：条形长度是「该专题在两卷中占的小问数」（满格 4，对应最多的一格）。紧算子 7 个小问、占全部 25 个的 28%；它加上谱论（4 个）就接近一半。</p>
+
+<h2><span class="no">02</span>十二类证明骨架</h2>
+
+<p>每个骨架给三样东西：<em>怎么开头</em>、<em>关键那一步</em>、<em>哪里最容易丢分</em>。中间的计算自己补——补不出来的地方就是要去翻书的地方。</p>
+
+<h3>A. 有界 \(\Leftrightarrow\) 闭 \(\Leftrightarrow\) 图形闭</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 A</span><span class="t">三大等价</span><span class="src">2024 卷二</span></div>
+<ol>
+<li>\((1)\Rightarrow(3)\)：设 \(x_n\to x\)、\(Tx_n\to y\)。\(T\) 连续给 \(Tx_n\to Tx\)，极限唯一给 \(y=Tx\)，故 \((x,y)\in G(T)\)。</li>
+<li>\((2)\Leftrightarrow(3)\)：这两个条件字面就是同一件事，写一句「由定义」即可。</li>
+<li>\((3)\Rightarrow(1)\) 反证。若 \(T\) 无界，取 \(\|x_n\|=1\)、\(\|Tx_n\|>n\)。令 \(F_k=\{x:\|Tx\|\le k\}\)，由图形闭知 \(F_k\) 闭，且 \(X=\bigcup_k F_k\)。Baire 给某个 \(F_K\) 含内点 \(B(x_0,r)\subset F_K\)。</li>
+<li>于是 \(\|h\|&lt;r\) 时 \(\|Th\|\le\|T(x_0+h)\|+\|Tx_0\|\le 2K\)，再用齐性 \(\|Tx\|\le\frac{2K}{r}\|x\|\)，与无界矛盾。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>\(F_k\) 的<em>闭性</em>是图形闭唯一能提供的东西。没有图形闭，\(\bigcup F_k=X\) 这一步用不上 Baire。</div>
+<div class="pit"><b>坑：</b>得到的是「半径 \(r\) 的球上有界」，不是「单位球上有界」。必须再写一句齐性放大（\(x\mapsto rx/\|x\|\)），这一步值 3 分。<br>
+<b>坑：</b>「闭算子」不等于「值域闭」。前者说的是图形闭，后者是 \(R(T)\) 是闭子空间——两回事，2025 卷七就在考后者。</div>
+</div>
+
+<h3>B. \(T\) 连续 \(\Leftrightarrow\) 每个 \(\varphi\circ T\) 连续</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 B</span><span class="t">用对偶测连续性</span><span class="src">2025 卷五</span></div>
+<ol>
+<li>\(\Rightarrow\)：连续复合连续，一行。</li>
+<li>\(\Leftarrow\)：走闭图像。设 \(x_n\to x\)、\(Tx_n\to y\)。对任意 \(\varphi\in Y'\)，有 \(\varphi(Tx_n)=(\varphi\circ T)(x_n)\)，而 \((\varphi\circ T)\) 连续，故 \((\varphi\circ T)(x_n)\to(\varphi\circ T)(x)=\varphi(Tx)\)；另一方面 \(\varphi\) 连续给 \(\varphi(Tx_n)\to\varphi(y)\)。</li>
+<li>故 \(\varphi(y)=\varphi(Tx)\) 对一切 \(\varphi\in Y'\) 成立，由 Hahn–Banach 推论（\(Y'\) 分离点）得 \(y=Tx\)。</li>
+<li>图形闭，由骨架 A 得 \(T\) 有界、连续。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>最后那步不是「显然」——\(\varphi(z)=0\) 对一切 \(\varphi\in Y'\) 蕴含 \(z=0\)，这是 Hahn–Banach 的推论，要报出名字。</div>
+<div class="pit"><b>坑：</b>把「\(\varphi\circ T\) 连续」误当成「\(T\) 弱连续」。这里 \(\varphi\circ T\) 是 \(X\) 上按<em>强</em>拓扑连续，不是弱拓扑。</div>
+</div>
+
+<h3>C. 加权移位的范数与谱</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 C</span><span class="t">\(\sigma_p\) 空、\(\sigma=\{0\}\)</span><span class="src">2024 卷三</span></div>
+<p>\(X=\ell^p\)（\(1\le p&lt;\infty\)），\(Tx=(0,x_1,x_2/2,\dots,x_n/n,\dots)\)。</p>
+<ol>
+<li>\(\|T\|=1\)：逐项有 \(|x_{n-1}/(n-1)|\le|x_{n-1}|\)，故 \(\|Tx\|_p\le\|x\|_p\)；取 \(x=e_2\) 得 \(Tx=e_1\)，等号成立。</li>
+<li>\(\sigma_p(T)=\varnothing\)：\(Tx=\lambda x\) 逐坐标给 \(\lambda x_1=0\)、\(\lambda x_n=x_{n-1}/(n-1)\)。\(\lambda\ne0\) 时递推得 \(x_1=0\Rightarrow x_2=0\Rightarrow\cdots\)；\(\lambda=0\) 时 \(x_{n-1}=0\) 对一切 \(n\)。两种情形都只有 \(x=0\)。</li>
+<li>\(\|T^n\|=1/n!\)：\(T^n\) 在位置 \((N,N-n)\) 的系数是 \(\frac{1}{(N-n)(N-n+1)\cdots(N-1)}\)，在 \(N-n=1\) 处取到最大 \(\frac{1}{n!}\)。</li>
+<li>谱半径公式 \(r(T)=\lim\|T^n\|^{1/n}\) 给 \(r(T)=\lim (1/n!)^{1/n}=0\)，故 \(\sigma(T)\subset\{0\}\)。</li>
+<li>\(0\in\sigma(T)\)：\(T\) 的第一坐标恒为 0，\(e_1\notin R(T)\)，\(T\) 不满射因而不可能可逆。合起来 \(\sigma(T)=\{0\}\)。</li>
+</ol>
+<p>谱半径这一路可以完全避开「\(\lambda\ne0\) 时 \(\lambda I-T\) 可逆」的构造性证明，代价是先证 \(\|T^n\|=1/n!\)。下面这张表是 \((1/n!)^{1/n}\) 的闭式值——它是精确表达式，不是拟合：</p>
+<table class="tb sm" style="max-width:520px">
+<tr><th class="c">\(n\)</th><th class="c">\(\|T^n\|=1/n!\)</th><th class="c">\((1/n!)^{1/n}\)</th></tr>
+<tr><td class="c">1</td><td class="c">1</td><td class="c">1</td></tr>
+<tr><td class="c">2</td><td class="c">\(1/2\)</td><td class="c">\(1/\sqrt2=0.707107\)</td></tr>
+<tr><td class="c">5</td><td class="c">\(1/120\)</td><td class="c">\(0.383852\)</td></tr>
+<tr><td class="c">10</td><td class="c">\(1/10!\)</td><td class="c">\(0.220813\)</td></tr>
+<tr><td class="c">20</td><td class="c">\(1/20!\)</td><td class="c">\(0.120419\)</td></tr>
+<tr><td class="c">50</td><td class="c">\(1/50!\)</td><td class="c">\(0.051326\)</td></tr>
+<tr><td class="c">100</td><td class="c">\(1/100!\)</td><td class="c">\(0.026321\)</td></tr>
+</table>
+<p class="hint">单调下降、趋于 0，与 \(r(T)=0\) 一致。表内数值由 <span class="mono">verify_fa_guide.js</span> 从闭式计算；\(n\le4\) 的 \(\|T^n\|\) 另用矩阵直接相乘核对过。</p>
+<div class="pit"><b>坑：</b>\(\sigma_p=\varnothing\) 推不出 \(\sigma=\varnothing\)。这题的 \(0\) 属于谱，理由是<em>不满射</em>，不是「没有特征向量」。<br>
+<b>坑：</b>\(\|T^n\|\) 是 \(1/n!\) 而不是 \(1/n^n\)——指数位置差一位，谱半径结论虽然一样（都是 0），但中间那步会被扣分。</div>
+</div>
+
+<h3>D. 下有界算子的对偶分解</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 D</span><span class="t">\(F=f\circ T\)</span><span class="src">2024 卷四</span></div>
+<ol>
+<li>\(T\) 下有界（\(\|Tx\|\ge c\|x\|\)）先给 \(T\) 单射：\(Tx=0\Rightarrow\|x\|\le\|Tx\|/c=0\)。</li>
+<li>在 \(R(T)\) 上定义 \(g(Tx)=F(x)\)。良定义靠第 1 步的单射。</li>
+<li>连续：由 \(|g(Tx)|=|F(x)|\le\|F\|\,\|x\|\) 与 \(\|x\|\le\|Tx\|/c\) 得
+$$\bigl|g(Tx)\bigr|\le\frac{\|F\|}{c}\,\|Tx\|$$
+故 \(\|g\|\le\|F\|/c\)。</li>
+<li>Hahn–Banach 把 \(g\) 从 \(R(T)\) 延拓到整个 \(X\)，得 \(f\in X'\)，且 \(f(Tx)=g(Tx)=F(x)\)。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>三件事各管一头——单射管良定义，下有界管连续，Hahn–Banach 管延拓。丢任何一件这个证明就断了。</div>
+<div class="pit"><b>坑：</b>这题的算子语言版本是 \(R(T^*)=X'\)（下有界 \(\Rightarrow\) \(T^*\) 满射）。考场上写哪个都行，但要知道是同一件事。<br>
+<b>坑：</b>不能直接对 \(F\) 用 Hahn–Banach 就完事——必须先造出 \(R(T)\) 上的 \(g\)，否则延拓出来的 \(f\) 不保证在 \(T\) 的像上等于 \(F\)。</div>
+</div>
+
+<h3>E. 自反空间上紧算子的范数可达</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 E</span><span class="t">弱紧 + 紧性升强收敛</span><span class="src">2024 卷五</span></div>
+<ol>
+<li>取 \(x_n\in B_X\)（\(\|x_n\|\le1\)）使 \(\|Tx_n\|\to\|T\|\)。</li>
+<li>\(X\) 自反 \(\Rightarrow\) \(B_X\) 弱紧（Banach–Alaoglu + 自反）\(\Rightarrow\) 有子列 \(x_{n_k}\rightharpoonup x\)，且 \(\|x\|\le1\)。</li>
+<li>\(T\) 紧 \(\Rightarrow\) 弱收敛列被映成强收敛列：\(Tx_{n_k}\to Tx\)。</li>
+<li>故 \(\|Tx\|=\lim\|Tx_{n_k}\|=\|T\|\)，且 \(\|x\|\le1\)。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>第 3 步是整题的枢纽。自反只给<em>弱</em>收敛，强收敛完全来自紧性——这两件事必须分开写。</div>
+<div class="pit"><b>坑：</b>题目结论是「\(\|x\|\le1\) 且 \(\|Tx\|=\|T\|\)」，不是「\(\|x\|=1\)」。\(T=0\) 时任何单位向量都满足，硬写 \(\|x\|=1\) 会与 \(T=0\) 的情形冲突（虽然可以补一句「\(T\ne0\) 时…」）。<br>
+<b>坑：</b>反向不成立：非自反空间上紧算子的范数未必可达（\(c_0\) 上的例子）。</div>
+</div>
+
+<h3>F. 正规算子的三个结论</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 F</span><span class="t">\(\|Tx\|=\|T^*x\|\) 的后果</span><span class="src">2024 卷六</span></div>
+<ol>
+<li>正规性用极化恒等式。对一切 \(x\) 有 \(\|Tx\|^2=(T^*Tx,x)\) 与 \(\|T^*x\|^2=(TT^*x,x)\)；题设让两个左端相等，于是
+$$(T^*Tx,x)=(TT^*x,x)$$
+对一切 \(x\) 成立，故 \(T^*T=TT^*\)。</li>
+<li>由正规性得「\(Tx=\lambda x\Rightarrow T^*x=\bar\lambda x\)」。令 \(S=T-\lambda I\)（仍正规）。\(\|Sx\|=0\) 给 \((S^*Sx,x)=0\)，正规性给 \((SS^*x,x)=(S^*Sx,x)\)，于是
+$$\|S^*x\|^2=(SS^*x,x)=0$$
+即 \(S^*x=0\)，也就是 \(T^*x=\bar\lambda x\)。</li>
+<li>特征向量正交：设 \(Tx=\lambda x\)、\(Ty=\mu y\)。由第 2 步 \(T^*y=\bar\mu y\)，于是
+$$\lambda(x,y)=(Tx,y)=(x,T^*y)=\bar\mu(x,y)$$
+若 \(\lambda\ne\bar\mu\) 直接得 \((x,y)=0\)；若 \(\lambda=\bar\mu\)，由 \(\lambda\ne\mu\) 知 \(\lambda\) 非实，同式给 \((\lambda-\bar\lambda)(x,y)=0\)，仍得 \((x,y)=0\)。</li>
+<li>存在酉 \(U\) 使 \(T^*=UT\)：在 \(R(T)\) 上定义 \(U(Tx)=T^*x\)，由 \(\|T^*x\|=\|Tx\|\) 知 \(U\) 等距；又 \(\|Tx\|=\|T^*x\|\) 给 \(N(T)=N(T^*)\)，故 \(R(T)\) 与 \(R(T^*)\) 等距同构。延拓到闭包，再在公共的核上补一个酉（两核相同、维数相同），得酉算子 \(U\)。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>第 2 步的「\(S\) 正规」是必需的——只有正规算子才能从 \(\|Sx\|=0\) 推出 \(\|S^*x\|=0\)。</div>
+<div class="pit"><b>坑：</b>第 4 步里 \(U\) 只在 \(R(T)\) 上被 \(T\) 唯一确定，核上必须<em>补</em>一个酉，否则 \(U\) 不满射、不是酉算子。这一步 3 分。<br>
+<b>坑：</b>复空间的内积约定要统一。本站约定 \((\cdot,\cdot)\) 对第一变量线性、第二变量共轭线性，所以 \((x,cy)=\bar c(x,y)\)——写错共轭位置会让第 3 步的结论反过来。</div>
+</div>
+
+<h3>G. \(\ker f\) 与余维 1</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 G</span><span class="t">非零泛函的核</span><span class="src">2025 卷一</span></div>
+<ol>
+<li>\(M=\ker f=f^{-1}(\{0\})\)。\(f\) 连续、\(\{0\}\) 闭 \(\Rightarrow\) \(M\) 闭；核是线性子空间是定义的直接推论。</li>
+<li>\(f=0\) 时 \(M=X\)，任取 \(x_0\) 即可（此时「\(\{x_0\}\cup M\) 张成 \(X\)」平凡成立）。</li>
+<li>\(f\ne0\) 时取 \(x_0\) 使 \(f(x_0)\ne0\)。对任意 \(x\)，令 \(c=f(x)/f(x_0)\)，则 \(x-cx_0\in M\)（因为 \(f(x-cx_0)=0\)），故 \(x\in\mathrm{span}\{x_0\}\cup M\)。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>分解式 \(x=\frac{f(x)}{f(x_0)}x_0+\bigl(x-\frac{f(x)}{f(x_0)}x_0\bigr)\)。本质是 \(X/\ker f\cong\mathbb{C}\)，即「非零泛函的核余维 1」。</div>
+<div class="pit"><b>坑：</b>必须先讨论 \(f=0\) 的情形。直接说「取 \(x_0\notin M\)」在 \(f=0\) 时不成立。<br>
+<b>坑：</b>「张成」要写成线性组合，不能只写「\(X=M\cup\{x_0\}\)」——并集不是子空间。</div>
+</div>
+
+<h3>H. \(\ell^p\subset\ell^q\) 与第一纲</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 H</span><span class="t">包含关系 + Baire</span><span class="src">2025 卷二</span></div>
+<ol>
+<li>包含：按 \(|x_k|\le1\) 与 \(|x_k|&gt;1\) 分段。小坐标上 \(|x_k|^q\le|x_k|^p\)，大坐标上把 \(q\) 次方整体提出去，于是
+$$\begin{aligned}\sum_k|x_k|^q&\le\|x\|_p^p+\sum_{|x_k|&gt;1}|x_k|^q\\&\le\|x\|_p^p+\|x\|_p^q&lt;\infty\end{aligned}$$</li>
+<li>第一纲：令 \(F_n=\{x\in\ell^q:\sum_k|x_k|^p\le n\}\)（左端允许取 \(+\infty\)）。\(F_n\) 闭——用 Fatou：若 \(x^{(m)}\to x\) 于 \(\ell^q\) 且 \(x^{(m)}\in F_n\)，逐点取子列得 \(\sum|x_k|^p\le\liminf_m\sum|x_k^{(m)}|^p\le n\)。</li>
+<li>显然 \(\ell^p=\bigcup_n F_n\)。若某个 \(F_N\) 含内点，取 \(y\in F_N\)、\(r&gt;0\) 使 \(B(y,r)\subset F_N\)；再取 \(z\in\ell^q\setminus\ell^p\)，由 \(F_N\) 凸且含 \(y\pm\frac{r}{2}\frac{z}{\|z\|_q}\) 得 \(z\in F_N\subset\ell^p\)，矛盾。</li>
+<li>故每个 \(F_n\) 无处稠密，\(\ell^p\) 是可数个无处稠密集之并，即 \(\ell^q\) 中的第一纲集。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>\(F_n\) 的闭性只能靠 Fatou。\(\|\cdot\|_p\) 在 \(\ell^q\) 拓扑下只是<em>下半连续</em>，不是连续——写成「由连续性知闭」会被扣分。</div>
+<div class="pit"><b>坑：</b>「第一纲」必须<em>相对 \(\ell^q\)</em> 说。\(\ell^p\) 自己在 \(\ell^p\) 里是第二纲的。<br>
+<b>坑：</b>第 3 步用到了 \(F_N\) 的凸性（不然「\(y\pm\) 小量都在里面」推不出 \(z\) 在里面）。这一步不写，论证不闭合。</div>
+</div>
+
+<h3>I. 弱收敛：例子与判据</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 I</span><span class="t">\(L^p\) 中的弱拓扑</span><span class="src">2025 卷三</span></div>
+<ol>
+<li>例子取 \(x_n(s)=e^{2\pi ins}\)（\([a,b]=[0,1]\)，\(1&lt;p&lt;\infty\)）。\(\|x_n\|_p=1\)，故不可能是强零列。</li>
+<li>对任意 \(g\in L^q\)，\(\int_0^1x_n g\to0\) 是 Riemann–Lebesgue 引理。故 \(x_n\rightharpoonup0\)。</li>
+<li>判据的必要性：\((a)\) 弱收敛列有界，由一致有界原理（把 \(x_n\) 看成 \(X''\) 的元素）；\((b)\) 取 \(g=\mathbf{1}_{[a,t]}\in L^q\)，则 \(\int_a^t x_n\to\int_a^t x\)。</li>
+<li>判据的充分性：设 \((a)(b)\)，\(M=\sup_n\|x_n\|_p\)。给定 \(g\in L^q\)、\(\varepsilon&gt;0\)，取阶梯函数 \(h=\sum_i c_i\mathbf{1}_{[t_{i-1},t_i]}\) 使 \(\|g-h\|_q&lt;\varepsilon\)（\(q&lt;\infty\) 保证阶梯稠密）。记 \(I_i=[t_{i-1},t_i]\)，则
+$$\begin{aligned}\Bigl|\int(x_n-x)g\Bigr|&\le\sum_i|c_i|\Bigl|\int_{I_i}(x_n-x)\Bigr|\\&\quad+2M\varepsilon\;\to\;2M\varepsilon\end{aligned}$$</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>条件 \((b)\) 只对区间指示函数给了信息，必须靠「阶梯函数在 \(L^q\) 中稠密」升到一般 \(g\)。这一步要求 \(q&lt;\infty\)，正是题设 \(1&lt;p&lt;\infty\) 的用处。</div>
+<div class="pit"><b>坑：</b>例子不能用 \(n^{1/p}\mathbf{1}_{[0,1/n]}\)。它的弱收敛速率是 \(n^{1/p-1/q}\)，\(p=q=2\) 时指数为 0，根本不是弱零列——对 \(g\equiv1\) 直接卡住。<br>
+<b>坑：</b>一个可手算的核对：取 \(g(s)=s^2\)，分部积分两次得
+$$\int_0^1s^2e^{2\pi ins}ds=\frac{1}{2\pi in}+\frac{1}{2\pi^2n^2}$$
+它的模长是 \(\frac{1}{2\pi n}\sqrt{1+1/(\pi^2n^2)}\)，随 \(n\to\infty\) 衰减到 0。考场上来不及算就报 Riemann–Lebesgue 的名字。</div>
+</div>
+
+<h3>J. 紧算子的三条硬事实</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 J</span><span class="t">弱收敛 \(\mapsto\) 强收敛</span><span class="src">2024 卷一(2)(3)、五；2025 卷四、七</span></div>
+<ol>
+<li><strong>紧算子把弱收敛列映成强收敛列。</strong>\(x_n\rightharpoonup x\) \(\Rightarrow\) \(\{x_n\}\) 有界；紧性给子列 \(Tx_{n_k}\to y\)。又对任意 \(\varphi\in Y'\) 有 \(\varphi(Tx_n)=(T'\varphi)(x_n)\)，而 \((T'\varphi)(x_n)\to(T'\varphi)(x)=\varphi(Tx)\)，故整个列弱收敛到 \(Tx\)，于是 \(y=Tx\)。子列极限唯一 \(\Rightarrow\) 全列强收敛。</li>
+<li><strong>Hilbert 空间中 \(e_n\rightharpoonup0\)。</strong>Bessel 不等式给 \(\sum_n|(y,e_n)|^2\le\|y\|^2\)，级数收敛 \(\Rightarrow(y,e_n)\to0\)。配上第 1 条立刻得 \(Te_n\to0\)（2025 卷四(1) 的答案就这两行）。</li>
+<li><strong>无穷维 Banach 空间上紧算子不可能下有界。</strong>反证：若存在 \(c&gt;0\) 使 \(\|Tx\|\ge c\|x\|\)，由 Riesz 引理取 \(\|x_n\|=1\)、\(\mathrm{dist}(x_n,\mathrm{span}\{x_1,\dots,x_{n-1}\})&gt;\tfrac12\)。于是 \(\|x_n-x_m\|&gt;\tfrac12\)，但 \(\|x_n-x_m\|\le\|T(x_n-x_m)\|/c\)，故 \(\{Tx_n\}\) 没有 Cauchy 子列，与紧性矛盾。所以只能：存在 \(\|x_n\|=1\) 而 \(Tx_n\to0\)。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>第 3 条的结论是「\(\to0\)」而不是「有收敛子列」。逻辑是<em>反证</em>：假设不存在这样的列，则存在 \(\varepsilon&gt;0\) 使 \(\|Tx\|\ge\varepsilon\) 对所有单位向量成立（即下有界），再用 Riesz 引理造出的列与紧性冲突。</div>
+<div class="pit"><b>坑：</b>不能写「紧算子把单位球映成相对紧集，所以有收敛子列，所以 \(Tx_n\to0\)」——有收敛子列和收敛到 0 是两件事，中间缺了「极限必为 0」的论证（那要靠 \(x_n\rightharpoonup0\)）。<br>
+<b>坑：</b>Riesz 引理给的是 \(\mathrm{dist}&gt;1/2\)，不是 \(\|x_n-x_m\|&gt;1/2\)；要从距离条件推出两两距离，得写一句「\(x_m\in\mathrm{span}\{x_1,\dots,x_{n-1}\}\) 当 \(m&lt;n\)」。</div>
+</div>
+
+<h3>K. 正算子与双射判据</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 K</span><span class="t">正 \(\Leftrightarrow\) 自伴 + 谱非负</span><span class="src">2025 卷六</span></div>
+<ol>
+<li>\((1)\) 的 \(\Rightarrow\)：\((Tx,x)\in\mathbb{R}\) 对一切 \(x\)，极化恒等式给 \((Tx,y)=(x,Ty)\)，即自伴。自伴 \(\Rightarrow\sigma(T)\subset\mathbb{R}\)。若 \(\lambda&lt;0\) 在谱中，自伴算子的谱点都是近似特征值：存在 \(\|x_n\|=1\)、\((T-\lambda)x_n\to0\)，于是 \((Tx_n,x_n)\to\lambda&lt;0\)，与非负性矛盾。</li>
+<li>\((1)\) 的 \(\Leftarrow\)：自伴且 \(\sigma\subset[0,\infty)\)，由连续函数演算取 \(S=\sqrt T\)（自伴），则 \((Tx,x)=\|Sx\|^2\ge0\)。</li>
+<li>\((2)\) 的 \(\Rightarrow\)：\(T\) 双射 \(\Rightarrow\) \(T^*\) 双射（有界逆定理）\(\Rightarrow TT^*\) 可逆且正，谱含于 \([\delta,\infty)\)（\(\delta=1/\|(TT^*)^{-1}\|&gt;0\)），取 \(\varepsilon=\delta/2\)。\(T^*T\) 同理。</li>
+<li>\((2)\) 的 \(\Leftarrow\)：\(TT^*\ge\varepsilon I\) 给 \(\|T^*x\|^2=(TT^*x,x)\ge\varepsilon\|x\|^2\)，故 \(T^*\) 下有界 \(\Rightarrow\) \(R(T^*)\) 闭；又 \(R(T)=N(T^*)^\perp\)，故 \(T\) 满射。\(T^*T\ge\varepsilon I\) 给 \(\|Tx\|^2\ge\varepsilon\|x\|^2\)，故 \(T\) 单射。合起来双射。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>\((2)\) 的 \(\Leftarrow\) 全靠「下有界 \(\Rightarrow\) 值域闭」。这条是骨架 D 的同一件工具，两卷都在考它。</div>
+<div class="pit"><b>坑：</b>「严格正」本身<em>不</em>蕴含可逆。必须走「下有界 \(\Rightarrow\) 单射 + 值域闭」再补满射性，不能一句「严格正故可逆」带过。<br>
+<b>坑：</b>\((1)\) 的 \(\Rightarrow\) 里「自伴算子的谱点都是近似特征值」要报名字（自伴算子没有剩余谱）。</div>
+</div>
+
+<h3>L. Fredholm 型刻画</h3>
+<div class="tpl">
+<div class="tpl-h"><span class="no">骨架 L</span><span class="t">核有限维 + 值域闭</span><span class="src">2025 卷七</span></div>
+<ol>
+<li>\(\Rightarrow\)：\(N(T)\) 有限维 \(\Rightarrow\) 存在到 \(N(T)\) 上的有限秩投影 \(P\)（有限秩故紧）。在 \(N(T)^\perp\) 上 \(T\) 单射且值域闭，故下有界：\(\|y\|\le c\|Ty\|\)（\(y\in N(T)^\perp\)）。</li>
+<li>写 \(x=Px+(I-P)x\)，取 \(S=P\)。由 \(Px\) 落在有限维核上、\((I-P)x\) 落在 \(N(T)^\perp\) 上，得
+$$\begin{aligned}\|x\|&\le\|Px\|+\|(I-P)x\|\\&\le\|Sx\|+c\|T(I-P)x\|\\&\le\|Sx\|+c\|Tx\|+c\|T\|\|Sx\|\end{aligned}$$
+取 \(C=\max\{c,\,1+c\|T\|\}\) 即得所需不等式。</li>
+<li>\(\Leftarrow\) 的第一半：\(N(T)\subset\{x:\|x\|\le C\|Sx\|\}\)。该集合的单位球在紧算子 \(S\) 下的像相对紧，故 \(N(T)\) 的单位球列紧，\(\dim N(T)&lt;\infty\)。</li>
+<li>\(\Leftarrow\) 的第二半：在商空间 \(X/N(T)\) 上（\(N(T)\) 有限维闭）不等式仍成立且 \(\bar T\) 单射，故 \(\bar T\) 下有界，\(R(\bar T)\) 闭；商映射开 \(\Rightarrow R(T)=R(\bar T)\) 闭。</li>
+</ol>
+<div class="key"><strong>关键一步：</strong>两半都靠「\(S\) 紧」。核有限维是紧性唯一能提供的结论；值域闭必须先把核商掉再下有界，不能从原不等式直接读出来。</div>
+<div class="pit"><b>坑：</b>\(P\) 必须是<em>有限秩</em>投影才紧。无穷维投影不紧，这一步用错整题崩。<br>
+<b>坑：</b>商空间上不等式要重新验证一遍（\(\|x\|\) 换成 \(\|\bar x\|=\mathrm{dist}(x,N(T))\)），不能直接搬。</div>
+</div>
+
+<h2><span class="no">03</span>定理依赖链：背书的顺序</h2>
+
+<p>泛函分析的定理不是并列的，而是一条链。复习时按箭头方向背——上游没吃透，下游的证明必然写不顺。</p>
+
+<div class="fig">
+<svg viewBox="0 0 680 372" role="img" aria-label="泛函分析定理依赖链：Baire 纲定理推出三大基本定理，Hahn-Banach 推出对偶与弱拓扑，二者汇入谱论与紧算子理论">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#7a86b8"/>
+</marker>
+</defs>
+<style>
+.bx{fill:#ffffff;stroke:#b9c0dd;stroke-width:1.2;rx:7}
+.bx.k{fill:#e9ecfa;stroke:#3d4fa3;stroke-width:1.5}
+.bx.v{fill:#f1eaf8;stroke:#7a4fa3;stroke-width:1.5}
+.bt{font:11.5px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#1e2440;text-anchor:middle}
+.bt.b{font-weight:700}
+.lb{font:9.5px ui-monospace,Consolas,monospace;fill:#5a6078;text-anchor:middle}
+.eg{stroke:#7a86b8;stroke-width:1.15;fill:none;marker-end:url(#ar)}
+.lay{font:10px ui-monospace,Consolas,monospace;fill:#8a90a8;letter-spacing:.1em}
+</style>
+
+<text class="lay" x="8" y="16">基础</text>
+<rect class="bx k" x="24" y="24" width="186" height="38"/>
+<text class="bt b" x="117" y="41">完备性 + Baire 纲定理</text>
+<text class="bt" x="117" y="55" style="font-size:10px;fill:#5a6078">可数个稠密开集之交稠密</text>
+
+<rect class="bx" x="238" y="24" width="150" height="38"/>
+<text class="bt b" x="313" y="41">Hahn–Banach</text>
+<text class="bt" x="313" y="55" style="font-size:10px;fill:#5a6078">延拓 / 分离（Zorn）</text>
+
+<rect class="bx" x="416" y="24" width="200" height="38"/>
+<text class="bt b" x="516" y="41">紧性 / Arzelà–Ascoli</text>
+<text class="bt" x="516" y="55" style="font-size:10px;fill:#5a6078">列紧 = 有子列收敛</text>
+
+<text class="lay" x="8" y="126">三大基本定理与对偶</text>
+<rect class="bx" x="20" y="134" width="146" height="40"/>
+<text class="bt b" x="93" y="151">一致有界原理</text>
+<text class="bt" x="93" y="166" style="font-size:10px;fill:#5a6078">共鸣定理</text>
+
+<rect class="bx" x="180" y="134" width="140" height="40"/>
+<text class="bt b" x="250" y="151">开映射 / 逆算子</text>
+<text class="bt" x="250" y="166" style="font-size:10px;fill:#5a6078">满射 ⇒ 开</text>
+
+<rect class="bx" x="334" y="134" width="128" height="40"/>
+<text class="bt b" x="398" y="151">闭图像定理</text>
+<text class="bt" x="398" y="166" style="font-size:10px;fill:#5a6078">图形闭 ⇒ 有界</text>
+
+<rect class="bx v" x="476" y="134" width="186" height="40"/>
+<text class="bt b" x="569" y="151">对偶空间 · 自反 · 弱拓扑</text>
+<text class="bt" x="569" y="166" style="font-size:10px;fill:#5a6078">弱收敛判据 / 弱紧</text>
+
+<text class="lay" x="8" y="252">算子结构</text>
+<rect class="bx v" x="20" y="260" width="132" height="40"/>
+<text class="bt b" x="86" y="277">谱与预解式</text>
+<text class="bt" x="86" y="292" style="font-size:10px;fill:#5a6078">谱半径公式</text>
+
+<rect class="bx v" x="166" y="260" width="136" height="40"/>
+<text class="bt b" x="234" y="277">自伴谱定理</text>
+<text class="bt" x="234" y="292" style="font-size:10px;fill:#5a6078">连续函数演算</text>
+
+<rect class="bx v" x="316" y="260" width="140" height="40"/>
+<text class="bt b" x="386" y="277">Fredholm 两择一</text>
+<text class="bt" x="386" y="292" style="font-size:10px;fill:#5a6078">紧扰动下的可解性</text>
+
+<rect class="bx v" x="470" y="260" width="192" height="40"/>
+<text class="bt b" x="566" y="277">紧算子 · Riesz–Schauder</text>
+<text class="bt" x="566" y="292" style="font-size:10px;fill:#5a6078">谱仅 0 处可聚</text>
+
+<path class="eg" d="M100,62 C96,90 94,108 93,132"/>
+<path class="eg" d="M124,62 C160,90 208,110 240,132"/>
+<path class="eg" d="M150,62 C240,88 350,108 390,132"/>
+<path class="eg" d="M320,62 C400,88 500,108 545,132"/>
+<path class="eg" d="M516,62 C530,90 556,108 566,132"/>
+
+<path class="eg" d="M320,174 C370,196 430,214 500,258"/>
+<path class="eg" d="M398,174 C398,200 396,230 390,258"/>
+<path class="eg" d="M569,174 C569,200 568,230 566,258"/>
+
+<path class="eg" d="M250,174 C200,200 130,230 96,258"/>
+<path class="eg" d="M152,280 L164,280"/>
+<path class="eg" d="M456,280 L468,280"/>
+
+<text class="lb" x="330" y="212">闭 ⇒ 紧算子可解性</text>
+<text class="lb" x="120" y="216">逆算子 → 谱半径</text>
+</svg>
+<p class="cap">箭头含义：证明中<strong>直接用到</strong>（不是「有关」）。三条实线从 Baire 分出，正好对应三大基本定理；Hahn–Banach 单独撑起右边一列的对偶与弱拓扑；紧性一路走到紧算子理论。谱与预解式放在最下层，因为它同时吃「逆算子定理」与「复分析」——谱半径公式就是把这两样拼起来的结果。自伴谱定理另需 Riesz 表示定理（Hilbert 空间自对偶），图中没画这条线以免交叉。<br>考场上能画出这张图的，14 题里 11 题的证明路线不会走偏。</p>
+</div>
+
+<div class="note">
+<p style="margin:0 0 6px"><strong>按这张图排复习顺序：</strong></p>
+<p style="margin:0">① Baire 纲定理（含「可数个稠密开集之交稠密」的表述）→ ② 三大基本定理各一条标准证明 → ③ Hahn–Banach（分析形式 + 分离形式）→ ④ \(X'\)、自反、弱收敛判据 → ⑤ 谱半径公式 → ⑥ 紧算子四条性质 → ⑦ 谱定理（会用即可，不必会证）。⑦ 之外的东西考前一周不用碰。</p>
+</div>
+
+<h2><span class="no">04</span>反例清单：被要求「举例说明」时拿什么</h2>
+
+<p>两份卷子里至少三处要你<em>造</em>东西（2024 卷一(3)、2025 卷二(1)、2025 卷三(1)），而构造题是最容易卡住的一类。下面这张表按「要什么 → 举什么 → 为什么有效」组织，背下来就能覆盖大部分问法。</p>
+
+<div class="exc">
+<p class="exc-q">\(\ell^2\) 中有界但不列紧的集</p>
+<p class="exc-a"><b>举</b>标准正交基 \(\{e_n\}\)</p>
+<p class="exc-w"><b>有效</b>\(\|e_n-e_m\|=\sqrt2\) 对一切 \(n\ne m\) 成立（实测 \(1.4142135623730951\)），任何子列都不 Cauchy。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">\(\ell^p\) 真包含于 \(\ell^q\)（\(p&lt;q\)）</p>
+<p class="exc-a"><b>举</b>\(x_k=k^{-\alpha}\)，取 \(\frac1q&lt;\alpha\le\frac1p\)</p>
+<p class="exc-w"><b>有效</b>\(\sum|x_k|^p=\sum k^{-p\alpha}\) 发散而 \(\sum|x_k|^q\) 收敛。例：\(p=2\)、\(q=3\) 取 \(\alpha=0.4\)，则 \(k^{-0.8}\) 的平方和发散、三次方和收敛。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">有界但不紧的算子</p>
+<p class="exc-a"><b>举</b>无穷维空间上的恒等算子 \(I\)</p>
+<p class="exc-w"><b>有效</b>\(\|I\|=1\)，但 \(I(B_X)=B_X\) 不列紧。任何无穷维空间上的恒等算子都是这个反例。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">紧但非有限秩的算子</p>
+<p class="exc-a"><b>举</b>对角算子 \(\mathrm{diag}(1,\frac12,\frac13,\dots)\)</p>
+<p class="exc-w"><b>有效</b>谱是 \(\{1/n\}\cup\{0\}\)，只在 0 处聚——这是紧算子的标志性谱形，也是「紧 ≠ 有限秩」的标本。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">\(\sigma_p=\varnothing\) 而 \(\sigma\ne\varnothing\)</p>
+<p class="exc-a"><b>举</b>单侧移位；\(L^2[0,1]\) 上乘 \(s\) 的乘法算子</p>
+<p class="exc-w"><b>有效</b>单侧移位 \(\sigma=\overline{\mathbb{D}}\) 而 \(\sigma_p=\mathbb{D}\)；乘法算子 \(\sigma=[0,1]\) 而 \(\sigma_p=\varnothing\)。谱收集的是「不可逆」，不是「无特征向量」。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">\(\sigma(T)=\{0\}\) 而 \(T\ne0\)</p>
+<p class="exc-a"><b>举</b>2024 卷三的加权移位；Volterra 算子 \((Vx)(t)=\int_0^t x\)</p>
+<p class="exc-w"><b>有效</b>拟幂零：\(\|T^n\|^{1/n}\to0\) 故谱半径 0，但算子本身非零。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">下有界但不满射</p>
+<p class="exc-a"><b>举</b>单侧移位 \(S(x_1,x_2,\dots)=(0,x_1,x_2,\dots)\)</p>
+<p class="exc-w"><b>有效</b>\(\|Sx\|=\|x\|\) 但 \(R(S)=\{y:y_1=0\}\)，不满射。下有界只保证单射 + 值域闭。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">非自反空间</p>
+<p class="exc-a"><b>举</b>\(c_0\)、\(\ell^1\)、\(\ell^\infty\)、\(C[0,1]\)</p>
+<p class="exc-w"><b>有效</b>单位球不弱紧。\(c_0\) 的截断列对常数列 \(1\) 的距离恒为 1，故 \(\tau(c_0)\) 在 \(c_0''\) 中不稠密。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">不可分空间</p>
+<p class="exc-a"><b>举</b>\(\ell^\infty\)；\([0,1]\) 上的有界函数空间</p>
+<p class="exc-w"><b>有效</b>存在不可数的 \(\varepsilon\)-分离集，任何可数稠密集都做不到。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">弱收敛不强收敛</p>
+<p class="exc-a"><b>举</b>Hilbert 空间的正交基 \(e_n\rightharpoonup0\)；\(L^p\) 中的 \(e^{2\pi ins}\)</p>
+<p class="exc-w"><b>有效</b>Bessel 给 \((y,e_n)\to0\)，Riemann–Lebesgue 给 \(\int x_ng\to0\)，而两种列的范数都恒为 1。</p>
+</div>
+
+<div class="exc">
+<p class="exc-q">弱收敛列必有界（反向不成立）</p>
+<p class="exc-a"><b>举</b>任意弱收敛列；以及有界但不弱收敛的列</p>
+<p class="exc-w"><b>有效</b>一致有界原理：有界是弱收敛的<em>必要</em>条件，不是充分条件。</p>
+</div>
+
+<div class="note a">
+<p style="margin:0"><strong>构造题的通用套路：</strong>先想「最坏的那个对象」。要「不列紧」就用两两距离有下界的列；要「谱退化」就用拟幂零（\(\|T^n\|\) 衰减超快）；要「不可分」就找不可数分离集；要「弱收敛不强收敛」就用振荡（相位转、范数不变）。这四个套路覆盖了上面整张表。</p>
+</div>
+
+<h2><span class="no">05</span>时间表：按剩余天数倒排</h2>
+
+<table class="tb">
+<tr><th class="c" style="width:74px">剩余</th><th style="width:200px">做什么</th><th>为什么是这个顺序</th></tr>
+<tr><td class="c">7 天以上</td><td>把 §03 的依赖链从下往上补一遍：Baire → 三大定理 → Hahn–Banach → 对偶 → 谱 → 紧算子</td><td>链断了后面全白搭。这一层是「会证」，不能靠背</td></tr>
+<tr><td class="c">5–6 天</td><td>骨架 A、B、D 各默写一遍（三大等价、对偶测连续、下有界分解）</td><td>这三个是 2024 卷二四 + 2025 卷五的共同底子，且证明短、得分稳</td></tr>
+<tr><td class="c">3–4 天</td><td>骨架 C、F、K（谱计算、正规算子、正算子）</td><td>谱论两块都考，但都是「按定义逐坐标推」，练熟就稳</td></tr>
+<tr><td class="c">2 天</td><td>骨架 J、L（紧算子、Fredholm），把 §04 反例表过一遍</td><td>紧算子是两卷重合度最高的专题；反例表覆盖所有构造题</td></tr>
+<tr><td class="c">1 天</td><td>只做三件事：背 §03 的图、背 §04 的表、看 §06 的红线</td><td>考前一天不该再学新东西，只该防止已会的丢分</td></tr>
+<tr><td class="c">当天早上</td><td>默写三大基本定理的<em>完整陈述</em>（含条件）</td><td>证明写不出来时，写对定理陈述也能拿步骤分</td></tr>
+</table>
+
+<h2><span class="no">06</span>判定红线：这些错一定扣分</h2>
+
+<ol>
+<li><strong>「闭算子」≠「值域闭」。</strong>前者说图形闭，后者说 \(R(T)\) 是闭子空间。2025 卷七整题都在考后者。</li>
+<li><strong>\(\sigma_p=\varnothing\) 推不出 \(\sigma=\varnothing\)。</strong>谱是「不可逆」的集合，特征值只是其中一部分。</li>
+<li><strong>「第一纲」必须相对某个空间说。</strong>\(\ell^p\) 在 \(\ell^q\) 里第一纲，在 \(\ell^p\) 里第二纲。</li>
+<li><strong>下有界只给单射 + 值域闭，不给满射。</strong>单侧移位就是反例。</li>
+<li><strong>弱收敛列必有界，但「有界 + 逐点积分收敛」才够（\(L^p\) 情形）。</strong>只写有界不成立。</li>
+<li><strong>自反只给弱紧，不给强紧。</strong>强收敛必须另外由紧性提供。</li>
+<li><strong>「严格正」不蕴含可逆。</strong>要走「下有界 ⇒ 单射 + 值域闭 ⇒ 补满射」。</li>
+<li><strong>紧算子的单位球像相对紧，但「有收敛子列」不等于「收敛到 0」。</strong>后者要靠 \(x_n\rightharpoonup0\)。</li>
+<li><strong>有限秩投影才紧。</strong>无穷维投影不紧，Fredholm 那题用错就崩。</li>
+<li><strong>复空间要交代内积约定。</strong>\((\cdot,\cdot)\) 对哪个变量线性，决定共轭出现在哪一侧；写错会让「特征向量正交」的结论反过来。</li>
+<li><strong>Baire 用之前先确认「闭集」。</strong>\(F_k=\{x:\|Tx\|\le k\}\) 的闭性来自图形闭，不是自动的。</li>
+<li><strong>Hahn–Banach 延拓前先确认「良定义」。</strong>靠单射，不靠别的。</li>
+</ol>
+
+<div class="note b">
+<p style="margin:0"><strong>最后一句话：</strong>这两份卷子没有一道题需要技巧。它们的共同点是——<em>定理陈述写对、用对地方、条件检查到位</em>，就能拿满分。所以考前最划算的投入不是刷题，而是把四个大定理的<strong>条件</strong>和<strong>结论</strong>逐字背准，再对着 §02 的骨架各默写一遍。</p>
+</div>
+
+<footer>
+<p>素材：2024 卷 A 与 2025 卷 A 两份期末卷（各 7 题 100 分）。页内只引章节与题号。</p>
+<p>数值对账：<span class="mono">verify_fa_guide.js</span>，20 项全部通过——三种诱导范数 \(\|T\|=1\)（截断 400 的 \(\sigma_{\max}\) 幂迭代）、\(\|T^n\|=1/n!\)（矩阵直接相乘核对 \(n\le4\)）、\((1/n!)^{1/n}\) 单调降、\(\int_0^1s^2e^{2\pi ins}ds\) 的闭式（复合 Simpson 20000 段）、\(\|e^{2\pi i\cdot7s}\|_2=1\)、\(\{e_n\}\) 两两距离 \(\sqrt2\)。</p>
+<p>配套页面：<a href="单位球-开闭集与完备性.html">FA-02 单位球与完备性</a>（Baire、可分、列紧）· <a href="算子范数与共轭空间.html">FA-03 算子范数与共轭空间</a>（算子范数、Neumann、对偶、自反）· <a href="谱与预解式.html">FA-04 谱与预解式</a>（预解式、移位、乘法算子、紧算子）· <a href="正交投影与最佳逼近.html">FA-01 正交投影</a>（Hilbert 空间几何）。</p>
+</footer>
+
+<div class="pager">
+<a href="./index.html">← 返回泛函分析索引</a>
+<a href="../index.html">全部学科 →</a>
+</div>
+
+</div>
+</body>
+</html>

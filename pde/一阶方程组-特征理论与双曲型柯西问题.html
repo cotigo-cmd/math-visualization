@@ -270,7 +270,7 @@ $$u(x,t)=\varphi_0(0)+\int_{(0,0)}^{(x,t)}p\,\mathrm dx+q\,\mathrm dt \tag{1.9}$
 <p>实验 01 的第三格预设值得多看一眼。线性情形 \(\sigma'(p)\equiv a^2\) 是常数，特征速度 \(\lambda_\pm=\pm a\) 与解无关，特征线是直线族；非线性情形 \(\lambda_\pm=\pm\sqrt{\sigma'(p(x,t))}\) <b>随解变化</b>，特征线因此弯曲——这就是「拟线性」三个字在几何上的全部含义。教材 (1.5) 式把 \(\sigma(p)\) 原样留着、不做线性化，正是为了不丢掉这一点。</p>
 
 <!-- ============ 01.5 单方程特征线 ============ -->
-<h2 id="single"><span class="no">01·5</span>单方程的特征线：本章的 \(1\times1\) 特例</h2>
+<h2 id="single"><span class="no">01·5</span>单方程的特征线：本章的 1×1 特例</h2>
 <p>把 \(N\) 取成 1，整章的机器立刻退化成考卷上最常见的那道小题。先把它单独说清，再看方程组就只是"同一件事做了 \(N\) 遍"。</p>
 
 <p>一阶线性方程（\(a,b,c,f\) 都是 \((x,t)\) 的光滑函数）</p>
@@ -280,16 +280,53 @@ $$u(x,t)=\varphi_0(0)+\int_{(0,0)}^{(x,t)}p\,\mathrm dx+q\,\mathrm dt \tag{1.9}$
 <p>前一个等号给出<b>特征线</b>（在 \((x,t)\) 平面里的一条曲线），后一个等号把 PDE 沿该曲线降成一阶线性 ODE。特别地，若 \(b\equiv1\)（时间方向已规范化），特征线由 \(dx/dt=a\) 给出，沿其有</p>
 <div class="eq">$$\frac{du}{dt}+c\,u=f\ \Longrightarrow\ u=\Big(\varphi(x_0)+\int_0^t f e^{\int_0^s c}\,ds\Big)e^{-\int_0^t c}$$</div>
 
+<h3>三种题型：一张表看完</h3>
+<p>下面四种情形统一取初值 \(u(x,0)=\varphi(x)\)（其余初值只需把 \(\varphi\) 换成对应的函数）。</p>
 <table>
-<tr><th>方程</th><th>特征线与解</th></tr>
-<tr><td>\(u_t+u_x=0\)</td><td>特征线 \(x-t=\text{const}\)，沿其 \(du/dt=0\)：\(u=\varphi(x-t)\)，初值原样平移</td></tr>
-<tr><td>\(u_t+u_x+\beta u=0\)</td><td>同一条特征线，\(du/dt=-\beta u\)：\(u=\varphi(x-t)e^{-\beta t}\)</td></tr>
-<tr><td>\(u_t+u_x=u\)</td><td>同一条特征线，\(du/dt=u\)：\(u=\varphi(x-t)e^{t}\)，沿特征线指数增长</td></tr>
-<tr><td>\(u_t+a\,u_x=0\)</td><td>特征线 \(x-at=\text{const}\)：\(u=\varphi(x-at)\)，右行波</td></tr>
+<tr><th style="width:32%">方程</th><th>解</th><th style="width:26%">沿特征线降成的 ODE</th></tr>
+<tr class="hi"><td>\(u_t+a u_x=0\)</td><td>\(u=\varphi(x-at)\)</td><td>\(du/dt=0\)</td></tr>
+<tr class="hi"><td>\(u_t+a u_x+c u=0\)</td><td>\(u=\varphi(x-at)e^{-ct}\)</td><td>\(du/dt=-cu\)</td></tr>
+<tr><td>\(u_t+a u_x=f(x,t)\)</td><td>\(\displaystyle u=\varphi(x-at)+\int_0^tf\bigl(x-a(t-s),\,s\bigr)\mathrm ds\)</td><td>\(du/dt=f\)</td></tr>
+<tr><td>\(u_t+u\,u_x=0\)（拟线性）</td><td>隐式：\(u=\varphi(x-ut)\)</td><td>\(du/dt=0\)，但 \(dx/dt=u\) 依赖解</td></tr>
+</table>
+<p>前三行是同一台机器（\(dx/dt=a\) 固定），差别只在右端：<b>右端为零 → 沿特征线是常数；右端含 \(u\) → 解一个线性 ODE；右端含 \(f\) → 直接积分</b>。第四行是唯一质变：特征速度 \(u\) 本身是未知函数，特征线要先知道解才能画，于是只能给隐式解。</p>
+
+<h3>五步模板：考场上照这个顺序写</h3>
+<ol>
+<li><b>认出 \(a\) 与右端</b>。把方程整理成 \(u_t+a u_x=(\text{右端})\)；若系数是 \(a(x,t)\)，后面第 2 步改成解 ODE。</li>
+<li><b>写特征方程并积分</b>：\(\dfrac{dx}{dt}=a\Rightarrow x=x_0+at\)，起点标在 \(t=0\)：\((x_0,0)\)。</li>
+<li><b>沿特征线求全导数</b>：\(\dfrac{du}{dt}=u_t+a u_x=\text{右端}\)，右端里的 \(x\) 用 \(x_0+at\) 代掉，于是只剩 \(t\) 的函数。</li>
+<li><b>解这个 ODE</b>，用初始条件 \(u(x_0,0)=\varphi(x_0)\) 定常数。</li>
+<li><b>回代 \(x_0=x-at\)</b> 得显式解；再代回原方程验一次。</li>
+</ol>
+
+<h3>完整示例：带源项 + 正弦初值</h3>
+<p>解 \(u_t+2u_x=xt\)，\(u(x,0)=\sin x\)。</p>
+<p><b>第 1–2 步</b>：\(a=2\)，特征线 \(\dfrac{dx}{dt}=2\Rightarrow x=x_0+2t\)，即 \(x_0=x-2t\)。</p>
+<p><b>第 3 步</b>：\(u_t+2u_x=\dfrac{du}{dt}=xt\)，把 \(x=x_0+2t\) 代入得 \(\dfrac{du}{dt}=(x_0+2t)t=x_0t+2t^2\)。</p>
+<p><b>第 4 步</b>：积分 \(u=\dfrac{x_0t^2}{2}+\dfrac{2t^3}{3}+C\)，由 \(u(x_0,0)=\sin x_0\) 得 \(C=\sin x_0\)。</p>
+<p><b>第 5 步</b>：回代 \(x_0=x-2t\)：</p>
+<div class="eq">$$u(x,t)=\sin(x-2t)+\frac{(x-2t)t^2}{2}+\frac{2t^3}{3}.$$</div>
+<p>验算：\(u_t=-2\cos(x-2t)+(x-2t)t+t^2\)，\(2u_x=2\cos(x-2t)+t^2\)，相加 \(=(x-2t)t+2t^2=xt\) ✓。这一步只用一行，但它是整道题唯一的自检手段——<b>考场上务必做</b>。</p>
+
+<h3>拟线性：特征线为什么会相交</h3>
+<p>\(u_t+u\,u_x=0\) 的 \(a=u\) 未知，但沿特征线 \(u\) 仍是常数（\(du/dt=0\)），所以每条特征线上 \(u\equiv\varphi(x_0)\)、速度也是常数，特征线是<b>直线</b>：</p>
+$$x=x_0+\varphi(x_0)\,t,\qquad u=\varphi(x_0).$$
+<p>消去 \(x_0\) 得隐式解 \(u=\varphi(x-ut)\)。麻烦在于：\(x\) 关于 \(x_0\) 的导数 \(\partial x/\partial x_0=1+\varphi'(x_0)t\) 会在 \(t=t_b=-1/\min\varphi'\) 处第一次为零，两条特征线相交、解出现多值——这就是<b>激波</b>。取 \(\varphi(x)=\sin x\)，\(\min\varphi'=-1\)，故 \(t_b=1\)：\(t&lt;1\) 时隐式解唯一，\(t&gt;1\) 后必须用间断（Rankine–Hugoniot）接起来。线性方程永远不会有这一天（\(\varphi'\equiv0\) 时 \(t_b=\infty\)）。</p>
+
+<h3>卷面写法：五个给分动作</h3>
+<table class="fix">
+<colgroup><col style="width:26%"><col style="width:44%"><col style="width:30%"></colgroup>
+<tr><th>动作</th><th>写法</th><th>不给会怎样</th></tr>
+<tr><td>标出特征线族</td><td>\(dx/dt=a\)，\(x=x_0+at\)，并写明 \((x_0,0)\) 是 \(t=0\) 上的起点</td><td>阅卷看不到"沿哪条曲线降维"，扣方法分</td></tr>
+<tr><td>写全导数等式</td><td>\(\dfrac{du}{dt}=u_t+a u_x=\cdots\)</td><td>直接给答案会被认为"猜的"</td></tr>
+<tr><td>ODE 的初值</td><td>\(u\big|_{t=0}=\varphi(x_0)\)，注意是 \(\varphi(x_0)\) 不是 \(\varphi(x)\)</td><td>常数定错，整题错</td></tr>
+<tr><td>回代表达</td><td>\(x_0=x-at\) 显式写出</td><td>答案停在 \(x_0\) 里，不得分</td></tr>
+<tr><td>一行验算</td><td>代回 \(u_t+a u_x\) 看是否等于右端</td><td>不扣分，但错了没人救你</td></tr>
 </table>
 
 <div class="warn">
-<p><b>两个必错点。</b>① 右端含 \(u\) 时 <b>不能</b>写成 \(\varphi(x-t)\)——沿特征线 \(u\) 不是常数，必须解那个 ODE（第三行 \(e^{t}\) 就是从这来的）。② 平移方向看的是 \(dx/dt=a\) 的符号：\(u_t+u_x=0\) 给 \(\varphi(x-t)\)（向右传播），写成 \(\varphi(x+t)\) 就是解另一道题了。</p>
+<p><b>四个必错点。</b>① 右端含 \(u\) 时 <b>不能</b>写成 \(\varphi(x-t)\)——沿特征线 \(u\) 不是常数，必须解那个 ODE（\(u_t+u_x=u\) 给 \(\varphi(x-t)e^{t}\) 就是这么来的）。② 平移方向看的是 \(dx/dt=a\) 的符号：\(u_t+u_x=0\) 给 \(\varphi(x-t)\)（向右传播），写成 \(\varphi(x+t)\) 就是解另一道题。③ 带源项的积分核是 \(f\bigl(x-a(t-s),s\bigr)\)，<b>不是</b> \(f(x,s)\)——被积函数要沿特征线"往回追"，漏掉这个平移是最常见的错。④ 拟线性题的答案是<b>隐式</b>的：只能写 \(u=\varphi(x-ut)\)，写成显式通常做不到，硬凑会错。</p>
 </div>
 
 <div class="note">

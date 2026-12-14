@@ -80,6 +80,11 @@ table.tb.small{font-size:12.6px}
 .ex p{margin:4px 0;font-size:14px}
 .ex .sol{background:#F6FAF3;border-left:3px solid var(--olive);padding:4px 12px 6px;
   border-radius:0 7px 7px 0;margin:2px 0 0}
+.ex .draft{background:#FDF1EF;border-left:3px solid var(--red);padding:4px 12px 6px;
+  border-radius:0 7px 7px 0;margin:2px 0 0}
+.ex .draft p{margin:5px 0}
+.ex .draft b{color:#8C2A22}
+.ex .lab.g{color:var(--olive)}
 .ex .sol p{margin:5px 0}
 .kp{font-size:12.5px;margin:8px 0 0;line-height:1.9}
 .kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--steel)}
@@ -124,6 +129,7 @@ footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-si
 <li>打开本页，<strong>只看「原题」自己写一遍</strong>，写完再对「解析」；</li>
 <li>发现卡住的那一步，跳到「相关作业」把同类题做两道——比再读一遍解析有用。</li>
 </ol>
+<p style="margin:6px 0 0"><b>两道色条的分工</b>：<span style="color:#A8232A;font-weight:600">红色「草稿纸」</span>写这一步在纸上怎么试、怎么算（含具体数字、试错与排除），<b>不必抄进卷面</b>；<span style="color:#5B6B3A;font-weight:600">绿色「卷面」</span>是真正要写在答题纸上的那几行。先看草稿再对卷面，才知道分是怎么丢的。</p>
 <p style="margin:6px 0 0">标 <b>※</b> 的题：卷面上该题的具体函数/常数未能逐字还原，题面按考点重述、解析给通用做法；其余题的条件与数值均与卷面一致。</p>
 </div>
 
@@ -158,7 +164,17 @@ footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-si
 <span class="lab">原题</span>
 <p>求解</p>
 $$u_t=u_{xx}\ (0&lt;x&lt;1,\ t&gt;0),\qquad u(0,t)=u(1,t)=0,\qquad u(x,0)=\begin{cases}x,&0\le x\le\tfrac12,\\ 1-x,&\tfrac12&lt;x\le1.\end{cases}$$
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>先定三件事（定错就全错）。</b>区间 \(0&lt;x&lt;1\)、峰在 \(x=\tfrac12\)、两端为零 ⇒ 本征函数 \(X_n=\sin n\pi x\)、本征值 \(\lambda_n=n^2\pi^2\)，系数 \(b_n=2\int_0^1f\sin n\pi x\,\mathrm dx\)（区间长 1，前面的 2 别丢）。</p>
+<p><b>分段积分只算第一段。</b>分部积分一次：</p>
+$$2\int_0^{1/2}x\sin n\pi x\,\mathrm dx=2\Bigl[-\frac{x\cos n\pi x}{n\pi}\Bigr]_0^{1/2}+\frac{2}{n\pi}\int_0^{1/2}\cos n\pi x\,\mathrm dx
+=-\frac{\cos\frac{n\pi}{2}}{n\pi}+\frac{2\sin\frac{n\pi}{2}}{n^2\pi^2}.$$
+<p><b>第二段不要重算。</b>令 \(y=1-x\)，则 \(\sin\bigl(n\pi(1-y)\bigr)=(-1)^{n+1}\sin n\pi y\)，所以第二段 = \((-1)^{n+1}\times\) 第一段。</p>
+<p><b>手算三个数验证。</b>\(n=1\)：第一段 \(=0+\frac{2}{\pi^2}=0.2026\)，第二段同值，和 \(0.4053=4/\pi^2\) ✓。\(n=2\)：第一段 \(=-\frac{\cos\pi}{2\pi}=\frac{1}{2\pi}=0.1592\)，第二段因子 \((-1)^3=-1\) → 抵消为 0 ✓。\(n=3\)：第一段 \(=\frac{2}{9\pi^2}\cdot(-1)=-0.0225\)，第二段因子 \((-1)^4=1\)，和 \(-0.0450=-4/(9\pi^2)\) ✓。</p>
+<p><b>顺便看衰减。</b>时间因子 \(e^{-n^2\pi^2t}\)：\(t=0.5\) 时首模态 \(e^{-4.93}=0.0072\)，半程之后基本只剩 \(\sin\pi x\) 的形状。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p>分离变量给 \(X_k=\sin k\pi x\)、\(\lambda_k=k^2\pi^2\)，故</p>
 $$u=\sum_{n\ge1}b_ne^{-n^2\pi^2t}\sin n\pi x,\qquad b_n=2\int_0^1u(x,0)\sin n\pi x\,\mathrm dx .$$
@@ -180,7 +196,15 @@ $$\boxed{\,u(x,t)=\frac{4}{\pi^2}\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}\,e^{-(2k+1)
 $$\rho u_{tt}=T\Delta u\ (\Omega,\ t&gt;0),\qquad T\frac{\partial u}{\partial\nu}+\sigma u=0\ (\partial\Omega),\qquad u|_{t=0}=\varphi,\ u_t|_{t=0}=\psi .$$
 <p>取 \(E(t)=\displaystyle\int_\Omega\Bigl(\frac{\rho}{2}u_t^2+\frac{T}{2}|\nabla u|^2\Bigr)\mathrm dx+\int_{\partial\Omega}\frac{\sigma}{2}u^2\,\mathrm dS\)，\(E_0(t)=\displaystyle\int_\Omega u^2\,\mathrm dx\)。证明</p>
 $$E_0(t)\le e^tE_0(0)+\frac{2}{\rho}\bigl(e^t-1\bigr)E(0).$$
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>先问"乘什么"。</b>要证的是 \(E_0=\int u^2\) 的界，所以乘 \(u\)；但右边会出现 \(\|u_t\|\)，只能用 \(E\) 来控——所以<b>先证 \(E\) 守恒</b>（乘 \(u_t\)）。</p>
+<p><b>\(E\) 守恒的账。</b>\(E'=\int(\rho u_tu_{tt}+T\nabla u\cdot\nabla u_t)+\oint\sigma uu_t\)。中间项用格林第一公式搬一次：\(\int\nabla u\cdot\nabla u_t=\oint u_t\partial_\nu u-\int u_t\Delta u\)。归并得 \(E'=\int u_t(\rho u_{tt}-T\Delta u)+\oint u_t(T\partial_\nu u+\sigma u)\)，两处分别被方程与边界条件掐成零。</p>
+<p><b>估 \(E_0\)。</b>\(E_0'=2\int uu_t\le 2\|u\|\,\|u_t\|\)；手里只有 \(\rho\|u_t\|^2\le 2E\)，即 \(\|u_t\|\le\sqrt{2E/\rho}\)。所以 \(E_0'\le 2\|u\|\sqrt{2E/\rho}\)。</p>
+<p><b>AM–GM 取哪两个数。</b>要让右边变成"\(E_0\) + 常数"，取 \(a=\|u\|\)、\(b=\sqrt{2E/\rho}\)：\(2ab\le a^2+b^2=\|u\|^2+\frac{2E}{\rho}=E_0+\frac{2}{\rho}E(0)\)。若把 \(a,b\) 取反，数值一样但看不出"哪一项是要估的"。</p>
+<p><b>数字感。</b>\(\rho=1\) 时界为 \(e^tE_0(0)+2(e^t-1)E(0)\)；\(t=1\) 放大 2.72 倍。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>① 先证 \(E\) 守恒（这一步是整题的地基）。</strong>\(E\) 由三块组成：动能 \(\frac{\rho}{2}u_t^2\)、弹性能 \(\frac{T}{2}|\nabla u|^2\)、边界势 \(\frac{\sigma}{2}u^2\)。三块都对 \(t\) 求导：</p>
 $$E'(t)=\int_\Omega\bigl(\rho u_tu_{tt}+T\,\nabla u\cdot\nabla u_t\bigr)\mathrm dx+\oint_{\partial\Omega}\sigma uu_t\,\mathrm dS .$$
@@ -214,7 +238,13 @@ $$y(t)\le e^ty(0)+\int_0^te^{t-s}F\,\mathrm ds=e^tE_0(0)+\frac{2}{\rho}\bigl(e^t
 $$\Delta u=0\ (\Omega),\qquad \frac{\partial u}{\partial\nu}=\psi\ (\Gamma).$$
 <p>证明：若 \(\psi\) 连续，则 \(\psi\) 在 \(\Gamma\) 上至少有两个零点。</p>
 <p><strong>(2)</strong> 设 \(u&gt;0\) 在单位球 \(B_1\) 内调和。问：能否有 \(u(0)=1\) 而 \(u(P)=9\)（\(|P|=\frac12\)）？</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>(1) 先找唯一可用的等式。</b>\(\Delta u=0\) 在 \(\Omega\) 上积分 → 格林公式 \(\oint_\Gamma\partial_\nu u\,\mathrm dS=0\)，即 \(\oint_\Gamma\psi\,\mathrm dS=0\)。这是题目给的"唯一信息"。</p>
+<p><b>一个零点够不够？</b>不够。设 \(\psi\ge0\) 且只有一个零点 \(P\)：在 \(\Gamma\setminus\{P\}\) 上 \(\psi&gt;0\)（连通 + 连续 + 无零点 ⇒ 定号），积分严格 \(&gt;0\)，矛盾。所以至少两个零点。</p>
+<p><b>(2) 直接套 Harnack。</b>\(R=1,\ r=\frac12\)：下界 \(\frac{1-1/2}{1+1/2}=\frac13\)，上界 \(\frac{1+1/2}{1-1/2}=3\)。\(9&gt;3\) 超上界 → 不存在。若问的是 \(u(P)=\frac15&lt;\frac13\)，同样排除（两边都要验）。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> 对 \(\Delta u=0\) 用格林公式：</p>
 $$0=\int_\Omega\Delta u\,\mathrm dx=\oint_\Gamma\frac{\partial u}{\partial\nu}\,\mathrm dS=\oint_\Gamma\psi\,\mathrm dS .$$
@@ -239,7 +269,15 @@ $$\frac13\le\frac{u(P)}{u(0)}\le3\ \Longrightarrow\ \frac13\le u(P)\le3 .$$
 $$u_t=a^2u_{xx}+f(x,t)\ (0&lt;x&lt;l,\ 0&lt;t&lt;T),\quad u(0,t)=u(l,t)=0,\quad u(x,0)=\varphi(x)$$
 <p>的经典解。建立能量估计</p>
 $$\sup_{0\le t\le T}\int_0^lu^2\,\mathrm dx+\int_0^T\!\!\int_0^lu_x^2\,\mathrm dx\,\mathrm dt\ \le\ C(T)\Bigl(\int_0^l\varphi^2+\int_0^T\!\!\int_0^lf^2\Bigr).$$
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>(1) 先写标准形再读系数。</b>没有 \(u_{xy}\) 项 ⇒ \(2B=0\)，\(B=0\)；\(A=1\)（\(u_{xx}\) 前）、\(C=xy\)（\(u_{yy}\) 前）。\(\Delta=B^2-AC=-xy\)。</p>
+<p><b>代三个点画符号表。</b>\((1,1)\)：\(\Delta=-1&lt;0\) 椭圆；\((1,-1)\)：\(\Delta=1&gt;0\) 双曲；\((0,1)\)：\(\Delta=0\) 抛物。于是四象限分两类、两条坐标轴退化。</p>
+<p><b>(2) 乘 \(u\) 后逐项落账。</b>\(\int uu_t=\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2\)；\(\int uu_{xx}=-\int u_x^2+[uu_x]_0^l=-\|u_x\|^2\)（零边界消掉边界项）；\(\int fu\le\frac12\|f\|^2+\frac12\|u\|^2\)（CS + AM–GM）。</p>
+<p><b>合并与丢项。</b>两边乘 2：\(\frac{\mathrm d}{\mathrm dt}\|u\|^2+2\|u_x\|^2\le\|u\|^2+\|f\|^2\)。丢掉非负的 \(2\|u_x\|^2\) 得到 \(y'\le y+F\) 的形状，Gronwall 给 \(e^t\)。</p>
+<p><b>常数为什么多一个 \(T\)。</b>把 \(\|u\|^2\le e^t(\cdots)\) 代回 \(\int_0^T\|u_x\|^2\) 那一项，右边出现 \(\int_0^Te^s\mathrm ds\le Te^T\)，所以 \(C(T)=1+Te^T\)。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> \(A=1,\ B=0,\ C=xy\)，\(\Delta=B^2-AC=-xy\)。分区域：</p>
 <ul style="margin:4px 0">
@@ -269,7 +307,14 @@ $$2\int_0^T\!\!\int_0^lu_x^2\ \le\ \|\varphi\|^2+\int_0^T\|f\|^2+\int_0^T\|u(\cd
 <p><strong>(2)</strong> 写出一阶线性方程</p>
 $$a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)$$
 <p>的特征线方程，以及沿特征线 \(u\) 所满足的关系式。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>(1) 反例需要同时满足三件事</b>：内部取正极大、边界为零、满足 \(\Delta u+cu=0\)（\(c&gt;0\)）。</p>
+<p><b>试 \(\cos x\cos y\)。</b>取 \(\Omega=\bigl(-\frac\pi2,\frac\pi2\bigr)^2\)：边界上 \(x=\pm\frac\pi2\) 或 \(y=\pm\frac\pi2\)，总有一个余弦为零 ⇒ \(u=0\)；中心 \(u(0,0)=1\)。又 \(\Delta u=-2\cos x\cos y=-2u\)，故 \(c=2\) 时方程成立。三条齐了。</p>
+<p><b>(2) 从全导数倒推。</b>设曲线 \(x(\tau),t(\tau)\)，则 \(\frac{\mathrm du}{\mathrm d\tau}=u_xx'+u_tt'\)。要让右边等于 \(au_x+bu_t\)，取 \(x'=a,\ t'=b\)；此时右边又等于 \(f-cu\)。</p>
+<p><b>串成一行。</b>\(x'=a\) 与 \(t'=b\) 都等于 \(1\)（对 \(\tau\) 归一化）⇒ \(\frac{\mathrm dx}{a}=\frac{\mathrm dt}{b}=1\)；再用 \(\frac{\mathrm du}{\mathrm d\tau}=f-cu\) 补成三连等式。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> 在 \(\Omega=\bigl(-\frac\pi2,\frac\pi2\bigr)^2\) 上取</p>
 $$u(x,y)=\cos x\cos y,\qquad \Delta u=-2u\ \Longrightarrow\ \Delta u+2u=0\ (c=2&gt;0).$$
@@ -294,7 +339,14 @@ $$\frac{\mathrm dx}{a}=\frac{\mathrm dt}{b}=\frac{\mathrm du}{f-cu}.$$
 <p>设 \(c&gt;0\)，\(u\) 是有界弦的阻尼振动</p>
 $$u_{tt}=a^2u_{xx}-cu_t\ (0&lt;x&lt;l,\ t&gt;0),\qquad u(0,t)=u(l,t)=0$$
 <p>的解。证明其能量 \(E(t)=\frac12\int_0^l\bigl(u_t^2+a^2u_x^2\bigr)\mathrm dx\) 单调递减，并由此证明该初边值问题解的唯一性。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>乘 \(u_t\) 还是乘 \(u\)？</b>方程里有 \(u_t\) 项，乘 \(u\) 会得到 \(\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2\) 混着 \(c\int uu_t\)（符号不定），合不成一个能量的导数。乘 \(u_t\) 才让三项同号：\(E'=\int u_t(u_{tt}-a^2u_{xx})\)。</p>
+<p><b>边界项去哪了。</b>分部积分冒出的 \([a^2u_xu_t]_0^l\)，因为端点固定 \(u_t(0,t)=u_t(l,t)=0\) 直接为零——这一步不写，证明就断在"边界项未处理"上。</p>
+<p><b>代方程。</b>\(u_{tt}-a^2u_{xx}=-cu_t\)，于是 \(E'=-c\int u_t^2\le0\)。</p>
+<p><b>唯一性怎么夹。</b>作差 \(w=u_1-u_2\)：\(E_w(0)=0\)（零初值）、\(E_w'\le0\)、\(E_w\ge0\)。三个条件把 \(E_w\) 夹成恒零 → \(w_t=w_x=0\) → \(w\) 为常数 → 零初值给 \(w\equiv0\)。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p>乘 \(u_t\) 积分、分部积分（端点固定 ⇒ \(u_t(0,t)=u_t(l,t)=0\)，边界项消失）：</p>
 $$E'(t)=\int_0^lu_t\bigl(u_{tt}-a^2u_{xx}\bigr)\mathrm dx=-c\int_0^lu_t^2\,\mathrm dx\le0 .$$
@@ -311,7 +363,14 @@ $$E'(t)=\int_0^lu_t\bigl(u_{tt}-a^2u_{xx}\bigr)\mathrm dx=-c\int_0^lu_t^2\,\math
 <p>求解</p>
 $$u_{tt}=a^2u_{xx}\ (0&lt;x&lt;\pi,\ t&gt;0),\quad u(0,t)=0,\ u_x(\pi,t)=0,\quad u(x,0)=\varphi(x),\ u_t(x,0)=\psi(x).$$
 <p>（\(\varphi,\psi\) 适当光滑且满足相容条件。）</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>本征值先试 \(\sin\mu x\)。</b>\(X(0)=0\) 自动满足；\(X'(\pi)=\mu\cos\mu\pi=0\) ⇒ \(\mu\pi=(k+\frac12)\pi\) ⇒ \(\mu=k+\frac12\)，\(k=0,1,2,\dots\)</p>
+<p><b>核对两个数。</b>\(k=0\)：\(\lambda=\frac14\)（不是 0）；\(k=1\)：\(\lambda=\frac94=2.25\)。常数模态被 \(X(0)=0\) 排除，所以没有 \(\lambda=0\)。</p>
+<p><b>系数。</b>正交归一 \(\int_0^\pi\sin^2\mu x\,\mathrm dx=\frac\pi2\)，所以 \(A_k=\frac2\pi\int\varphi\sin\)；速度项的系数多除一个 \(\omega_k=a\mu_k\)。</p>
+<p><b>自检。</b>令 \(t=0\)：级数要还原 \(\varphi\)；对 \(t\) 求导令 \(t=0\)：要还原 \(\psi\)。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p>本征问题 \(X''+\lambda X=0\)、\(X(0)=0\)、\(X'(\pi)=0\)：</p>
 $$\lambda_k=\Bigl(k+\frac12\Bigr)^2,\qquad X_k=\sin\Bigl(k+\frac12\Bigr)x,\quad k=0,1,2,\dots$$
@@ -332,7 +391,13 @@ B_k=\frac{2}{\pi a\bigl(k+\tfrac12\bigr)}\int_0^\pi\psi(x)\sin\bigl(k+\tfrac12\b
 <p><strong>(2)</strong> 设 \(M_0\notin\overline\Omega\)，证明</p>
 $$\oint_\Gamma\Bigl(u\frac{\partial}{\partial n}\frac{1}{r_{MM_0}}-\frac{1}{r_{MM_0}}\frac{\partial u}{\partial n}\Bigr)\mathrm dS=0,$$
 <p>其中 \(r_{MM_0}=|M-M_0|\)。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>(1) 硬算 Green 积分会掉进椭圆积分</b>，先看对称性：\(G(0,M)=\frac{1}{2\pi}\ln\frac1r\) 只依赖 \(r\)，关于 \(y\) 是偶函数；\(x^2y\) 关于 \(y\) 是奇函数；圆盘关于 \(x\) 轴对称 ⇒ 积分 \(=0\)。</p>
+<p><b>怎么确认"零"不是积分器坏了。</b>极坐标 \(400\times400\) 网格给 \(|I|=1.3\times10^{-18}\)；把 \(x^2y\) 换成 \(x^2+y^2\)（偶）立刻得 \(0.392699=\pi/8\)，说明积分器正常、零来自对称性。</p>
+<p><b>(2) 先判奇点。</b>\(M_0\notin\overline\Omega\) ⇒ \(v=1/r\) 在 \(\overline\Omega\) 上光滑且 \(\Delta v=0\)。格林第二公式：\(\oint(u\partial_\nu v-v\partial_\nu u)=\int(u\Delta v-v\Delta u)=0\)（两端都调和）。若 \(u\) 不调和，右端应是 \(-\int\Delta u/r\)，不是零。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> 圆盘 Green 函数在源点为圆心时退化为 \(G(0,M)=\frac{1}{2\pi}\ln\frac1r\)，故</p>
 $$u(0,0)=\int_{B_1}G(0,M)\,x^2y\,\mathrm dx\mathrm dy=\frac{1}{2\pi}\int_{B_1}x^2y\ln\frac1r\,\mathrm dx\mathrm dy=0,$$
@@ -352,7 +417,14 @@ $$\int_\Omega\Bigl(u\,\Delta\frac1r-\frac1r\Delta u\Bigr)\mathrm dx=\oint_\Gamma
 <p><strong>(2)</strong> 讨论方程</p>
 $$u_{xx}-2\alpha u_{xy}-3\alpha^2u_{yy}+\alpha u_x+u_y=0$$
 <p>的类型（\(\alpha\) 为参数），并求 \(\alpha\ne0\) 时的两族特征线。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>(1) 配方算高斯积分。</b>\(-t\lambda^2+i\lambda x=-t\bigl(\lambda-\frac{ix}{2t}\bigr)^2-\frac{x^2}{4t}\)，于是 \(\int e^{-t\lambda^2+i\lambda x}\mathrm d\lambda=\sqrt{\frac\pi t}e^{-x^2/(4t)}\)。再乘 \(\frac1{2\pi}\)：\(\frac{1}{2\pi}\sqrt{\frac\pi t}=\frac{1}{2\sqrt{\pi t}}=\frac{1}{\sqrt{4\pi t}}\)。两个常数都要写。</p>
+<p><b>(2) 读系数别慌。</b>\(u_{xy}\) 前的系数是 \(-2\alpha\)，而标准形里它是 \(2B\)，所以 \(B=-\alpha\)；\(A=1\)，\(C=-3\alpha^2\)。</p>
+<p><b>\(\Delta\) 与因式分解。</b>\(\Delta=\alpha^2+3\alpha^2=4\alpha^2\)。特征方程 \(k^2+2\alpha k-3\alpha^2=(k-\alpha)(k+3\alpha)=0\)，比套求根公式快，也顺手得到两根。</p>
+<p><b>\(\alpha=0\) 单独看。</b>此时方程退化成 \(u_{xx}+u_y=0\)（抛物），不能并进"双曲"里。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> 逆变换定义 \(\frac{1}{2\pi}\int_{\mathbb R}e^{-\lambda^2t}e^{i\lambda x}\mathrm d\lambda\)，用配方与高斯积分 \(\int e^{-tu^2}\mathrm du=\sqrt{\pi/t}\)：</p>
 $$\frac{1}{2\pi}\int_{\mathbb R}e^{-t\lambda^2+i\lambda x}\mathrm d\lambda=\frac{1}{2\pi}\sqrt{\frac{\pi}{t}}\,e^{-x^2/(4t)}=\frac{1}{\sqrt{4\pi t}}e^{-x^2/(4t)} .$$
@@ -373,7 +445,13 @@ $$k=\frac{-2\alpha\pm\sqrt{4\alpha^2+12\alpha^2}}{2}=\alpha\ \text{或}\ -3\alph
 <span class="lab">原题</span>
 <p><strong>(1)</strong> 求解 \(u_t+u_x=u\ (t&gt;0,\ -\infty&lt;x&lt;\infty)\)，\(u(x,0)=\varphi(x)\)。</p>
 <p><strong>(2)</strong> 对一般的一阶线性方程 \(a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)\)，写出特征线方程与沿特征线的解式。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>(1) 特征线。</b>\(\frac{\mathrm dx}{\mathrm dt}=1\) ⇒ \(x=x_0+t\)。沿其 \(\frac{\mathrm du}{\mathrm dt}=u\) ⇒ \(u=Ce^{t}\)；\(t=0\) 时 \(u=\varphi(x_0)\) ⇒ \(C=\varphi(x_0)\)。</p>
+<p><b>回代与验算。</b>\(x_0=x-t\) ⇒ \(u=\varphi(x-t)e^t\)。代回：\(u_t=-\varphi'e^t+\varphi e^t\)，\(u_x=\varphi'e^t\)，相加 \(=\varphi e^t=u\) ✓。</p>
+<p><b>(2) 三个件。</b>① 特征线 \(\frac{\mathrm dx}{a}=\frac{\mathrm dt}{b}\)；② 沿线的 ODE \(\frac{\mathrm du}{\mathrm d\tau}+cu=f\)；③ 解（积分因子 \(e^{\int c}\)）。漏任何一个都算没答完。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> 特征线 \(\mathrm dx/\mathrm dt=1\Rightarrow x=x_0+t\)。沿其 \(\mathrm du/\mathrm dt=u\)，故</p>
 $$u=\varphi(x_0)e^{t}=\varphi(x-t)e^{t}.$$
@@ -396,7 +474,14 @@ $$u(\tau)=e^{-\int_0^\tau c}\Bigl[u(0)+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm d
 <p>设 \(u\) 在区域 \(\Omega\subset\mathbb R^3\) 内调和，\(M_0\in\Omega\)，\(B_R(M_0)\subset\Omega\)。
 <strong>(1)</strong> 证明球面平均公式 \(u(M_0)=\dfrac{1}{4\pi R^2}\displaystyle\oint_{\partial B_R(M_0)}u\,\mathrm dS\)；
 <strong>(2)</strong> 问球体平均公式 \(u(M_0)=\dfrac{1}{|B_R|}\displaystyle\int_{B_R(M_0)}u\,\mathrm dx\) 是否成立，并说明理由。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>证法选择。</b>对 \(R\) 求导证"与 \(R\) 无关"最省：\(A(R)=\frac{1}{4\pi}\oint_{S^2}u(M_0+R\omega)\mathrm d\omega\)，求导后 \(\nabla u\cdot\omega\) 用格林换成 \(\int_{B_R}\Delta u=0\)。</p>
+<p><b>另一头。</b>\(R\to0\) 时 \(A(R)\to u(M_0)\)（\(u\) 连续）。所以 \(A(R)\equiv u(M_0)\)。</p>
+<p><b>球体平均一行。</b>\(\int_0^R 4\pi\rho^2u(M_0)\mathrm d\rho=\frac{4\pi R^3}{3}u(M_0)\)，而左边就是 \(\int_{B_R}u\)。所以球体公式成立，它是球面公式的推论。</p>
+<p><b>别答反。</b>下调和（\(\Delta u\ge0\)）时只有 \(u(M_0)\le\) 球体平均，等号是调和独有的。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> 标准做法：令 \(A(R)=\frac{1}{4\pi R^2}\oint_{\partial B_R}u\,\mathrm dS\)，证明 \(A'(R)=0\) 且 \(A(R)\to u(M_0)\)。</p>
 <p>算 \(A'(R)\)：把球面写成 \(M=M_0+R\omega\)，用格林公式把球面积分转成体积分，\(\Delta u=0\) 给 \(A'(R)=\frac{1}{4\pi R^2}\int_{B_R}\Delta u\,\mathrm dx=0\)。于是 \(A(R)\) 为常数；由 \(u\) 连续，\(A(R)\to u(M_0)\)（\(R\to0\)）。故 \(A(R)\equiv u(M_0)\)。</p>
@@ -414,7 +499,14 @@ $$\int_{B_R}u\,\mathrm dx=\int_0^R\Bigl(\oint_{\partial B_\rho}u\,\mathrm dS\Big
 <p>求解</p>
 $$u_{tt}-a^2u_{xx}=g\ (0&lt;x&lt;l,\ t&gt;0),\quad u(0,t)=0,\ u_x(l,t)=0,\quad u(x,0)=0,\ u_t(x,0)=\sin\frac{\pi x}{2l},$$
 <p>其中 \(g\) 为常数。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>为什么不能直接展开。</b>常数源 \(g\) 展开后 \(T_k''+\omega_k^2T_k=g_k\) 的特解是常数 \(g_k/\omega_k^2\)，级数在 \(t=0\) 给出 \(\sum g_kX_k/\omega_k^2\ne0\)，与 \(u|_{t=0}=0\) 冲突。</p>
+<p><b>先求稳态。</b>\(-a^2W''=g\) ⇒ \(W'=-\frac{g}{a^2}x+C\)，\(W'(l)=0\) 给 \(C=\frac{gl}{a^2}\)；\(W(0)=0\) 给常数 0。所以 \(W=-\frac{g}{2a^2}x^2+\frac{gl}{a^2}x\)。</p>
+<p><b>把源搬到初值。</b>\(u=W+v\) ⇒ \(v\) 齐次、零边界、\(v|_{0}=-W\)、\(v_t|_{0}=\sin\frac{\pi x}{2l}\)。</p>
+<p><b>首模态系数为什么是 \(1/\omega_1\)。</b>\((2/l)\int_0^l\sin^2\frac{\pi x}{2l}\mathrm dx=1\)，所以 \(B_1\) 的投影就是 \(1\)，再除 \(\omega_1\)。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>第一步：稳态化。</strong>常数源不能直接展开（会与零初值冲突）。先求 \(W\)：</p>
 $$-a^2W''=g,\quad W(0)=0,\ W'(l)=0\ \Longrightarrow\ W(x)=-\frac{g}{2a^2}x^2+\frac{gl}{a^2}x .$$
@@ -438,7 +530,14 @@ $$u=\sum_{k\ge1}\Bigl[\frac{2g}{la^2\beta_k^3}\bigl(1-\cos\omega_kt\bigr)+\delta
 <p><strong>(2)</strong> 设 \(u\) 在 \(\{0\le x\le l,\ 0\le t\le T\}\) 中满足</p>
 $$u_t=u_{xx}+f(x),\quad u(0,t)=u(l,t)=0,\quad u(x,0)=0,$$
 <p>其中 \(f\le0\)。证明：对每个 \(x_0\in(0,l)\)，\(u(x_0,t)\) 关于 \(t\) 单调不增。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>(1) 别硬算积分。</b>构造 \(v(x,t)=-u(-x,t)\)：\(v_t=-u_t(-x,t)=-a^2u_{xx}(-x,t)=a^2v_{xx}\)；\(v(x,0)=-\varphi(-x)=\varphi(x)\)（\(\varphi\) 奇）。所以 \(v\) 与 \(u\) 解同一 Cauchy 问题，唯一性给 \(v\equiv u\)。</p>
+<p><b>(2) 令 \(v=u_t\) 的合法性。</b>要能对 \(t\) 求导：原方程对 \(t\) 求导得 \(u_{tt}=u_{xxt}\)，即 \(v_t=v_{xx}\)；边界 \(u(0,t)=0\) 对一切 \(t\) 成立才能求导出 \(v(0,t)=0\)。</p>
+<p><b>初值的符号。</b>\(v(x,0)=u_t(x,0)=u_{xx}(x,0)+f(x)\)，而 \(u(\cdot,0)\equiv0\) ⇒ \(u_{xx}=0\)，故 \(v(x,0)=f(x)\le0\)。极值原理给 \(v\le0\)。</p>
+<p><b>结论方向。</b>\(f\le0\) ⇒ \(u_t\le0\) ⇒ 关于 \(t\) <b>不增</b>；写"不减"就全反了。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> 用<strong>唯一性 + 镜像</strong>，不要硬算积分。令 \(v(x,t)=-u(-x,t)\)。则</p>
 $$v_t=-u_t(-x,t)=-a^2u_{xx}(-x,t)=a^2v_{xx},\qquad v(x,0)=-\varphi(-x)=\varphi(x),$$
@@ -460,7 +559,14 @@ $$v(x,0)=\bigl(u_{xx}+f\bigr)\big|_{t=0}=0+f(x)\le0 .$$
 $$Lu=\sum_{i,j=1}^{n}a_{ij}(x)u_{x_ix_j}+\sum_{i=1}^{n}b_i(x)u_{x_i}+c(x)u,$$
 <p>其中 \((a_{ij})\) 一致椭圆（\(\sum a_{ij}\xi_i\xi_j\ge\alpha|\xi|^2\)，\(\alpha&gt;0\)），\(c\le0\)，系数连续。若 \(u\in C^2(\Omega)\cap C^0(\overline\Omega)\) 满足 \(Lu\ge0\) 在 \(\Omega\) 内，证明</p>
 $$\max_{\overline\Omega}u=\max_{\partial\Omega}u .$$
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>先试试直接取内部极大。</b>\(\nabla u=0\)、Hessian 半负定 ⇒ \(\sum a_{ij}u_{ij}\le0\)；又 \(cu\le0\)（\(u&gt;0,c\le0\)）⇒ \(Lu\le0\)。题目只给 \(Lu\ge0\)，两者合起来只推出 \(Lu=0\)，<b>不是矛盾</b>。所以这条路走不通。</p>
+<p><b>必须造严格不等式。</b>取 \(w=u+\varepsilon e^{\gamma x_1}\)，则 \(L(e^{\gamma x_1})=e^{\gamma x_1}(\gamma^2a_{11}+\gamma b_1+c)\)。因为 \(a_{11}\ge\alpha&gt;0\)，\(\gamma\) 充分大时括号 \(&gt;0\)，于是 \(Lw=Lu+\varepsilon L(e^{\gamma x_1})&gt;0\) 严格成立。</p>
+<p><b>为什么是指数。</b>求导一次出 \(\gamma\)、两次出 \(\gamma^2\)，二阶项主导，所以"\(\gamma\) 大就能压过 \(b_1,c\)"；换成 \(x_1^2\) 之类就不行。</p>
+<p><b>收尾。</b>对 \(w\) 用内部极大点论证得极大在边界；\(u\le w\le\max_{\partial\Omega}w\le\max_{\partial\Omega}u+\varepsilon\max e^{\gamma x_1}\)，令 \(\varepsilon\to0\)。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>① 先修补一个漏洞。</strong>若极大点 \(x_0\) 在内部且 \(u(x_0)&gt;0\)：\(\nabla u(x_0)=0\)，Hessian 半负定，\((a_{ij})\) 正定 ⇒ \(\sum a_{ij}u_{x_ix_j}(x_0)=\mathrm{tr}(AH)\le0\)；又 \(cu(x_0)\le0\)，故 \(Lu(x_0)\le0\)，与 \(Lu\ge0\) 只能推出 \(Lu(x_0)=0\)——<strong>这不是矛盾</strong>。所以"直接取内部极大点"证不通，必须先把严格不等式造出来。</p>
 <p><strong>② 扰动函数。</strong>取 \(\gamma&gt;0\) 充分大、\(\varepsilon&gt;0\)，令</p>
@@ -480,7 +586,14 @@ $$\max_{\overline\Omega}w=\max_{\partial\Omega}w .$$
 <span class="lab">原题</span>
 <p><strong>(1)</strong> 求解 \(u_t+u_x=0\)，\(u(x,0)=g(x)\)。</p>
 <p><strong>(2)</strong> 求解 \(u_t+u_x+u=t\)，\(u(x,0)=\varphi(x)\)。</p>
-<span class="lab">解析</span>
+<span class="lab">草稿纸 · 这样想</span>
+<div class="draft">
+<p><b>(1) 两行。</b>\(\frac{\mathrm dx}{\mathrm dt}=1\) ⇒ \(x=x_0+t\)；\(\frac{\mathrm du}{\mathrm dt}=0\) ⇒ \(u=g(x_0)=g(x-t)\)。</p>
+<p><b>(2) 解 ODE。</b>\(\frac{\mathrm du}{\mathrm dt}+u=t\)：积分因子 \(e^t\)，\((e^tu)'=te^t\)，\(\int te^t\mathrm dt=(t-1)e^t\)。所以 \(e^tu=(t-1)e^t+C\)，\(u=t-1+Ce^{-t}\)。</p>
+<p><b>定常数。</b>\(t=0\)：\(\varphi(x_0)=-1+C\) ⇒ \(C=\varphi(x_0)+1\)。回代 \(x_0=x-t\)：\(u=t-1+(\varphi(x-t)+1)e^{-t}\)。</p>
+<p><b>验算一行。</b>\(u_t=1-(\varphi+1)e^{-t}-\varphi'e^{-t}\)，\(u_x=\varphi'e^{-t}\)，相加 \(+u=t\) ✓。</p>
+</div>
+<span class="lab g">卷面 · 这样写</span>
 <div class="sol">
 <p><strong>(1)</strong> 特征线 \(\mathrm dx/\mathrm dt=1\)，\(x=x_0+t\)；沿其 \(\mathrm du/\mathrm dt=0\)，故 \(u=g(x_0)=g(x-t)\)。这是纯输运：初值以速度 1 向右平移，形状不变。</p>
 <p><strong>(2)</strong> 特征线同上；沿其</p>

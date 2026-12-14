@@ -293,8 +293,26 @@ ul.tight li{margin:6px 0}
 <div class="cell"><div class="k">判定</div><div class="v" id="gr-verdict">—</div></div>
 </div>
 
+
+
 <p>把 \(\kappa\) 拖到 0，真解退化成直线 \(y(0)+Ft\)，而界仍是 \(e^t\) 型指数——<strong>界永远偏松</strong>。这不是缺陷：Gronwall 只知道"\(\lambda=1\) 的界"，它不知道真实增长率更低。写卷子时，"界偏松"反而是安全的；怕的是界反了方向。</p>
 
+<h3>3.1⁺ 条件与三条红线（写卷子前先对一遍）</h3>
+<table>
+<thead><tr><th style="width:38%">条件</th><th>为什么缺了就不行</th></tr></thead>
+<tbody>
+<tr><td>\(y\) 在 \([0,T]\) 上连续可微</td><td>要对 \(e^{-\lambda t}y\) 求导、用微积分基本定理；只有可积性不够</td></tr>
+<tr><td>\(y'\le\lambda y+F\) 在<b>整段</b>成立</td><td>只在个别点（如 \(t=0\)）成立推不出任何全局界</td></tr>
+<tr><td>\(\lambda\) 与 \(y\) 无关</td><td>\(\lambda\) 依赖 \(t\) 要换成 \(g(t)\) 形式；依赖 \(y\) 就是非线性，Gronwall 直接失效</td></tr>
+<tr><td>\(F\) 可积（通常还要求 \(F\ge0\)）</td><td>\(F\ge0\) 保证界单调、可以只估上界；\(F&lt;0\) 时结论仍成立，但会额外偏松</td></tr>
+</tbody>
+</table>
+<ul>
+<li><b>红线一 · 方向。</b>\(y'\le\lambda y+F\) 给的是<b>上界</b>。若手里是 \(y'\ge\lambda y+F\)，令 \(z=-y\) 换成上界问题，或者写"下界由对称论证"——不能把同一个公式反向用。</li>
+<li><b>红线二 · \(\lambda\) 不能放大。</b>\(\lambda\) 取大一倍，界从 \(e^{t}\) 变 \(e^{2t}\)，数值上差一个数量级；\(\lambda\) 要从"整理后的不等式"里读，不能凭印象取。</li>
+<li><b>红线三 · 不重证。</b>卷面写"由 Gronwall 不等式得"即可；把定理重新证一遍既费时间又容易在常数上翻车（除非题目明确要求证）。</li>
+</ul>
+<p><b>离散版</b>（差分格式稳定性会用）：若 \(y_{n+1}\le(1+C\Delta t)y_n+F_n\)，则 \(y_n\le e^{Cn\Delta t}\bigl(y_0+\sum_{k&lt;n}F_k\bigr)\)——只要 \(C\Delta t\) 有界。第 7 章 CFL 那一支用的就是这条，形式与连续版完全同构。</p>
 <h3>3.2 三种常见形式（按考场出现频率）</h3>
 <table>
 <thead><tr><th>微分不等式</th><th>结论</th></tr></thead>

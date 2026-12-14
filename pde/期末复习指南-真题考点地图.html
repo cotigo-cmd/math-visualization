@@ -507,6 +507,16 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <!-- ============ 7 ============ -->
 <h2 id="s7"><span class="no">07</span>速查表</h2>
 
+<h4>Gronwall：唯一要背的积分不等式</h4>
+<table>
+<thead><tr><th style="width:42%">你要证的形状</th><th>直接写出</th></tr></thead>
+<tbody>
+<tr><td>\(y'\le\lambda y+F\)（\(F\) 常数）</td><td>\(y(t)\le e^{\lambda t}y(0)+\dfrac{F}{\lambda}\bigl(e^{\lambda t}-1\bigr)\)</td></tr>
+<tr><td>\(y'\le\lambda y+F(t)\)</td><td>\(\displaystyle y(t)\le e^{\lambda t}y(0)+\int_0^te^{\lambda(t-s)}F(s)\,\mathrm ds\)</td></tr>
+</tbody>
+</table>
+<p><b>四条前提</b>：\(y\in C^1[0,T]\)；不等式在整段成立；\(\lambda\) 与 \(y\) 无关（依赖 \(t\) 换成 \(g(t)\) 形式）；\(F\) 可积、通常非负。<b>三条红线</b>：\(y'\ge\) 不能直接套；\(\lambda\) 放大一倍界就从 \(e^{t}\) 变 \(e^{2t}\)；卷面引用即可，不必重证。展开与"界什么时候被穿破"的滑杆在 <a href="./能量法与先验估计.html#gronwall">能量法页 §03</a>。</p>
+
 <h4>基本解与积分表示</h4>
 <table>
 <thead><tr><th>维数</th><th>基本解 \(\Phi\)</th><th>\(\Delta\Phi\)</th></tr></thead>

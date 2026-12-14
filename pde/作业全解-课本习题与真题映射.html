@@ -1285,19 +1285,43 @@ $$u|_{x=0}=0,\qquad (u_x+ku)|_{x=l}=0,\qquad u|_{t=0}=\varphi(x),\quad u_t|_{t=0
 证明其解的唯一性及稳定性。</p>
 <span class="lab">解答</span>
 <div class="sol">
-<p>取能量</p>
+<p><strong>第一步 · 求导，先把边界项吸收掉。</strong>取</p>
 $$E(t)=\frac12\int_0^l\bigl(u_t^2+a^2u_x^2\bigr)\mathrm dx .$$
-<p>求导并分部积分（左端 \(u=0\Rightarrow u_t=0\)；右端 \(u_x=-ku\)）：</p>
-$$E'(t)=\int_0^lu_t\bigl(u_{tt}-a^2u_{xx}\bigr)\mathrm dx+a^2\bigl[u_xu_t\bigr]_0^l .$$
-<p>用方程把 \(u_{tt}-a^2u_{xx}=-bu_x-b_0u_t-cu+f\) 代入，边界项 \(a^2(-ku)u_t\big|_{x=l}\)：</p>
-$$E'=-\int_0^l\bigl(bu_xu_t+b_0u_t^2+cuu_t\bigr)\mathrm dx-a^2k\,u(l,t)u_t(l,t)+\int_0^lf u_t .$$
-<p>逐项用 \(2|uv|\le u^2+v^2\) 放大（系数 \(b,b_0,c\) 在 \(Q_T\) 上有界，记界为 \(M\)；并注意 \(u(l,t)^2\) 与 \(\int u_x^2\) 可比）：</p>
-$$E'(t)\le C\,E(t)+C\int_0^lf^2 ,$$
-<p>Gronwall：\(E(t)\le e^{Ct}\bigl(E(0)+C\int_0^t\!\!\int f^2\bigr)\)，\(t\le T\)。</p>
-<p><strong>唯一性</strong>：\(f=0\)、\(\varphi=\psi=0\) 时 \(E(0)=0\)，故 \(E\equiv0\)，\(u_t=u_x=0\)，配合零初值 \(u\equiv0\)。</p>
-<p><strong>稳定性</strong>：上式即 \(\|u(\cdot,t)\|_{H^1}\) 被 \(\|\varphi\|_{H^1},\|\psi\|_{L^2},\|f\|_{L^2(Q_t)}\) 控制，数据的小扰动只引起解的小扰动（指数因子 \(e^{CT}\) 只依赖 \(T\)）。</p>
+<p>求导、分部积分，并用左端 \(u(0,t)=0\Rightarrow u_t(0,t)=0\) 与右端 \(u_x(l,t)=-k\,u(l,t)\)：</p>
+$$E'(t)=\int_0^lu_t\bigl(u_{tt}-a^2u_{xx}\bigr)\mathrm dx+a^2\bigl[u_xu_t\bigr]_{0}^{l}
+=\int_0^lu_t\bigl(u_{tt}-a^2u_{xx}\bigr)\mathrm dx-a^2k\,u(l,t)u_t(l,t).$$
+<p>最后一项 \(\dfrac{\mathrm d}{\mathrm dt}\Bigl(\dfrac{a^2k}{2}u(l,t)^2\Bigr)\) 是<strong>不定号</strong>的（含 \(u(l,t)\) 而不是 \(L^2\) 范数），硬放大合不进 \(E\)。正确做法是把它并入能量（设 \(k\ge0\)）：</p>
+$$\tilde E(t)=E(t)+\frac{a^2k}{2}u(l,t)^2\ \ \ge\ E(t)\ \ge\ 0,$$
+<p>于是边界项<strong>精确</strong>抵消（不是"估计掉"，是相等）：</p>
+$$\boxed{\ \tilde E'(t)=-\int_0^l\bigl(b\,u_xu_t+b_0u_t^2+c\,uu_t\bigr)\mathrm dx+\int_0^lf\,u_t\,\mathrm dx\ }$$
+
+<p><strong>第二步 · 三条辅助不等式</strong>（后面每条界只引这三条）。记 \(B_1=\sup_{Q_T}|b|\)、\(B_0=\sup_{Q_T}|b_0|\)、\(B_2=\sup_{Q_T}|c|\)。</p>
+$$(\mathrm i)\ \int_0^lu_t^2\le 2E,\qquad
+(\mathrm{ii})\ \int_0^lu_x^2\le\frac{2E}{a^2},\qquad
+(\mathrm{iii})\ \int_0^lu^2\le l^2\int_0^lu_x^2\le\frac{2l^2}{a^2}E .$$
+<p>(i)(ii) 由 \(2E=\int(u_t^2+a^2u_x^2)\) 逐项读出；(iii) 是 Poincaré，且用到的正是左端条件：\(u(x)=\int_0^xu_x\,\mathrm d\xi\)，故 \(u(x)^2\le x\int_0^xu_x^2\,\mathrm d\xi\le l\int_0^lu_x^2\)，再对 \(x\) 积分。</p>
+
+<p><strong>第三步 · 四项一本账</strong>（每步都写清用了哪条不等式）：</p>
+<div class="tw"><table class="tb small">
+<tr><th style="width:22%">右端项</th><th style="width:26%">界</th><th>推导</th></tr>
+<tr><td>\(-\displaystyle\int b\,u_xu_t\)</td><td>\(\le B_1\bigl(1+a^{-2}\bigr)E\)</td><td>\(2|u_xu_t|\le u_x^2+u_t^2\)，再用 (i)(ii)：右端 \(\le\frac12\bigl(\frac{2}{a^2}+2\bigr)E\)</td></tr>
+<tr><td>\(-\displaystyle\int b_0u_t^2\)</td><td>\(\le 2B_0E\)</td><td>直接 (i)</td></tr>
+<tr><td>\(-\displaystyle\int c\,uu_t\)</td><td>\(\le B_2\bigl(1+l^2a^{-2}\bigr)E\)</td><td>\(2|uu_t|\le u^2+u_t^2\)，再用 (iii)(i)：\(\le\frac12\bigl(\frac{2l^2}{a^2}+2\bigr)E\)</td></tr>
+<tr><td>\(+\displaystyle\int f\,u_t\)</td><td>\(\le\frac12\|f\|^2+E\)</td><td>Cauchy–Schwarz \(\le\|f\|\,\|u_t\|\le\|f\|\sqrt{2E}\)，再 \(2ab\le a^2+b^2\)（取 \(a=\|f\|,\ b=\sqrt{2E}\)）</td></tr>
+</table></div>
+
+<p><strong>第四步 · 汇总并积出显式界。</strong>四项相加，用 \(E\le\tilde E\) 把右端统一换成 \(\tilde E\)：</p>
+$$\tilde E'(t)\le A\,\tilde E(t)+\frac12\|f(\cdot,t)\|^2,\qquad
+A=B_1\Bigl(1+\frac1{a^2}\Bigr)+2B_0+B_2\Bigl(1+\frac{l^2}{a^2}\Bigr)+1 .$$
+<p>乘 \(e^{-At}\) 后积分（Gronwall 的显式形式，不是"存在常数 \(C\)"）：</p>
+$$\tilde E(t)\le e^{At}\tilde E(0)+\frac12\int_0^te^{A(t-s)}\|f(\cdot,s)\|^2\mathrm ds
+\le e^{AT}\Bigl[\tilde E(0)+\frac12\|f\|_{L^2(Q_T)}^2\Bigr],\qquad t\le T,$$
+$$\tilde E(0)=\frac12\bigl(\|\psi\|^2+a^2\|\varphi'\|^2\bigr)+\frac{a^2k}{2}\varphi(l)^2 .$$
+
+<p><strong>唯一性</strong>：\(f\equiv0\)、\(\varphi=\psi=0\) 时 \(\tilde E(0)=0\)，上式给 \(\tilde E(t)\le0\)，而 \(\tilde E\ge0\)，故 \(\tilde E\equiv0\)。于是 \(u_t\equiv0,\ u_x\equiv0\)，\(u\) 为常数，再由 \(u(0,t)=0\) 得 \(u\equiv0\)。</p>
+<p><strong>稳定性</strong>：上式左边含 \(\|u_t\|^2+a^2\|u_x\|^2+a^2k\,u(l)^2\)，右边只含初值 \(\|\psi\|,\|\varphi'\|,\varphi(l)\) 与源项 \(\|f\|_{L^2(Q_T)}\)；放大因子 \(e^{AT}\) 中 <strong>\(A\) 只依赖 \(a,l\) 与 \(b,b_0,c\) 的上界，不含 \(T\)</strong>，只有 \(e^{AT}\) 依赖时间长度。这正是"数据小扰动 → 解小扰动"的定量形式。</p>
 </div>
-<div class="warn">易错：把右端边界项算成 \(a^2u_x(l)u_t(l)\) 而忘记 \(u_x=-ku\) 代换（这一项正是"吸收"的来源）；用 \(\int u_x^2\) 控制 \(u(l)^2\) 时忘记 Poincaré 型不等式（或直接从 \(E\) 里取 \(u_x\) 的 \(L^2\) 界）。</div>
+<div class="warn">三个易错点：① <strong>不换修正能量</strong>就直接放大——那会把 \(-a^2ku(l)u_t(l)\) 留在 \(E'\) 里，无论怎么用 \(2|uv|\le u^2+v^2\) 都合不回 \(E\)（它含 \(u(l)\) 而不是 \(L^2\) 范数）；把 \(u(l)^2\) 丢进 \(\tilde E\) 才是唯一的"干净"出路。② Poincaré 常数：\(\int u^2\le l^2\int u_x^2\) 用的是 \(u(0)=0\)；若换成 \(u(l)=0\) 得到的常数一样，但若两端都不为零就必须另立条件。③ \(A\) 与 \(T\) 无关、只有 \(e^{AT}\) 依赖 \(T\)——写成"\(C(T)\)"会丢掉这个结构，卷面上是可见的降档。</div>
 </div>
 
 <div class="ex" id="p4-3-5">

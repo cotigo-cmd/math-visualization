@@ -270,6 +270,20 @@ ul.tight li{margin:6px 0}
 <div class="eq">$$y'(t)\le \lambda y(t)+F(t)\ \Longrightarrow\ y(t)\le e^{\lambda t}y(0)+\int_0^t e^{\lambda(t-s)}F(s)\,ds$$</div>
 <p>\(F\) 为常数时右端退化成 \(e^{\lambda t}y(0)+\dfrac{F}{\lambda}\left(e^{\lambda t}-1\right)\)。考试里最常犯的错不是记错公式，而是<strong>把 \(\lambda\) 用大了</strong>——\(\lambda\) 取大一倍，界就以 \(e^{2t}\) 而不是 \(e^{t}\) 膨胀，结论立刻变成废纸。</p>
 
+<h3>3.0 为什么成立：四行证明</h3>
+<p>这不是经验公式。Gronwall 1919 年的原引理，一个积分因子就证完，全程只做"比较"：把未知的 \(y\) 与一个已知的线性方程解放一起。</p>
+<p><b>第一步：造出"界"本身。</b>令</p>
+<div class="eq">$$Y(t)=e^{\lambda t}y(0)+\int_0^te^{\lambda(t-s)}F(s)\,\mathrm ds .$$</div>
+<p>它是线性方程 \(Y'=\lambda Y+F\)、\(Y(0)=y(0)\) 的解（常数变易公式），所以 \(Y\) 是显式可算的。</p>
+<p><b>第二步：看差值。</b>令 \(z=y-Y\)，则 \(z(0)=0\)，且</p>
+<div class="eq">$$z'=y'-Y'\le\bigl(\lambda y+F\bigr)-\bigl(\lambda Y+F\bigr)=\lambda z .$$</div>
+<p><b>第三步：积分因子把不等式变成单调性。</b>乘 \(e^{-\lambda t}\)：</p>
+<div class="eq">$$\bigl(e^{-\lambda t}z\bigr)'=e^{-\lambda t}\bigl(z'-\lambda z\bigr)\le0
+\ \Longrightarrow\ e^{-\lambda t}z(t)\le e^{0}z(0)=0
+\ \Longrightarrow\ z(t)\le0 .$$</div>
+<p><b>第四步：收口。</b>\(z\le0\) 即 \(y\le Y\)，就是定理的结论。证完——没有用到 \(F\) 的具体形状，也没有任何估计技巧。</p>
+<p>三件顺便得到的事：① 若不等式反向（\(y'\ge\lambda y+F\)），同一证明给 \(y\ge Y\)，只需把 \(\le\) 全部翻过来；② 若 \(\lambda=\lambda(t)\) 依赖时间，把 \(e^{\lambda(t-s)}\) 换成 \(e^{\int_s^t\lambda(\tau)\mathrm d\tau}\)，四步一字不改；③ 原始形式是<b>积分不等式</b> \(y(t)\le y(0)+\int_0^t\bigl(\lambda y(s)+F(s)\bigr)\mathrm ds\)，把它写成 \(z=y-\int(\lambda y+F)\) 再对 \(e^{-\lambda t}z\) 求导，得到的是同一个证明（Bellman 1943 把它推广到非线性核，所以也叫 Bellman–Gronwall）。</p>
+
 <h3>3.1 交互：界什么时候被穿破</h3>
 
 <p>下面比较两种情况：真实过程 \(y'=\kappa y+F\)，与定理给的界 \(B(t)=e^{t}y(0)+\left(e^{t}-1\right)F\)（对应 \(\lambda=1\)）。定理成立的前提是 \(y'\le y+F\)，即 \(\kappa\le1\)。</p>

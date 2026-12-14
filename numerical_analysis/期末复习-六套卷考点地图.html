@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末复习：六套 A 卷的考点地图 · 数值分析 NA-R1</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 本页是复习件，不是教学页：不引入新概念，只做三源交叉（课件 19 讲 / 作业与测验 8 份 /
+     历年 A 卷 6 套）后的权重判断。分值标注表在 gen_na_exam_map.js，改数据就重跑
+     `node gen_na_exam_map.js`，再把 §01 两张表贴回。
+  2. 闸门 verify_na_exam_map.js：从本页表格反解每卷总分与块合计，断言 6×100=600 且占比自洽。
+     改表格后必须重跑，要求 0 failed。
+  3. 两个「手算示例」已核（.workbuddy/tmp/na/chk2.js）：x^4 的最佳二次平方逼近
+     q=(6/7)x^2-3/35、残差 (8/35)P4、最小平方误差 128/11025；最佳三次一致逼近 p=x^2-1/8、
+     误差 1/8、交错点 cos(kπ/4)。都是可手算的精确形式，不要改写成小数近似。
+  4. 公式改动后跑 `node verify_formulas.js 期末复习-六套卷考点地图.html`，要求 0 failed。
+     行间公式只能用 $$；公式内 < 写成 &lt;。
+  5. 素材来路不写进 site/：正文只说「课件」「历年 A 卷」，不写来源与作者。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#faf7f1; --sheet:#fffdf8; --ink:#23201a; --muted:#6d665a;
+  --line:#e3dccd; --orange:#c2531f; --orange-soft:#fbeee5;
+  --teal:#0d6b5d; --teal-soft:#e7f3ef; --indigo:#39417e;
+  --red:#a32b1e; --red-soft:#fbeae7;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/28px 100%,
+    var(--paper);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(13,107,93,.3)}
+a:hover{border-bottom-color:var(--teal)}
+h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:21px;margin:60px 0 14px;font-weight:650;display:flex;align-items:baseline;gap:12px;
+   border-top:1px solid var(--line);padding-top:22px}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--indigo);
+  border:1px solid rgba(57,65,126,.32);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:16.5px;margin:28px 0 6px;font-weight:650}
+p{margin:12px 0;max-width:76ch}
+ul,ol{margin:12px 0;padding-left:22px;max-width:76ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:52px 0 4px}
+.hero p.lead{font-size:16.5px;color:#4a4438;max-width:76ch}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:26px 0 0;
+  background:rgba(250,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:920px;margin:0 auto;padding:9px 22px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav a{border:0;color:var(--muted);font-family:var(--mono);font-size:12px}
+nav a:hover{color:var(--orange)}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+.src{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 6px}
+@media(max-width:720px){.src{grid-template-columns:1fr}}
+.src div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.src .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;color:var(--indigo);margin:0}
+.src .n{font-size:22px;font-weight:650;line-height:1.2;margin:4px 0 2px}
+.src .q{font-size:13.3px;color:var(--muted);margin:0}
+table.grid{width:100%;border-collapse:collapse;margin:18px 0 8px;font-size:13.6px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);
+  padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:right;vertical-align:middle}
+table.grid thead th{background:#f4efe4;font-size:12.5px;color:#5c5548;font-weight:600;
+  font-family:var(--mono);text-align:right}
+table.grid thead th:first-child{text-align:left}
+table.grid tbody th[scope=row]{text-align:left;font-weight:600;font-size:13.2px;color:#2c2418}
+table.grid td.z{color:#c8bfa9}
+table.grid td.sum,table.grid th.sum{background:var(--orange-soft);font-family:var(--mono);color:#8c3a13}
+table.grid td.pct{font-family:var(--mono);color:var(--indigo)}
+table.grid tr.foot th,table.grid tr.foot td{background:#f4efe4;font-weight:600;border-bottom:0}
+table.struct td,table.hw td{text-align:left}
+table.struct td.mono{font-family:var(--mono);font-size:12.6px;color:#4a4438}
+table.hw td.n{font-family:var(--mono);text-align:center;white-space:nowrap;color:var(--indigo)}
+table.gap td.n{font-family:var(--mono);text-align:center;color:var(--orange);white-space:nowrap}
+.bars{margin:22px 0 6px}
+.bar{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13.2px}
+.bar .lab{flex:0 0 240px;color:#3a342a}
+@media(max-width:720px){.bar .lab{flex:0 0 128px;font-size:12.2px}}
+.bar .track{flex:1;height:11px;background:#efe8da;border-radius:99px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#e08a4a);border-radius:99px}
+.bar .val{flex:0 0 100px;font-family:var(--mono);font-size:11.8px;color:var(--muted);text-align:right}
+.exam{border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:10px;
+  background:var(--sheet);padding:14px 17px;margin:16px 0}
+.exam h3{margin:0 0 6px;font-size:16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.exam .hit{font-family:var(--mono);font-size:11.5px;color:var(--orange);
+  background:var(--orange-soft);border-radius:99px;padding:2px 8px}
+.exam .lead{font-size:13.6px;color:#4a4438;margin:6px 0 8px}
+.exam .do{font-size:13.6px}
+.exam code{font-family:var(--mono);font-size:12.8px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+.note{background:var(--teal-soft);border:1px solid #c9e0d8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn{background:var(--red-soft);border:1px solid #e8c4bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn b{color:var(--red)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-R1 · 复习件 · 非教学页</p>
+<h1>期末复习：六套 A 卷的考点地图</h1>
+<p class="lead">这门课的期末材料有三份，作用完全不同：<b>课件</b>划边界（讲过的才在范围内），<b>作业与测验</b>划深度（老师认定你该练到什么程度），<b>历年 A 卷</b>划权重（谁反复出现，谁就是必考）。本页把三者交叉，得出一个可以直接照着排时间的结论表——不是知识点罗列，而是「先练哪块、每块练到什么手感」。</p>
+<p class="meta">闭卷 · 卷面占期末总评 60%（平时 40% = 作业 + 数值实验 + 测验 + 课堂参与）· 统计口径：2016–2021 六套 A 卷，逐年逐题标注，100 分 × 6 = 600 分</p>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字与表格结论不受影响。</div>
+
+<nav><div class="inner">
+<a href="#s0">00 三源分工</a>
+<a href="#s1">01 分值地图</a>
+<a href="#s2">02 必考五型</a>
+<a href="#s3">03 次级高频</a>
+<a href="#s4">04 作业映射</a>
+<a href="#s5">05 最大风险</a>
+<a href="#s6">06 页面缺口</a>
+<a href="#s7">07 三周排期</a>
+<a href="#s8">08 红线</a>
+</div></nav>
+
+<h2 id="s0"><span class="no">00</span>三个源，各回答一个问题</h2>
+
+<div class="src">
+<div><p class="k">COURSEWARE</p><p class="n">19 讲</p><p class="q">哪些在范围内？—— 边界。课件没讲的，历年也没考过，不必背。</p></div>
+<div><p class="k">HOMEWORK</p><p class="n">8 份</p><p class="q">要练到什么手感？—— 深度。作业题就是期末题的慢速版本。</p></div>
+<div><p class="k">EXAMS</p><p class="n">6 套</p><p class="q">哪块分值最重？—— 权重。出现三次以上的，就是必考。</p></div>
+</div>
+
+<p>三源交叉能消掉两类无效复习。第一类是「按教材章序平均用力」——考分权重与章序并不一致，最佳逼近一块就占 27%，比插值整章还重。第二类是「只刷作业」——作业确实覆盖了 61.5% 的分数，但剩下 38.5% 集中在第 5 章，那里一份作业都没有。</p>
+
+<div class="note">先记住一条结构性事实：<b>题数在变多，单题在变浅</b>。2016 年是 7 道 15 分的大题，2020 年是 10 道 10 分的题，2019 与 2021 稳定在 9 题（10 分 ×4 + 12 分 ×5）。题数变多的直接后果是覆盖面变宽——押三四个大专题的做法，在近三年的卷面上已经不够用。</div>
+
+<h2 id="s1"><span class="no">01</span>分值地图：最大的块是逼近，不是插值</h2>
+
+<p>把六套卷的每道题按知识块归类（跨块的按主要考查意图归一处），得到 600 分的分布。这张表是本页所有结论的来源，也是排时间的唯一依据。</p>
+
+<table class="grid map" id="map">
+<caption>6 套 A 卷 × 100 分 = 600 分的分布（按知识块切）</caption>
+<thead><tr><th>知识块</th><th>2016</th><th>2017</th><th>2018</th><th>2019</th><th>2020</th><th>2021</th><th class="sum">合计</th><th>占比</th></tr></thead>
+<tbody>
+<tr><th scope="row">最佳逼近（一致 / 平方 / 正交多项式）</th><td>30</td><td>14</td><td>35</td><td>22</td><td>30</td><td>32</td><td class="sum"><b>163</b></td><td class="pct">27.2%</td></tr>
+<tr><th scope="row">插值（Hermite / 差商 / 样条）</th><td>30</td><td>14</td><td>15</td><td>12</td><td>30</td><td>22</td><td class="sum"><b>123</b></td><td class="pct">20.5%</td></tr>
+<tr><th scope="row">线性方程组迭代法</th><td>15</td><td>15</td><td>15</td><td>22</td><td>20</td><td>12</td><td class="sum"><b>99</b></td><td class="pct">16.5%</td></tr>
+<tr><th scope="row">数值积分</th><td>15</td><td>24</td><td>10</td><td>12</td><td>10</td><td>12</td><td class="sum"><b>83</b></td><td class="pct">13.8%</td></tr>
+<tr><th scope="row">范数与条件数</th><td>10</td><td>14</td><td>10</td><td>20</td><td>10</td><td>10</td><td class="sum"><b>74</b></td><td class="pct">12.3%</td></tr>
+<tr><th scope="row">非线性方程</th><td class="z">0</td><td>15</td><td>15</td><td>12</td><td class="z">0</td><td>12</td><td class="sum"><b>54</b></td><td class="pct">9.0%</td></tr>
+<tr><th scope="row">数值微分</th><td class="z">0</td><td>4</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="z">0</td><td class="sum"><b>4</b></td><td class="pct">0.7%</td></tr>
+<tr class="foot"><th scope="row">每卷合计</th><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td>100</td><td class="sum">600</td><td class="pct">100%</td></tr>
+</tbody></table>
+
+<div class="bars">
+<div class="bar"><span class="lab">最佳逼近（一致 / 平方 / 正交多项式）</span><span class="track"><i style="width:27.2%"></i></span><span class="val">163 分 · 27.2%</span></div>
+<div class="bar"><span class="lab">插值（Hermite / 差商 / 样条）</span><span class="track"><i style="width:20.5%"></i></span><span class="val">123 分 · 20.5%</span></div>
+<div class="bar"><span class="lab">线性方程组迭代法</span><span class="track"><i style="width:16.5%"></i></span><span class="val">99 分 · 16.5%</span></div>
+<div class="bar"><span class="lab">数值积分</span><span class="track"><i style="width:13.8%"></i></span><span class="val">83 分 · 13.8%</span></div>
+<div class="bar"><span class="lab">范数与条件数</span><span class="track"><i style="width:12.3%"></i></span><span class="val">74 分 · 12.3%</span></div>
+<div class="bar"><span class="lab">非线性方程</span><span class="track"><i style="width:9.0%"></i></span><span class="val">54 分 · 9.0%</span></div>
+<div class="bar"><span class="lab">数值微分</span><span class="track"><i style="width:0.7%"></i></span><span class="val">4 分 · 0.7%</span></div>
+</div>
+
+<p>三个判读：</p>
+<ul>
+<li><b>最佳逼近是最大块，六卷无一年缺席。</b>163 分里包含「最小二乘 / 法方程」，所以它横跨逼近与线性代数两部分——练它一份，等于同时练了第 3 章和矩阵工具。</li>
+<li><b>插值第二，但近三年被压缩了。</b>2016 与 2020 各给 30 分，2018、2019 只剩 12–15 分。原因是插值被塞进了「Hermite 型构造 + 误差估计」这一种问法，不再单独出一道大计算题。</li>
+<li><b>数值微分不值得独立复习。</b>六卷只出现 4 分（一道填空），但它会被并进积分题（复合公式的余项要用差分阶），所以结论是「不单独练，跟着积分练」。</li>
+</ul>
+
+<table class="grid struct" id="struct">
+<caption>六套卷的题面结构（题数 = 覆盖面）</caption>
+<thead><tr><th>卷</th><th>题数</th><th>分值结构</th><th>特点</th></tr></thead>
+<tbody>
+<tr><th scope="row">2016</th><td>7 题</td><td class="mono">6×15 + 1×10</td><td>全是大题，一题一主题</td></tr>
+<tr><th scope="row">2017</th><td>填空 5 + 7 题</td><td class="mono">5×4 + 10 + 10 + 15×2 + 20 + 10</td><td>唯一带填空的卷；按专业分叉</td></tr>
+<tr><th scope="row">2018</th><td>8 题</td><td class="mono">15 + 10 + 15 + 10×2 + 15×2 + 10</td><td>单题最重（15 分 ×3）</td></tr>
+<tr><th scope="row">2019</th><td>9 题</td><td class="mono">4×10 + 5×12</td><td>首次稳定在 10–12 分/题</td></tr>
+<tr><th scope="row">2020</th><td>10 题</td><td class="mono">10×10</td><td>题数最多、单题最轻</td></tr>
+<tr><th scope="row">2021</th><td>9 题</td><td class="mono">4×10 + 5×12</td><td>与 2019 同构，最可能是今年的模板</td></tr>
+</tbody></table>
+
+<h2 id="s2"><span class="no">02</span>五大必考题型：认出来就能套骨架</h2>
+
+<p>下面五种问法在六套卷里各出现 5–6 次，合计约 300 分。共同点是<b>答题路径固定</b>——不靠灵感，靠「识别问法 → 套既定步骤」。每型给识别标志、骨架、一个能手算核对的示例。</p>
+
+<div class="exam">
+<h3>① 最佳一致逼近：Chebyshev 一步到位<span class="hit">6 / 6 套</span></h3>
+<p class="lead">识别：出现 \(\min_{p\in P_n}\max_{x\in[a,b]}|f(x)-p(x)|\)，且 \(f\) 是 \(n+1\) 次多项式。</p>
+<p class="do"><b>骨架：</b>取 \(f\) 的最高次项系数 \(a_{n+1}\)，直接写
+$$p^*(x)=f(x)-\frac{a_{n+1}}{2^{\,n}}T_{n+1}(x),\qquad \|f-p^*\|_\infty=\frac{|a_{n+1}|}{2^{\,n}}$$
+区间不是 \([-1,1]\) 时先换元 \(x=\frac{a+b}{2}+\frac{b-a}{2}t\)，误差再乘 \(\left(\frac{b-a}{2}\right)^{n+1}\)。要求「写出全部交错点」时答 \(t_k=\cos\frac{k\pi}{n+1}\)（\(k=0,\dots,n+1\)），共 \(n+2\) 个。</p>
+<p class="do"><b>手算示例：</b>\(f=x^4,\ n=3\)，\(a_4=1\)，\(T_4=8x^4-8x^2+1\)，于是
+\(p^*(x)=x^4-\frac18\left(8x^4-8x^2+1\right)=x^2-\frac18\)，误差 \(\frac18\)，交错点 \(1,\ \frac{\sqrt2}{2},\ 0,\ -\frac{\sqrt2}{2},\ -1\)。验算方式：把 \(x^4-\left(x^2-\frac18\right)\) 化简正好得 \(\frac18T_4\)，而 \(|T_4|\le 1\)。</p>
+<p class="do"><b>非多项式情形</b>（\(\sqrt{1+x^2}\)、\(|x|\)、\(3x^3+x+1\) 在 \(P_2\)）：不能套上式，用交错定理列 \(n+2\) 个等幅交替方程解未知系数——作业 4 第 1 题、测验 2 第 4 题练的就是这个。</p>
+</div>
+
+<div class="exam">
+<h3>② 最佳平方逼近 / 最小二乘：法方程或正交展开<span class="hit">6 / 6 套</span></h3>
+<p class="lead">识别：出现 \(\min\int\rho(f-p)^2\)、\(\min\|Ax-b\|_2\)，或要求「写出法方程组」。</p>
+<p class="do"><b>骨架 A（一般基）：</b>设法方程 \(Gc=d\)，\(G_{ij}=(\varphi_i,\varphi_j)\)、\(d_i=(f,\varphi_i)\)，解出系数。<b>骨架 B（正交基）：</b>直接展开 \(c_k=\dfrac{(f,Q_k)}{(Q_k,Q_k)}\)，误差平方 \(=\|f\|^2-\sum c_k^2\|Q_k\|^2\)。看到 Legendre / Chebyshev 一律走 B，比解 \(3\times3\) 方程快且不易错。</p>
+<p class="do"><b>手算示例：</b>\(x^4\) 在 \([-1,1]\) 上的二次最佳平方逼近。Legendre 展开 \(x^4=\frac15P_0+\frac47P_2+\frac{8}{35}P_4\)，截到二次得
+$$q(x)=\frac15+\frac47\cdot\frac{3x^2-1}{2}=\frac67x^2-\frac{3}{35},\qquad \|x^4-q\|_2^2=\left(\frac{8}{35}\right)^2\|P_4\|_2^2=\frac{128}{11025}$$
+残差恰为 \(\frac{8}{35}P_4\)，与 \(1,x,x^2\) 全正交——三条内积为 0 就是「最优」的验算，比重新解方程快。</p>
+<p class="do"><b>踩坑：</b>最佳平方的误差是 \(L^2\) 范数平方，不是 \(L^\infty\)；写成 \(\max\) 整题错。子空间给成 \(\mathrm{span}\{w_1,w_2,w_3\}\) 时，法方程矩阵是 \(W^\mathsf{T}W\)，先把 \(W\) 的列写清再算。</p>
+</div>
+
+<div class="exam">
+<h3>③ 待定参数求积：代数精度拉满<span class="hit">5 / 6 套</span></h3>
+<p class="lead">识别：「确定参数使代数精度尽可能高」「问是否为 Gauss 型」。</p>
+<p class="do"><b>骨架：</b>设公式有 \(m\) 个未知量，令它对 \(1,x,\dots,x^{m-1}\) 精确，得 \(m\) 个方程；解出后<b>再验 \(x^m\)（或 \(x^{m+1}\)）不成立</b>，才能写「最高代数精度为 \(m-1\)」。漏掉最后这一步验证，是这一型最常见的扣分点。</p>
+<p class="do"><b>为什么 \(m\) 个节点能到 \(2m-1\) 阶：</b>Gauss 型的节点取正交多项式的零点，此时 \(m\) 个未知量能压住 \(2m\) 个矩条件——多出来的一阶来自「节点位置也自由」。所以问「是否 Gauss 型」，答「看节点是否为相应权函数正交多项式的零点」。</p>
+<p class="do"><b>余项要会写：</b>形如 \(\dfrac{f^{(k)}(\xi)}{k!}\int\omega(x)\,\mathrm{d}x\)。「先定参数使精度最高，再证误差 \(=\frac{f^{(4)}(\xi)}{720}\)」这种两问结构，两步都写才满分。</p>
+</div>
+
+<div class="exam">
+<h3>④ Jacobi / Gauss-Seidel：算谱半径，不算对角占优<span class="hit">6 / 6 套</span></h3>
+<p class="lead">识别：「写出 Jacobi 与 GS 迭代格式，分析收敛性」「\(\alpha\) 取何值时收敛、何时最快」。</p>
+<p class="do"><b>骨架：</b>拆 \(A=D-L-U\)，写 \(B_J=D^{-1}(L+U)\)、\(B_{GS}=(D-L)^{-1}U\)，解 \(\det(\lambda I-B)=0\) 得谱半径，判据是 \(\rho(B)&lt;1\)。<b>不要用「严格对角占优」搪塞</b>——那只给充分条件，题目问充要收敛域时给不出边界。</p>
+<p class="do"><b>两条省时间的结构结论：</b>① \(2\times2\) 矩阵与三对角矩阵满足 \(\rho(B_{GS})=\rho(B_J)^2\)，故两者同收敛，GS 迭代次数约减半（2016、2018 两道题都在考这个）；② 对称正定矩阵的 GS 恒收敛（2019、2020 各一道证明题），套路是把 GS 迭代矩阵写成 \(I-(D-L)^{-1}A\) 再验证压缩性。</p>
+<p class="do"><b>「最快」怎么答：</b>收敛因子是 \(\rho(B)\)；含参数时先求 \(\rho(\alpha)\) 的表达式，再对 \(\alpha\) 取极小。\(x+\alpha(Ax-b)\) 型迭代的谱半径形如 \(\max_i|1+\alpha\lambda_i|\)。</p>
+</div>
+
+<div class="exam">
+<h3>⑤ 条件数与扰动：从 \(1\le\|I\|\) 起手<span class="hit">6 / 6 套</span></h3>
+<p class="lead">识别：「证明 \(\mathrm{cond}(A)\ge 1\)」「\(\mathrm{cond}(AR)=\mathrm{cond}(A)\)」「证明扰动不等式」。</p>
+<p class="do"><b>万能起手式：</b>
+$$1=\|I\|=\|AA^{-1}\|\le\|A\|\,\|A^{-1}\|=\mathrm{cond}(A)$$
+这一步同时解释了「为什么 1 是下界」。正交不变性只需 \(\|ARx\|_2=\|Ax\|_2\)，于是 \(\|AR\|_2=\|A\|_2\)、\(\|(AR)^{-1}\|_2=\|A^{-1}\|_2\)，相乘即得。</p>
+<p class="do"><b>扰动不等式：</b>由 \((A+\delta A)x=b+\delta b\) 展开得
+$$\frac{\|\delta x\|}{\|x\|}\le\frac{\mathrm{cond}(A)}{1-\mathrm{cond}(A)\frac{\|\delta A\|}{\|A\|}}\left(\frac{\|\delta A\|}{\|A\|}+\frac{\|\delta b\|}{\|b\|}\right)$$
+答题要点是<b>解释</b>：分母那个 \(1-\cdots\) 说明 \(\|\delta A\|\) 一旦接近 \(1/\mathrm{cond}(A)\) 上界就爆掉——这正是「病态矩阵连系数扰动都承受不起」的量化说法。卷面要求「解释不等式的意义」时，只写式子会丢分。</p>
+<p class="do"><b>另一类常考：</b>\(\mathrm{cond}(AB)\le\mathrm{cond}(A)\mathrm{cond}(B)\)、\(B\) 奇异时 \(\frac{\|A-B\|}{\|A\|}\ge\frac{1}{\mathrm{cond}(A)}\)。证明都从「存在非零 \(x\) 使 \(A^{-1}Bx=0\)」出发，把 \(I-A^{-1}B\) 的范数与 1 作比较。</p>
+</div>
+
+<h2 id="s3"><span class="no">03</span>次级高频：三类各 4–5 套</h2>
+
+<div class="exam" style="border-left-color:var(--teal)">
+<h3>⑥ Hermite 型插值 + 误差估计<span class="hit">5 / 6 套</span></h3>
+<p class="do">识别：给「函数值 + 导数值」，或要求「证明插值多项式存在唯一」。<b>先数条件定次数</b>：重数 \(m_i\) 对应 \(m_i+1\) 个条件，总数 \(N=\sum(m_i+1)\)，则插值多项式次数 \(\le N-1\) 且唯一，误差
+$$R(x)=\frac{f^{(N)}(\xi)}{N!}\prod_i(x-x_i)^{m_i+1}$$
+2018 那道 \(H_4\) 题：条件 \(3+2=5\) 个，误差因子是 \(x^3(x-1)^2\)，与公式逐字对应。存在唯一性的证法固定：设齐次条件只有零解，写出 \(H_4=ax^3(x-1)^2\) 再比次数。</p>
+</div>
+
+<div class="exam" style="border-left-color:var(--teal)">
+<h3>⑦ 三次样条：三弯矩方程 + 边界条件<span class="hit">4 / 6 套</span></h3>
+<p class="do">三种问法：给分段表达式求待定系数、给数据表求节点处 \(M_i\)、给极小曲率条件反求 \(S(x)\)。工具只有一个——三弯矩方程（等距 \(h\)）：
+$$M_{i-1}+4M_i+M_{i+1}=\frac{6}{h^2}\left(f_{i-1}-2f_i+f_{i+1}\right),\qquad M_0=M_n=0\ \text{(自然)}$$
+<b>自然边界在 \(f''\ne 0\) 时会把精度压到 \(O(h^2)\)</b>，只有端点 \(f''=0\) 才回到 \(O(h^4)\)——本系列样条页有实测（误差随 \(n\) 翻倍涨 4 倍），概念题问「自然边界的代价」时可直接引。</p>
+</div>
+
+<div class="exam" style="border-left-color:var(--teal)">
+<h3>⑧ 非线性迭代：证收敛 + 算阶<span class="hit">4 / 6 套</span></h3>
+<p class="do">证收敛：写成 \(x=\varphi(x)\)，验证 \(|\varphi'|\le L&lt;1\) 于区间上。算阶：展开 \(x_{n+1}-\alpha\)，看首次非零项的次数 \(p\)。两个定值必背：<b>Newton 单根 \(p=2\)</b>，<b>割线法 \(p=\frac{1+\sqrt5}{2}\)</b>。把相邻两项取平均那种「加速」问法，结论是<b>不改阶</b>——线性平均只降常数，不提高 \(p\)，这句话要写出来。</p>
+</div>
+
+<h2 id="s4"><span class="no">04</span>作业与测验：期末题的慢速版本</h2>
+
+<p>八份作业共 45 道解答题（外加一份二维插值数值实验）。与历年卷对照会发现：<b>作业不是练习册，是押题</b>。作业 4 第 2 题（奇偶函数的最佳逼近）就是 2020 那道原题；作业 4 第 10 题（\(x^n\) 的最佳平方逼近 \(=x^n-\hat L_n\)）就是 \(x^4\) 那道题的一般形式；作业 5 第 1、6 题（待定参数求积）与 2016、2020、2021 三年的积分题同型。</p>
+
+<table class="grid hw">
+<caption>作业 → 考点 → 对应卷面</caption>
+<thead><tr><th>作业</th><th>题数</th><th>覆盖到的手感</th><th>对应卷面</th></tr></thead>
+<tbody>
+<tr><td>作业 2</td><td class="n">6</td><td>Lagrange 误差界、三点节点最优选取、Lebesgue 常数 \(\Lambda_2\)、Runge 函数、带积分约束的三次插值、差商四性质</td><td>2017 填空；2019 差商 + 样条题</td></tr>
+<tr><td>作业 3</td><td class="n">6</td><td>重节点差商表、分片线性稳定性、Runge 收敛区间、带积分条件的四次插值、三弯矩法、积分条件定样条</td><td>2020 第 2、3 题；2016 样条题</td></tr>
+<tr><td>测验 1（5×20 分）</td><td class="n">5</td><td>Lagrange 基恒等式、重节点 Hermite、一型样条三弯矩、差商凸性、极小曲率自然样条</td><td>2018 存在唯一题；2021 极小曲率题</td></tr>
+<tr><td>测验 2</td><td class="n">8</td><td>法方程最小二乘、\(x^4\) 最佳平方、\(\min_c\)、\(3x^3+x+1\) 最佳一致、范数不等式、点值约束最小范数多项式、凸集变分不等式、首一正交多项式系</td><td>2021 最佳一致、最佳平方题；2020 \(x^4\) 题</td></tr>
+<tr><td>作业 4</td><td class="n">10</td><td>\(|x|\) 最佳一次、奇偶函数、\(E_n(f)\) 严格下降、正交性 \(\Rightarrow\) 变号、\(\ln x\) 最佳平方、矛盾方程最小二乘、平方收敛性、五点等距拟合法方程、Chebyshev 三恒等式、首一 Legendre</td><td>2020 奇偶函数题；2018 Chebyshev 展开 + 最小二乘题；2021 变号题</td></tr>
+<tr><td>作业 5</td><td class="n">10</td><td>待定参数求积、中点公式精度与余项、复合 Simpson 误差界、复合梯形选 \(h\) + Romberg、周期函数 \(E_n/E_{2n}\)、待定节点是否 Gauss、加权 Gauss 公式、Hermite 导出求积、Gauss + 正交多项式、瑕积分的复合梯形</td><td>2016、2020、2021 待定参数题；2019 余项题；2017 外推大题</td></tr>
+<tr><td>二维插值实验</td><td class="n">1</td><td>径向基函数插值、B 样条 + 正则化最小二乘、散点数据交叉验证</td><td>六卷均未考（课件第 2.10 讲讲了，属「讲了没考」区）</td></tr>
+</tbody></table>
+
+<div class="note"><b>一个反直觉的对应：</b>作业 5 第 5 题（周期函数上复合梯形 \(E_n/E_{2n}\) 的比值）看着最偏，它恰恰是 2017 那道 20 分大题的原理内核——问 \(\int_0^1 x^{1/3}\ln x\,\mathrm{d}x\) 能不能用 Richardson 外推，答案是<b>不能</b>：端点有奇性，误差的渐近展开里出现非整数幂，外推公式的前提被破坏；补救办法是换元 \(x=t^3\) 把奇性磨平。这类「公式成立的前提」是 20 分大题的最爱。</div>
+
+<h2 id="s5"><span class="no">05</span>最大风险：38.5% 的分数没有作业练过</h2>
+
+<p>把两块对上：作业覆盖插值、逼近、积分三块（合计 369 分，61.5%）；而<b>范数与条件数（74）、迭代法（99）、非线性方程（54）、数值微分（4）合计 231 分，占 38.5%，一份作业都没有</b>。这不是巧合——第 5 章是后半学期内容，作业还没布置到，但期末它一定在，每年 2–3 道题。</p>
+
+<p>更麻烦的是形态：这三块在卷面上<b>几乎全是证明题与小参数讨论题</b>，没有标准计算流程可套。条件数 74 分里 60 分以上是「证明 \(\mathrm{cond}\ge 1\)」「证明 \(\mathrm{cond}(AB)\le\cdots\)」「解释不等式意义」；迭代法 99 分里有一半是「求 \(\rho(B)\) 的表达式 + 定收敛区间」，要手算特征多项式。这类题只读课件不够，必须把六套卷上对应的题<b>手写一遍</b>。</p>
+
+<div class="warn"><b>据此调整优先级：</b>如果只剩一周，先做 §02 的 ④⑤ 两型（迭代法 + 条件数），而不是重刷作业。三条理由：<b>分值</b>——两块合计 173 分、占 28.8%，且没有任何作业分流；<b>题面稳定</b>——六套卷问法几乎不变，做熟 6–8 道就能覆盖；<b>性价比</b>——同型题的解法骨架只有 5 行，比插值 / 样条的构造题短得多。</div>
+
+<h2 id="s6"><span class="no">06</span>页面缺口：现有 9 页覆盖了 61%，缺的正好是最危险的部分</h2>
+
+<p>本系列 9 个教学页按讲次做，覆盖插值全章、最佳一致逼近、数值积分、非线性迭代前半。按 §01 的权重复核，缺口排序如下：</p>
+
+<table class="grid gap">
+<caption>缺口清单（按六卷分值降序；一题可能同时落在两行，此列只用于排序，不要相加）</caption>
+<thead><tr><th>缺口</th><th>六卷分值</th><th>现状</th><th>先拿什么顶上</th></tr></thead>
+<tbody>
+<tr><td>线性方程组迭代法</td><td class="n">99</td><td>零页</td><td>课件第 5.4 讲 + 六卷 6 道迭代题</td></tr>
+<tr><td>最佳平方逼近 + 正交多项式</td><td class="n">约 80</td><td>零页；最佳一致逼近页只提过一句</td><td>作业 4 + 测验 2，材料最全，优先补页</td></tr>
+<tr><td>范数与条件数</td><td class="n">74</td><td>零页（绪论页只讲误差与浮点）</td><td>课件第 5.2–5.3 讲 + 六卷证明题</td></tr>
+<tr><td>待定参数求积 / Gauss 积分</td><td class="n">约 50</td><td>积分页只做到 Newton–Cotes 与 Romberg</td><td>作业 5 第 1、6、7、9 题</td></tr>
+<tr><td>自然样条求参数</td><td class="n">约 24</td><td>样条页偏理论，没有「给分段式反解系数」的演练</td><td>2020 样条题、2016 样条题</td></tr>
+<tr><td>非线性方程组的 Newton</td><td class="n">约 20</td><td>迭代法页只到一维；索引里标「筹备中」</td><td>课件第 5.5 讲后半（含 Aitken / Steffensen）</td></tr>
+</tbody></table>
+
+<p>缺口的分布有一个规律：<b>越靠后讲次的内容，页面越薄</b>，而考分权重恰恰在第 5 章之后不降反升。这不是时间不够的借口能解决的——第 5 章三块加起来的 227 分，比整个插值章还多。</p>
+
+<h2 id="s7"><span class="no">07</span>三周排期：按分值 × 风险双重加权</h2>
+
+<p>假设距考试约三周（21 天），每天有效投入 3–4 小时。分配原则是<b>分值权重 × 风险系数</b>：有作业的块（插值、逼近、积分）风险低，权重打八折；没有作业的块（迭代、条件数、非线性）风险高，权重乘 1.3。剩余天数按实际倒排。</p>
+
+<table class="grid struct">
+<caption>21 天分配（可按实际剩余天数等比缩放）</caption>
+<thead><tr><th>时段</th><th>内容</th><th>做完的判据</th></tr></thead>
+<tbody>
+<tr><td>D1–D5</td><td>最佳逼近：一致（Chebyshev + 交错定理）、平方（法方程 + Legendre / Chebyshev 展开）、最小二乘</td><td>作业 4 的 10 题独立重做；六卷 8 道逼近题各写一遍</td></tr>
+<tr><td>D6–D8</td><td>迭代法 + 条件数（本轮最高优先）</td><td>六卷 6 道迭代题 + 6 道条件数题全部手写；能默写 \(\rho(B_{GS})=\rho(B_J)^2\) 的适用条件</td></tr>
+<tr><td>D9–D11</td><td>插值：Hermite 型构造 + 误差、差商表、三弯矩 + 三类边界</td><td>作业 2、3 与测验 1 重做；存在唯一题、Hermite 误差题、自然样条题各写一遍</td></tr>
+<tr><td>D12–D14</td><td>数值积分：待定参数、复合公式余项、Romberg 的前提条件</td><td>作业 5 十题；补做外推失效那道大题</td></tr>
+<tr><td>D15–D16</td><td>非线性方程：收敛阶、Newton 的二次性、Steffensen 加速</td><td>立方根题、迭代收敛 + 算阶题各写两遍</td></tr>
+<tr><td>D17–D19</td><td>整套限时模拟：挑 2019 与 2021 两份（与今年最同构）</td><td>各 150 分钟闭卷；对答案后统计错因分类</td></tr>
+<tr><td>D20–D21</td><td>错题回炉 + §08 红线自查</td><td>错题重做一遍全对；八条红线逐条能举例说明</td></tr>
+</tbody></table>
+
+<h2 id="s8"><span class="no">08</span>八条红线：这些地方丢分最冤</h2>
+
+<ol>
+<li><b>「最高代数精度」必须验证下一阶不成立。</b>只解出参数就写结论，等于没证「最高」——这是这一型最常见的扣分点。</li>
+<li><b>交错点要全部写出。</b>题目说「给出所有交错点」时，\(n+2\) 个一个都不能少，端点也算。</li>
+<li><b>精确值优先于小数。</b>卷面要么明写「用精确值表示」（那就写 \(\frac67x^2-\frac{3}{35}\)、\(\frac{\sqrt2}{2}\)），要么明写保留几位小数。看到 \(\frac18\) 写成 \(0.1\) 是白丢分。</li>
+<li><b>收敛性要算谱半径，不是看对角占优。</b>对角占优只是充分条件；问「\(\alpha\) 取何值时收敛」时必须给出 \(|\cdot|&lt;1\) 的充要区间。</li>
+<li><b>GS 比 Jacobi 快是有前提的。</b>\(\rho(B_{GS})=\rho(B_J)^2\) 只对 \(2\times2\) 与三对角矩阵成立，答「一般情形」时要说明这是特例。</li>
+<li><b>样条要按题目指定的分段形式写。</b>卷面常要求写成 \(a_i(x-x_i)^3+b_i(x-x_i)^2+c_i(x-x_i)+d_i\)，用三弯矩的 \(M_i\) 形式答完还得转回去。</li>
+<li><b>最佳平方的误差是 \(L^2\) 范数，不是最大偏差。</b>两个「最佳」问法混用，整题方向就错了。</li>
+<li><b>外推 / Romberg 有前提。</b>误差展开必须只含 \(h\) 的偶次幂；端点有奇性时先换元，否则外推会放大误差而不是收敛。</li>
+</ol>
+
+<p>这八条里有五条是「答对了但没答完」，三条是「方向错」。前者靠检查习惯，后者靠 §02 的骨架。考前最后一天，只做一件事：把这八条各配一道卷面题，能说出它在哪一年的第几题上出现过。</p>
+
+<footer>
+<p>统计口径与校验：§01 的分值表由 <code>gen_na_exam_map.js</code> 生成（逐卷逐题标注），闸门 <code>verify_na_exam_map.js</code> 从本页表格反解每卷合计与块合计，断言 6×100 = 600 且占比自洽。§02 的两个手算示例已用 <code>.workbuddy/tmp/na/chk2.js</code> 数值核对（残差与正交性），结论均为精确分数。</p>
+<p>本页只做权重判断，不替代教学页。概念本身请回 <a href="./index.html">数值分析系列</a>；公式渲染依赖网络，离线时表格与文字结论仍完整。</p>
+</footer>
+
+</div>
+</body>
+</html>

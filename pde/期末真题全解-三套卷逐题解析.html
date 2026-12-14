@@ -182,9 +182,18 @@ $$\rho u_{tt}=T\Delta u\ (\Omega,\ t&gt;0),\qquad T\frac{\partial u}{\partial\nu
 $$E_0(t)\le e^tE_0(0)+\frac{2}{\rho}\bigl(e^t-1\bigr)E(0).$$
 <span class="lab">解析</span>
 <div class="sol">
-<p><strong>① 先证 \(E\) 守恒。</strong>乘 \(u_t\) 积分，用 \(\rho u_{tt}=T\Delta u\) 与格林公式：</p>
-$$E'(t)=\int_\Omega u_t\bigl(\rho u_{tt}-T\Delta u\bigr)\mathrm dx+\int_{\partial\Omega}\sigma uu_t+T u_t\partial_\nu u\,\mathrm dS=0,$$
-<p>最后一项用边界条件 \(T\partial_\nu u=-\sigma u\) 精确抵消。所以 \(E(t)\equiv E(0)\)。</p>
+<p><strong>① 先证 \(E\) 守恒（这一步是整题的地基）。</strong>\(E\) 由三块组成：动能 \(\frac{\rho}{2}u_t^2\)、弹性能 \(\frac{T}{2}|\nabla u|^2\)、边界势 \(\frac{\sigma}{2}u^2\)。三块都对 \(t\) 求导：</p>
+$$E'(t)=\int_\Omega\bigl(\rho u_tu_{tt}+T\,\nabla u\cdot\nabla u_t\bigr)\mathrm dx+\oint_{\partial\Omega}\sigma uu_t\,\mathrm dS .$$
+<p>体积分里的 \(\nabla u\cdot\nabla u_t\) 用<strong>格林第一公式</strong>搬一次（\(\nu\) 为外法线）：</p>
+$$\int_\Omega\nabla u\cdot\nabla u_t\,\mathrm dx=\oint_{\partial\Omega}u_t\frac{\partial u}{\partial\nu}\,\mathrm dS-\int_\Omega u_t\,\Delta u\,\mathrm dx ,$$
+<p>（分部积分把 \(\nabla\) 从 \(u\) 挪到 \(u_t\) 上会出一个负号，边界项同时冒出来——这个符号是本题第一个易错处。）代回并按公共因子 \(u_t\) 归并：</p>
+$$E'(t)=\underbrace{\int_\Omega u_t\bigl(\rho u_{tt}-T\Delta u\bigr)\mathrm dx}_{\text{体积分}}+\underbrace{\oint_{\partial\Omega}u_t\Bigl(T\frac{\partial u}{\partial\nu}+\sigma u\Bigr)\mathrm dS}_{\text{边界积分}} .$$
+<p><strong>两处同时为零，靠的正是题目给的两条：</strong></p>
+<ul style="margin:4px 0">
+<li>体积分：方程 \(\rho u_{tt}=T\Delta u\) ⇒ 被积函数恒为 \(0\)；</li>
+<li>边界积分：边界条件 \(T\dfrac{\partial u}{\partial\nu}+\sigma u=0\) ⇒ 括号恒为 \(0\)（\(T\) 那一项与 \(\sigma\) 那一项一正一负抵消）。</li>
+</ul>
+<p>所以 \(E'(t)\equiv0\)，即 \(E(t)=E(0)\) 是运动的<strong>精确不变量</strong>，不是不等式。另外注意 \(E\ge0\) 依赖 \(\sigma\ge0\)：若 \(\sigma&lt;0\)，边界势可能为负、\(E\) 失去正定性，后面的唯一性论证随之垮掉——题设 \(\sigma&gt;0\) 就是为这一步准备的。</p>
 <p><strong>② 再估 \(E_0\)。</strong>乘 \(u\) 积分：</p>
 $$E_0'(t)=2\int_\Omega uu_t\,\mathrm dx\ \le\ 2\|u\|\,\|u_t\| .$$
 <p>由 \(E\) 的定义读出 \(\|u_t\|^2\le\frac{2}{\rho}E\)，于是 \(\|u_t\|\le\sqrt{2E/\rho}\)，代入</p>

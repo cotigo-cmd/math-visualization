@@ -78,8 +78,8 @@ canvas.sq{aspect-ratio:1/1;max-width:520px;margin:0 auto}
 .mjx-ready .nw{opacity:1}
 mjx-container{display:block!important;margin:.35em 0!important}
 mjx-container[display="true"]>svg{display:block;margin:0 auto}
-p mjx-container,li mjx-container,td mjx-container,h4 mjx-container{display:inline-block!important;margin:0!important;vertical-align:baseline}
-p mjx-container>svg,li mjx-container>svg,td mjx-container>svg,h4 mjx-container>svg{display:inline!important;margin:0!important;vertical-align:-1px}
+p mjx-container,li mjx-container,td mjx-container,h2 mjx-container,h3 mjx-container,h4 mjx-container{display:inline-block!important;margin:0!important;vertical-align:baseline}
+p mjx-container>svg,li mjx-container>svg,td mjx-container>svg,h2 mjx-container>svg,h3 mjx-container>svg,h4 mjx-container>svg{display:inline!important;margin:0!important;vertical-align:-1px}
 mjx-container[jax="SVG"]{max-width:100%}
 mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%!important;
   overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:center}
@@ -159,7 +159,7 @@ ol.tight li{margin:6px 0}
 
   <rect x="360" y="16" width="310" height="78" rx="9" fill="#EEEDFE" stroke="#534AB7"/>
   <text x="515" y="42" text-anchor="middle" font-size="13.5" font-weight="600" fill="#3F3A8C">② 格林第一公式</text>
-  <text x="515" y="62" text-anchor="middle" font-size="12" fill="#1f2328">∬ u ∂v/∂n dS = ∭ (uΔv + ∇u·∇v) dV</text>
+  <text x="515" y="62" text-anchor="middle" font-size="11" fill="#1f2328">∬u∂v/∂n dS = ∭(uΔv+∇u·∇v)dV</text>
   <text x="515" y="81" text-anchor="middle" font-size="11.5" fill="#57606a">一阶：F = u∇v，多出一个 ∇u·∇v</text>
 
   <path d="M312 55 L356 55" stroke="#57606a" stroke-width="1.4" marker-end="url(#a1)"/>
@@ -167,7 +167,7 @@ ol.tight li{margin:6px 0}
 
   <rect x="360" y="126" width="310" height="78" rx="9" fill="#FAECE7" stroke="#D85A30"/>
   <text x="515" y="152" text-anchor="middle" font-size="13.5" font-weight="600" fill="#993C1D">③ 格林第二公式</text>
-  <text x="515" y="172" text-anchor="middle" font-size="12" fill="#1f2328">∬ (u ∂v/∂n − v ∂u/∂n) dS = ∭ (uΔv − vΔu) dV</text>
+  <text x="515" y="172" text-anchor="middle" font-size="11" fill="#1f2328">∬(u∂v/∂n−v∂u/∂n)dS = ∭(uΔv−vΔu)dV</text>
   <text x="515" y="191" text-anchor="middle" font-size="11.5" fill="#57606a">二阶：∇u·∇v 被减掉了</text>
 
   <path d="M515 96 L515 122" stroke="#57606a" stroke-width="1.4" marker-end="url(#a1)"/>
@@ -181,12 +181,11 @@ ol.tight li{margin:6px 0}
   <path d="M356 165 L314 165" stroke="#57606a" stroke-width="1.4" marker-end="url(#a1)"/>
   <text x="335" y="156" text-anchor="middle" font-size="10.5" fill="#57606a">有奇点</text>
 
-  <rect x="10" y="236" width="660" height="78" rx="9" fill="#fff" stroke="#d0d7de"/>
-  <text x="26" y="262" font-size="12.5" font-weight="600" fill="#1f2328">三个旋钮，决定你该拧哪一个：</text>
-  <text x="26" y="284" font-size="12" fill="#57606a">① 要搬走的是几阶导数？—— 一阶用 ②，二阶用 ③，零阶用 ①</text>
-  <text x="26" y="303" font-size="12" fill="#57606a">② 区域里有没有奇点？—— 有就先挖球（④），否则 ③ 直接套会算出无意义的发散</text>
-  <text x="410" y="284" font-size="12" fill="#57606a">③ 边界项消不消得掉？—— 齐次边界/紧支/周期才能消</text>
-  <text x="410" y="303" font-size="12" fill="#57606a">　　想留边界项时，它往往就是答案本身（通量、能量泄漏、Neumann 条件）</text>
+  <rect x="10" y="228" width="660" height="96" rx="9" fill="#fff" stroke="#d0d7de"/>
+  <text x="26" y="250" font-size="12.5" font-weight="600" fill="#1f2328">三个旋钮，决定你该拧哪一个：</text>
+  <text x="26" y="272" font-size="11.5" fill="#57606a">① 要搬走几阶导数？　一阶用 ②，二阶用 ③，零阶用 ①</text>
+  <text x="26" y="291" font-size="11.5" fill="#57606a">② 区域里有奇点吗？　有就先挖球（④），否则 ③ 直接套会发散</text>
+  <text x="26" y="310" font-size="11.5" fill="#57606a">③ 边界项消得掉吗？　齐次边界 / 紧支 / 周期才消得掉</text>
 </svg>
 <figcaption>图 1 · 一条公式的四个形态。② 来自 ① 取 F = u∇v；③ 来自「② 减去交换后的 ②」；④ 是 ③ 在奇点处的补救。</figcaption>
 </figure>
@@ -259,7 +258,7 @@ ol.tight li{margin:6px 0}
 <canvas id="fluxCv" class="plot sq" width="560" height="560"></canvas>
 <div class="kv">
 <div class="cell"><div class="k">∮ F·n ds（边界中点求积）</div><div class="v" id="fOut">—</div></div>
-<div class="cell"><div class="k">∬ div F dA（n×n 中点求积）</div><div class="v" id="fIn">—</div></div>
+<div class="cell"><div class="k">∬ div F dA（中点求积）</div><div class="v" id="fIn">—</div></div>
 <div class="cell"><div class="k">精确值 2/p</div><div class="v" id="fEx">—</div></div>
 <div class="cell"><div class="k">相对差 |∬−∮| / 精确</div><div class="v sm" id="fErr">—</div></div>
 </div>
@@ -1165,7 +1164,7 @@ function updateFlux(){
   $("fluxNv").textContent = String(n);
   $("fOut").textContent = fmt(out);
   $("fIn").textContent = fmt(vol);
-  $("fEx").textContent = (p === 1 ? "2" : "2/" + p) + " = " + fmt(ex);
+  $("fEx").textContent = fmt(ex) + "（= " + (p === 1 ? "2" : "2/" + p) + "）";
   $("fErr").textContent = sci(rel);
   var msg;
   if (p === 1){
@@ -1251,13 +1250,13 @@ function drawDig(){
   g.beginPath(); g.arc(sx(x0), sy(y0), 3, 0, Math.PI * 2);
   g.fillStyle = "#D85A30"; g.fill();
   g.fillStyle = "#993C1D"; g.font = "13px system-ui,sans-serif";
-  g.fillText("M₀", sx(x0) + 6, sy(y0) - 6);
+  g.fillText("M₀", sx(x0) + 8, sy(y0) + 14);
 
   g.strokeStyle = "#993C1D"; g.lineWidth = 1; g.setLineDash([4, 3]);
   g.beginPath(); g.moveTo(sx(x0), sy(y0)); g.lineTo(sx(x0 + eps), sy(y0)); g.stroke();
   g.setLineDash([]);
   g.fillStyle = "#993C1D"; g.font = "12px system-ui,sans-serif";
-  g.fillText("ε", sx(x0) + R / 2 - 4, sy(y0) - 5);
+  g.fillText("ε", sx(x0) + R / 2 - 4, sy(y0) - 8);
 
   /* 几个指向球心的法向箭头 */
   var k, ang;

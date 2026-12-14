@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>格林公式与散度 — 一台换向器，十四处用法 · 数学物理方程</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#ffffff; --text:#1f2328; --muted:#57606a; --border:#d0d7de;
+  --accent:#185FA5; --accent-dark:#0C447C; --accent-soft:#E6F1FB;
+  --coral:#D85A30; --coral-soft:#FAECE7; --purple:#534AB7; --purple-soft:#EEEDFE;
+  --teal:#0F6E56; --teal-soft:#E1F5EE; --amber:#8A5A00; --amber-soft:#FDF3E3;
+  --card:#f6f8fa;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:28px;line-height:1.35;margin:0 0 12px;font-weight:600}
+h2{font-size:22px;margin:64px 0 16px;font-weight:600;padding-top:8px;border-top:1px solid var(--border)}
+h2 .no{color:var(--accent);font-family:var(--mono);font-size:16px;margin-right:10px;font-weight:400}
+h3{font-size:17px;margin:36px 0 10px;font-weight:600}
+h4{font-size:15px;margin:22px 0 6px;font-weight:600;color:var(--accent-dark)}
+p{margin:12px 0}
+.hero{padding:56px 0 8px}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:790px;margin:0}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);z-index:10;margin:24px 0 0}
+nav .wrap{padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--accent);text-decoration:none}
+.eq{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;text-align:center;
+  margin:20px 0;padding:14px 16px;background:var(--card);border-radius:8px;overflow-x:auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.warn{border-left:3px solid var(--coral);background:var(--coral-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.key{border-left:3px solid var(--purple);background:var(--purple-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.mem{border-left:3px solid var(--teal);background:var(--teal-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:600}
+tr:nth-child(even) td{background:#fafbfc}
+td.c,th.c{text-align:center}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:14px}
+.ctl input[type=range]{flex:1;min-width:150px;accent-color:var(--accent)}
+.ctl label{color:var(--muted);white-space:nowrap}
+button{font:inherit;font-size:13.5px;padding:5px 14px;border:1px solid var(--border);
+  border-radius:7px;background:#fff;color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:500}
+.val{font-family:var(--mono);font-weight:600;font-size:14px;white-space:nowrap}
+figure{margin:20px 0}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+canvas.plot{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px;display:block}
+canvas.sq{aspect-ratio:1/1;max-width:520px;margin:0 auto}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kv .cell{background:var(--card);border-radius:8px;padding:10px 14px}
+.kv .k{font-size:12.5px;color:var(--muted)}
+.kv .v{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--accent-dark)}
+.kv .v.sm{font-size:14.5px}
+.mjx-ready .nw{opacity:1}
+mjx-container{display:block!important;margin:.35em 0!important}
+mjx-container[display="true"]>svg{display:block;margin:0 auto}
+p mjx-container,li mjx-container,td mjx-container,h4 mjx-container{display:inline-block!important;margin:0!important;vertical-align:baseline}
+p mjx-container>svg,li mjx-container>svg,td mjx-container>svg,h4 mjx-container>svg{display:inline!important;margin:0!important;vertical-align:-1px}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%!important;
+  overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:center}
+mjx-container[jax="SVG"]:not([display="true"]){max-width:100%}
+mjx-container[jax="SVG"]:not([display="true"]) svg{max-width:100%;height:auto}
+#mjx-offline{background:#fdf6ec;border:1px solid #EF9F27;border-radius:8px;padding:8px 14px;font-size:13px;color:#854F0B;margin:14px 0}
+#mjx-offline[hidden]{display:none}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+ul.tight li{margin:6px 0}
+ol.tight li{margin:6px 0}
+.step{display:flex;gap:14px;margin:10px 0;align-items:flex-start}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin-top:2px}
+.step .b{flex:1}
+.step .b b{display:block}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:4px;
+  background:var(--teal-soft);color:var(--teal);margin-right:8px;vertical-align:2px}
+.tag.p{background:var(--purple-soft);color:var(--purple)}
+.tag.a{background:var(--amber-soft);color:var(--amber)}
+.tag.c{background:var(--coral-soft);color:var(--coral)}
+.grp{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.ans{border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin:14px 0;background:#fff}
+.ans .hd{font-weight:600;color:var(--accent-dark);margin:0 0 6px}
+.ans[hidden]{display:none}
+.qa{border-top:1px dashed var(--border);padding-top:12px;margin-top:12px}
+.qa:first-child{border-top:0;padding-top:0;margin-top:0}
+.q{font-weight:600;margin:0 0 4px}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table{font-size:13px}
+  th,td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<div id="mjx-offline" hidden>公式渲染器（MathJax）未能加载，当前为离线模式：公式以 LaTeX 源码显示，排版受影响但内容不受影响。</div>
+
+<div class="hero"><div class="wrap">
+<h1>格林公式与散度</h1>
+<p class="lead">这页只讲一台机器：<strong>格林公式是把「区域内部的求导」换成「边界上的取值」的换向器</strong>。散度定理是它的零阶形态，格林第一公式是一阶形态，格林第二公式是两个一阶形态的差，挖球法是它对奇点的补丁。教材里从第 1 章到第 7 章一共 <strong>14 处</strong>用到它，看起来各不相同——其实全是同一个动作在不同位置的调用。这一页把这 14 处拆开摆在一起，配一张「症状 → 用哪条」的表，让你看到题就知道该拧哪个旋钮。</p>
+</div></div>
+
+<nav><div class="wrap">
+<a href="#map">一张地图</a>
+<a href="#div">散度是什么</a>
+<a href="#ladder">三代公式</a>
+<a href="#book">教材 14 处</a>
+<a href="#acts">四个动作</a>
+<a href="#dig">挖球账本</a>
+<a href="#hw">习题 6 例</a>
+<a href="#when">什么时候用</a>
+<a href="#mem">记忆与易错</a>
+<a href="#cheat">速查</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ============ 00 ============ -->
+<h2 id="map"><span class="no">00</span>一张地图：一条公式的四个形态</h2>
+
+<p>先把结论摆出来。下面四个框是同一件事的四次改写，箭头上的字就是改写的动作，没有任何一步需要"灵感"。</p>
+
+<figure>
+<svg viewBox="0 0 680 330" width="100%" role="img" aria-label="格林公式四个形态的谱系图">
+  <defs>
+    <marker id="a1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="10" y="16" width="300" height="78" rx="9" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="160" y="42" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0C447C">① 散度定理（奥高公式）</text>
+  <text x="160" y="62" text-anchor="middle" font-size="12" fill="#1f2328">∬ F·n dS = ∭ div F dV</text>
+  <text x="160" y="81" text-anchor="middle" font-size="11.5" fill="#57606a">零阶：向量场，不出现 u 与 v</text>
+
+  <rect x="360" y="16" width="310" height="78" rx="9" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="515" y="42" text-anchor="middle" font-size="13.5" font-weight="600" fill="#3F3A8C">② 格林第一公式</text>
+  <text x="515" y="62" text-anchor="middle" font-size="12" fill="#1f2328">∬ u ∂v/∂n dS = ∭ (uΔv + ∇u·∇v) dV</text>
+  <text x="515" y="81" text-anchor="middle" font-size="11.5" fill="#57606a">一阶：F = u∇v，多出一个 ∇u·∇v</text>
+
+  <path d="M312 55 L356 55" stroke="#57606a" stroke-width="1.4" marker-end="url(#a1)"/>
+  <text x="334" y="46" text-anchor="middle" font-size="10.5" fill="#57606a">令</text>
+
+  <rect x="360" y="126" width="310" height="78" rx="9" fill="#FAECE7" stroke="#D85A30"/>
+  <text x="515" y="152" text-anchor="middle" font-size="13.5" font-weight="600" fill="#993C1D">③ 格林第二公式</text>
+  <text x="515" y="172" text-anchor="middle" font-size="12" fill="#1f2328">∬ (u ∂v/∂n − v ∂u/∂n) dS = ∭ (uΔv − vΔu) dV</text>
+  <text x="515" y="191" text-anchor="middle" font-size="11.5" fill="#57606a">二阶：∇u·∇v 被减掉了</text>
+
+  <path d="M515 96 L515 122" stroke="#57606a" stroke-width="1.4" marker-end="url(#a1)"/>
+  <text x="523" y="113" font-size="10.5" fill="#57606a">② 与「交换 u,v 的 ②」相减</text>
+
+  <rect x="10" y="126" width="300" height="78" rx="9" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="160" y="152" text-anchor="middle" font-size="13.5" font-weight="600" fill="#085041">④ 挖球版（奇点补丁）</text>
+  <text x="160" y="172" text-anchor="middle" font-size="12" fill="#1f2328">在 Ω∖Kε 上用 ③，再令 ε→0</text>
+  <text x="160" y="191" text-anchor="middle" font-size="11.5" fill="#57606a">换来基本积分公式与平均值定理</text>
+
+  <path d="M356 165 L314 165" stroke="#57606a" stroke-width="1.4" marker-end="url(#a1)"/>
+  <text x="335" y="156" text-anchor="middle" font-size="10.5" fill="#57606a">有奇点</text>
+
+  <rect x="10" y="236" width="660" height="78" rx="9" fill="#fff" stroke="#d0d7de"/>
+  <text x="26" y="262" font-size="12.5" font-weight="600" fill="#1f2328">三个旋钮，决定你该拧哪一个：</text>
+  <text x="26" y="284" font-size="12" fill="#57606a">① 要搬走的是几阶导数？—— 一阶用 ②，二阶用 ③，零阶用 ①</text>
+  <text x="26" y="303" font-size="12" fill="#57606a">② 区域里有没有奇点？—— 有就先挖球（④），否则 ③ 直接套会算出无意义的发散</text>
+  <text x="410" y="284" font-size="12" fill="#57606a">③ 边界项消不消得掉？—— 齐次边界/紧支/周期才能消</text>
+  <text x="410" y="303" font-size="12" fill="#57606a">　　想留边界项时，它往往就是答案本身（通量、能量泄漏、Neumann 条件）</text>
+</svg>
+<figcaption>图 1 · 一条公式的四个形态。② 来自 ① 取 F = u∇v；③ 来自「② 减去交换后的 ②」；④ 是 ③ 在奇点处的补救。</figcaption>
+</figure>
+
+<div class="key">
+<p><strong>一句话记住全部</strong>：格林公式永远在干同一件事——把 <strong>∭ 里的导数</strong> 换到 <strong>∬ 上去</strong>，代价是导数搬走之后会留下「另一个函数的梯度」这类补偿项。第一公式留下的补偿是 ∇u·∇v，第二公式让两个补偿互相抵消，所以第二公式是"干净"的那条。</p>
+</div>
+
+<h3>0.1 为什么需要它：三个绕不过去的场景</h3>
+
+<ul class="tight">
+<li><strong>方程本身是「导数之和 = 源」</strong>。散度定理把「逐点成立」翻译成「守恒」（进去多少、出来多少），这是从物理定律写出 PDE 的唯一通道。</li>
+<li><strong>解只有一阶导数时</strong>，Δu 不存在。用一次格林公式把 Δ 搬到测试函数上，方程就能对更粗糙的函数开口——这就是弱解。</li>
+<li><strong>要知道内部一点的值</strong>，但手上只有边界数据。格林第二公式 + 基本解，把「内部取值」写成「边界的两个积分」——这是调和函数全部深层性质的源头。</li>
+</ul>
+
+<!-- ============ 01 ============ -->
+<h2 id="div"><span class="no">01</span>散度：一个微元盒子的净流出账</h2>
+
+<p>教材里「散度」第一次出现不是在公式里，而是在一句物理话里：<em>单位体积内流体质量的减少等于流出的质量</em>。把它写成数学，就是散度。</p>
+
+<h3>1.1 定义与几何含义</h3>
+
+<p>设向量场 \(\mathbf F=(P,Q,R)\)，三个分量有连续偏导，定义</p>
+
+<div class="eq">$$\operatorname{div}\mathbf F=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}+\frac{\partial R}{\partial z}$$</div>
+
+<p>它是<strong>标量</strong>。几何含义只有一句：<strong>以该点为中心的小盒子，单位体积、单位时间的净流出量</strong>。正 = 该点是"源"（往外冒），负 = "汇"（往里吸），零 = 不可压缩（进去多少出来多少）。</p>
+
+<h3>1.2 微元账本：散度定理其实是一行 Taylor 展开</h3>
+
+<p>取边长为 \(h\) 的小方块 \([x,x+h]\times[y,y+h]\)，只看 \(x\) 方向：右面流出 \(hF_1(x+h,y)\)，左面流入 \(hF_1(x,y)\)，净流出是两者之差。除以面积 \(h^2\)：</p>
+
+<div class="eq">$$\frac{1}{h^{2}}\Bigl[hF_1(x+h,y)-hF_1(x,y)\Bigr]\;\xrightarrow{\ h\to0\ }\;\frac{\partial F_1}{\partial x}$$</div>
+
+<p>\(y\) 方向同理。两面相加就得到「净流出密度 = ∂₁F₁ + ∂₂F₂」。把所有小方块加回去，内部相邻面的通量一正一负正好抵消，只剩最外圈——这就是散度定理：</p>
+
+<div class="eq">$$\iint_{\Gamma}\mathbf F\cdot\mathbf n\,\mathrm dS=\iiint_{\Omega}\operatorname{div}\mathbf F\,\mathrm dV$$</div>
+
+<p>其中 \(\mathbf n\) 是 \(\Gamma\) 的<strong>单位外法向</strong>。左边是"边界上数通量"，右边是"内部数源"。二者永远相等，因为内部的每一股流都只是从一块砖流进另一块砖。</p>
+
+<div class="mem">
+<p><strong>记忆钩子（下面还会反复用）</strong>：散度定理是「<strong>内部求和 = 边界求通量</strong>」。所以反过来用——当你手上是面积分、想变回体积分来看"逐点发生了什么"，或者手上是体积分、想把"未知的边界行为"提出来，就拧它。</p>
+</div>
+
+<h3>1.3 交互：把两边的账算给你看</h3>
+
+<p>取正方形 \(\Omega=[0,1]^2\) 与场 \(\mathbf F=(x^{p}/p,\;y^{p}/p)\)，则 \(\operatorname{div}\mathbf F=x^{p-1}+y^{p-1}\)，两边都能手算：</p>
+
+<div class="eq">$$\begin{aligned}
+\iint_{\Omega}\operatorname{div}\mathbf F\,\mathrm dA&=\frac{1}{p}+\frac{1}{p}=\frac{2}{p},\\
+\oint_{\partial\Omega}\mathbf F\cdot\mathbf n\,\mathrm ds&=\frac{2}{p}
+\end{aligned}$$</div>
+
+<p>右边为什么也是 \(2/p\)：上边 \(y=1\) 上 \(\mathbf F\cdot\mathbf n=F_2=1/p\) 是常数，积出 \(1/p\)；右边同理 \(1/p\)；左边与下边法向朝外，\(\mathbf F\cdot\mathbf n=-x^{p}/p\) 在 \(x=0\) 处为零。调 \(p\) 与网格 \(n\)，看两个数值是否咬住 \(2/p\)。</p>
+
+<div class="card">
+<div class="grp" id="fluxP">
+<button id="fbtn1" data-p="1" class="on">p = 1（div = 2）</button>
+<button id="fbtn2" data-p="2">p = 2（div = x+y）</button>
+<button id="fbtn3" data-p="3">p = 3（div = x²+y²）</button>
+<button id="fbtn4" data-p="4">p = 4（div = x³+y³）</button>
+</div>
+<div class="ctl">
+<label>网格 n</label>
+<input type="range" id="fluxN" min="2" max="24" step="1" value="4">
+<span class="val" id="fluxNv">4</span>
+<label style="color:var(--muted)">（每边细分数）</label>
+</div>
+<canvas id="fluxCv" class="plot sq" width="560" height="560"></canvas>
+<div class="kv">
+<div class="cell"><div class="k">∮ F·n ds（边界中点求积）</div><div class="v" id="fOut">—</div></div>
+<div class="cell"><div class="k">∬ div F dA（n×n 中点求积）</div><div class="v" id="fIn">—</div></div>
+<div class="cell"><div class="k">精确值 2/p</div><div class="v" id="fEx">—</div></div>
+<div class="cell"><div class="k">相对差 |∬−∮| / 精确</div><div class="v sm" id="fErr">—</div></div>
+</div>
+<p style="font-size:13.5px;color:var(--muted);margin:6px 0 0" id="fluxMsg">—</p>
+</div>
+
+<div class="note">
+<p><strong>看点</strong>：边界积分对 \(p\le 4\) 是精确的（被积是常数），误差全在体积分的网格上，\(n\) 每翻一倍误差约降到 1/4——这正是中点法则的 \(O(h^2)\)。两边"数值上咬住"不是巧合，是恒等式；而两边"都要靠网格"时才会出现差，差随网格缩小到 0。</p>
+</div>
+
+<h3>1.4 散度定理最厉害的地方：区域任意性 ⇒ 微分方程</h3>
+
+<p>教材第 1 章 §4 导出连续性方程只用了三步，值得背下来：</p>
+
+<div class="step"><div class="n">1</div><div class="b"><b>写守恒（积分形式）</b>
+<p>任取以封闭曲面 \(\Sigma\) 为界的区域 \(\Omega\)，质量的增加等于越过 \(\Sigma\) 流入的量：</p>
+<div class="eq">$$\frac{\mathrm d}{\mathrm dt}\iiint_{\Omega}\rho\,\mathrm dV=-\iint_{\Sigma}\rho\mathbf v\cdot\mathbf n\,\mathrm dS$$</div>
+</div></div>
+
+<div class="step"><div class="n">2</div><div class="b"><b>散度定理把右边也变成体积分</b>
+<div class="eq">$$\iiint_{\Omega}\Bigl[\frac{\partial\rho}{\partial t}+\operatorname{div}(\rho\mathbf v)\Bigr]\mathrm dV=0$$</div>
+</div></div>
+
+<div class="step"><div class="n">3</div><div class="b"><b>用「Ω 任意」杀掉积分号</b>
+<p>若连续函数在<strong>任意</strong>子区域上的积分都是零，则该函数恒为零（否则在它不为零的点取一个小球，积分不为零，矛盾）。于是得到逐点成立的连续性方程</p>
+<div class="eq">$$\frac{\partial\rho}{\partial t}+\operatorname{div}(\rho\mathbf v)=0$$</div>
+</div></div>
+
+<div class="key">
+<p><strong>第 3 步是被最多人漏掉的一步。</strong>它把「一个积分等式」升级成「一个 PDE」。凡是教材里出现「由 \(\Omega\) 的任意性可得」，背后都是这同一句话。反过来，<strong>只要你能拿到积分形式，就一定能拿到 PDE</strong>——这是导出方程的通路，也是第 6 章弱解"反着走"的起点（见 §03 第 ⑫ 条）。</p>
+</div>
+
+<p>热传导方程的导出是同一套动作换个物理内容：Fourier 定律说热流 \(\mathbf q=-k\nabla u\)，能量守恒说 \(\iiint c\rho u_t=-\iint\mathbf q\cdot\mathbf n\)，散度定理把右边变成 \(\iiint\operatorname{div}(k\nabla u)\)，区域任意性给出 \(c\rho u_t=\operatorname{div}(k\nabla u)+f\)。注意 \(\operatorname{div}(k\nabla u)=k\Delta u\)（\(k\) 为常数时），这就是 \(\Delta\) 的来历：<strong>\(\Delta\) 不是凭空定义的，它是「通量的散度」</strong>。</p>
+
+<div class="mem">
+<p><strong>由此得到一条贯穿全书的翻译表</strong>：</p>
+<table style="margin:10px 0 0">
+<tr><th>物理说法</th><th>数学写法</th><th>格林公式里的角色</th></tr>
+<tr><td>通过边界流出去多少</td><td>∬ ∂u/∂n dS</td><td>格林第一公式的左边</td></tr>
+<tr><td>内部每一点产生/消耗多少</td><td>∭ Δu dV</td><td>格林第一公式的右边第一项</td></tr>
+<tr><td>内部"梯度有多大"（能量/应变）</td><td>∭ |∇u|² dV</td><td>补偿项，第二公式里被消掉</td></tr>
+</table>
+</div>
+
+<!-- ============ 02 ============ -->
+<h2 id="ladder"><span class="no">02</span>三代公式：一次推导，两条推论</h2>
+
+<h3>2.1 第一公式：把 ① 里的场选成 \(u\nabla v\)</h3>
+
+<p>散度定理对<strong>任何</strong>向量场成立。挑 \(\mathbf F=u\nabla v\)（\(u,v\) 是标量函数），先算它的散度：</p>
+
+<div class="eq">$$\operatorname{div}(u\nabla v)=\nabla u\cdot\nabla v+u\,\Delta v$$</div>
+
+<p>这行只是乘积求导法则：\((u v_x)_x=u_xv_x+uv_{xx}\)。代进散度定理，边界上 \(\mathbf F\cdot\mathbf n=u\nabla v\cdot\mathbf n=u\,\partial v/\partial n\)，于是</p>
+
+<div class="eq">$$\begin{aligned}
+\iint_{\Gamma}u\frac{\partial v}{\partial n}\,\mathrm dS
+&=\iiint_{\Omega}u\Delta v\,\mathrm dV\\
+&\quad+\iiint_{\Omega}\nabla u\cdot\nabla v\,\mathrm dV
+\end{aligned}$$</div>
+
+<p>把它改写成更常用的两种形状（同一条公式的移项而已）：</p>
+
+<div class="eq">$$\begin{aligned}
+\iiint_{\Omega}u\,\Delta v\,\mathrm dV&=\iint_{\Gamma}u\frac{\partial v}{\partial n}\,\mathrm dS\\
+&\quad-\iiint_{\Omega}\nabla u\cdot\nabla v\,\mathrm dV
+\end{aligned}$$</div>
+
+<div class="eq">$$\begin{aligned}
+\iiint_{\Omega}\nabla u\cdot\nabla v\,\mathrm dV&=\iint_{\Gamma}u\frac{\partial v}{\partial n}\,\mathrm dS\\
+&\quad-\iiint_{\Omega}u\,\Delta v\,\mathrm dV
+\end{aligned}$$</div>
+
+<p>第二行是<strong>「分部积分」在高维的正式名字</strong>：它把落在 \(v\) 上的二阶导数 Δ 搬到了 \(u\) 身上（代价是把 \(\nabla v\) 降成 \(\nabla u\)，并生出一个边界项）。这正是弱解、变分、能量估计三件事共用的一步。</p>
+
+<h3>2.2 第二公式：交换 \(u,v\) 再相减，\(\nabla u\cdot\nabla v\) 消失</h3>
+
+<p>第一公式对调 \(u\leftrightarrow v\) 再写一遍，两式相减。右端的 \(\iiint\nabla u\cdot\nabla v\) 一模一样，直接被减掉：</p>
+
+<div class="eq">$$\begin{aligned}
+\iint_{\Gamma}\Bigl(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\Bigr)\mathrm dS
+&=\iiint_{\Omega}\bigl(u\Delta v-v\Delta u\bigr)\mathrm dV
+\end{aligned}$$</div>
+
+<p>这就是为什么第二公式"更好用"：它<strong>只含二阶导数、不含梯度内积</strong>，所以当 \(u,v\) 都满足 Δ=0 时右边整块为零，边界积分立刻变成一条守恒律（例如 \(\oint\partial u/\partial n=0\)）。</p>
+
+<div class="mem">
+<p><strong>符号记忆（只要记这一句）：「谁被 Δ 微，谁就带着 ∂/∂n 出边界」。</strong></p>
+<p>\(\iiint u\Delta v\) 对应的边界项是 \(\iint u\,\partial v/\partial n\)——被微的是 \(v\)，所以出边界的是 \(v\) 的法向导数，而 \(u\) 只作为一个乘数留在边界上。<br>
+第二公式左边两项因此是「\(u\) 乘 \(v\) 的法向导数」减「\(v\) 乘 \(u\) 的法向导数」，交叉相乘，不要写反。</p>
+</div>
+
+<h3>2.3 二维形态：\(\oint P\,\mathrm dx+Q\,\mathrm dy\) 的格林公式</h3>
+
+<p>平面区域上常写成的形式（数学分析里的"格林公式"）：</p>
+
+<div class="eq">$$\begin{aligned}
+\oint_{\partial D}P\,\mathrm dx+Q\,\mathrm dy
+&=\iint_{D}\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\mathrm dA
+\end{aligned}$$</div>
+
+<p>它和散度定理是同一条。取二维场 \(\mathbf F=(Q,-P)\)，则 \(\operatorname{div}\mathbf F=Q_x-P_y\)，而 \(\mathbf F\cdot\mathbf n\,\mathrm ds=Q\,\mathrm dy-P\,\mathrm dx\)（因为外法向 \(\mathbf n\,\mathrm ds=(\mathrm dy,-\mathrm dx)\)，这是"把切线转 90°"的结果）。</p>
+
+<div class="note">
+<p><strong>什么时候用二维形态？</strong>当题目给的是「沿闭曲线的第二类曲线积分」，或者要算面积（取 \(P=-y/2,\ Q=x/2\) 得 \(\oint=\iint 1=\text{面积}\)）。PDE 里它出现在两个地方：一维化后的能量恒等式，以及区域 \(\Omega\subset\mathbb R^2\) 上的格林第一/第二公式（把 ∬ 与 ∮ 对上号）。</p>
+</div>
+
+<h3>2.4 多连通区域：内边界也要算，法向<strong>指向洞</strong></h3>
+
+<p>如果 \(\Omega\) 是环形（中间挖掉一个洞），边界 \(\Gamma=\Gamma_{\text{外}}\cup\Gamma_{\text{内}}\)。格林公式照样成立，但两件事必须记住：</p>
+
+<ul class="tight">
+<li>\(\Gamma_{\text{内}}\) 的法向是<strong>区域的外法向</strong>，也就是<strong>指向洞心</strong>，不是背离洞心。这是最多人写错的一个符号。</li>
+<li>\(\Gamma_{\text{内}}\) 上的积分要<strong>加上</strong>（同样按外法向定向），不是减去。写成两段：「外边界积分 + 内边界积分」。</li>
+</ul>
+
+<p>这条约定在 §05 的挖球法里会用到第二次：挖掉小球 \(K_\varepsilon\) 之后，\(K_\varepsilon\) 的球面 \(\Gamma_\varepsilon\) 是剩余区域 \(\Omega\setminus K_\varepsilon\) 的<strong>内</strong>边界，法向指向球心 \(M_0\)。教材里 \(\partial(1/r)/\partial n=+1/\varepsilon^2\) 这个正号就是这么来的——如果法向取成背离球心，会得到 \(-1/\varepsilon^2\)，最后整条公式差一个负号。</p>
+
+<!-- ============ 03 ============ -->
+<h2 id="book"><span class="no">03</span>教材里的 14 处：同一动作的 14 次调用</h2>
+
+<p>下面这张表是这一页的骨架。14 处按"你想得到什么"分成三组：<strong>导出方程</strong>（3 处）、<strong>证明性质</strong>（9 处）、<strong>重新定义解与造格式</strong>（2 处）。表格下面逐条讲「关键那一步到底是什么」。</p>
+
+<table>
+<tr><th class="c">#</th><th>位置</th><th>要得到什么</th><th>拧哪个形态</th><th>关键动作</th></tr>
+<tr><td class="c">①</td><td>第 1 章 §4，式 (4.48)</td><td>连续性方程</td><td>散度定理</td><td>面积分 → 体积分，再用「Ω 任意」</td></tr>
+<tr><td class="c">②</td><td>第 1 章 §4（声波方程）</td><td>三维波动方程</td><td>散度定理</td><td>动量守恒里的应力面积分 → 体积分</td></tr>
+<tr><td class="c">③</td><td>第 1 章 §6，式 (6.3)</td><td>薄膜振动的变分与边界反力</td><td>格林第一</td><td>\(\iint\nabla u\cdot\nabla\delta u\) 分部，边界项 = 支承做功</td></tr>
+<tr><td class="c">④</td><td>第 1 章 §6，式 (6.15)</td><td>能量守恒 \(E'(t)=0\)</td><td>格林第一</td><td>乘 \(u_t\) + 分部 + 齐次边界消项</td></tr>
+<tr><td class="c">⑤</td><td>第 1 章 §6（依赖区域）</td><td>依赖区域内的唯一性</td><td>格林第一 + 锥面通量</td><td>边界项<strong>不消</strong>，配方成 \(-(u_t-au_n)^2\le0\)</td></tr>
+<tr><td class="c">⑥</td><td>第 2 章 §1，式 (1.3)→(1.4)</td><td>热传导方程</td><td>散度定理</td><td>Fourier 定律 + 面积分 → 体积分</td></tr>
+<tr><td class="c">⑦</td><td>第 3 章 §2，式 (2.1)(2.2)(2.3)</td><td>格林三公式本身</td><td>① → ② → ③</td><td>取 \(\mathbf F=u\nabla v\)；交换相减</td></tr>
+<tr><td class="c">⑧</td><td>第 3 章 §2，式 (2.6)(2.8)</td><td>调和函数的基本积分公式</td><td>格林第二 + 挖球</td><td>\(v=1/r\)，奇点挖球，\(\varepsilon\to0\)</td></tr>
+<tr><td class="c">⑨</td><td>第 3 章 §2，定理 2.2</td><td>平均值定理</td><td>⑧ 在球面上用</td><td>球面上 \(1/r=1/a\) 提出来</td></tr>
+<tr><td class="c">⑩</td><td>第 3 章 §2，定理 2.1</td><td>\(\oint\partial u/\partial n=0\) 与 Neumann 相容性</td><td>格林第二</td><td>取 \(v\equiv1\)，右边 \(=\iiint\Delta u=0\)</td></tr>
+<tr><td class="c">⑪</td><td>第 3 章 §2，式 (2.10)</td><td>泊松方程特解</td><td>⑧ 的第一项</td><td>把 \(u\) 换成体积势 \(\iiint F/r\)</td></tr>
+<tr><td class="c">⑫</td><td>第 4 章 §3（先验估计）</td><td>\(\|\nabla u\|_{L^2}\) 的界</td><td>格林第一</td><td>乘 \(u\)，把 \(\iint u\Delta u\) 变成 \(-\iint|\nabla u|^2\)</td></tr>
+<tr><td class="c">⑬</td><td>第 6 章 §1（弱解）</td><td>弱解的定义</td><td>格林第一（反向）</td><td>把 Δ 完全搬到测试函数上，方程变成定义</td></tr>
+<tr><td class="c">⑭</td><td>第 7 章 §1（元体平衡法）</td><td>五点差分格式</td><td>散度定理（离散版）</td><td>对小控制体做面上通量平衡</td></tr>
+</table>
+
+<p style="font-size:13.5px;color:var(--muted);margin:-4px 0 18px">注：① 与 ② 都出自第 1 章 §4，但一个是质量守恒、一个是动量守恒，是两次独立调用，故分两行。</p>
+
+<h3>3.1 导出方程组 ①②④⑥：把「守恒」翻译成「偏微分」</h3>
+
+<h4>① 连续性方程（第 1 章 §4）</h4>
+<p>三步见 §01.4：积分守恒 → 散度定理 → 区域任意性。这一处的价值不在公式，而在<strong>范式</strong>：以后任何"守恒律导出 PDE"的题都照抄这三步。</p>
+
+<h4>② 三维波动方程（第 1 章 §4）</h4>
+<p>流体的动量守恒里，周围流体对 \(\Omega\) 的作用力是<strong>作用在边界 \(\Sigma\) 上的面积分</strong>（压力与黏性应力），而左边是 \(\iiint\rho\,\mathrm dv/\mathrm dt\)。要用同一个体积分把两边放到一起，只能靠散度定理把应力张量的面积分变成体积分（对理想流体即 \(-\iint p\,\mathbf n\,\mathrm dS=-\iiint\nabla p\,\mathrm dV\)）。<strong>没有散度定理，流体力学方程组根本写不成微分形式</strong>——这句话值得记住。</p>
+
+<h4>⑥ 热传导方程（第 2 章 §1）</h4>
+<p>式 (1.3) 是「边界上的热流在时间上累积 = 体内热量的变化」这一类能量账。用格林第一公式（或散度定理取 \(\mathbf F=k\nabla u\)）把左边的面积分换成 \(\iiint\operatorname{div}(k\nabla u)\)，右边是 \(\iiint c\rho\,u_t\)。区域任意 ⇒ \(c\rho u_t=\operatorname{div}(k\nabla u)\)；\(k\) 为常数时就是 \(u_t=a^2\Delta u\)。</p>
+
+<div class="note">
+<p><strong>顺便解释一个常见困惑</strong>：为什么热方程是 \(u_t=a^2\Delta u\) 而不是 \(u_t=a^2 u_{xx}+b\)？因为 \(\Delta u=\operatorname{div}(\nabla u)\) 就是"热流的散度"，即"净流出多少热量"。一维时它就是 \(u_{xx}\)。三维里 \(\Delta u\) 的每一项都来自一个方向上的进出账，没有多余的自由参数。</p>
+</div>
+
+<h3>3.2 能量组 ③④⑤：边界项是主角，不是配角</h3>
+
+<h4>③ 薄膜变分（第 1 章 §6，式 (6.3)）</h4>
+<p>变分 \(\delta J\) 里出现梯度内积 \(\nabla u\cdot\nabla\delta u\) 的积分。用格林第一公式（取 \(v=\delta u\)）把它变成</p>
+
+<div class="eq">$$\begin{aligned}
+\iint_{\Omega}\bigl(u_x\delta u_x+u_y\delta u_y\bigr)\mathrm dA
+&=-\iint_{\Omega}\Delta u\,\delta u\,\mathrm dA\\
+&\quad+\oint_{\Gamma}\frac{\partial u}{\partial n}\delta u\,\mathrm ds
+\end{aligned}$$</div>
+
+<p>第一项给出方程（\(\Delta u=0\) 或含源项），<strong>第二项不是垃圾</strong>：\(\oint\partial u/\partial n\,\delta u\,\mathrm ds\) 是"薄膜沿边界支承的作用力在垂直方向做的功"。它有两种命运：若边界上 \(u\) 被钉死（\(\delta u|_\Gamma=0\)），它消失，得 Dirichlet；若边界可动而 \(\delta u\) 任意，则必须 \(\partial u/\partial n=0\)，得 Neumann。<strong>自然边界条件就是这么"从边界项里读出来"的</strong>——这是变分法最漂亮的一步。</p>
+
+<h4>④ 能量守恒（第 1 章 §6，式 (6.15)）</h4>
+<p>取</p>
+
+<div class="eq">$$E(t)=\frac12\iiint_\Omega\bigl(u_t^2+a^2|\nabla u|^2\bigr)\mathrm dV$$</div>
+
+<p>对 \(t\) 求导，用方程 \(u_{tt}=a^2\Delta u\)：</p>
+
+<div class="eq">$$\begin{aligned}
+\frac{\mathrm dE}{\mathrm dt}&=\iiint_{\Omega}u_t\bigl(u_{tt}-a^2\Delta u\bigr)\mathrm dV\\
+&\quad+a^2\iint_{\Gamma}u_t\frac{\partial u}{\partial n}\,\mathrm dS
+\end{aligned}$$</div>
+
+<p>这一步的来历：\(a^2\iiint\nabla u\cdot\nabla u_t\) 用格林第一公式（取 \(u\to u_t\)、\(v\to u\)）搬回去，就生出 \(+a^2\iint u_t\partial u/\partial n\)，同时把 \(\iiint|\nabla u|^2\) 的导数换成 \(-\iiint u_t\Delta u\)。第一项因方程为零；第二项在齐次边界（\(u_t|_\Gamma=0\)，Dirichlet/Neumann 都成立）为零。故 \(E\equiv E(0)\)。</p>
+
+<h4>⑤ 依赖区域的能量（第 1 章 §6 后段）</h4>
+<p>这是全章最容易卡住的一处，因为它<strong>故意留着边界项</strong>。设 \(\Omega_\tau=\{\,|x-x_0|&lt;a(t-\tau)\,\}\)（以 \((x_0,t)\) 为顶点、向后张开的锥截面），</p>
+
+<div class="eq">$$E_1(\tau)=\frac12\iint_{\Omega_\tau}\bigl(u_t^2+a^2|\nabla u|^2\bigr)\mathrm dA$$</div>
+
+<p>锥的边界球面以法向速度 \(a\) 向外扩张，所以对 \(\tau\) 求导时多出一个「边界扫过」的项。用格林第一公式整理后得到</p>
+
+<div class="eq">$$\begin{aligned}
+\frac{\mathrm dE_1}{\mathrm d\tau}&=\iint_{\Omega_\tau}u_t\bigl(u_{tt}-a^2\Delta u\bigr)\mathrm dA\\
+&\quad+\oint_{\partial\Omega_\tau}\Bigl[a^2u_tu_n-\frac{a}{2}\bigl(u_t^2+a^2|\nabla u|^2\bigr)\Bigr]\mathrm ds
+\end{aligned}$$</div>
+
+<p>第一项 = 0（方程）。第二项用 \(|\nabla u|^2\ge u_n^2\)（切向分量平方非负）放缩：</p>
+
+<div class="eq">$$a^2u_tu_n-\frac{a}{2}\bigl(u_t^2+a^2u_n^2\bigr)=-\frac{a}{2}\bigl(u_t-au_n\bigr)^2\le0$$</div>
+
+<p>于是 \(E_1\) 关于 \(\tau\) 单调不增，即「截面越靠近顶点，能量越少」：\(E_1(\tau)\le E_1(0)\)。证唯一性时取零初值，\(E_1(0)=0\)，于是每个截面 \(E_1(\tau)=0\)，锥内 \(u\equiv0\)——<strong>信号速度不超过 \(a\)，初始圆盘外的扰动进不来</strong>。注意这里的关键不是"消掉边界项"，而是"把边界项配成一个完全平方看它的符号"：同一个动作，目标从"等于零"换成了"小于等于零"。</p>
+
+<div class="key">
+<p><strong>能量题的三个分岔口</strong>：边界项<strong>能消</strong>（齐次边界/紧支）→ 得到等式（守恒、唯一性）；边界项<strong>有确定符号</strong>（阻尼、锥面、阻抗）→ 得到不等式（衰减、依赖区域）；边界项<strong>既消不掉又定不了号</strong> → 只能估计它的绝对值，走 Gronwall。认出自己在哪个分岔口，比会算积分更重要。</p>
+</div>
+
+<h3>3.3 调和函数组 ⑦⑧⑨⑩⑪：全部长在一条公式上</h3>
+
+<p>这一组是教材第 3 章 §2 的全部内容。它们的依赖关系是一条链，不是五个独立结论：</p>
+
+<figure>
+<svg viewBox="0 0 680 180" width="100%" role="img" aria-label="第3章第2节结论依赖链">
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect x="6" y="30" width="128" height="56" rx="8" fill="#FAECE7" stroke="#D85A30"/>
+  <text x="70" y="53" text-anchor="middle" font-size="12.5" font-weight="600" fill="#993C1D">格林第二公式</text>
+  <text x="70" y="72" text-anchor="middle" font-size="11" fill="#57606a">式 (2.3)</text>
+
+  <rect x="158" y="30" width="128" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="222" y="53" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3F3A8C">取 v = 1/r + 挖球</text>
+  <text x="222" y="72" text-anchor="middle" font-size="11" fill="#57606a">ε→0 的极限账</text>
+
+  <rect x="310" y="30" width="150" height="56" rx="8" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="385" y="53" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0C447C">基本积分公式 (2.6)</text>
+  <text x="385" y="72" text-anchor="middle" font-size="11" fill="#57606a">内部值 = 边界两个积分</text>
+
+  <rect x="484" y="12" width="186" height="42" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="577" y="38" text-anchor="middle" font-size="12" fill="#085041">平均值定理 → 极值原理</text>
+
+  <rect x="484" y="62" width="186" height="42" rx="8" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="577" y="88" text-anchor="middle" font-size="12" fill="#085041">泊松特解 (2.10)</text>
+
+  <path d="M136 58 L154 58" stroke="#57606a" stroke-width="1.4" marker-end="url(#a2)"/>
+  <path d="M288 58 L306 58" stroke="#57606a" stroke-width="1.4" marker-end="url(#a2)"/>
+  <path d="M462 46 L480 36" stroke="#57606a" stroke-width="1.4" marker-end="url(#a2)"/>
+  <path d="M462 70 L480 80" stroke="#57606a" stroke-width="1.4" marker-end="url(#a2)"/>
+
+  <rect x="6" y="118" width="300" height="50" rx="8" fill="#fff" stroke="#d0d7de"/>
+  <text x="20" y="139" font-size="12" fill="#1f2328">旁支：第二公式取 v ≡ 1 ⇒ ∮ ∂u/∂n = ∭ Δu = 0</text>
+  <text x="20" y="158" font-size="11.5" fill="#57606a">（定理 2.1 + Neumann 相容性，两者是同一句话）</text>
+</svg>
+<figcaption>图 2 · 第 3 章 §2 的五条结论都长在格林第二公式上，唯一的"技术"是挖球与取极限。</figcaption>
+</figure>
+
+<h4>⑦ 三公式本身（式 (2.1)(2.2)(2.3)）</h4>
+<p>教材先把散度定理写成 (2.1) 的形状（那就是散度定理，只是把 \(P,Q,R\) 换成 \(u v_x,uv_y,uv_z\)），再交换得 (2.2)，相减得 (2.3)。读的时候注意：<strong>(2.1) 就是格林第一公式</strong>，不是"另一个公式"。</p>
+
+<h4>⑧ 基本积分公式（式 (2.6)）：全书技术含量最高的一处</h4>
+<p>目标：把调和函数在内部一点 \(M_0\) 的值，用边界上的 \(u\) 与 \(\partial u/\partial n\) 表示。做法分四步：</p>
+
+<div class="step"><div class="n">1</div><div class="b"><b>选 \(v=1/r\)，明知它有奇点</b>
+<p>因为 \(1/r\) 除 \(M_0\) 外处处调和，是最理想的"探针"：它能在 \(M_0\) 处放大出 \(u\) 的取值。</p></div></div>
+
+<div class="step"><div class="n">2</div><div class="b"><b>挖掉小球 \(K_\varepsilon\)，在 \(\Omega\setminus K_\varepsilon\) 上用第二公式</b>
+<p>此时 \(u\) 与 \(1/r\) 都光滑，\(\Delta u=\Delta(1/r)=0\)，左边只剩边界积分，右边为零。</p></div></div>
+
+<div class="step"><div class="n">3</div><div class="b"><b>算 \(\Gamma_\varepsilon\) 上的两项（法向指向球心）</b>
+<p>球面上 \(r=\varepsilon\)、\(\partial(1/r)/\partial n=1/\varepsilon^2\)、\(\mathrm dS=\varepsilon^2\mathrm d\omega\)，于是</p>
+<div class="eq">$$\begin{aligned}
+\iint_{\Gamma_\varepsilon}u\frac{\partial}{\partial n}\frac{1}{r}\,\mathrm dS
+&=\frac{1}{\varepsilon^2}\cdot4\pi\varepsilon^2u^{*}=4\pi u^{*},\\
+\iint_{\Gamma_\varepsilon}\frac{1}{r}\frac{\partial u}{\partial n}\,\mathrm dS
+&=4\pi\varepsilon\Bigl(\frac{\partial u}{\partial n}\Bigr)^{*}
+\end{aligned}$$</div>
+<p>其中 \(u^{*}\)、\((\partial u/\partial n)^{*}\) 是球面平均值。</p></div></div>
+
+<div class="step"><div class="n">4</div><div class="b"><b>令 \(\varepsilon\to0\)</b>
+<p>\(u^{*}\to u(M_0)\)（连续性），两笔账搬到外边界时符号相反，而其中带 \(1/r\) 的那笔多一个因子 \(\varepsilon\)，\(\varepsilon\to0\) 时消失，留下 \(4\pi u(M_0)\)。除以 \(4\pi\) 整理得</p>
+<div class="eq">$$\begin{aligned}
+u(M_0)&=\frac{1}{4\pi}\iint_{\Gamma}\frac{1}{r}\frac{\partial u}{\partial n}\,\mathrm dS\\
+&\quad-\frac{1}{4\pi}\iint_{\Gamma}u\frac{\partial}{\partial n}\frac{1}{r}\,\mathrm dS
+\end{aligned}$$</div>
+</div></div>
+
+<div class="warn">
+<p><strong>为什么必须先挖球，不能直接套？</strong>因为 \(1/r\) 在 \(M_0\) 处发散，格林公式要求两个函数在区域内二阶连续可导。直接套等于对发散量做减法，会得到 \(\infty-\infty\)。挖球是把"发散"关进一个可以精确计算的小球里，再用 \(\varepsilon\to0\) 把球收掉。<strong>凡是区域内有奇点的题，第一反应都应该是挖球</strong>，而不是"试试看能不能套"。</p>
+</div>
+
+<h4>⑨ 平均值定理（定理 2.2）</h4>
+<p>把 ⑧ 用在以 \(M_0\) 为心、\(a\) 为半径的球面 \(\Gamma_a\) 上。球面上 \(1/r=1/a\) 是常数，可以从积分里提出来：</p>
+
+<div class="eq">$$\begin{aligned}
+u(M_0)&=\frac{1}{4\pi a^2}\iint_{\Gamma_a}u\,\mathrm dS\\
+&\quad+\frac{1}{4\pi a}\iint_{\Gamma_a}\frac{\partial u}{\partial n}\,\mathrm dS
+\end{aligned}$$</div>
+
+<p>第二项由 ⑩ 为零（\(\Gamma_a\) 是球、\(\Delta u=0\)），于是 \(u(M_0)\) 恰好等于球面平均。注意这个证明的<strong>结构</strong>：它不是"再算一次积分"，而是"把已经有的公式里的常数因子拎出来"。教材里很多"定理"都是这种一次性的观察。</p>
+
+<h4>⑩ \(\oint\partial u/\partial n=0\) 与 Neumann 相容性（定理 2.1）</h4>
+<p>在第二公式里取 \(v\equiv1\)：左边 \(\iint(u\cdot0-1\cdot\partial u/\partial n)=-\oint\partial u/\partial n\)，右边 \(\iiint(0-\Delta u)=0\)。于是</p>
+
+<div class="eq">$$\iint_{\Gamma}\frac{\partial u}{\partial n}\,\mathrm dS=\iiint_{\Omega}\Delta u\,\mathrm dV$$</div>
+
+<p>这个更一般的式子（对非调和 \(u\) 也对）说明：<strong>边界法向通量的总和 = 内部源的总额</strong>。这就是为什么 Neumann 问题 \(\partial u/\partial n|_\Gamma=f\) 有解的必要条件是 \(\oint f=0\)——内部没有源，边界上就不能净流出。物理上：一个绝热的盒子，你不可能让它持续净流入热量还保持定常。</p>
+
+<h4>⑪ 泊松方程特解（式 (2.10)）</h4>
+<p>基本积分公式里第一项是调和函数（它是"\(u\) 在边界上的取值"造出来的），第二项（体积势）负责产生源。把 \(u\) 换成体积势（源项与 \(1/r\) 的三重积分），用 \(\Delta(1/r)=-4\pi\delta\) 验算：</p>
+
+<div class="eq">$$\Delta_M\iiint_{\Omega}\frac{F(M')}{r_{MM'}}\,\mathrm dV'=-4\pi F(M)$$</div>
+
+<p>所以 \(\Delta u=F\) 的一个特解是 \(u=-\iiint F/(4\pi r)\,\mathrm dV\)（符号取决于你把源项写在等号哪边，验算永远用上面这行）。这条式子是"用积分算子求逆 Laplacian"的第一个例子，也是第 6 章基本解的伏笔。</p>
+
+<h3>3.4 重新定义解 ⑫⑬：把公式倒过来当定义</h3>
+
+<h4>⑫ 先验估计（第 4 章 §3）</h4>
+<p>对 \(-\Delta u=f\)、\(u|_{\partial\Omega}=0\)，两边乘 \(u\) 积分，用格林第一公式把 \(\iint u\Delta u\) 换成 \(-\iint|\nabla u|^2\)（边界项因 \(u=0\) 消失）：</p>
+
+<div class="eq">$$\iiint_{\Omega}|\nabla u|^2\,\mathrm dV=\iiint_{\Omega}fu\,\mathrm dV\le\frac12\iiint f^2+\frac12\iiint u^2$$</div>
+
+<p>再用 Poincaré 不等式 \(\iiint u^2\le C\iiint|\nabla u|^2\) 把最后一项吸收到左边，得到 \(\|\nabla u\|_{L^2}\le C\|f\|_{L^2}\)。这条估计同时给出唯一性（\(f=0\Rightarrow\nabla u=0\Rightarrow u=0\)）和稳定性（\(f\) 小则 \(u\) 小），不需要任何极值原理。</p>
+
+<h4>⑬ 弱解（第 6 章 §1）</h4>
+<p>如果 \(u\) 只有一阶导数，上面那步 \(\iint u\Delta u\) 根本写不出来。于是把方向反过来：<strong>不要求等式成立，而要求它对所有测试函数成立</strong>。取 \(\varphi\in C_0^\infty(\Omega)\)，用格林第一公式把 Δ 从 \(u\) 搬到 \(\varphi\) 上：</p>
+
+<div class="eq">$$-\iiint_{\Omega}u\,\Delta\varphi\,\mathrm dV=\iiint_{\Omega}f\varphi\,\mathrm dV$$</div>
+
+<p>这个式子只含 \(u\) 本身（不含 \(u\) 的导数），却与原来的 \(-\Delta u=f\) 等价（当 \(u\) 光滑时，把 Δ 搬回去即可）。<strong>格林公式在这里不再是工具，而是定义本身</strong>：它把"解"的门槛从 \(C^2\) 降到 \(L^1_{\text{loc}}\)。第 6 章后面所有弱导数、广义函数、基本解，都是这一步的延伸。</p>
+
+<div class="note">
+<p>一个容易忽略的等价性：弱形式里 \(\varphi\) 必须在边界上为零（\(C_0^\infty\)），否则边界项 \(\oint\varphi\,\partial u/\partial n\) 会留下来。若边界条件是 Neumann \(\partial u/\partial n=g\)，那就要<strong>保留</strong>边界项、让 \(\varphi\) 在边界上任意：</p>
+<div class="eq">$$\begin{aligned}
+\iiint_{\Omega}\nabla u\cdot\nabla\varphi\,\mathrm dV
+&=\iiint_{\Omega}f\varphi\,\mathrm dV\\
+&\quad+\iint_{\Gamma}g\varphi\,\mathrm dS
+\end{aligned}$$</div>
+<p>这就是为什么 Neumann 条件叫"自然边界条件"（它自动出现在弱形式里），而 Dirichlet 叫"本质边界条件"（必须写进函数空间）。</p>
+</div>
+
+<h3>3.5 造格式 ⑭：元体平衡法（第 7 章 §1）</h3>
+
+<p>对网格节点周围的小控制体 \(K\)（边长 \(h\) 的方块）积分 \(-\operatorname{div}(k\nabla u)=f\)，用散度定理把左边变成"四个面上的通量之和"：</p>
+
+<div class="eq">$$-\oint_{\partial K}k\frac{\partial u}{\partial n}\,\mathrm ds=\iint_{K}f\,\mathrm dA$$</div>
+
+<p>每个面上的法向导数用相邻两点的差商代替，就得到经典五点格式</p>
+
+<div class="eq">$$\frac{4u_{ij}-u_{i+1,j}-u_{i-1,j}-u_{i,j+1}-u_{i,j-1}}{h^{2}}=f_{ij}$$</div>
+
+<p>这条路径（有限体积法）与"直接拿差商替换导数"（有限差分法）得到同一个格式，但<strong>出发点不同</strong>：元体平衡法保证离散后的格式仍然守恒（流出量之和 = 源之和），在变系数、非结构网格上这是唯一可靠的做法。教材把它和差分法并列讲，就是在提示这一点。</p>
+
+<!-- ============ 04 ============ -->
+<h2 id="acts"><span class="no">04</span>四个动作：拿到题先认是哪一种</h2>
+
+<p>上面 14 处虽然场景各异，落手的动作只有四个。做题时先在脑子里认一下「这是第几个动作」，比回忆公式原文快得多。</p>
+
+<figure>
+<svg viewBox="0 0 680 236" width="100%" role="img" aria-label="四个动作与各自的典型场景">
+  <rect x="6" y="14" width="160" height="92" rx="9" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="86" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#0C447C">A 降阶</text>
+  <text x="86" y="58" text-anchor="middle" font-size="11.5" fill="#1f2328">把 Δ 搬到测试函数上</text>
+  <text x="86" y="76" text-anchor="middle" font-size="11" fill="#57606a">弱解 / 变分 / 估计</text>
+  <text x="86" y="94" text-anchor="middle" font-size="11" fill="#57606a">用格林第一</text>
+
+  <rect x="176" y="14" width="160" height="92" rx="9" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="256" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#3F3A8C">B 消项</text>
+  <text x="256" y="58" text-anchor="middle" font-size="11.5" fill="#1f2328">两个函数都满足方程</text>
+  <text x="256" y="76" text-anchor="middle" font-size="11" fill="#57606a">对称性 / 相容性</text>
+  <text x="256" y="94" text-anchor="middle" font-size="11" fill="#57606a">用格林第二</text>
+
+  <rect x="346" y="14" width="160" height="92" rx="9" fill="#FAECE7" stroke="#D85A30"/>
+  <text x="426" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#993C1D">C 挖球</text>
+  <text x="426" y="58" text-anchor="middle" font-size="11.5" fill="#1f2328">区域里有奇点</text>
+  <text x="426" y="76" text-anchor="middle" font-size="11" fill="#57606a">基本积分公式</text>
+  <text x="426" y="94" text-anchor="middle" font-size="11" fill="#57606a">用第二 + ε→0</text>
+
+  <rect x="516" y="14" width="158" height="92" rx="9" fill="#E1F5EE" stroke="#0F6E56"/>
+  <text x="595" y="38" text-anchor="middle" font-size="13" font-weight="600" fill="#085041">D 消边界</text>
+  <text x="595" y="58" text-anchor="middle" font-size="11.5" fill="#1f2328">决定结论形态</text>
+  <text x="595" y="76" text-anchor="middle" font-size="11" fill="#57606a">守恒 / 衰减 / 不等式</text>
+  <text x="595" y="94" text-anchor="middle" font-size="11" fill="#57606a">四种边界条件</text>
+
+  <rect x="6" y="122" width="668" height="104" rx="9" fill="#fff" stroke="#d0d7de"/>
+  <text x="22" y="146" font-size="12.5" font-weight="600" fill="#1f2328">四步操作顺序（写在卷面上就是这四行）</text>
+  <text x="22" y="168" font-size="12" fill="#57606a">1 画区域、标外法向（有洞就标"指向洞心"）</text>
+  <text x="22" y="188" font-size="12" fill="#57606a">2 选形态：谁被 Δ 微？区域有没有奇点？</text>
+  <text x="360" y="168" font-size="12" fill="#57606a">3 写边界项，逐段处理（消 / 定号 / 留作答案）</text>
+  <text x="360" y="188" font-size="12" fill="#57606a">4 用 u≡1 或 u=x 代入检验符号与系数</text>
+  <text x="22" y="212" font-size="11.5" fill="#993C1D">第 4 步最省时间：一个常函数就能抓出 90% 的符号错。</text>
+</svg>
+<figcaption>图 3 · 四个动作与四步顺序。A、B、C 是"选哪条公式"，D 才是"能不能算出来"。</figcaption>
+</figure>
+
+<h3>4.1 动作 A · 降阶：让二阶导数消失</h3>
+
+<p><strong>症状</strong>：解题时手上是 \(\iiint u\Delta u\) 或 \(\iiint u\Delta\varphi\)，而目标里不该出现二阶导（因为要证不等式、要允许粗糙函数、或者你根本不知道 \(u\) 的二阶导）。</p>
+
+<p><strong>动作</strong>：把其中一个函数当"被微的"，另一个当"乘数"，用格林第一公式搬一次。</p>
+
+<div class="eq">$$\begin{aligned}
+\iiint_{\Omega}u\,\Delta v\,\mathrm dV&=\iint_{\Gamma}u\frac{\partial v}{\partial n}\,\mathrm dS\\
+&\quad-\iiint_{\Omega}\nabla u\cdot\nabla v\,\mathrm dV
+\end{aligned}$$</div>
+
+<p>注意搬完之后 \(v\) 上<strong>只剩一阶导</strong>（在 ∇v 里），而 \(u\) 反而多了一阶（在 ∇u 里）。所以这一步不是"降阶"，准确说是<strong>把导数在两个人之间搬家</strong>——但因为你总可以让那个"更光滑/更任意"的函数承担导数（测试函数 \(C_0^\infty\) 有无穷阶导），效果就是降阶。</p>
+
+<table>
+<tr><th>场景</th><th>谁被微</th><th>搬给谁</th><th>结果</th></tr>
+<tr><td>弱解定义</td><td>\(u\)（只有一阶导）</td><td>\(\varphi\in C_0^\infty\)</td><td>\(-\iiint u\Delta\varphi=\iiint f\varphi\)</td></tr>
+<tr><td>能量估计</td><td>\(u\)（同一个 \(u\)）</td><td>\(u\) 自己</td><td>\(\iiint|\nabla u|^2=\iiint fu\)</td></tr>
+<tr><td>变分取极值</td><td>\(u\)</td><td>变分 \(\delta u\)</td><td>方程 + 自然边界条件</td></tr>
+</table>
+
+<div class="warn">
+<p><strong>常见错</strong>：搬完之后忘了边界项。只要 \(\varphi\) 在边界上不为零，\(\iint\varphi\,\partial u/\partial n\) 就必须写出来；它消失只有两种原因——\(\varphi|_\Gamma=0\)（紧支测试函数），或者你<strong>特意</strong>把它留在右边当边界条件。</p>
+</div>
+
+<h3>4.2 动作 B · 消项：两个函数都满足方程</h3>
+
+<p><strong>症状</strong>：题目里有两个解（或两个调和函数、两个格林函数），你要证它们相等、对称、或者算它们的差。</p>
+
+<p><strong>动作</strong>：用格林第二公式。因为 \(u\Delta v\) 与 \(v\Delta u\) 会同时出现，若两者都为零（或相等）就整块消失。</p>
+
+<div class="eq">$$\begin{aligned}
+\iint_{\Gamma}\Bigl(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\Bigr)\mathrm dS
+&=\iiint_{\Omega}\bigl(u\Delta v-v\Delta u\bigr)\mathrm dV
+\end{aligned}$$</div>
+
+<p>三个入口长得一模一样，全靠"右边塌成什么"来区分：</p>
+
+<table>
+<tr><th>取法</th><th>右边变成</th><th>得到什么</th></tr>
+<tr><td>\(u\) 调和，\(v\equiv1\)</td><td>\(0\)</td><td>\(\oint\partial u/\partial n=0\)（定理 2.1）</td></tr>
+<tr><td>\(u,v\) 都调和，\(v=1/r\)（挖球）</td><td>0（除奇点）</td><td>基本积分公式 (2.6)、平均值定理</td></tr>
+<tr><td>\(u,v\) 分别是两个格林函数</td><td>0（各挖一个小球）</td><td>对称性 \(G(M_1,M_2)=G(M_2,M_1)\)</td></tr>
+</table>
+
+<h3>4.3 动作 C · 挖球：奇点的三步处理</h3>
+
+<p><strong>症状</strong>：你要用 \(1/r\)（三维）或 \(\ln(1/r)\)（二维）当探针，而它的奇点正好在你关心的区域里。</p>
+
+<p>三条纪律，缺一条就出错：</p>
+
+<ol class="tight">
+<li><strong>法向指向球心。</strong>挖掉 \(K_\varepsilon\) 后，\(\Gamma_\varepsilon\) 是剩余区域的<em>内</em>边界，外法向朝球心。此时 \(\partial(1/r)/\partial n=+1/\varepsilon^{2}\)（正值，因为往球心走 \(1/r\) 变大）。</li>
+<li><strong>面积元必须换成 \(dS=\varepsilon^{2}\,\mathrm d\omega\)。</strong>不换的话 \(1/\varepsilon^{2}\) 与面积对不上，\(4\pi\) 会算错。</li>
+<li><strong>只保留 \(O(1)\) 的项。</strong>\(\Gamma_\varepsilon\) 上凡是带正幂 \(\varepsilon\) 的项，\(\varepsilon\to0\) 时都消失；留下的是 \(\varepsilon^{2}\cdot(1/\varepsilon^{2})\) 这种恰好抵消的组合。</li>
+</ol>
+
+<p>具体见下一节的账本。</p>
+
+<h3>4.4 动作 D · 消边界：结论的形态由边界条件决定</h3>
+
+<p>同一个方程，同一个能量，边界条件不同，结论就不同。这张表是能量题的"查表"：</p>
+
+<table>
+<tr><th>边界条件</th><th>边界项 \(\iint u_t\,\partial u/\partial n\) 的命运</th><th>结论</th></tr>
+<tr><td>Dirichlet \(u|_\Gamma=0\)</td><td>\(\Gamma\) 上 \(u_t=0\)，项消失</td><td>能量严格守恒</td></tr>
+<tr><td>Neumann \(\partial u/\partial n|_\Gamma=0\)</td><td>法向导数为零，项消失</td><td>能量守恒</td></tr>
+<tr><td>阻抗 \(\partial u/\partial n+\sigma u_t=0\)</td><td>代入得 \(-\sigma\iint u_t^2\le0\)</td><td>能量单调减，衰减率可算</td></tr>
+<tr><td>锥面（依赖区域）</td><td>消不掉，但可配成 \(-(u_t-au_n)^2\le0\)</td><td>只得不增，得不到守恒</td></tr>
+<tr><td>无边界（全空间）</td><td>紧支/衰减条件让项为零</td><td>能量守恒</td></tr>
+</table>
+
+<div class="key">
+<p><strong>这一条要背下来</strong>：格林公式的边界项从来不是"麻烦"，它是<strong>题目条件的信息入口</strong>。看到了边界条件却没用上，八成就是漏在这一项上。</p>
+</div>
+
+<!-- ============ 05 ============ -->
+<h2 id="dig"><span class="no">05</span>挖球账本：\(\varepsilon\to0\) 到底留下了什么</h2>
+
+<p>这是全书最容易"看懂但写不出"的一段。把它拆成三笔账，每笔都能单独手算。</p>
+
+<h3>5.1 三笔账</h3>
+
+<p>设 \(u\) 在 \(\Omega\) 内调和，\(M_0\in\Omega\)，\(v=1/r_{MM_0}\)。在 \(\Omega\setminus K_\varepsilon\) 上用格林第二公式（两边体积分为零）：</p>
+
+<div class="eq">$$\begin{aligned}
+&\iint_{\Gamma}\Bigl(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\Bigr)\mathrm dS\\
+&\quad+\iint_{\Gamma_\varepsilon}\Bigl(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\Bigr)\mathrm dS=0
+\end{aligned}$$</div>
+
+<p>于是<strong>内边界上的两项账</strong>是全部技术所在（\(\Gamma_\varepsilon\) 上法向指向球心）：</p>
+
+<table>
+<tr><th class="c">账</th><th>式子</th><th>球面上的化简</th><th>量级</th></tr>
+<tr><td class="c">第一笔</td><td>∬<sub>Γε</sub> u ∂v/∂n dS</td><td>(1/ε²)·4πε²u* = 4πu*</td><td>O(1)，<strong>留下来</strong></td></tr>
+<tr><td class="c">第二笔</td><td>∬<sub>Γε</sub> v ∂u/∂n dS</td><td>(1/ε)·4πε²(∂u/∂n)* = 4πε(∂u/∂n)*</td><td>O(ε)，<strong>消失</strong></td></tr>
+</table>
+
+<p>第一笔能留下来，是因为 \(\partial(1/r)/\partial n\) 带了 \(1/\varepsilon^{2}\)，与面积 \(4\pi\varepsilon^{2}\) 恰好抵消；第二笔只有 \(1/\varepsilon\)，抵不完，多出一个 \(\varepsilon\)。<strong>这个"恰好抵消"就是为什么基本积分公式里 \(u(M_0)\) 的系数是 1 而不是 \(1/\varepsilon\) 之类。</strong></p>
+
+<p>把两笔账搬到外边界（符号相反），再令 \(\varepsilon\to0\)：</p>
+
+<div class="eq">$$\begin{aligned}
+u(M_0)&=\frac{1}{4\pi}\iint_{\Gamma}\frac{1}{r}\frac{\partial u}{\partial n}\,\mathrm dS\\
+&\quad-\frac{1}{4\pi}\iint_{\Gamma}u\frac{\partial}{\partial n}\frac{1}{r}\,\mathrm dS
+\end{aligned}$$</div>
+
+<div class="warn">
+<p><strong>符号陷阱（自用时务必核对）</strong>：有的书写成「\(u\) 乘 \(\partial(1/r)/\partial n\) 减 \(1/r\) 乘 \(\partial u/\partial n\)」再配 \(+1/(4\pi)\)，与上式<strong>整体差一个负号</strong>。根源在两个约定：基本解取 \(+1/r\) 还是 \(-1/(4\pi r)\)；内边界法向取"指向球心"还是"背离球心"。</p>
+<p><strong>一招定符号</strong>：取 \(u\equiv1\)（调和，\(u(M_0)=1\)）。此时 \(\partial u/\partial n=0\)，公式右边只剩一个带 \(-1/(4\pi)\) 的边界积分（被积为 \(\partial(1/r)/\partial n\)）。而 \(1/r\) 在球内的"总法向通量"是 \(-4\pi\)（这是 \(-\Delta(1/r)=4\pi\delta\) 的积分形式），于是右边 \(=1\) ✓。凡是拿不准的符号，代 \(u\equiv1\) 或 \(u=x\) 一遍。</p>
+</div>
+
+<h3>5.2 交互：把三笔账算给你看</h3>
+
+<p>取球面 \(\Gamma_\varepsilon\)（球心 \(M_0=(x_0,y_0,0)\)，半径 \(\varepsilon\)），法向<strong>指向球心</strong>，数值求积两笔账：</p>
+
+<div class="eq">$$\begin{aligned}
+A_\varepsilon&=\iint_{\Gamma_\varepsilon}u\frac{\partial}{\partial n}\frac{1}{r}\,\mathrm dS,\\
+B_\varepsilon&=\iint_{\Gamma_\varepsilon}\frac{1}{r}\frac{\partial u}{\partial n}\,\mathrm dS
+\end{aligned}$$</div>
+
+<p>两个可选函数，一个调和、一个不调和，正好对照：</p>
+
+<div class="card">
+<div class="grp" id="digU">
+<button id="dbtn0" data-u="0" class="on">u = x² − y²（调和）</button>
+<button id="dbtn1" data-u="1">u = x² + y²（Δu = 4）</button>
+<button id="dbtn2" data-u="2">u = x（调和，一次）</button>
+</div>
+<div class="ctl"><label>ε</label><input type="range" id="digE" min="4" max="60" step="1" value="20"><span class="val" id="digEv">0.20</span></div>
+<div class="ctl"><label>x₀</label><input type="range" id="digX" min="-40" max="40" step="1" value="30"><span class="val" id="digXv">0.30</span></div>
+<div class="ctl"><label>y₀</label><input type="range" id="digY" min="-40" max="40" step="1" value="20"><span class="val" id="digYv">0.20</span></div>
+<canvas id="digCv" class="plot" width="620" height="300"></canvas>
+<div class="kv">
+<div class="cell"><div class="k">A_ε（第一笔，O(1)）</div><div class="v sm" id="dgA">—</div></div>
+<div class="cell"><div class="k">B_ε（第二笔，O(ε)）</div><div class="v sm" id="dgB">—</div></div>
+<div class="cell"><div class="k">A_ε − B_ε</div><div class="v sm" id="dgD">—</div></div>
+<div class="cell"><div class="k">闭式预测</div><div class="v sm" id="dgP">—</div></div>
+</div>
+<p style="font-size:13.5px;color:var(--muted);margin:6px 0 0" id="dgMsg">—</p>
+</div>
+
+<p>账本的预测式（把它当成定理）：</p>
+
+<div class="eq">$$A_\varepsilon-B_\varepsilon=4\pi u(M_0)+\iint_{K_\varepsilon}\frac{\Delta u}{r}\,\mathrm dV$$</div>
+
+<p>两个读法：</p>
+
+<ul class="tight">
+<li><strong>调和时第二项为零</strong>，所以 \(A_\varepsilon-B_\varepsilon=4\pi u(M_0)\) <strong>与 \(\varepsilon\) 无关</strong>。拖 \(\varepsilon\) 看它纹丝不动——这就是"挖球不会改变答案"的数值证据。</li>
+<li><strong>不调和时</strong>（\(u=x^2+y^2\)，\(\Delta u=4\)），体积项（\(\Delta u/r\) 的体积分）\(=4\cdot2\pi\varepsilon^{2}=8\pi\varepsilon^{2}\)，账本随 \(\varepsilon^{2}\) 偏移。偏移量是<strong>体积项</strong>，不是边界项——这正是"区域内有源就不能直接套调和公式"的量化版本。</li>
+</ul>
+
+<div class="note">
+<p><strong>为什么不直接用 \(A_\varepsilon-B_\varepsilon=4\pi u(M_0)\) 当公式？</strong>因为它还带着内边界的符号，要用就得再翻一次号搬到外边界。考试时更稳的写法是：先用第二公式写出"外边界 + 内边界 = 0"，再单独算内边界两笔，最后搬过去。三步各自可检验，比记一个带符号的成品公式安全。</p>
+</div>
+
+<!-- ============ 06 ============ -->
+<h2 id="hw"><span class="no">06</span>习题 6 例：每种动作各一道</h2>
+
+<p>下面 6 道覆盖 §04 的四个动作。每道只写"题眼 → 用哪条 → 关键那一步 → 易错"，完整解答见<a href="./作业全解-课本习题与真题映射.html">作业全解</a>。</p>
+
+<div class="qa">
+<p class="q">① 格林函数的对称性（第三章 §3 习题 2）<span class="tag p">动作 B</span></p>
+<p><strong>题眼</strong>：要证 \(G(M_1,M_2)=G(M_2,M_1)\)。两个函数都是"同一区域上、同一算子的格林函数"，只是奇点位置不同。</p>
+<p><strong>用哪条</strong>：格林第二公式，但区域<strong>挖两个</strong>小-ball：\(\Omega_\varepsilon=\Omega\setminus(\bar B_\varepsilon(M_1)\cup\bar B_\varepsilon(M_2))\)。</p>
+<p><strong>关键一步</strong>：在 \(\Omega_\varepsilon\) 上取 \(u=G(\cdot,M_1)\)、\(v=G(\cdot,M_2)\)，两者都满足 Δ=0（对称性待证，此处用格林函数定义），右边为零；左边是外边界 + 两个小球面。外边界上两者都为零（Dirichlet 格林函数），于是</p>
+<div class="eq">$$\iint_{\Gamma_1}\Bigl(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\Bigr)+\iint_{\Gamma_2}(\cdots)=0$$</div>
+<p>两个球面积分各用基本解的奇性算出（\(\pm G(M_1,M_2)\) 类项），相消后得 \(G(M_1,M_2)-G(M_2,M_1)=0\)。</p>
+<p><strong>易错</strong>：直接说"显然对称"而不挖洞——奇点让格林公式失效，挖洞与取极限才是这道题唯一的给分点；另外两个球的法向都指向各自球心，符号要同时翻。</p>
+</div>
+
+<div class="qa">
+<p class="q">② 阻抗边界下的能量衰减（第一章 §6 习题 6）<span class="tag c">动作 D</span></p>
+<p><strong>题眼</strong>：\(u_{tt}=a^2\Delta u\)，\(\Gamma_0\) 上 \(u=0\)，\(\Gamma_1\) 上 \(\partial u/\partial n+\sigma u_t=0\)（\(\sigma&gt;0\)）。证能量 \(E(t)\)（同 §03 ④ 的式子）递减。</p>
+<p><strong>用哪条</strong>：格林第一公式（乘 \(u_t\) 后把 \(a^2\iiint\nabla u\cdot\nabla u_t\) 搬回去）。</p>
+<p><strong>关键一步</strong>：</p>
+<div class="eq">$$\begin{aligned}
+E'(t)&=\iiint u_t\bigl(u_{tt}-a^2\Delta u\bigr)+a^2\iint_{\Gamma}u_t\frac{\partial u}{\partial n}\,\mathrm dS\\
+&=-a^2\sigma\iint_{\Gamma_1}u_t^{2}\,\mathrm dS
+\end{aligned}$$</div>
+<p>第一项因方程为零；\(\Gamma_0\) 上 \(u_t=0\)；\(\Gamma_1\) 上把 \(\partial u/\partial n=-\sigma u_t\) 代进去。</p>
+<p><strong>易错</strong>：把 \(\partial u/\partial n=-\sigma u_t\) 的负号丢掉（结论会变成 \(E'\ge0\)，物理上荒谬）；忘记 \(\Gamma_0\cup\Gamma_1\) 才是<strong>整个</strong>边界。</p>
+</div>
+
+<div class="qa">
+<p class="q">③ 变分取极小 ⇒ 边值问题（第三章 §1 习题 11）<span class="tag p">动作 A + D</span></p>
+<p><strong>题眼</strong>：泛函 \(J[v]\)（\(|\nabla v|^2+cv^2\) 的能量项，加源项与边界项） 取极小，证 \(-\Delta u+cu=F\) 且 \(\partial u/\partial n=g\)。</p>
+<p><strong>用哪条</strong>：格林第一公式，\(v=\delta u=\varepsilon\eta\)。</p>
+<p><strong>关键一步</strong>：一次分部之后</p>
+<div class="eq">$$\begin{aligned}
+&\iint_{\Omega}\bigl(-\Delta u+cu-F\bigr)\eta\,\mathrm dA\\
+&\quad+\int_{\partial\Omega}\Bigl(\frac{\partial u}{\partial n}-g\Bigr)\eta\,\mathrm dS=0
+\end{aligned}$$</div>
+<p>然后<strong>分两次</strong>取 \(\eta\)：先取 \(\eta\) 在边界上为零（紧支），杀掉边界项得方程；再代回，得边界项为零对任意 \(\eta\)，故 \(\partial u/\partial n=g\)。</p>
+<p><strong>易错</strong>：只做"变分 ⇒ 方程"（漏掉自然边界条件）；漏掉反向的等价性证明（题目明说要证等价）；\(\partial u/\partial n=g\) 不是假设而是<strong>结论</strong>，别当成已知条件用。</p>
+</div>
+
+<div class="qa">
+<p class="q">④ 能量法证唯一性（第一章 §6 的方法，任何卷子都可能考）<span class="tag c">动作 D</span></p>
+<p><strong>题眼</strong>：两个解之差 \(w\) 满足齐次方程 + 齐次边界 + 零初值。要证 \(w\equiv0\)。</p>
+<p><strong>用哪条</strong>：格林第一公式，乘 \(w\) 而不是 \(w_t\) 也可以（无阻尼时），或直接用 §03 的 ④。</p>
+<p><strong>关键一步</strong>：对 \(-\Delta w=0\)、\(w|_\Gamma=0\)，乘 \(w\) 积分：</p>
+<div class="eq">$$\begin{aligned}
+\iiint_{\Omega}|\nabla w|^{2}\,\mathrm dV
+&=-\iiint_{\Omega}w\Delta w\,\mathrm dV\\
+&\quad+\iint_{\Gamma}w\frac{\partial w}{\partial n}\,\mathrm dS=0
+\end{aligned}$$</div>
+<p>左端非负、右端为零 ⇒ \(\nabla w=0\) ⇒ \(w\) 为常数 ⇒ 由 \(w|_\Gamma=0\) 得 \(w\equiv0\)。</p>
+<p><strong>易错</strong>：把边界项写成 \(\iint w\,\partial w/\partial n\) 却忘了 \(w|_\Gamma=0\) 才能杀它；只对 \(\Delta w=0\) 用极值原理而不给能量证明（题目要求"用能量方法"时不给分）。</p>
+</div>
+
+<div class="qa">
+<p class="q">⑤ 球体平均等于球心值（第三章 §2 习题 3）<span class="tag a">平均值定理</span></p>
+<p><strong>题眼</strong>：证球体平均等于球心值：</p>
+
+<div class="eq">$$u(M_0)=\frac{1}{|B_a|}\iiint_{B_a}u\,\mathrm dV$$</div>
+<p><strong>用哪条</strong>：球面平均值定理（它是格林第二 + 挖球的推论，见 §03 ⑨），再沿半径积一次。</p>
+<p><strong>关键一步</strong>：</p>
+<div class="eq">$$\begin{aligned}
+\iiint_{B_a}u\,\mathrm dV&=\int_0^{a}\Bigl(\iint_{S_\rho}u\,\mathrm dS\Bigr)\mathrm d\rho\\
+&=\int_0^{a}u(M_0)\,4\pi\rho^{2}\,\mathrm d\rho=u(M_0)\cdot\frac{4\pi a^{3}}{3}
+\end{aligned}$$</div>
+<p><strong>易错</strong>：丢掉 \(4\pi\rho^{2}\) 这个权重（结果差 \(1/3\)）；把结论当定义直接用；反向不成立——<em>次</em>调和函数只有"球面平均 ≥ 心点值"，不是等号。</p>
+</div>
+
+<div class="qa">
+<p class="q">⑥ Neumann 相容性与"唯一到常数"（第三章 §2 定理 2.1 的推论）<span class="tag p">动作 B</span></p>
+<p><strong>题眼</strong>：\(\Delta u=0\) 在 \(\Omega\) 内、\(\partial u/\partial n=f\) 在 \(\Gamma\) 上。问何时有解、解是否唯一。</p>
+<p><strong>用哪条</strong>：格林第二公式 + \(v\equiv1\)（等价于散度定理）。</p>
+<p><strong>关键一步</strong>：取 \(v\equiv1\) 得「边界法向通量的总和 = 体内 \(\Delta u\) 的总和 = 0」，所以<strong>必须有 \(\oint f=0\)</strong>；唯一性方面，两解之差 \(w\) 满足 \(\Delta w=0\)、\(\partial w/\partial n=0\)，用 ④ 只能得 \(w\) 为常数——而常数确实都是解，所以"唯一到常数"。</p>
+<p><strong>易错</strong>：把"唯一"写成绝对唯一（漏"相差一个常数"）；用 Dirichlet 的论证（\(w|_\Gamma=0\)）硬套 Neumann（那里没有 \(w|_\Gamma=0\)，只有法向导数为零，杀不掉常数）。</p>
+</div>
+
+<div class="warn">
+<p><strong>一个必须亲手试一次的反例</strong>：把 ⑤ 的球体平均直接套到 \(u=x^2+y^2\) 上会得到 \(u(M_0)\ne\) 球体平均——因为它不调和。再试一次"区域内有奇点直接套格林第二公式"：取 \(v=1/r\)、\(M_0\) 在区域内部，右边会出现 \(\iiint\Delta(1/r)\) 的 δ 贡献，写成普通积分就是 \(\infty-\infty\)。<strong>这两次失败比十条注意事项更管用</strong>。</p>
+</div>
+
+<!-- ============ 07 ============ -->
+<h2 id="when"><span class="no">07</span>什么时候用：症状 → 公式</h2>
+
+<p>做题时不要问"这题该用哪个公式"，先问"<strong>我现在手上是什么，想要什么</strong>"。点下面的症状，看对应动作与一句话示范。</p>
+
+<div class="grp" id="caseBtn">
+<button id="cbtn0" data-k="0" class="on">积分里有 Δu，想搬走</button>
+<button id="cbtn1" data-k="1">两个函数都是解</button>
+<button id="cbtn2" data-k="2">区域里有奇点</button>
+<button id="cbtn3" data-k="3">要证 ∮∂u/∂n = 0</button>
+<button id="cbtn4" data-k="4">从守恒律导出方程</button>
+<button id="cbtn5" data-k="5">边界带阻尼/阻抗</button>
+<button id="cbtn6" data-k="6">边界条件不知，想从变分读</button>
+</div>
+
+<div class="ans" id="case0">
+<p class="hd">动作 A · 格林第一公式</p>
+<p>把 \(\iiint u\Delta v\) 或 \(\iiint v\Delta u\) 换成「边界项 − \(\iiint\nabla u\cdot\nabla v\)」。谁被微就把 \(\partial/\partial n\) 交给谁出边界。</p>
+<div class="eq">$$\begin{aligned}
+\iiint_{\Omega}u\,\Delta v\,\mathrm dV&=\iint_{\Gamma}u\frac{\partial v}{\partial n}\,\mathrm dS\\
+&\quad-\iiint_{\Omega}\nabla u\cdot\nabla v\,\mathrm dV
+\end{aligned}$$</div>
+<p><strong>一句话示范</strong>：证 \(-\Delta u=f,u|_\Gamma=0\) 的唯一性时，乘 \(u\) 积分 ⇒ \(\iiint|\nabla u|^2=\iiint fu\)，边界项因 \(u=0\) 消失。</p>
+<p><strong>前提</strong>：\(u,v\) 在 \(\Omega\cup\Gamma\) 上有连续一阶偏导，\(\Omega\) 内二阶连续。少一阶就用不了，得先做磨光或改走弱形式。</p>
+</div>
+
+<div class="ans" id="case1" hidden>
+<p class="hd">动作 B · 格林第二公式</p>
+<p>两个函数都满足方程时，右边只剩「源项之差」，常常整块为零，于是边界积分直接给出守恒律或对称性。</p>
+<div class="eq">$$\begin{aligned}
+\iint_{\Gamma}\Bigl(u\frac{\partial v}{\partial n}-v\frac{\partial u}{\partial n}\Bigr)\mathrm dS
+&=\iiint_{\Omega}\bigl(u\Delta v-v\Delta u\bigr)\mathrm dV
+\end{aligned}$$</div>
+<p><strong>一句话示范</strong>：证 \(G(M_1,M_2)=G(M_2,M_1)\) 时，取两个格林函数、挖两个洞，右边 \(=0\)，球面项相消。</p>
+<p><strong>前提</strong>：仍然是"两函数都二阶连续"。只要有一个带奇点，就得先挖球。</p>
+</div>
+
+<div class="ans" id="case2" hidden>
+<p class="hd">动作 C · 挖球 + 取极限</p>
+<p>区域内有奇点（\(1/r\)、\(\ln(1/r)\)）时，格林公式<strong>不能直接套</strong>。挖掉小球 \(K_\varepsilon\)，在剩余区域上用第二公式，单独算球面上两笔账，再令 \(\varepsilon\to0\)。</p>
+<div class="eq">$$\iint_{\Gamma}+\iint_{\Gamma_\varepsilon}=0,\qquad \iint_{\Gamma_\varepsilon}u\frac{\partial}{\partial n}\frac{1}{r}\,\mathrm dS=4\pi u^{*}$$</div>
+<p><strong>一句话示范</strong>：基本积分公式 \(u(M_0)\) 的全部内容就是这笔账（§05）。</p>
+<p><strong>前提</strong>：内边界法向指向球心；\(dS=\varepsilon^2d\omega\) 必须换；带正幂 \(\varepsilon\) 的项直接扔。</p>
+</div>
+
+<div class="ans" id="case3" hidden>
+<p class="hd">动作 B 的极简版 · 取 \(v\equiv1\)</p>
+<p>\(v\equiv1\) 时 \(\partial v/\partial n=0\)，第二公式瘦成一条：</p>
+<div class="eq">$$\iint_{\Gamma}\frac{\partial u}{\partial n}\,\mathrm dS=\iiint_{\Omega}\Delta u\,\mathrm dV$$</div>
+<p><strong>一句话示范</strong>：\(u\) 调和 ⇒ \(\oint\partial u/\partial n=0\)；Neumann 问题 \(\partial u/\partial n=f\) 有解 ⇒ 必须 \(\oint f=0\)。</p>
+<p><strong>物理读法</strong>：边界净流出 = 内部总源。绝热盒子不可能持续净流入还保持定常。</p>
+</div>
+
+<div class="ans" id="case4" hidden>
+<p class="hd">散度定理 + 区域任意性</p>
+<p>三步：写积分守恒 → 散度定理把面积分变体积分 → 用"\(\Omega\) 任意"杀掉积分号。这是导出 PDE 的唯一通路。</p>
+<div class="eq">$$\begin{aligned}
+\frac{\mathrm d}{\mathrm dt}\iiint_{\Omega}\rho\,\mathrm dV&=-\iint_{\Sigma}\rho\mathbf v\cdot\mathbf n\,\mathrm dS\\
+&\Longrightarrow\ \frac{\partial\rho}{\partial t}+\operatorname{div}(\rho\mathbf v)=0
+\end{aligned}$$</div>
+<p><strong>一句话示范</strong>：热方程同理，\(\mathbf q=-k\nabla u\) 代进去，\(\operatorname{div}(k\nabla u)=k\Delta u\)。</p>
+<p><strong>前提</strong>：被积函数连续。不连续时"区域任意性"这一步要小心（间断面上会多出 Rankine–Hugoniot 条件）。</p>
+</div>
+
+<div class="ans" id="case5" hidden>
+<p class="hd">动作 D · 第一公式 + 边界项定号</p>
+<p>能量求导后边界项出现 \(\iint u_t\,\partial u/\partial n\)，用边界条件替换。阻抗条件 \(\partial u/\partial n=-\sigma u_t\) 代进去得到 \(-\sigma\iint u_t^2\le0\)，于是能量单调减。</p>
+<div class="eq">$$E'(t)=-a^{2}\sigma\iint_{\Gamma_1}u_t^{2}\,\mathrm dS\le0$$</div>
+<p><strong>一句话示范</strong>：\(\sigma\to\infty\) 退化成固定边界（能量守恒），\(\sigma\to0\) 退化成自由边界（也守恒）——两个极限都能用来检查答案。</p>
+<p><strong>前提</strong>：符号不能错。\(\partial u/\partial n+\sigma u_t=0\) 移项时负号丢掉，结论立刻反向。</p>
+</div>
+
+<div class="ans" id="case6" hidden>
+<p class="hd">动作 A + D · 边界项里读自然边界条件</p>
+<p>变分取极值时，边界项（\(\partial u/\partial n-g\) 乘 \(\eta\) 的边界积分）必须为零。若 \(\eta\) 在边界上任意，则只能 \(\partial u/\partial n=g\)——这就是 Neumann 条件"自然"出现的方式。</p>
+<div class="eq">$$\begin{aligned}
+\delta J=0\ \Longrightarrow\ &\iint_{\Omega}\bigl(-\Delta u+cu-F\bigr)\eta\\
+&+\int_{\partial\Omega}\Bigl(\frac{\partial u}{\partial n}-g\Bigr)\eta=0
+\end{aligned}$$</div>
+<p><strong>一句话示范</strong>：先取紧支 \(\eta\) 得方程，再放开边界得边界条件——顺序不能反。</p>
+<p><strong>前提</strong>：泛函里的边界项 \(\int g v\) 决定了自然边界条件的形式；没有它，自然条件就是 \(\partial u/\partial n=0\)。</p>
+</div>
+
+<!-- ============ 08 ============ -->
+<h2 id="mem"><span class="no">08</span>记忆钩子与五个高频错</h2>
+
+<h3>8.1 四句话</h3>
+
+<div class="mem">
+<p><strong>① 一句话定义</strong>：散度是"单位体积的净流出"，散度定理是"内部源的总和 = 边界流出的总量"。</p>
+<p><strong>② 一句话推导</strong>：第一公式 = 散度定理取 \(\mathbf F=u\nabla v\)；第二公式 = 第一公式减去交换后的自己。</p>
+<p><strong>③ 一句话符号</strong>：谁被 Δ 微，谁就带着 \(\partial/\partial n\) 出边界；法向永远朝外，洞的法向朝洞心。</p>
+<p><strong>④ 一句话判据</strong>：边界项消掉 → 等式（守恒）；边界项定号 → 不等式（衰减）；消不掉也定不了号 → 估计（Gronwall）。</p>
+</div>
+
+<h3>8.2 系数从哪来：\(4\pi\) 的三个出处</h3>
+
+<table>
+<tr><th>常数</th><th>出处</th><th>记法</th></tr>
+<tr><td>\(4\pi\)</td><td>三维球面积 \(4\pi\varepsilon^{2}\) 与 \(1/\varepsilon^{2}\) 抵消后剩下的</td><td>"面积因子正好被 \(1/r^{2}\) 吃掉"</td></tr>
+<tr><td>\(1/(4\pi)\)</td><td>基本积分公式里把 \(4\pi\) 除掉</td><td>"归一化到 \(u\equiv1\) 时右边等于 1"</td></tr>
+<tr><td>\(2\pi\)</td><td>二维：\(\ln(1/r)\) 的"面积"是 \(2\pi\varepsilon\)，与 \(1/\varepsilon\) 抵消</td><td>"二维少一半：\(4\pi\to2\pi\)"</td></tr>
+</table>
+
+<p>二维版本值得单独记一遍，因为考试常考圆盘：</p>
+
+<div class="eq">$$\begin{aligned}
+u(M_0)={}&-\frac{1}{2\pi}\oint_{\Gamma}u\frac{\partial}{\partial n}\ln\frac{1}{r}\,\mathrm ds\\
+&+\frac{1}{2\pi}\oint_{\Gamma}\ln\frac{1}{r}\frac{\partial u}{\partial n}\,\mathrm ds
+\end{aligned}$$</div>
+
+<p>符号与三维一致（这里 \(\ln(1/r)\) 相当于三维的 \(1/r\) 且整体取负），核对方法也一样：代 \(u\equiv1\)。</p>
+
+<h3>8.3 五个高频错</h3>
+
+<table>
+<tr><th class="c">#</th><th>错法</th><th>后果</th><th>纠正</th></tr>
+<tr><td class="c">1</td><td>内边界法向取成背离洞心</td><td>整体差一个负号，\(4\pi u(M_0)\) 变 \(-4\pi u(M_0)\)</td><td>区域的外法向 = 指向洞心</td></tr>
+<tr><td class="c">2</td><td>区域内有奇点还直接套公式</td><td>得到 \(\infty-\infty\) 或漏掉 δ 贡献</td><td>先挖球，再令 \(\varepsilon\to0\)</td></tr>
+<tr><td class="c">3</td><td>搬完导数忘记边界项</td><td>丢掉了题目给的边界条件，答不成题</td><td>写公式时就带上 ∬ 项</td></tr>
+<tr><td class="c">4</td><td>把 \(u\Delta v\) 的边界项写成 \(v\,\partial u/\partial n\)</td><td>系数与符号全乱</td><td>"谁被微谁出边界"</td></tr>
+<tr><td class="c">5</td><td>用二维的 \(2\pi\) 套三维（或反之）</td><td>差 2 倍，且看不出哪里错</td><td>先数球面积 \(4\pi a^2\) / 圆周长 \(2\pi a\)</td></tr>
+</table>
+
+<h3>8.4 自测 6 问（答不出就回上面找）</h3>
+
+<ol class="tight">
+<li>散度定理的左边是面积分还是体积分？法向朝哪？</li>
+<li>格林第一公式里，\(\nabla u\cdot\nabla v\) 前面是加号还是减号？它为什么在第二公式里消失？</li>
+<li>为什么基本积分公式必须先挖球？不挖会出现什么？</li>
+<li>球面第一笔账（\(u\) 乘 \(\partial(1/r)/\partial n\) 的积分）为什么是 \(O(1)\) 而不是 \(O(1/\varepsilon)\)？</li>
+<li>Neumann 问题有解的必要条件是怎么从格林公式"一眼看出"的？</li>
+<li>阻抗边界下能量为什么单调减？如果 \(\sigma&lt;0\) 会怎样？</li>
+</ol>
+
+<!-- ============ 09 ============ -->
+<h2 id="cheat"><span class="no">09</span>速查表</h2>
+
+<table>
+<tr><th>你要做的事</th><th>用哪条</th><th>写出来的第一行</th></tr>
+<tr><td>把 \(\iiint u\Delta v\) 的二阶导搬走</td><td>格林第一</td><td>\(\iiint u\Delta v=\iint u\partial v/\partial n-\iiint\nabla u\cdot\nabla v\)</td></tr>
+<tr><td>证两个解相等/对称</td><td>格林第二</td><td>\(\iint(u\partial v/\partial n-v\partial u/\partial n)=\iiint(u\Delta v-v\Delta u)\)</td></tr>
+<tr><td>证 \(\oint\partial u/\partial n=0\)</td><td>第二，取 \(v\equiv1\)</td><td>\(\oint\partial u/\partial n=\iiint\Delta u\)</td></tr>
+<tr><td>要内部一点的取值</td><td>第二 + \(1/r\) + 挖球</td><td>挖 \(K_\varepsilon\)，写"外 + 内 = 0"</td></tr>
+<tr><td>有奇点</td><td>挖球</td><td>\(\Gamma_\varepsilon\) 上法向指向球心，\(dS=\varepsilon^2d\omega\)</td></tr>
+<tr><td>从守恒律得方程</td><td>散度定理</td><td>\(\iint\mathbf F\cdot\mathbf n=\iiint\operatorname{div}\mathbf F\)，再用 \(\Omega\) 任意</td></tr>
+<tr><td>能量守恒</td><td>第一（乘 \(u_t\)）</td><td>\(E'=\iiint u_t(u_{tt}-a^2\Delta u)+a^2\iint u_t\partial u/\partial n\)</td></tr>
+<tr><td>能量衰减</td><td>第一 + 边界条件</td><td>把 \(\partial u/\partial n=-\sigma u_t\) 代进边界项</td></tr>
+<tr><td>弱解/变分</td><td>第一（反向）</td><td>\(\iiint\nabla u\cdot\nabla\varphi=\iiint f\varphi+\iint g\varphi\)</td></tr>
+<tr><td>造差分格式</td><td>散度定理（离散）</td><td>控制体四边通量之和 = 体内源</td></tr>
+<tr><td>算平面面积/曲线积分</td><td>二维格林</td><td>\(\oint P\,dx+Q\,dy=\iint(Q_x-P_y)\)</td></tr>
+</table>
+
+<div class="key">
+<p><strong>最后一条建议</strong>：这张表不要背，改成"每次做题前扫一眼第 1 列"。做过五六道之后，第 2 列会自己跳出来——真正需要条件反射的只是第 1 列的<strong>症状</strong>。</p>
+</div>
+
+<footer>
+<p>相关页面：<a href="./调和方程-定解问题与极值原理.html">定解问题与极值原理</a>（挖球账本的原始推导与平均值定理交互）、<a href="./调和方程-格林函数与泊松公式.html">格林函数与泊松公式</a>（把这里的基本积分公式变成求解工具）、<a href="./能量法与先验估计.html">能量法与先验估计</a>（动作 D 的系统版）、<a href="./广义函数与基本解-弱导数与卷积法.html">广义函数与基本解</a>（动作 A 的极限形态）、<a href="./作业全解-课本习题与真题映射.html">作业全解</a>（本文 6 例的完整解答）。</p>
+<p><a href="./index.html">← 返回数学物理方程目录</a> · 本页为跨章工具页 · 数值结论均由本页脚本实测（读数闸门 <code>verify_readout_gr.js</code>）</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function fmt(x,d){ return (Math.abs(x)<1e-12?0:x).toFixed(d===undefined?6:d); }
+function sci(x){ if(Math.abs(x)<1e-15) return "0"; return x.toExponential(2); }
+
+/* ================= 交互 1：通量核算台 ================= */
+var flux = { p: 1, n: 4 };
+
+/* F = (x^p/p, y^p/p)，div F = x^(p-1) + y^(p-1)，精确值 2/p */
+function fluxBoundary(p, n){
+  var h = 1 / n, s = 0, i, t, Py, Qy;
+  for (i = 0; i < n; i++){
+    t = (i + 0.5) * h;
+    Py = Math.pow(1, p) / p;      /* 右边 x=1，外法向 (1,0) */
+    Qy = Math.pow(1, p) / p;      /* 上边 y=1，外法向 (0,1) */
+    s += Py * h;                  /* 右边 */
+    s += Qy * h;                  /* 上边 */
+    s += (Math.pow(0, p) / p) * (-1) * h;   /* 左边，外法向 (-1,0) */
+    s += (Math.pow(0, p) / p) * (-1) * h;   /* 下边，外法向 (0,-1) */
+  }
+  return s;
+}
+function fluxVolume(p, n){
+  var h = 1 / n, s = 0, i, j, x, y;
+  for (i = 0; i < n; i++){
+    x = (i + 0.5) * h;
+    for (j = 0; j < n; j++){
+      y = (j + 0.5) * h;
+      s += (Math.pow(x, p - 1) + Math.pow(y, p - 1)) * h * h;
+    }
+  }
+  return s;
+}
+function fluxExact(p){ return 2 / p; }
+
+function drawFlux(){
+  var cv = $("fluxCv"); if (!cv || !cv.getContext) return;
+  var g = cv.getContext("2d");
+  var W = 560, H = 560, pad = 70, S = 420;
+  g.clearRect(0, 0, W, H);
+  var sx = function(x){ return pad + x * S; };
+  var sy = function(y){ return H - pad - y * S; };
+
+  /* 区域底色 */
+  g.fillStyle = "#f6f8fa"; g.fillRect(sx(0), sy(1), S, S);
+
+  /* 场内箭头 */
+  var p = flux.p, k, i, j, x, y, fx, fy, m, len;
+  for (i = 0; i < 6; i++){
+    for (j = 0; j < 6; j++){
+      x = (i + 0.5) / 6; y = (j + 0.5) / 6;
+      fx = Math.pow(x, p) / p; fy = Math.pow(y, p) / p;
+      m = Math.sqrt(fx * fx + fy * fy) || 1;
+      len = 12 + 14 * Math.min(1, m / (1 / p));
+      arrow(g, sx(x), sy(y), sx(x) + fx / m * len, sy(y) - fy / m * len, "#7a93a8");
+    }
+  }
+
+  /* 边界：四条边 + 外法向 */
+  g.lineWidth = 2.4; g.strokeStyle = "#185FA5";
+  g.beginPath(); g.moveTo(sx(0), sy(1)); g.lineTo(sx(1), sy(1)); g.stroke();
+  g.beginPath(); g.moveTo(sx(1), sy(1)); g.lineTo(sx(1), sy(0)); g.stroke();
+  g.strokeStyle = "#D85A30";
+  g.beginPath(); g.moveTo(sx(0), sy(0)); g.lineTo(sx(1), sy(0)); g.stroke();
+  g.beginPath(); g.moveTo(sx(0), sy(0)); g.lineTo(sx(0), sy(1)); g.stroke();
+
+  g.fillStyle = "#185FA5"; g.font = "13px system-ui,sans-serif";
+  g.fillText("y = 1", sx(0.5) - 18, sy(1) - 12);
+  g.fillText("x = 1", sx(1) + 10, sy(0.5));
+  g.fillStyle = "#D85A30";
+  g.fillText("y = 0（F·n = 0）", sx(0.1), sy(0) + 22);
+  g.save(); g.translate(sx(0) - 14, sy(0.5)); g.rotate(-Math.PI / 2);
+  g.fillText("x = 0（F·n = 0）", -40, 0); g.restore();
+
+  /* 法向小箭头 */
+  arrow(g, sx(1) + 18, sy(0.5), sx(1) + 42, sy(0.5), "#185FA5");
+  arrow(g, sx(0.5), sy(1) - 18, sx(0.5), sy(1) - 42, "#185FA5");
+  arrow(g, sx(0) - 18, sy(0.5), sx(0) - 42, sy(0.5), "#D85A30");
+  arrow(g, sx(0.5), sy(0) + 18, sx(0.5), sy(0) + 42, "#D85A30");
+  g.fillStyle = "#57606a"; g.font = "12px system-ui,sans-serif";
+  g.fillText("n", sx(1) + 44, sy(0.5) - 6);
+  g.fillText("n", sx(0.5) + 6, sy(1) - 46);
+
+  /* 中点求积的分段刻度 */
+  var n = flux.n, h = 1 / n, t, k2;
+  g.strokeStyle = "rgba(24,95,165,.55)"; g.lineWidth = 1;
+  for (k2 = 1; k2 < n; k2++){
+    t = k2 * h;
+    g.beginPath(); g.moveTo(sx(t), sy(1)); g.lineTo(sx(t), sy(1) - 9); g.stroke();
+    g.beginPath(); g.moveTo(sx(1), sy(t)); g.lineTo(sx(1) + 9, sy(t)); g.stroke();
+  }
+
+  g.fillStyle = "#1f2328"; g.font = "12.5px system-ui,sans-serif";
+  g.fillText("每条边分 " + n + " 段中点求积；内部网格 " + n + "×" + n, pad - 26, 34);
+}
+
+function arrow(g, x1, y1, x2, y2, color){
+  var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy);
+  if (L < 0.5) return;
+  g.strokeStyle = color; g.fillStyle = color; g.lineWidth = 1.5;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  var ux = dx / L, uy = dy / L, hl = 6;
+  g.beginPath();
+  g.moveTo(x2, y2);
+  g.lineTo(x2 - ux * hl - uy * hl * 0.5, y2 - uy * hl + ux * hl * 0.5);
+  g.lineTo(x2 - ux * hl + uy * hl * 0.5, y2 - uy * hl - ux * hl * 0.5);
+  g.closePath(); g.fill();
+}
+
+function updateFlux(){
+  var p = flux.p, n = flux.n;
+  var out = fluxBoundary(p, n), vol = fluxVolume(p, n), ex = fluxExact(p);
+  var rel = Math.abs(vol - out) / ex;
+  $("fluxNv").textContent = String(n);
+  $("fOut").textContent = fmt(out);
+  $("fIn").textContent = fmt(vol);
+  $("fEx").textContent = (p === 1 ? "2" : "2/" + p) + " = " + fmt(ex);
+  $("fErr").textContent = sci(rel);
+  var msg;
+  if (p === 1){
+    msg = "p = 1 时 div F = 2 是常数，体积分的中点求积对常数精确，两个读数一跳都不跳：都等于 2。";
+  } else {
+    msg = "p = " + p + " 时体积分的被积函数是 x^" + (p - 1) + " + y^" + (p - 1) +
+      "，中点法则有 O(h²) 误差；把 n 从 " + n + " 翻倍到 " + (n * 2) + "，误差约降到四分之一。";
+  }
+  $("fluxMsg").textContent = msg;
+  drawFlux();
+}
+
+/* ================= 交互 2：挖球账本 ================= */
+var dig = { u: 0, eps: 0.20, x0: 0.30, y0: 0.20 };
+
+function uOf(sel, x, y){
+  if (sel === 0) return x * x - y * y;
+  if (sel === 1) return x * x + y * y;
+  return x;
+}
+function gradU(sel, x, y){
+  if (sel === 0) return [2 * x, -2 * y];
+  if (sel === 1) return [2 * x, 2 * y];
+  return [1, 0];
+}
+/* 球面两笔账：Γε 上法向指向球心，dS = ε² dμ dθ（μ = cosθ_极角）
+   A = ∬ u ∂(1/r)/∂n dS = ∬ u dμdθ（因为 ∂(1/r)/∂n = +1/ε²，与 dS 的 ε² 抵消）
+   B = ∬ (1/r) ∂u/∂n dS = ε ∬ ∂u/∂n dμdθ */
+function sphereTwo(sel, eps, x0, y0){
+  var nMu = 64, nTh = 72;
+  var hMu = 2 / nMu, hTh = 2 * Math.PI / nTh;
+  var A = 0, B = 0, i, j, mu, r, th, nx, ny, x, y, wMu, w, uv, gr, du;
+  for (i = 0; i <= nMu; i++){
+    mu = -1 + i * hMu;
+    r = Math.sqrt(Math.max(0, 1 - mu * mu));
+    wMu = (i === 0 || i === nMu) ? 1 : ((i % 2) ? 4 : 2);
+    for (j = 0; j < nTh; j++){
+      th = (j + 0.5) * hTh;
+      nx = r * Math.cos(th); ny = r * Math.sin(th);
+      x = x0 + eps * nx; y = y0 + eps * ny;
+      w = wMu * (hMu / 3) * hTh;
+      uv = uOf(sel, x, y);
+      gr = gradU(sel, x, y);
+      du = -(gr[0] * nx + gr[1] * ny);     /* 外法向 = -n（指向球心） */
+      A += uv * w;
+      B += eps * du * w;
+    }
+  }
+  return { A: A, B: B };
+}
+/* 账本闭式预测：A - B = 4πu(M0) + ∬_{Kε} Δu/r dV */
+function digPred(sel, eps, x0, y0){
+  var uM0 = uOf(sel, x0, y0);
+  var vol = (sel === 1) ? 8 * Math.PI * eps * eps : 0;   /* Δu = 4 ⇒ 4·2πε² */
+  return 4 * Math.PI * uM0 + vol;
+}
+function digU0(sel, x0, y0){ return uOf(sel, x0, y0); }
+
+function drawDig(){
+  var cv = $("digCv"); if (!cv || !cv.getContext) return;
+  var g = cv.getContext("2d");
+  var W = 620, H = 300;
+  g.clearRect(0, 0, W, H);
+  var cx = W / 2, cy = H / 2, S = 250;      /* x∈[-1.16,1.16] 左右 */
+  var sx = function(x){ return cx + x * S; };
+  var sy = function(y){ return cy - y * S; };
+
+  /* 区域截面 */
+  g.fillStyle = "#f6f8fa"; g.strokeStyle = "#d0d7de"; g.lineWidth = 1.4;
+  g.beginPath(); g.rect(sx(-1), sy(0.5), 2 * S, S); g.fill(); g.stroke();
+  g.fillStyle = "#8a9199"; g.font = "12px system-ui,sans-serif";
+  g.fillText("Ω（截面）", sx(-1) + 10, sy(0.5) + 18);
+
+  var eps = dig.eps, x0 = dig.x0, y0 = dig.y0;
+  var R = eps * S;
+
+  /* 挖去的小球 */
+  g.beginPath(); g.arc(sx(x0), sy(y0), R, 0, Math.PI * 2);
+  g.fillStyle = "#FAECE7"; g.fill();
+  g.strokeStyle = "#D85A30"; g.lineWidth = 1.8; g.stroke();
+
+  /* 球心与半径 */
+  g.beginPath(); g.arc(sx(x0), sy(y0), 3, 0, Math.PI * 2);
+  g.fillStyle = "#D85A30"; g.fill();
+  g.fillStyle = "#993C1D"; g.font = "13px system-ui,sans-serif";
+  g.fillText("M₀", sx(x0) + 6, sy(y0) - 6);
+
+  g.strokeStyle = "#993C1D"; g.lineWidth = 1; g.setLineDash([4, 3]);
+  g.beginPath(); g.moveTo(sx(x0), sy(y0)); g.lineTo(sx(x0 + eps), sy(y0)); g.stroke();
+  g.setLineDash([]);
+  g.fillStyle = "#993C1D"; g.font = "12px system-ui,sans-serif";
+  g.fillText("ε", sx(x0) + R / 2 - 4, sy(y0) - 5);
+
+  /* 几个指向球心的法向箭头 */
+  var k, ang;
+  for (k = 0; k < 6; k++){
+    ang = k * Math.PI / 3 + 0.3;
+    arrow(g,
+      sx(x0 + eps * Math.cos(ang)), sy(y0 + eps * Math.sin(ang)),
+      sx(x0 + eps * 0.55 * Math.cos(ang)), sy(y0 + eps * 0.55 * Math.sin(ang)),
+      "#0F6E56");
+  }
+  g.fillStyle = "#085041"; g.font = "12px system-ui,sans-serif";
+  g.fillText("n 指向球心（区域的外法向）", 14, 24);
+  g.fillStyle = "#57606a";
+  g.fillText("r = ε 的球面上：∂(1/r)/∂n = +1/ε²", 14, 44);
+}
+
+function updateDig(){
+  var s = sphereTwo(dig.u, dig.eps, dig.x0, dig.y0);
+  var pred = digPred(dig.u, dig.eps, dig.x0, dig.y0);
+  var uM0 = digU0(dig.u, dig.x0, dig.y0);
+  $("digEv").textContent = dig.eps.toFixed(2);
+  $("digXv").textContent = dig.x0.toFixed(2);
+  $("digYv").textContent = dig.y0.toFixed(2);
+  $("dgA").textContent = fmt(s.A);
+  $("dgB").textContent = fmt(s.B);
+  $("dgD").textContent = fmt(s.A - s.B);
+  $("dgP").textContent = fmt(pred);
+  var msg;
+  if (dig.u === 1){
+    msg = "不调和：账本比 4πu(M₀) 多出 8πε²（体积项 ∬Δu/r）。ε 减半，偏移量降到 1/4——它不是边界项，是没算进体积分的源。";
+  } else if (dig.u === 2){
+    msg = "线性调和：A = 4πx₀ 与 ε 无关，B = 0（∂u/∂n 在球面上的平均值恰为零）。拖 ε 看两列纹丝不动。";
+  } else {
+    msg = "调和：A − B 恒等于 4πu(M₀) = 4π(x₀² − y₀²)，与 ε 完全无关——挖球不改变答案，只把奇点关进一个可算的小球里。";
+  }
+  $("dgMsg").textContent = msg;
+  drawDig();
+}
+
+/* ================= 交互 3：症状 → 公式 ================= */
+var CASES = [
+  { k: 0, name: "积分里有 Δu，想搬走", act: "格林第一公式", idx: "A" },
+  { k: 1, name: "两个函数都是解", act: "格林第二公式", idx: "B" },
+  { k: 2, name: "区域里有奇点", act: "挖球 + ε→0", idx: "C" },
+  { k: 3, name: "要证 ∮∂u/∂n = 0", act: "第二公式取 v≡1", idx: "B" },
+  { k: 4, name: "从守恒律导出方程", act: "散度定理 + 区域任意", idx: "①" },
+  { k: 5, name: "边界带阻尼/阻抗", act: "第一公式 + 边界项定号", idx: "D" },
+  { k: 6, name: "边界条件不知，想从变分读", act: "第一公式 + 边界项当答案", idx: "A+D" }
+];
+function choose(k){
+  if (!(k >= 0 && k < CASES.length)) return null;
+  var i, el, bt;
+  for (i = 0; i < CASES.length; i++){
+    el = $("case" + i);
+    if (el) el.hidden = (i !== k);
+    bt = $("cbtn" + i);
+    if (bt){
+      if (i === k) bt.className = "on"; else bt.className = "";
+    }
+  }
+  return CASES[k].act;
+}
+
+/* ================= 绑定 ================= */
+function bindAll(){
+  var i, el, bt;
+  for (i = 1; i <= 4; i++){
+    bt = $("fbtn" + i);
+    if (bt) bt.addEventListener("click", function(){
+      var p = parseInt(this.getAttribute("data-p"), 10);
+      flux.p = p;
+      for (var m = 1; m <= 4; m++){
+        var b2 = $("fbtn" + m);
+        if (b2) b2.className = (m === p) ? "on" : "";
+      }
+      updateFlux();
+    });
+  }
+  el = $("fluxN");
+  if (el) el.addEventListener("input", function(){
+    flux.n = Math.max(2, Math.min(24, parseInt(this.value, 10) || 4));
+    updateFlux();
+  });
+
+  for (i = 0; i < 3; i++){
+    bt = $("dbtn" + i);
+    if (bt) bt.addEventListener("click", function(){
+      var u = parseInt(this.getAttribute("data-u"), 10);
+      dig.u = u;
+      for (var m = 0; m < 3; m++){
+        var b2 = $("dbtn" + m);
+        if (b2) b2.className = (m === u) ? "on" : "";
+      }
+      updateDig();
+    });
+  }
+  el = $("digE");
+  if (el) el.addEventListener("input", function(){
+    dig.eps = Math.max(0.04, Math.min(0.60, (parseInt(this.value, 10) || 20) / 100));
+    updateDig();
+  });
+  el = $("digX");
+  if (el) el.addEventListener("input", function(){
+    dig.x0 = Math.max(-0.40, Math.min(0.40, (parseInt(this.value, 10) || 0) / 100));
+    updateDig();
+  });
+  el = $("digY");
+  if (el) el.addEventListener("input", function(){
+    dig.y0 = Math.max(-0.40, Math.min(0.40, (parseInt(this.value, 10) || 0) / 100));
+    updateDig();
+  });
+
+  for (i = 0; i < CASES.length; i++){
+    bt = $("cbtn" + i);
+    if (bt) bt.addEventListener("click", function(){
+      choose(parseInt(this.getAttribute("data-k"), 10));
+    });
+  }
+}
+
+bindAll();
+updateFlux();
+updateDig();
+choose(0);
+
+/* MathJax 离线提示 */
+setTimeout(function(){
+  try{
+    if (!document.querySelector("mjx-container")) {
+      var o = $("mjx-offline"); if (o) o.hidden = false;
+    }
+  }catch(e){}
+}, 5000);
+
+window.GR = {
+  fluxBoundary: fluxBoundary,
+  fluxVolume: fluxVolume,
+  fluxExact: fluxExact,
+  flux: flux,
+  setFlux: function(p, n){ flux.p = p; flux.n = n; updateFlux(); },
+  sphereTwo: sphereTwo,
+  digPred: digPred,
+  digU0: digU0,
+  dig: dig,
+  setDig: function(u, eps, x0, y0){ dig.u = u; dig.eps = eps; dig.x0 = x0; dig.y0 = y0; updateDig(); },
+  choose: choose,
+  CASES: CASES
+};
+})();
+</script>
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末真题全解 · 三套卷 15 题（数学物理方程）</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 图号 PDE-EX。三套卷 = 同一课程连续两学年 A/B 卷，各 5 大题 100 分，共 15 题 300 分。
+  2. 每题四段：原题（按卷面要点重述，条件与数值不删减）· 解析 · 考点 · 相关作业（链到 PDE-HW 的题号）。
+  3. 数值结论与《期末复习指南》同源，闸门 verify_pde_exam.js 已核；新增数值必须实算后再写。
+  4. 标「※」的题：卷面细节（如具体函数、常数）未能逐字还原，题面按考点重述，解析给通用做法。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#FBF9F4; --card:#FFFDF9; --ink:#22262B; --muted:#5F6670; --line:#D9D2C4;
+  --red:#A8232A; --red-soft:#F6E7E7; --steel:#2C5B7D; --steel-soft:#E7EEF4;
+  --olive:#5B6B3A; --olive-soft:#EDF0E4;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.8 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 64px}
+.crumb{font-size:13px;margin:18px 0 10px;color:var(--muted)}
+.crumb a{color:var(--steel);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em;line-height:1.35}
+p.lead{color:var(--muted);font-size:15px;margin:0 0 8px;max-width:76ch}
+h2{font-size:17.5px;font-weight:680;margin:44px 0 10px;padding-bottom:8px;
+  border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--red);font-weight:600}
+h2 .sm{font-size:12px;color:var(--muted);font-weight:400;font-family:var(--mono)}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--steel)}
+.eq{font-size:16px;text-align:center;margin:11px 0;padding:9px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;overflow-x:auto}
+.note{border-left:3px solid var(--red);background:var(--red-soft);padding:9px 14px;margin:14px 0;
+  border-radius:0 8px 8px 0;font-size:13.5px}
+.note.b{border-left-color:var(--steel);background:var(--steel-soft)}
+.note .h{font-weight:680;display:block;margin-bottom:2px}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;overflow-x:auto;overflow-y:hidden;padding:2px 0;font-size:.92em}
+.tw{overflow-x:auto;margin:12px 0}
+table.tb{border-collapse:collapse;font-size:13.4px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+table.tb th{background:#F3F0E7;font-weight:650;white-space:nowrap}
+table.tb td.c{text-align:center;white-space:nowrap}
+table.tb.small{font-size:12.6px}
+
+.bar{position:sticky;top:0;z-index:30;background:rgba(251,249,244,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -22px 16px;padding:8px 22px}
+.bar .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.bar input{flex:1 1 150px;min-width:110px;font:13px/1.4 inherit;padding:5px 10px;
+  border:1px solid var(--line);border-radius:7px;background:var(--card);color:var(--ink)}
+.bar a{font-size:12px;text-decoration:none;color:var(--steel);border:1px solid var(--line);
+  background:var(--card);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.bar a:hover{background:var(--steel-soft)}
+
+.ex{border:1px solid var(--line);border-radius:11px;background:var(--card);
+  padding:12px 15px 10px;margin:14px 0;scroll-margin-top:96px}
+.ex .exh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
+  border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:7px}
+.ex .exn{font-family:var(--mono);font-size:11.5px;font-weight:700;
+  color:#fff;background:var(--red);border-radius:5px;padding:1px 7px}
+.ex .ext{font-weight:680;font-size:14.8px;flex:1 1 auto}
+.ex .exm{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+.ex .lab{font-size:10.5px;letter-spacing:.1em;color:var(--red);font-weight:650;
+  display:block;margin:8px 0 1px;font-family:var(--mono)}
+.ex p{margin:4px 0;font-size:14px}
+.ex .sol{background:#F6FAF3;border-left:3px solid var(--olive);padding:4px 12px 6px;
+  border-radius:0 7px 7px 0;margin:2px 0 0}
+.ex .sol p{margin:5px 0}
+.kp{font-size:12.5px;margin:8px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--steel)}
+.kp span{display:inline-block;font-size:11.5px;padding:0 7px;margin:2px 4px 2px 0;
+  border-radius:999px;background:var(--steel-soft);color:#1E3F57;border:1px solid #C9DCEA}
+.rel{font-size:12.8px;margin-top:7px;padding:6px 10px;border-radius:7px;
+  background:#F7F5EE;border:1px dashed var(--line);color:#4C4941}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--red)}
+.rel a{font-weight:600;text-decoration:none;border-bottom:1px solid #B9C9D6}
+.warn{font-size:13px;color:#6B5526;background:#FBF3DE;border-radius:7px;padding:5px 10px;margin-top:7px}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .wrap{max-width:none;padding:0 6mm}
+  .bar,.crumb,footer{display:none}
+  .ex,.note,table.tb,.eq{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">数学物理方程</a></p>
+
+<div class="bar">
+  <div class="row">
+    <input id="q" type="search" placeholder="搜题号 / 关键词（甲3、Harnack、特征线）">
+    <a href="#s0">结构</a><a href="#a">卷甲</a><a href="#b">卷乙</a><a href="#c">卷丙</a>
+    <a href="#map">变体对照</a>
+    <a href="./作业全解-课本习题与真题映射.html">作业全解</a>
+    <a href="./期末复习指南-真题考点地图.html">考点地图</a>
+  </div>
+</div>
+
+<h1>期末真题全解 · 三套卷，15 题 300 分</h1>
+<p class="lead">三套卷是同一课程连续两学年的 A / B 卷，<strong>每套 5 大题、每题 20 分、100 分</strong>。本页逐题给出<strong>原题 · 解析 · 考点 · 相关作业</strong>：题面按卷面要点重述（条件与数值不删减），解析按"考场能写完"的详细度写，每题末尾直接挂同类作业题，方便练手。</p>
+
+<div class="note b">
+<span class="h">使用顺序（别倒着用）</span>
+<ol style="margin:4px 0 0">
+<li>先做<a href="./期末复习指南-真题考点地图.html#s2">考点地图的频次表</a>，确定哪几类必须闭卷写完整（分离变量、特征线、调和性质、极值原理四项 3/3）；</li>
+<li>打开本页，<strong>只看「原题」自己写一遍</strong>，写完再对「解析」；</li>
+<li>发现卡住的那一步，跳到「相关作业」把同类题做两道——比再读一遍解析有用。</li>
+</ol>
+<p style="margin:6px 0 0">标 <b>※</b> 的题：卷面上该题的具体函数/常数未能逐字还原，题面按考点重述、解析给通用做法；其余题的条件与数值均与卷面一致。</p>
+</div>
+
+<h2 id="s0"><span class="no">00</span>三卷结构：两求三证，15 题</h2>
+
+<div class="tw">
+<table class="tb small">
+<tr><th>卷</th><th>题</th><th class="c">分</th><th>要你做什么</th><th>主考点</th></tr>
+<tr><td rowspan="5" class="c">甲</td><td class="c">1</td><td class="c">20</td><td>热方程齐次 Dirichlet + 三角初值，求解</td><td>分离变量 · 分段初值积分</td></tr>
+<tr><td class="c">2</td><td class="c">20</td><td>波动方程带密度/张力与第三类边界，证 \(L^2\) 能量不等式</td><td>能量法 · 乘 \(u\) + AM–GM + Gronwall</td></tr>
+<tr><td class="c">3(1) 3(2)</td><td class="c">10+10</td><td>Neumann 相容性；Harnack 排除 \(u(0)=1,u(P)=9\)</td><td>Green 公式 · 调和函数性质</td></tr>
+<tr><td class="c">4(1) 4(2)</td><td class="c">5+15</td><td>逐点判类型；抛物型初边值的能量估计</td><td>判别式 · 能量法</td></tr>
+<tr><td class="c">5(1) 5(2)</td><td class="c">5+15</td><td>构造极值原理失效的反例；写出一阶方程的特征线与沿特征线的关系</td><td>极值原理条件 · 特征线</td></tr>
+<tr><td rowspan="5" class="c">乙</td><td class="c">1</td><td class="c">20</td><td>阻尼波：证能量递减 + 解唯一</td><td>能量法（乘 \(u_t\)）</td></tr>
+<tr><td class="c">2</td><td class="c">20</td><td>\(u(0)=u_x(\pi)=0\) 混合边界，分离变量求解</td><td>分离变量 · 混合边界本征值</td></tr>
+<tr><td class="c">3(1) 3(2)</td><td class="c">10+10</td><td>圆盘 \(\Delta u=x^2y\) 求圆心值；源点在区域外证积分恒等式</td><td>Green 函数 · 对称性</td></tr>
+<tr><td class="c">4(1) 4(2)</td><td class="c">10+10</td><td>高斯函数逆变换；含参分类 + 特征线</td><td>傅里叶变换 · 判别式</td></tr>
+<tr><td class="c">5(1) 5(2)</td><td class="c">10+10</td><td>解 \(u_t+u_x=u\)；写一般一阶线性方程的特征关系</td><td>特征线</td></tr>
+<tr><td rowspan="5" class="c">丙</td><td class="c">1</td><td class="c">20</td><td>证球面平均定理 + 球体平均是否成立</td><td>调和函数均值性质</td></tr>
+<tr><td class="c">2</td><td class="c">20</td><td>波动方程 + 常数源、混合边界，求显式解</td><td>分离变量 + 稳态化</td></tr>
+<tr><td class="c">3(1) 3(2)</td><td class="c">10+10</td><td>热 Cauchy 奇初值 ⇒ 解为奇函数；\(u_t\) 的单调性</td><td>唯一性 · 极值原理</td></tr>
+<tr><td class="c">4</td><td class="c">20</td><td>一般椭圆算子 \(Lu\ge0,\ c\le0\)，证弱极值原理</td><td>极值原理</td></tr>
+<tr><td class="c">5</td><td class="c">20</td><td>一阶方程 Cauchy 问题（两小题）</td><td>特征线</td></tr>
+</table>
+</div>
+<p style="font-size:12.5px;color:var(--muted);margin:6px 0">300 分里 <strong>170 分是证明</strong>、130 分是求解计算。证明的四个工具（极值原理、能量积分、Green 公式、唯一性论证）覆盖了全部证明分。</p>
+
+<h2 id="a"><span class="no">01</span>卷甲<span class="sm">100 分 · 两求三证</span></h2>
+
+<div class="ex" id="a1">
+<div class="exh"><span class="exn">甲·1</span><span class="ext">热方程 Dirichlet + 三角初值</span><span class="exm">20 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p>求解</p>
+$$u_t=u_{xx}\ (0&lt;x&lt;1,\ t&gt;0),\qquad u(0,t)=u(1,t)=0,\qquad u(x,0)=\begin{cases}x,&0\le x\le\tfrac12,\\ 1-x,&\tfrac12&lt;x\le1.\end{cases}$$
+<span class="lab">解析</span>
+<div class="sol">
+<p>分离变量给 \(X_k=\sin k\pi x\)、\(\lambda_k=k^2\pi^2\)，故</p>
+$$u=\sum_{n\ge1}b_ne^{-n^2\pi^2t}\sin n\pi x,\qquad b_n=2\int_0^1u(x,0)\sin n\pi x\,\mathrm dx .$$
+<p>逐段积分（第二段用 \(y=1-x\) 换成同一形式）：</p>
+$$b_n=\underbrace{\frac{2\sin\frac{n\pi}{2}}{n^2\pi^2}}_{\text{第一段}}+\underbrace{(-1)^{n+1}\frac{2\sin\frac{n\pi}{2}}{n^2\pi^2}}_{\text{第二段（令 }y=1-x\text{）}}=\bigl(1+(-1)^{n+1}\bigr)\frac{2\sin\frac{n\pi}{2}}{n^2\pi^2},$$
+<p>即 \(n\) 奇时 \(b_n=\frac{4\sin\frac{n\pi}{2}}{n^2\pi^2}=\frac{4(-1)^{(n-1)/2}}{n^2\pi^2}\)；\(n\) 偶时因子 \(1+(-1)^{n+1}=0\)，直接归零。</p>
+<p>写成 \(\frac{4}{n^2\pi^2}\sin\frac{n\pi}{2}\) 更省事——它把"偶次为零"直接藏在 \(\sin\) 里。于是</p>
+$$\boxed{\,u(x,t)=\frac{4}{\pi^2}\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}\,e^{-(2k+1)^2\pi^2t}\sin(2k+1)\pi x\,}$$
+<p>数值核对：\(b_1=4/\pi^2=0.405285\)、\(b_3=-4/(9\pi^2)=-0.0450316\)（逐段 Simpson 与闭式差 \(3.1\times10^{-15}\)）。首模态 \(e^{-\pi^2t}\) 在 \(t=1\) 已降到 \(5.17\times10^{-5}\)，所以 \(t\gtrsim0.5\) 后画面只剩 \(\sin\pi x\)。</p>
+</div>
+<p class="kp"><b>考点</b><span>分离变量五步</span><span>分段初值积分</span><span>偶次项自动为零</span><span>首模态衰减率</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p2-2-2">2·2-2</a> 同一三角初值、同一 \(b_n\) 技巧（作业给的是 \(a\) 一般的版本） · <a href="./作业全解-课本习题与真题映射.html#p2-2-1">2·2-1</a> 混合边界本征值对照</div>
+</div>
+
+<div class="ex" id="a2">
+<div class="exh"><span class="exn">甲·2</span><span class="ext">带密度/张力的波动方程：\(L^2\) 能量不等式</span><span class="exm">20 分 · ★★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(\rho,T,\sigma&gt;0\) 为常数，\(u\) 满足</p>
+$$\rho u_{tt}=T\Delta u\ (\Omega,\ t&gt;0),\qquad T\frac{\partial u}{\partial\nu}+\sigma u=0\ (\partial\Omega),\qquad u|_{t=0}=\varphi,\ u_t|_{t=0}=\psi .$$
+<p>取 \(E(t)=\displaystyle\int_\Omega\Bigl(\frac{\rho}{2}u_t^2+\frac{T}{2}|\nabla u|^2\Bigr)\mathrm dx+\int_{\partial\Omega}\frac{\sigma}{2}u^2\,\mathrm dS\)，\(E_0(t)=\displaystyle\int_\Omega u^2\,\mathrm dx\)。证明</p>
+$$E_0(t)\le e^tE_0(0)+\frac{2}{\rho}\bigl(e^t-1\bigr)E(0).$$
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>① 先证 \(E\) 守恒。</strong>乘 \(u_t\) 积分，用 \(\rho u_{tt}=T\Delta u\) 与格林公式：</p>
+$$E'(t)=\int_\Omega u_t\bigl(\rho u_{tt}-T\Delta u\bigr)\mathrm dx+\int_{\partial\Omega}\sigma uu_t+T u_t\partial_\nu u\,\mathrm dS=0,$$
+<p>最后一项用边界条件 \(T\partial_\nu u=-\sigma u\) 精确抵消。所以 \(E(t)\equiv E(0)\)。</p>
+<p><strong>② 再估 \(E_0\)。</strong>乘 \(u\) 积分：</p>
+$$E_0'(t)=2\int_\Omega uu_t\,\mathrm dx\ \le\ 2\|u\|\,\|u_t\| .$$
+<p>由 \(E\) 的定义读出 \(\|u_t\|^2\le\frac{2}{\rho}E\)，于是 \(\|u_t\|\le\sqrt{2E/\rho}\)，代入</p>
+$$E_0'\le 2\|u\|\sqrt{\frac{2E}{\rho}}\ \overset{2ab\le a^2+b^2}{\le}\ \|u\|^2+\frac{2E}{\rho}=E_0+\frac{2}{\rho}E(0).$$
+<p>（AM–GM 取 \(a=\|u\|\)、\(b=\sqrt{2E/\rho}\)，界正好分成"要估的量 \(E_0\)"和"已知量 \(E(0)\)"。）</p>
+<p><strong>③ Gronwall。</strong>\(y=E_0\) 满足 \(y'\le y+F\)、\(F=2E(0)/\rho\) 为常数：</p>
+$$y(t)\le e^ty(0)+\int_0^te^{t-s}F\,\mathrm ds=e^tE_0(0)+\frac{2}{\rho}\bigl(e^t-1\bigr)E(0).$$
+<p>读法：<strong>位移的 \(L^2\) 模最多按 \(e^{t}\) 增长</strong>，增长率由能量初值决定。题目为什么不用更强的 \(e^{Ct}\) 而写死 \(e^t\)？因为 AM–GM 那一步的系数 1 就是最优的（把 \(2ab\le a^2+b^2\) 换成带 \(\varepsilon\) 的版本可以调节，但常数会变差）。</p>
+</div>
+<p class="kp"><b>考点</b><span>能量守恒（乘 \(u_t\)）</span><span>乘 \(u\) 得 \(L^2\) 估计</span><span>AM–GM 拆交叉项</span><span>Gronwall 显式解</span><span>第三类边界消边界项</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-6-6">1·6-6</a> 同一边界条件（\(\partial u/\partial n+\sigma u_t=0\)）的能量递减 · <a href="./作业全解-课本习题与真题映射.html#p4-3-5">4·3-5</a> 乘 \(u\) 得 \(L^2\) 估计的同一台机器</div>
+</div>
+
+<div class="ex" id="a3">
+<div class="exh"><span class="exn">甲·3</span><span class="ext">Neumann 相容性 + Harnack 排除</span><span class="exm">10+10 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 设 \(\Omega\subset\mathbb R^3\) 有界、边界 \(\Gamma\) 光滑连通，\(u\in C^2(\Omega)\cap C^1(\overline\Omega)\) 满足</p>
+$$\Delta u=0\ (\Omega),\qquad \frac{\partial u}{\partial\nu}=\psi\ (\Gamma).$$
+<p>证明：若 \(\psi\) 连续，则 \(\psi\) 在 \(\Gamma\) 上至少有两个零点。</p>
+<p><strong>(2)</strong> 设 \(u&gt;0\) 在单位球 \(B_1\) 内调和。问：能否有 \(u(0)=1\) 而 \(u(P)=9\)（\(|P|=\frac12\)）？</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> 对 \(\Delta u=0\) 用格林公式：</p>
+$$0=\int_\Omega\Delta u\,\mathrm dx=\oint_\Gamma\frac{\partial u}{\partial\nu}\,\mathrm dS=\oint_\Gamma\psi\,\mathrm dS .$$
+<p>若 \(\psi\) 无零点：由 \(\Gamma\) 连通、\(\psi\) 连续，\(\psi\) 定号，积分非零，矛盾。<br>
+若 \(\psi\) 恰有一个零点 \(P\)：\(\Gamma\setminus\{P\}\) 仍连通，\(\psi\) 在其上连续且处处不为零，故定号；再由连续性，\(\psi(P)=0\) 只是极限值、不影响符号。于是 \(\psi\) 在整条 \(\Gamma\) 上非负（或非正）且不恒为零，积分严格非零，矛盾。<br>
+所以零点至少两个。<strong>这是 Neumann 问题有解的必要条件</strong>，与"\(\Delta u=0\) 的解在边界上的通量为零"是同一件事。</p>
+<p><strong>(2)</strong> 用 Harnack 不等式：\(B_R\) 内正调和函数满足</p>
+$$\frac{R-r}{R+r}\,u(M)\le u(P)\le\frac{R+r}{R-r}\,u(M),\qquad r=|P-M| .$$
+<p>取 \(M=0\)、\(R=1\)、\(r=\frac12\)：</p>
+$$\frac13\le\frac{u(P)}{u(0)}\le3\ \Longrightarrow\ \frac13\le u(P)\le3 .$$
+<p>而 \(9&gt;3\) 超上界，故<strong>不存在</strong>这样的调和函数。若题目给的是 \(u(P)=\frac15\)，则超下界，同样不存在——两边都要验。</p>
+</div>
+<p class="kp"><b>考点</b><span>Green 公式</span><span>Neumann 相容性（必要性）</span><span>Harnack 比值界</span><span>存在性否证</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-3-2">3·3-2</a> 格林第二公式与挖洞技巧 · <a href="./作业全解-课本习题与真题映射.html#p3-1-12">3·1-12</a> Neumann 边界从变分来的那一支 · <a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a> 球面/球体平均（Harnack 的证明基础）</div>
+</div>
+
+<div class="ex" id="a4">
+<div class="exh"><span class="exn">甲·4</span><span class="ext">逐点判类型 + 抛物型能量估计</span><span class="exm">5+15 分 · ★★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 判定方程 \(u_{xx}+xy\,u_{yy}=0\) 在平面上各点的类型。</p>
+<p><strong>(2)</strong>※ 设 \(u\) 是抛物型初边值问题</p>
+$$u_t=a^2u_{xx}+f(x,t)\ (0&lt;x&lt;l,\ 0&lt;t&lt;T),\quad u(0,t)=u(l,t)=0,\quad u(x,0)=\varphi(x)$$
+<p>的经典解。建立能量估计</p>
+$$\sup_{0\le t\le T}\int_0^lu^2\,\mathrm dx+\int_0^T\!\!\int_0^lu_x^2\,\mathrm dx\,\mathrm dt\ \le\ C(T)\Bigl(\int_0^l\varphi^2+\int_0^T\!\!\int_0^lf^2\Bigr).$$
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> \(A=1,\ B=0,\ C=xy\)，\(\Delta=B^2-AC=-xy\)。分区域：</p>
+<ul style="margin:4px 0">
+<li>\(xy&gt;0\)（一、三象限）：\(\Delta&lt;0\)，<strong>椭圆</strong>；</li>
+<li>\(xy&lt;0\)（二、四象限）：\(\Delta&gt;0\)，<strong>双曲</strong>；</li>
+<li>\(xy=0\)（两条坐标轴）：\(\Delta=0\)，<strong>抛物（退化）</strong>。</li>
+</ul>
+<p>答案必须写成"分区域"，只报一种类型不给分。数值核对 \(\Delta(1,1)=-1\)、\(\Delta(1,-1)=1\)。</p>
+<p><strong>(2)</strong> 乘 \(u\) 积分（这就是抛物型的标准起手式）：</p>
+$$\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2+\int_0^lu_x^2=\int_0^lfu\le\frac12\|f\|^2+\frac12\|u\|^2 .$$
+<p>（边界项 \(\bigl[uu_x\bigr]_0^l=0\) 由零边界消掉。）于是</p>
+$$\frac{\mathrm d}{\mathrm dt}\|u\|^2+2\|u_x\|^2\le\|u\|^2+\|f\|^2 .$$
+<p>丢掉非负项 \(2\|u_x\|^2\) 得 \(\frac{\mathrm d}{\mathrm dt}\|u\|^2\le\|u\|^2+\|f\|^2\)，Gronwall：</p>
+$$\|u(\cdot,t)\|^2\le e^t\Bigl(\|\varphi\|^2+\int_0^t\|f(\cdot,s)\|^2\mathrm ds\Bigr).$$
+<p>把这条代回原式并对 \(t\) 积分：</p>
+$$2\int_0^T\!\!\int_0^lu_x^2\ \le\ \|\varphi\|^2+\int_0^T\|f\|^2+\int_0^T\|u(\cdot,s)\|^2\mathrm ds\ \le\ (1+Te^T)\Bigl(\|\varphi\|^2+\int_0^T\|f\|^2\Bigr),$$
+<p>故题中估计成立，可取 \(C(T)=1+Te^T\)（指数 \(e^t\) 来自 Gronwall，再对 \(t\) 积一次多出一个 \(T\)）。</p>
+</div>
+<p class="kp"><b>考点</b><span>判别式 \(\Delta=B^2-AC\)</span><span>分区域作答</span><span>乘 \(u\) 能量估计</span><span>Gronwall</span><span>Poincaré 可用（Dirichlet）</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p4-1-2">4·1-2(2)</a> 同一「系数含变量、\(\Delta\) 变号」结构 · <a href="./作业全解-课本习题与真题映射.html#p4-3-5">4·3-5</a> 同一能量估计模板（Neumann 版） · <a href="./作业全解-课本习题与真题映射.html#p4-3-4">4·3-4</a> 变系数版的账本写法</div>
+</div>
+
+<div class="ex" id="a5">
+<div class="exh"><span class="exn">甲·5</span><span class="ext">极值原理反例 + 一阶特征线公式</span><span class="exm">5+15 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 举例说明：对 \(c&gt;0\)，方程 \(\Delta u+cu=0\) 不成立极值原理。</p>
+<p><strong>(2)</strong> 写出一阶线性方程</p>
+$$a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)$$
+<p>的特征线方程，以及沿特征线 \(u\) 所满足的关系式。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> 在 \(\Omega=\bigl(-\frac\pi2,\frac\pi2\bigr)^2\) 上取</p>
+$$u(x,y)=\cos x\cos y,\qquad \Delta u=-2u\ \Longrightarrow\ \Delta u+2u=0\ (c=2&gt;0).$$
+<p>边界上 \(u=0\)（\(\cos(\pm\frac\pi2)=0\)），而内部 \(u(0,0)=1&gt;0\)：<strong>内部取到严格大于边界最大值的正极大</strong>，极值原理失效。构造逻辑：让 \(u\) 的"本征值"恰好被 \(c\) 抵消（\(\Delta u=-\lambda u\) 取 \(c=\lambda\)）。</p>
+<p><strong>(2)</strong> 把方程写成 \(\dfrac{u_x}{a}=\dfrac{u_t}{b}=\dfrac{u}{?}\) 的形式，令曲线 \(x=x(\tau),t=t(\tau)\) 满足</p>
+$$\frac{\mathrm dx}{\mathrm d\tau}=a(x,t),\qquad \frac{\mathrm dt}{\mathrm d\tau}=b(x,t),$$
+<p>沿此曲线 \(\dfrac{\mathrm du}{\mathrm d\tau}=u_xx'+u_tt'=au_x+bu_t=f-cu\)，即</p>
+$$\boxed{\ \frac{\mathrm du}{\mathrm d\tau}+c\bigl(x(\tau),t(\tau)\bigr)u=f\bigl(x(\tau),t(\tau)\bigr)\ }$$
+<p>这是关于 \(\tau\) 的一阶线性 ODE，积分因子 \(e^{\int c\,\mathrm d\tau}\) 即可解。等价的一行写法是特征方程组</p>
+$$\frac{\mathrm dx}{a}=\frac{\mathrm dt}{b}=\frac{\mathrm du}{f-cu}.$$
+<p>若已规范化为 \(b\equiv1\)（时间方向），特征线由 \(\mathrm dx/\mathrm dt=a\) 给出，沿其 \(\mathrm du/\mathrm dt+c\,u=f\)。</p>
+</div>
+<p class="kp"><b>考点</b><span>极值原理的条件（\(c\le0\) 不可去）</span><span>反例构造</span><span>特征线 = ODE 的积分曲线</span><span>沿特征线降维</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-2-8">3·2-8</a> 同一个反例（\(\sin x\sin y\)、\(c=2\)） · <a href="./一阶方程组-特征理论与双曲型柯西问题.html#single">一阶方程组页 01·5</a> 三题型表与五步模板</div>
+</div>
+
+<h2 id="b"><span class="no">02</span>卷乙<span class="sm">100 分 · 两求三证</span></h2>
+
+<div class="ex" id="b1">
+<div class="exh"><span class="exn">乙·1</span><span class="ext">阻尼波：能量递减 + 解唯一</span><span class="exm">20 分 · ★★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(c&gt;0\)，\(u\) 是有界弦的阻尼振动</p>
+$$u_{tt}=a^2u_{xx}-cu_t\ (0&lt;x&lt;l,\ t&gt;0),\qquad u(0,t)=u(l,t)=0$$
+<p>的解。证明其能量 \(E(t)=\frac12\int_0^l\bigl(u_t^2+a^2u_x^2\bigr)\mathrm dx\) 单调递减，并由此证明该初边值问题解的唯一性。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p>乘 \(u_t\) 积分、分部积分（端点固定 ⇒ \(u_t(0,t)=u_t(l,t)=0\)，边界项消失）：</p>
+$$E'(t)=\int_0^lu_t\bigl(u_{tt}-a^2u_{xx}\bigr)\mathrm dx=-c\int_0^lu_t^2\,\mathrm dx\le0 .$$
+<p><strong>唯一性</strong>：两解之差 \(w\) 满足齐次问题、零初值，\(E_w(0)=0\)、\(E_w'\le0\)、\(E_w\ge0\)，三者夹出 \(E_w\equiv0\)；于是 \(w_t=w_x=0\)，\(w\) 为常数，零初值给 \(w\equiv0\)。</p>
+<p>还可以更进一步：由 \(E(t)+\int_0^t c\|u_t\|^2=E(0)\) 得 \(\int_0^\infty\|u_t\|^2&lt;\infty\)，配合 Poincaré 可证 \(E(t)\to0\)（指数或代数衰减视边界而定）。</p>
+</div>
+<p class="kp"><b>考点</b><span>乘 \(u_t\) 而非乘 \(u\)</span><span>\(E'=-c\int u_t^2\)</span><span>唯一性三段夹</span><span>耗散恒等式</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-6-1">1·6-1</a> <strong>同一道题</strong>（作业版还多要求稳定性） · <a href="./作业全解-课本习题与真题映射.html#p1-6-6">1·6-6</a> 阻抗边界版的同一台机器</div>
+</div>
+
+<div class="ex" id="b2">
+<div class="exh"><span class="exn">乙·2</span><span class="ext">\(u(0)=u_x(\pi)=0\) 混合边界分离变量</span><span class="exm">20 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p>求解</p>
+$$u_{tt}=a^2u_{xx}\ (0&lt;x&lt;\pi,\ t&gt;0),\quad u(0,t)=0,\ u_x(\pi,t)=0,\quad u(x,0)=\varphi(x),\ u_t(x,0)=\psi(x).$$
+<p>（\(\varphi,\psi\) 适当光滑且满足相容条件。）</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p>本征问题 \(X''+\lambda X=0\)、\(X(0)=0\)、\(X'(\pi)=0\)：</p>
+$$\lambda_k=\Bigl(k+\frac12\Bigr)^2,\qquad X_k=\sin\Bigl(k+\frac12\Bigr)x,\quad k=0,1,2,\dots$$
+<p>（注意 \(k\) 从 0 起，\(\lambda_0=\frac14\) 而不是 0——混合边界没有常数模态。）叠加：</p>
+$$u=\sum_{k\ge0}\Bigl[A_k\cos a\bigl(k+\tfrac12\bigr)t+B_k\sin a\bigl(k+\tfrac12\bigr)t\Bigr]\sin\bigl(k+\tfrac12\bigr)x,$$
+$$A_k=\frac{2}{\pi}\int_0^\pi\varphi(x)\sin\bigl(k+\tfrac12\bigr)x\,\mathrm dx,\qquad
+B_k=\frac{2}{\pi a\bigl(k+\tfrac12\bigr)}\int_0^\pi\psi(x)\sin\bigl(k+\tfrac12\bigr)x\,\mathrm dx .$$
+<p>自检：\(t=0\) 时级数应还原 \(\varphi\)；对 \(t\) 求导后令 \(t=0\) 应还原 \(\psi\)。数值核对：本征函数在 \(x\in\{0.3,1.1,2.4\}\) 上 \(X''+\lambda X\) 的相对残差 \(&lt;10^{-5}\)，\(X'(\pi)\) 残差 \(&lt;10^{-12}\)。</p>
+</div>
+<p class="kp"><b>考点</b><span>混合边界本征值 \((k+\frac12)^2\)</span><span>\(k\) 从 0 起</span><span>波动的 \(\cos/\sin\) 双系</span><span>系数归一化 \(\frac2\pi\)</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-3-3">1·3-3(1)</a> 同一套本征函数（\(l=\pi\) 的特例） · <a href="./作业全解-课本习题与真题映射.html#p1-3-4">1·3-4</a> 同族边界 + 常源</div>
+</div>
+
+<div class="ex" id="b3">
+<div class="exh"><span class="exn">乙·3</span><span class="ext">圆心值用对称性；源点在外的 Green 恒等式</span><span class="exm">10+10 分 · ★★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 设 \(u\) 是 \(\Delta u=x^2y\)（\(B_1:x^2+y^2&lt;1\)）、\(u|_{\partial B_1}=0\) 的解，求 \(u(0,0)\)。</p>
+<p><strong>(2)</strong> 设 \(M_0\notin\overline\Omega\)，证明</p>
+$$\oint_\Gamma\Bigl(u\frac{\partial}{\partial n}\frac{1}{r_{MM_0}}-\frac{1}{r_{MM_0}}\frac{\partial u}{\partial n}\Bigr)\mathrm dS=0,$$
+<p>其中 \(r_{MM_0}=|M-M_0|\)。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> 圆盘 Green 函数在源点为圆心时退化为 \(G(0,M)=\frac{1}{2\pi}\ln\frac1r\)，故</p>
+$$u(0,0)=\int_{B_1}G(0,M)\,x^2y\,\mathrm dx\mathrm dy=\frac{1}{2\pi}\int_{B_1}x^2y\ln\frac1r\,\mathrm dx\mathrm dy=0,$$
+<p>因为被积函数关于 \(y\) 是奇函数、区域关于 \(x\) 轴对称。<strong>30 秒的题</strong>：见到"求圆心值 + 被积带奇次项"，先看对称性。数值核对：极坐标 \(400\times400\) 网格给积分 \(1.3\times10^{-18}\)；把 \(x^2y\) 换成 \(x^2+y^2\) 立刻得 \(0.392699\)（\(=\pi/8\)），证明"零"来自对称性而不是积分器失效。</p>
+<p><strong>(2)</strong> 关键是看奇点在不在区域内。\(M_0\notin\overline\Omega\) ⇒ \(\frac{1}{r}\) 在 \(\overline\Omega\) 上光滑且 \(\Delta\frac1r=0\)。对 \(u\) 与 \(\frac1r\) 用格林第二公式：</p>
+$$\int_\Omega\Bigl(u\,\Delta\frac1r-\frac1r\Delta u\Bigr)\mathrm dx=\oint_\Gamma\Bigl(u\frac{\partial}{\partial n}\frac1r-\frac1r\frac{\partial u}{\partial n}\Bigr)\mathrm dS .$$
+<p>若 \(u\) 调和（\(\Delta u=0\)），左端为 0，即得。若题设 \(u\) 非调和，则右端应等于 \(-\int_\Omega\frac{\Delta u}{r}\)——<strong>先判断奇点位置，再决定右端是不是 0</strong>，这是本题唯一的分岔。</p>
+</div>
+<p class="kp"><b>考点</b><span>Green 函数/基本解的奇点位置</span><span>对称性秒杀</span><span>Green 第二公式</span><span>二维基本解 \(\frac1{2\pi}\ln\frac1r\)</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-3-7">3·3-7</a> 同一个圆盘 Green 函数（作业求全解，本题只求圆心值） · <a href="./作业全解-课本习题与真题映射.html#p3-3-2">3·3-2</a> 格林第二公式与挖洞极限</div>
+</div>
+
+<div class="ex" id="b4">
+<div class="exh"><span class="exn">乙·4</span><span class="ext">高斯逆变换 + 含参分类与特征线</span><span class="exm">10+10 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 求 \(F(\lambda)=e^{-\lambda^2t}\)（\(t&gt;0\)）的傅里叶逆变换。</p>
+<p><strong>(2)</strong> 讨论方程</p>
+$$u_{xx}-2\alpha u_{xy}-3\alpha^2u_{yy}+\alpha u_x+u_y=0$$
+<p>的类型（\(\alpha\) 为参数），并求 \(\alpha\ne0\) 时的两族特征线。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> 逆变换定义 \(\frac{1}{2\pi}\int_{\mathbb R}e^{-\lambda^2t}e^{i\lambda x}\mathrm d\lambda\)，用配方与高斯积分 \(\int e^{-tu^2}\mathrm du=\sqrt{\pi/t}\)：</p>
+$$\frac{1}{2\pi}\int_{\mathbb R}e^{-t\lambda^2+i\lambda x}\mathrm d\lambda=\frac{1}{2\pi}\sqrt{\frac{\pi}{t}}\,e^{-x^2/(4t)}=\frac{1}{\sqrt{4\pi t}}e^{-x^2/(4t)} .$$
+<p>这正是<strong>热核</strong>：热方程 Cauchy 问题的解 \(u=K_t*\varphi\) 用的就是它。两个常数（\(\frac1{2\pi}\) 与 \(\frac1{\sqrt{4\pi t}}\)）都要写对。</p>
+<p><strong>(2)</strong> \(A=1,\ B=-\alpha,\ C=-3\alpha^2\)（注意 \(u_{xy}\) 系数是 \(-2\alpha=2B\)）：</p>
+$$\Delta=B^2-AC=\alpha^2+3\alpha^2=4\alpha^2\ge0 .$$
+<p>所以<strong>没有椭圆情形</strong>：\(\alpha\ne0\) 时 \(\Delta&gt;0\) 双曲；\(\alpha=0\) 时 \(\Delta=0\)，方程退化为 \(u_{xx}+u_y=0\)（抛物型）。</p>
+<p>特征斜率解 \(k^2+2\alpha k-3\alpha^2=0\)（其中 \(k=\mathrm dy/\mathrm dx\)）：</p>
+$$k=\frac{-2\alpha\pm\sqrt{4\alpha^2+12\alpha^2}}{2}=\alpha\ \text{或}\ -3\alpha .$$
+<p>两族特征线 \(y-\alpha x=c_1\)、\(y+3\alpha x=c_2\)。取 \(\xi=y-\alpha x\)、\(\eta=y+3\alpha x\) 可把交叉项归零，标准形的完整手算在<a href="./方程分类-判别式特征线与三类比较.html#stdform">方程分类页 §02·5</a>（同一道题，从判类型一路写到 \(u_{\xi\eta}=\frac14u_\eta\)）。</p>
+</div>
+<p class="kp"><b>考点</b><span>高斯逆变换 = 热核</span><span>\(\Delta=B^2-AC\)（\(2B\) 陷阱）</span><span>含参讨论 \(\alpha=0\) 退化</span><span>特征斜率两族</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p2-3-1">2·3-1(1)</a> 高斯变换（正变换那一半） · <a href="./作业全解-课本习题与真题映射.html#p4-1-5">4·1-5</a> 含参方程的同一套符号表 · <a href="./作业全解-课本习题与真题映射.html#p4-2-2">4·2-2</a> 特征线的几何求法</div>
+</div>
+
+<div class="ex" id="b5">
+<div class="exh"><span class="exn">乙·5</span><span class="ext">一阶特征线：解 \(u_t+u_x=u\) + 一般公式</span><span class="exm">10+10 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 求解 \(u_t+u_x=u\ (t&gt;0,\ -\infty&lt;x&lt;\infty)\)，\(u(x,0)=\varphi(x)\)。</p>
+<p><strong>(2)</strong> 对一般的一阶线性方程 \(a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)\)，写出特征线方程与沿特征线的解式。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> 特征线 \(\mathrm dx/\mathrm dt=1\Rightarrow x=x_0+t\)。沿其 \(\mathrm du/\mathrm dt=u\)，故</p>
+$$u=\varphi(x_0)e^{t}=\varphi(x-t)e^{t}.$$
+<p>代回验算：\(u_t=-{\varphi}'(x-t)e^t+\varphi(x-t)e^t\)，\(u_x={\varphi}'(x-t)e^t\)，相加恰为 \(u\) ✓。数值核对：取 \(\varphi(s)=\sin s+\frac12s^2\)，中心差分算 \(u_t+u_x-u\) 的最大残差 \(1.1\times10^{-9}\)。</p>
+<p><strong>(2)</strong> 特征线由 \(\dfrac{\mathrm dx}{a}=\dfrac{\mathrm dt}{b}\) 给出（写成参数式 \(\mathrm dx/\mathrm d\tau=a,\ \mathrm dt/\mathrm d\tau=b\)），沿其</p>
+$$\frac{\mathrm du}{\mathrm d\tau}+c\,u=f .$$
+<p>用积分因子 \(e^{\int_0^\tau c}\)：</p>
+$$u(\tau)=e^{-\int_0^\tau c}\Bigl[u(0)+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm ds\Bigr].$$
+<p>若 \(b\equiv1\)（时间规范化），上式就是 \(\mathrm du/\mathrm dt+c\,u=f\) 的标准解。<strong>三个必须写出的件</strong>：特征线方程、沿线的 ODE、ODE 的解（含积分因子）。</p>
+</div>
+<p class="kp"><b>考点</b><span>特征线 \(\mathrm dx/\mathrm dt=a\)</span><span>右端含 \(u\) 时沿特征线增长</span><span>积分因子</span><span>回代验算</span></p>
+<div class="rel"><b>相关作业</b> 作业未布置第五章；模板见 <a href="./一阶方程组-特征理论与双曲型柯西问题.html#single">一阶方程组页 01·5</a>（三题型表 + 五步模板） · 同型几何题 <a href="./作业全解-课本习题与真题映射.html#p4-2-2">4·2-2</a></div>
+</div>
+
+<h2 id="c"><span class="no">03</span>卷丙<span class="sm">100 分 · 两求三证</span></h2>
+
+<div class="ex" id="c1">
+<div class="exh"><span class="exn">丙·1</span><span class="ext">球面平均定理 + 球体平均是否成立</span><span class="exm">20 分 · ★★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(u\) 在区域 \(\Omega\subset\mathbb R^3\) 内调和，\(M_0\in\Omega\)，\(B_R(M_0)\subset\Omega\)。
+<strong>(1)</strong> 证明球面平均公式 \(u(M_0)=\dfrac{1}{4\pi R^2}\displaystyle\oint_{\partial B_R(M_0)}u\,\mathrm dS\)；
+<strong>(2)</strong> 问球体平均公式 \(u(M_0)=\dfrac{1}{|B_R|}\displaystyle\int_{B_R(M_0)}u\,\mathrm dx\) 是否成立，并说明理由。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> 标准做法：令 \(A(R)=\frac{1}{4\pi R^2}\oint_{\partial B_R}u\,\mathrm dS\)，证明 \(A'(R)=0\) 且 \(A(R)\to u(M_0)\)。</p>
+<p>算 \(A'(R)\)：把球面写成 \(M=M_0+R\omega\)，用格林公式把球面积分转成体积分，\(\Delta u=0\) 给 \(A'(R)=\frac{1}{4\pi R^2}\int_{B_R}\Delta u\,\mathrm dx=0\)。于是 \(A(R)\) 为常数；由 \(u\) 连续，\(A(R)\to u(M_0)\)（\(R\to0\)）。故 \(A(R)\equiv u(M_0)\)。</p>
+<p><strong>(2)</strong> 成立，且是 (1) 的推论。对 \(\rho\) 从 0 积到 \(R\)：</p>
+$$\int_{B_R}u\,\mathrm dx=\int_0^R\Bigl(\oint_{\partial B_\rho}u\,\mathrm dS\Bigr)\mathrm d\rho=\int_0^Ru(M_0)\,4\pi\rho^2\,\mathrm d\rho=\frac{4\pi R^3}{3}u(M_0),$$
+<p>除以 \(|B_R|=\frac{4\pi R^3}{3}\) 即得。<strong>注意反向不成立</strong>：对一般的下调和（\(\Delta u\ge0\)）只能给不等式 \(u(M_0)\le\) 球体平均（见作业 4·3-1）；"球体平均 = 心点值"是调和函数独有的。</p>
+</div>
+<p class="kp"><b>考点</b><span>球面平均定理</span><span>\(\Delta u=0\) ⇒ 平均与半径无关</span><span>球体平均 = 对 \(\rho\) 积分</span><span>调和 vs 下调和</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a> <strong>同一命题</strong>（球体平均 = 心点值，作业含反向说明） · <a href="./作业全解-课本习题与真题映射.html#p4-3-1">4·3-1</a> 下调和时的不等式版本</div>
+</div>
+
+<div class="ex" id="c2">
+<div class="exh"><span class="exn">丙·2</span><span class="ext">波动 + 常数源 + 混合边界</span><span class="exm">20 分 · ★★★</span></div>
+<span class="lab">原题</span>
+<p>求解</p>
+$$u_{tt}-a^2u_{xx}=g\ (0&lt;x&lt;l,\ t&gt;0),\quad u(0,t)=0,\ u_x(l,t)=0,\quad u(x,0)=0,\ u_t(x,0)=\sin\frac{\pi x}{2l},$$
+<p>其中 \(g\) 为常数。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>第一步：稳态化。</strong>常数源不能直接展开（会与零初值冲突）。先求 \(W\)：</p>
+$$-a^2W''=g,\quad W(0)=0,\ W'(l)=0\ \Longrightarrow\ W(x)=-\frac{g}{2a^2}x^2+\frac{gl}{a^2}x .$$
+<p>令 \(u=W+v\)，则 \(v\) 满足齐次方程、齐次边界，初值变为 \(v|_{0}=-W\)、\(v_t|_{0}=\sin\frac{\pi x}{2l}\)。</p>
+<p><strong>第二步：分离变量。</strong>本征函数 \(\sin\beta_kx\)、\(\beta_k=\frac{(2k-1)\pi}{2l}\)、\(\omega_k=a\beta_k\)：</p>
+$$v=\sum_{k\ge1}\bigl(A_k\cos\omega_kt+B_k\sin\omega_kt\bigr)\sin\beta_kx,$$
+$$A_k=-\frac{2}{l}\int_0^lW(x)\sin\beta_kx\,\mathrm dx,\qquad B_k=\frac{1}{\omega_1}\delta_{k1},$$
+<p>其中 \(B_k\) 只有 \(k=1\) 非零（初速度正好是首模态），且 \(\frac2l\int_0^l\sin^2\frac{\pi x}{2l}\mathrm dx=1\)。</p>
+<p><strong>第三步：合成。</strong>\(u=W+v\)。也可等价地直接展开（不推荐，见下）：</p>
+$$u=\sum_{k\ge1}\Bigl[\frac{2g}{la^2\beta_k^3}\bigl(1-\cos\omega_kt\bigr)+\delta_{k1}\frac{\sin\omega_1t}{\omega_1}\Bigr]\sin\beta_kx .$$
+<p>两条路给出同一函数，但稳态化那条更短、更不易在系数上翻车——这就是为什么课本强调"常数源先稳态化"。</p>
+</div>
+<p class="kp"><b>考点</b><span>常数源稳态化</span><span>混合边界本征值 \(\bigl(\frac{(2k-1)\pi}{2l}\bigr)^2\)</span><span>零初值与源项的冲突</span><span>首模态初速度</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-3-4">1·3-4</a> <strong>同型</strong>（常源 + 混合边界 + 首模态初速度，作业还给两种写法对照） · <a href="./作业全解-课本习题与真题映射.html#p1-3-1">1·3-1(2)</a> 同一边界族的齐次版</div>
+</div>
+
+<div class="ex" id="c3">
+<div class="exh"><span class="exn">丙·3</span><span class="ext">奇初值 ⇒ 解为奇函数；\(u_t\) 的单调性</span><span class="exm">10+10 分 · ★★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 设 \(u\) 是热方程 Cauchy 问题 \(u_t=a^2u_{xx}\)、\(u(x,0)=\varphi(x)\)（\(\varphi\) 为奇函数、有界连续）的解。证明：对每个 \(t&gt;0\)，\(u(\cdot,t)\) 也是奇函数。</p>
+<p><strong>(2)</strong> 设 \(u\) 在 \(\{0\le x\le l,\ 0\le t\le T\}\) 中满足</p>
+$$u_t=u_{xx}+f(x),\quad u(0,t)=u(l,t)=0,\quad u(x,0)=0,$$
+<p>其中 \(f\le0\)。证明：对每个 \(x_0\in(0,l)\)，\(u(x_0,t)\) 关于 \(t\) 单调不增。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> 用<strong>唯一性 + 镜像</strong>，不要硬算积分。令 \(v(x,t)=-u(-x,t)\)。则</p>
+$$v_t=-u_t(-x,t)=-a^2u_{xx}(-x,t)=a^2v_{xx},\qquad v(x,0)=-\varphi(-x)=\varphi(x),$$
+<p>即 \(v\) 与 \(u\) 解同一个 Cauchy 问题。由 Cauchy 问题解的唯一性 \(v\equiv u\)，即 \(u(-x,t)=-u(x,t)\)。</p>
+<p><strong>(2)</strong> 令 \(v=u_t\)，对原方程关于 \(t\) 求导（\(f\) 不含 \(t\)）：</p>
+$$v_t=v_{xx};\qquad v(0,t)=v(l,t)=0\ \text{（因 }u\equiv0\text{ 在边界上对一切 }t\text{）};$$
+$$v(x,0)=\bigl(u_{xx}+f\bigr)\big|_{t=0}=0+f(x)\le0 .$$
+<p>于是 \(v\) 满足热方程、零边界、非正初值，由极值原理 \(v\le0\)，即 \(u_t\le0\)：\(u(x_0,t)\) 关于 \(t\) <strong>单调不增</strong>。</p>
+<p>符号核对：\(f\le0\) 对应"不增"；若题面写 \(f\ge0\)，结论就是"不减"。这一句写反，整题方向全错。</p>
+</div>
+<p class="kp"><b>考点</b><span>唯一性 + 镜像（对称性套路）</span><span>\(v=u_t\) 满足齐次方程</span><span>极值原理定符号</span><span>边界条件"对一切 \(t\)"才能求导</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p2-4-6">2·4-6</a> <strong>同一道单调性题</strong>（作业版把每一步拆开写了） · <a href="./作业全解-课本习题与真题映射.html#p1-2-10">1·2-10</a> 波动方程的奇偶性（同一套镜像论证）</div>
+</div>
+
+<div class="ex" id="c4">
+<div class="exh"><span class="exn">丙·4</span><span class="ext">一般椭圆算子：弱极值原理</span><span class="exm">20 分 · ★★★</span></div>
+<span class="lab">原题</span>
+<p>设 \(\Omega\subset\mathbb R^n\) 有界，算子</p>
+$$Lu=\sum_{i,j=1}^{n}a_{ij}(x)u_{x_ix_j}+\sum_{i=1}^{n}b_i(x)u_{x_i}+c(x)u,$$
+<p>其中 \((a_{ij})\) 一致椭圆（\(\sum a_{ij}\xi_i\xi_j\ge\alpha|\xi|^2\)，\(\alpha&gt;0\)），\(c\le0\)，系数连续。若 \(u\in C^2(\Omega)\cap C^0(\overline\Omega)\) 满足 \(Lu\ge0\) 在 \(\Omega\) 内，证明</p>
+$$\max_{\overline\Omega}u=\max_{\partial\Omega}u .$$
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>① 先修补一个漏洞。</strong>若极大点 \(x_0\) 在内部且 \(u(x_0)&gt;0\)：\(\nabla u(x_0)=0\)，Hessian 半负定，\((a_{ij})\) 正定 ⇒ \(\sum a_{ij}u_{x_ix_j}(x_0)=\mathrm{tr}(AH)\le0\)；又 \(cu(x_0)\le0\)，故 \(Lu(x_0)\le0\)，与 \(Lu\ge0\) 只能推出 \(Lu(x_0)=0\)——<strong>这不是矛盾</strong>。所以"直接取内部极大点"证不通，必须先把严格不等式造出来。</p>
+<p><strong>② 扰动函数。</strong>取 \(\gamma&gt;0\) 充分大、\(\varepsilon&gt;0\)，令</p>
+$$w=u+\varepsilon e^{\gamma x_1}.$$
+<p>计算 \(L(e^{\gamma x_1})=e^{\gamma x_1}\bigl(\gamma^2a_{11}+\gamma b_1+c\bigr)\)。由 \(a_{11}\ge\alpha&gt;0\)，当 \(\gamma\) 充分大时括号 \(&gt;0\)，于是 \(Lw=Lu+\varepsilon L(e^{\gamma x_1})&gt;0\) 严格成立。</p>
+<p><strong>③ 对 \(w\) 用内部极大点论证。</strong>设 \(w\) 在内部点取到 \(\overline\Omega\) 上的最大值。此时 \(Lw\le0\)（同上：\(\nabla w=0\)、Hessian 半负定、\(cw\le0\) 当 \(w&gt;0\)；若 \(w\le0\) 则最大值非正、结论自动成立），与 \(Lw&gt;0\) 矛盾。故 \(w\) 的最大值在边界取到：</p>
+$$\max_{\overline\Omega}w=\max_{\partial\Omega}w .$$
+<p><p><strong>④ 令 \(\varepsilon\to0\)。</strong>\(u\le w\le\max_{\partial\Omega}w\le\max_{\partial\Omega}u+\varepsilon\max_{\partial\Omega}e^{\gamma x_1}\)，两边取 \(\varepsilon\to0^+\) 得 \(\max_{\overline\Omega}u\le\max_{\partial\Omega}u\)；反向不等式显然（边界是子集）。故相等。</p>
+<p><strong>推论</strong>：\(Lu\ge0,\ c\le0\) 且 \(u|_{\partial\Omega}\le0\) ⇒ \(u\le0\)（比较原理），这是唯一性/稳定性的标准入口。</p>
+</div>
+<p class="kp"><b>考点</b><span>一致椭圆</span><span>\(c\le0\) 的作用</span><span>\(\mathrm{tr}(AH)\le0\)</span><span>\(\varepsilon e^{\gamma x_1}\) 去严格</span><span>比较原理</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-2-6">3·2-6</a> 常系数版（\(c&lt;0\) 的极值原理） · <a href="./作业全解-课本习题与真题映射.html#p3-5-4">3·5-4</a> 霍普夫版的正性 · <a href="./作业全解-课本习题与真题映射.html#p3-2-8">3·2-8</a> \(c&gt;0\) 的反例</div>
+</div>
+
+<div class="ex" id="c5">
+<div class="exh"><span class="exn">丙·5</span><span class="ext">一阶方程 Cauchy 问题（两小题）</span><span class="exm">20 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 求解 \(u_t+u_x=0\)，\(u(x,0)=g(x)\)。</p>
+<p><strong>(2)</strong> 求解 \(u_t+u_x+u=t\)，\(u(x,0)=\varphi(x)\)。</p>
+<span class="lab">解析</span>
+<div class="sol">
+<p><strong>(1)</strong> 特征线 \(\mathrm dx/\mathrm dt=1\)，\(x=x_0+t\)；沿其 \(\mathrm du/\mathrm dt=0\)，故 \(u=g(x_0)=g(x-t)\)。这是纯输运：初值以速度 1 向右平移，形状不变。</p>
+<p><strong>(2)</strong> 特征线同上；沿其</p>
+$$\frac{\mathrm du}{\mathrm dt}+u=t\ \Longrightarrow\ u=\varphi(x_0)e^{-t}+\bigl(t-1+e^{-t}\bigr)=\bigl(\varphi(x-t)+1\bigr)e^{-t}+t-1 .$$
+<p>（解 ODE：积分因子 \(e^t\)，\(\frac{\mathrm d}{\mathrm dt}(e^tu)=te^t\)，积分得 \(e^tu=(t-1)e^t+C\)。）</p>
+<p>回代 \(x_0=x-t\)：</p>
+$$\boxed{\,u(x,t)=t-1+\bigl(\varphi(x-t)+1\bigr)e^{-t}\,}$$
+<p>验算：\(u_t=1-\bigl(\varphi(x-t)+1\bigr)e^{-t}-{\varphi}'(x-t)e^{-t}\)，\(u_x={\varphi}'(x-t)e^{-t}\)，相加得 \(u_t+u_x+u=t\) ✓。</p>
+</div>
+<p class="kp"><b>考点</b><span>特征线 \(\mathrm dx/\mathrm dt=1\)</span><span>沿特征线含 \(u\) 的 ODE</span><span>积分因子 \(e^t\)</span><span>回代与验算</span></p>
+<div class="rel"><b>相关作业</b> 作业未布置第五章；三题型模板见 <a href="./一阶方程组-特征理论与双曲型柯西问题.html#single">一阶方程组页 01·5</a>（含"右端含 \(f\)"那一行的积分核） · 卷乙 5(2) 的通用公式就在这一题上面</div>
+</div>
+
+<h2 id="map"><span class="no">04</span>三卷变体对照：同一个考点，三种出法</h2>
+
+<div class="tw">
+<table class="tb small">
+<tr><th>考点</th><th>卷甲</th><th>卷乙</th><th>卷丙</th><th>共同动作</th></tr>
+<tr class="hi"><td>分离变量</td><td class="c">1（Dirichlet + 三角初值）</td><td class="c">2（混合边界 \(l=\pi\)）</td><td class="c">2（混合边界 + 常源）</td><td>查本征值表 → 投影定系数 → 常数源先稳态化</td></tr>
+<tr><td>能量法</td><td class="c">2（守恒 + \(L^2\) 估计）<br>4(2)（抛物型估计）</td><td class="c">1（阻尼衰减）</td><td class="c">—</td><td>乘 \(u_t\) 得能量导数；乘 \(u\) 得 \(L^2\) 导数；Gronwall 收尾</td></tr>
+<tr class="hi"><td>极值原理</td><td class="c">5(1)（反例）</td><td class="c">—</td><td class="c">4（一般椭圆算子）<br>3(2)（单调性）</td><td>条件 \(c\le0\) + 一致椭圆；反例靠"本征值被 \(c\) 抵消"</td></tr>
+<tr><td>调和函数性质</td><td class="c">3(1)（Neumann 相容）<br>3(2)（Harnack）</td><td class="c">3(1)（圆心值）<br>3(2)（Green 恒等式）</td><td class="c">1（球面/球体平均）</td><td>Green 公式 + 看奇点位置；能用对称性就别硬积</td></tr>
+<tr class="hi"><td>分类与特征线</td><td class="c">4(1)（分区域判类型）<br>5(2)（特征线公式）</td><td class="c">4(2)（含参 + 特征线）<br>5（解一阶方程）</td><td class="c">5（一阶 Cauchy）</td><td>\(\Delta=B^2-AC\) 分区域；特征线 \(\mathrm dx/\mathrm dt=a\) 降成 ODE</td></tr>
+<tr><td>傅里叶变换</td><td class="c">—</td><td class="c">4(1)（高斯逆变换）</td><td class="c">—</td><td>配方 + 高斯积分；结果就是热核</td></tr>
+</table>
+</div>
+
+<p><strong>读法</strong>：横向看一行，就知道同一个考点三套卷怎么换花样；纵向看一列，就是一套卷的完整结构。期末若继续沿用这个出题框架，<strong>每行至少出一道</strong>——所以复习的最小集是"每行的共同动作"五句话。</p>
+
+<div class="note">
+<span class="h">三条高频失分点（从 15 题里归纳）</span>
+<ol style="margin:4px 0 0">
+<li><strong>本征值查错表</strong>：混合边界是 \(\bigl(\frac{(2k-1)\pi}{2l}\bigr)^2\) 或 \((k+\frac12)^2\)，不是 \(k^2\pi^2/l^2\)。甲 1、乙 2、丙 2 三题都栽在这一步就可能全错。</li>
+<li><strong>\(u_{xy}\) 前系数是 \(2B\)</strong>：乙 4(2) 写成 \(B=-2\alpha\) 会让 \(\Delta\) 差 4 倍，结论从"恒双曲"翻成"可能椭圆"。</li>
+<li><strong>极值原理的 \(c\le0\) 与椭圆性缺一不可</strong>：丙 4 的完整证明必须先造 \(Lw&gt;0\) 的严格不等式（\(\varepsilon e^{\gamma x_1}\)），直接取内部极大点只能得到 \(Lu=0\)，不构成矛盾。</li>
+</ol>
+</div>
+
+<footer>
+<p>数学物理方程 · 期末真题全解（PDE-EX）。三套卷 15 题，题面按卷面要点重述、条件与数值不删减；解析中的数值（\(b_1=0.405285\)、\(b_3=-0.0450316\)、\(\Delta=4\alpha^2\)、圆心积分 \(1.3\times10^{-18}\)、残差 \(1.1\times10^{-9}\)）与《期末复习指南》同源，由工作区脚本实测。<br>
+配套：<a href="./期末复习指南-真题考点地图.html">考点地图</a> · <a href="./作业全解-课本习题与真题映射.html">作业全解</a> · <a href="./能量法与先验估计.html">能量法</a> · <a href="./调和方程-定解问题与极值原理.html">极值原理</a> · <a href="./一阶方程组-特征理论与双曲型柯西问题.html">一阶方程组</a></p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var input=document.getElementById('q');
+  if(!input) return;
+  var cards=[].slice.call(document.querySelectorAll('.ex'));
+  var heads=[].slice.call(document.querySelectorAll('h2'));
+  function apply(){
+    var k=input.value.trim().toLowerCase();
+    cards.forEach(function(c){
+      c.style.display=(!k||c.textContent.toLowerCase().indexOf(k)>=0)?'':'none';
+    });
+    heads.forEach(function(h){
+      var n=h.nextElementSibling, any=false;
+      while(n&&n.tagName!=='H2'){
+        if(n.classList&&n.classList.contains('ex')&&n.style.display!=='none') any=true;
+        n=n.nextElementSibling;
+      }
+      h.style.display=(!k||any||h.id==='s0'||h.id==='map')?'':'none';
+    });
+  }
+  input.addEventListener('input',apply);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五大定理 · 内容、用法与真题 · 泛函分析</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 本页 = 泛函分析专题第 1 页（图号 FA-T1），主题是把五个定理打包成「工具」：
+     一致有界原理 / 开映射定理 / 逆算子定理 / 闭图像定理 / Hahn–Banach 有界延拓定理。
+  2. 组织顺序：速查表 → 决策图（信号 → 工具）→ 五张定理卡（陈述 / 证明要点 / 用法模板 / 真题）→
+     真题总映射 → 三条组合拳 → 判定红线。
+  3. 真题只写「2024 卷 A / 2025 卷 A + 题号」，不写学校与教师（脱敏硬规则）。
+  4. 依赖关系（写错会误导）：
+     · Baire → 一致有界原理、开映射定理
+     · 开映射 → 逆算子定理、闭图像定理（闭图像用投影 p:G(T)→X 的双射）
+     · Hahn–Banach 独立（用 Zorn），不依赖 Baire
+     一致有界原理不是开映射的前提；两者平级、同源于 Baire。
+  5. 版式身份「靛纸」沿用 FA 系列；无 canvas、无脚本，只需过公式闸门与排版闸门。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;gap:0;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+table.tb{border-collapse:collapse;margin:14px 0;font-size:13.4px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:13px;color:#232a4e}
+table.tb tr.hi td{background:var(--indigo-soft)}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+table.tb .nm{font-family:var(--mono);font-weight:600;color:var(--indigo);white-space:nowrap}
+/* 定理卡 */
+.thm{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:18px 0;padding:16px 20px 18px}
+.th-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 8px}
+.th-n{font-family:var(--mono);font-size:12px;font-weight:700;color:#fff;background:var(--ink);
+ border-radius:4px;padding:2px 8px;letter-spacing:.04em;flex:none}
+.th-t{font-size:15.5px;font-weight:680}
+.th-src{font-family:var(--mono);font-size:11px;color:var(--violet);background:var(--violet-soft);
+ border-radius:4px;padding:1px 7px;flex:none}
+.thm .lab{font-family:var(--mono);font-size:10.8px;letter-spacing:.1em;color:var(--indigo);
+ font-weight:700;margin:14px 0 2px}
+.thm p{margin:4px 0}
+.thm .st{border-left:3px solid var(--indigo);background:#f5f7fe;border-radius:0 7px 7px 0;
+ padding:8px 14px;margin:2px 0 4px}
+.thm .st p{margin:0;font-size:14.6px}
+.thm ul{margin:4px 0;padding-left:20px}
+.thm li{margin:4px 0}
+.thm .pit{border-left:3px solid var(--amber);background:var(--amber-soft);padding:8px 14px;
+ margin:12px 0 0;border-radius:0 7px 7px 0;font-size:13.4px}
+.thm .pit b{color:var(--amber)}
+.fig{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 10px 6px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:12.4px;color:var(--ink2);padding:6px 8px 8px;line-height:1.7}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+ font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){
+ table.tb{font-size:12.4px}
+ table.tb td,table.tb th{padding:5px 6px}
+}
+@media print{
+ h2{page-break-after:avoid}
+ .thm,table.tb,.fig{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-T1</p></div>
+ <div class="cell" style="flex:2 1 240px"><p class="k">主题</p><p class="v">五大定理：内容 · 用法 · 考法</p></div>
+ <div class="cell"><p class="k">定位</p><p class="v">专题</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>把五条定理当工具用</h1>
+<p class="lead">一致有界原理、开映射定理、逆算子定理、闭图像定理、有界延拓定理（Hahn–Banach）——这五条在试卷上从不以「请证明」的形式单独出现，而是藏在别的题里当<strong>一步</strong>。这一页把每条拆成三件事：<strong>陈述与条件</strong>、<strong>看到什么信号就用它</strong>、<strong>在两份真题里它出现在哪一步</strong>。配套的逐题完整解答见 <a href="期末复习指南.html">FA-R1 期末复习指南</a>。</p>
+<p class="hint">阅读顺序建议：先看 §00 速查表建立索引，再按卡看用法，最后用 §03 的总映射检查「哪题用了哪条」。</p>
+
+<div class="note b">
+<p style="margin:0"><strong>结构先说清楚：</strong>五条不是并列的推论链。<em>Baire 纲定理</em>向上分两支，给出一致有界原理与开映射定理；开映射定理再推出逆算子定理与闭图像定理。Hahn–Banach 独立于这一支（靠 Zorn 引理），管的是「延拓与分离」。所以证明时看到 Baire，就想到前三类题；看到「要造一个泛函」，才想到 Hahn–Banach。</p>
+</div>
+
+<h2><span class="no">00</span>速查表：一句话结论 + 用它的信号</h2>
+
+<table class="tb">
+<tr><th style="width:118px">定理</th><th>结论（Banach 空间上）</th><th style="width:200px">题目出现什么就用它</th></tr>
+<tr class="hi"><td class="nm">一致有界原理</td><td>\(\{T_\lambda\}\subset L(X,Y)\) 逐点有界 \(\Rightarrow\) \(T_\lambda\) 一致有界：\(\sup_\lambda\|T_\lambda\|&lt;\infty\)</td><td>「一列算子逐点有界」；「证明某序列有界」；「第一纲 / 全空间」</td></tr>
+<tr><td class="nm">开映射定理</td><td>\(T\in L(X,Y)\) 满射 \(\Rightarrow\) \(T\) 是开映射：\(T(B_X(0,1))\supset B_Y(0,\delta)\)</td><td>「满射」+ 需要控制不等式｜「值域闭」｜「商空间」</td></tr>
+<tr><td class="nm">逆算子定理</td><td>\(T\in L(X,Y)\) 双射 \(\Rightarrow\) \(T^{-1}\in L(Y,X)\)；即 \(\|Tx\|\ge c\|x\|\)</td><td>「有界双射」；「\(\lambda I-T\) 可逆」；「下有界」</td></tr>
+<tr><td class="nm">闭图像定理</td><td>\(T:X\to Y\) 线性，\(G(T)\) 闭 \(\Rightarrow\) \(T\) 有界</td><td>能验证「\(x_n\to x\)、\(Tx_n\to y\) \(\Rightarrow y=Tx\)」</td></tr>
+<tr><td class="nm">有界延拓<br>（Hahn–Banach）</td><td>\(f\in M'\)（\(M\le X\)）\(\Rightarrow\) \(\exists F\in X'\)：\(F|_M=f\)，\(\|F\|=\|f\|\)</td><td>子空间上的泛函要延拓；要证 \(x=y\)；要造一个泛函</td></tr>
+</table>
+
+<h2><span class="no">01</span>决策图：从题目信号到工具</h2>
+
+<div class="fig">
+<svg viewBox="0 0 680 352" role="img" aria-label="决策图：左侧是五种题目信号，右侧是对应的五个定理，一一对应">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#7a86b8"/>
+</marker>
+</defs>
+<style>
+.sg{fill:#ffffff;stroke:#b9c0dd;stroke-width:1.2}
+.rt{fill:#e9ecfa;stroke:#3d4fa3;stroke-width:1.4}
+.rt2{fill:#f1eaf8;stroke:#7a4fa3;stroke-width:1.4}
+.tx{font:11.5px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#1e2440}
+.txb{font-weight:700}
+.txs{font-size:10px;fill:#5a6078}
+.eg{stroke:#7a86b8;stroke-width:1.2;fill:none;marker-end:url(#ar)}
+.hd{font:10px ui-monospace,Consolas,monospace;fill:#8a90a8;letter-spacing:.1em}
+.foot{font:10.5px ui-monospace,Consolas,monospace;fill:#5a6078}
+</style>
+
+<text class="hd" x="16" y="18">题目给出的信号</text>
+<text class="hd" x="470" y="18">该动用的工具</text>
+
+<rect class="sg" x="16" y="32" width="336" height="46"/>
+<text class="tx" x="30" y="52">一列算子，对每个 x 都有 supₙ‖Tₙx‖ 有限</text>
+<text class="tx txs" x="30" y="68">或者要证「B 是第一纲或全空间」</text>
+<path class="eg" d="M352,55 L462,55"/>
+<rect class="rt" x="464" y="32" width="200" height="46"/>
+<text class="tx txb" x="478" y="52">一致有界原理</text>
+<text class="tx txs" x="478" y="68">结论：supₙ‖Tₙ‖ 有限</text>
+
+<rect class="sg" x="16" y="94" width="336" height="46"/>
+<text class="tx" x="30" y="114">T : X → Y 是满射，或要证某一步「开」</text>
+<text class="tx txs" x="30" y="130">值域闭 · 商空间 · 需要解有可控的界</text>
+<path class="eg" d="M352,117 L462,117"/>
+<rect class="rt" x="464" y="94" width="200" height="46"/>
+<text class="tx txb" x="478" y="114">开映射定理</text>
+<text class="tx txs" x="478" y="130">结论：T(B₁) 含某个球 B(0,δ)</text>
+
+<rect class="sg" x="16" y="156" width="336" height="46"/>
+<text class="tx" x="30" y="176">「T 是有界双射」，需要 ‖Tx‖ ≥ c‖x‖</text>
+<text class="tx txs" x="30" y="192">或者要证某个 T 可逆、逆有界</text>
+<path class="eg" d="M352,179 L462,179"/>
+<rect class="rt" x="464" y="156" width="200" height="46"/>
+<text class="tx txb" x="478" y="176">逆算子定理</text>
+<text class="tx txs" x="478" y="192">结论：T⁻¹ 有界，即 T 下有界</text>
+
+<rect class="sg" x="16" y="218" width="336" height="46"/>
+<text class="tx" x="30" y="238">能验证「xₙ→x、Txₙ→y 就能推出 y=Tx」</text>
+<text class="tx txs" x="30" y="254">不易直接估 ‖Tx‖，只会做序列极限</text>
+<path class="eg" d="M352,241 L462,241"/>
+<rect class="rt" x="464" y="218" width="200" height="46"/>
+<text class="tx txb" x="478" y="238">闭图像定理</text>
+<text class="tx txs" x="478" y="254">结论：T 有界</text>
+
+<rect class="sg" x="16" y="280" width="336" height="46"/>
+<text class="tx" x="30" y="300">只给了子空间上的泛函；或要证 x = y（对所有 φ）</text>
+<text class="tx txs" x="30" y="316">或者要「造一个」分离点 / 取到范数的泛函</text>
+<path class="eg" d="M352,303 L462,303"/>
+<rect class="rt2" x="464" y="280" width="200" height="46"/>
+<text class="tx txb" x="478" y="300">有界延拓（Hahn–Banach）</text>
+<text class="tx txs" x="478" y="316">结论：保范延拓 / 分离点</text>
+
+<text class="foot" x="16" y="344">前四类共享同一个源头 Baire 纲定理；第五类独立（Zorn 引理），与 Baire 无关。</text>
+</svg>
+<p class="cap">读法：左边一行是「题目长什么样」，右边是「该叫哪条定理」。箭头不交叉是因为这五类信号基本一一对应——考场上认错信号，通常是把「要证有界」错判成「要证可逆」。</p>
+</div>
+
+<h2><span class="no">02</span>五张卡：陈述 · 证明要点 · 用法 · 真题</h2>
+
+<!-- 01 -->
+<div class="thm">
+<div class="th-h"><span class="th-n">01</span><span class="th-t">一致有界原理（Banach–Steinhaus 共鸣定理）</span><span class="th-src">Baire</span></div>
+<p class="lab">陈述</p>
+<div class="st"><p>设 \(X\) 是 Banach 空间，\(Y\) 是赋范线性空间，\(\{T_\lambda\}_{\lambda\in\Lambda}\subset L(X,Y)\)。若对每个 \(x\in X\) 有 \(\sup_\lambda\|T_\lambda x\|&lt;\infty\)（逐点有界），则
+$$\sup_\lambda\|T_\lambda\|&lt;\infty$$</p></div>
+<p class="lab">证明要点</p>
+<ul>
+<li>令 \(F_n=\{x\in X:\sup_\lambda\|T_\lambda x\|\le n\}\)。每个 \(F_n\) 是闭集（交闭集），且由逐点有界 \(X=\bigcup_n F_n\)。</li>
+<li>Baire：某个 \(F_N\) 含球 \(B(x_0,r)\)。对 \(\|h\|&lt;r\)，由 \(\|T_\lambda h\|\le\|T_\lambda(x_0+h)\|+\|T_\lambda x_0\|\) 且 \(x_0+h,x_0\in F_N\)，得 \(\|T_\lambda h\|\le2N\)；齐性给 \(\|T_\lambda\|\le2N/r\)。</li>
+</ul>
+<p class="lab">用法（三条固定套路）</p>
+<ul>
+<li><strong>证一族算子一致有界</strong>：先验证「逐点有界」——这是唯一要做的计算，其余交给 Baire。</li>
+<li><strong>证某个序列有界</strong>：把 \(x_n\in X\) 看成 \(X''\) 的元素 \(\tau(x_n)\)，逐点有界 \(\sup_n|\tau(x_n)(\varphi)|=\sup_n|\varphi(x_n)|&lt;\infty\) 由 \(\varphi(x_n)\) 收敛给出，于是 \(\sup_n\|x_n\|=\sup_n\|\tau(x_n)\|&lt;\infty\)。</li>
+<li><strong>证「逐点收敛的算子列一致有界」</strong>：若 \(T_nx\) 对每个 \(x\) 收敛（从而有界），则 \(\sup_n\|T_n\|&lt;\infty\)——这正是把逐点有界当条件用的最短例子。</li>
+</ul>
+<p class="lab">真题</p>
+<ul>
+<li><strong>2024 卷 A 七</strong>：整题就是一致有界原理的证明本身——\(F_m=\{x:\|T_nx\|\le m\ \forall n\}\) 闭、\(B=\bigcup_m F_m\)，「某个 \(F_m\) 有内点 ⇒ \(B=X\)」正好是 Baire 那一步，否则 \(B\) 第一纲。</li>
+<li><strong>2025 卷 A 三(2)(a)</strong>：证「弱收敛列有界」——把 \(x_n\) 看作 \(X''\) 中的元素，\(\varphi(x_n)\) 收敛故逐点有界，一致有界原理给 \(\sup\|x_n\|&lt;\infty\)。</li>
+</ul>
+<div class="pit"><b>坑：</b>结论是「算子范数一致有界」，不是「某个算子的范数有限」；前提「逐点有界」必须对<em>每个</em> \(x\) 成立，漏掉量词就少了 Baire。<br>
+<b>坑：</b>\(X\) 必须完备（Baire 只在完备度量空间成立）；\(Y\) 只需赋范，不必完备。</div>
+</div>
+
+<!-- 02 -->
+<div class="thm">
+<div class="th-h"><span class="th-n">02</span><span class="th-t">开映射定理</span><span class="th-src">Baire</span></div>
+<p class="lab">陈述</p>
+<div class="st"><p>设 \(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\) 是<strong>满射</strong>。则 \(T\) 是开映射：开集的象是开集。等价地，存在 \(\delta&gt;0\) 使
+$$T\bigl(B_X(0,1)\bigr)\supset B_Y(0,\delta)$$
+等价地，存在 \(m&gt;0\) 使对每个 \(y\in Y\) 存在 \(x\in X\) 满足 \(Tx=y\) 且 \(\|x\|\le m\|y\|\)。</p></div>
+<p class="lab">证明要点</p>
+<ul>
+<li>记 \(E_n=\overline{T(B_X(0,n))}\)。由满射 \(Y=\bigcup_n T(B_X(0,n))\subset\bigcup_n E_n\)，Baire 给某个 \(E_N\) 含球 \(B(y_0,\rho)\)。</li>
+<li>作差 + 齐性把球搬到原点：\(\overline{T(B_X(0,N))}\) 含 \(B_Y(0,\rho/2)\)；再用「近似解逐次迭代」把闭包去掉，得 \(T(B_X(0,1))\supset B_Y(0,\delta)\)。</li>
+</ul>
+<p class="lab">用法</p>
+<ul>
+<li><strong>Banach 空间上的连续线性满射</strong>：直接能拿到「有控制的不等式」，这是后面两条定理的发动机。</li>
+<li><strong>商空间论证</strong>：\(X/N(T)\to R(T)\) 是双射，只要 \(R(T)\) 闭就是 Banach 之间的满射，于是逆有界（见 2025 卷七）。</li>
+</ul>
+<p class="lab">真题</p>
+<ul>
+<li><strong>2024 卷 A 二 (3)⇒(1)</strong>：令 \(G(T)\) 为 Banach 空间、\(p:G(T)\to X\)，\(p(x,Tx)=x\)。\(p\) 是连续线性满射，开映射定理给 \(p^{-1}\) 有界，即 \(\|Tx\|\le C\|x\|\)。这一步正是闭图像定理的证明内核。</li>
+<li><strong>2025 卷 A 七</strong>：商掉有限维核后 \(T\) 在 \(X/N(T)\) 上单射且满到 \(R(T)\)，用「Banach 双射逆有界」把「下有界」和「值域闭」接起来。</li>
+</ul>
+<div class="pit"><b>坑：</b>满射是硬条件。反例：\(T:\ell^2\to\ell^2\)，\(T(x_1,x_2,x_3,\dots)=(x_1,0,x_3,0,\dots)\) 有界但不满射，像里不含任何球。<br>
+<b>坑：</b>开映射的结论是「存在某个 \(\delta&gt;0\)」，不是「\(\delta\) 可以取任意小/大」；常写错成 \(\|Tx\|\ge\delta\|x\|\)，那是逆算子定理的形式。</div>
+</div>
+
+<!-- 03 -->
+<div class="thm">
+<div class="th-h"><span class="th-n">03</span><span class="th-t">逆算子定理（有界逆定理）</span><span class="th-src">开映射</span></div>
+<p class="lab">陈述</p>
+<div class="st"><p>设 \(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\) 是<strong>双射</strong>。则 \(T^{-1}\in L(Y,X)\)，即存在 \(c&gt;0\) 使
+$$\|Tx\|\ge c\|x\|\qquad(\forall x\in X)$$
+（取 \(c=\|T^{-1}\|^{-1}\)）。反过来，「下有界 + 值域闭」等价于「逆有界」。</p></div>
+<p class="lab">证明要点</p>
+<ul>
+<li>由开映射定理：\(T(B_X(0,1))\supset B_Y(0,\delta)\) ⇒ 对 \(y=Tx\) 有 \(\|T^{-1}y\|\le\|y\|/\delta\)。</li>
+<li>不需要满射的单边版本：\(T\) 单射 + \(R(T)\) 闭 ⇒ \(T:X\to R(T)\) 是 Banach 空间之间的有界双射，逆有界 ⇒ 下有界。</li>
+</ul>
+<p class="lab">用法</p>
+<ul>
+<li><strong>证「可逆」</strong>：先验证双射（单射 + 满射），把有界逆交给定理。典型是 \(\lambda I-T\) 与 Neumann 级数：\(\|T\|&lt;1\) 时 \((I-T)^{-1}=\sum T^k\) 可直接写出逆，而 \(\lambda I-T=\lambda(I-T/\lambda)\) 在 \(|\lambda|&gt;\|T\|\) 时可逆。</li>
+<li><strong>证「下有界」</strong>：不用直接估计 \(\|Tx\|\)，改证「双射 + Banach」。</li>
+</ul>
+<p class="lab">真题</p>
+<ul>
+<li><strong>2024 卷 A 三(2)</strong>：\(\lambda\ne0\) 时证 \(\lambda I-T\) 可逆、谱半径 \(r(T)=0\)——本质是逆算子/Neumann 级数这一路（也可走谱半径公式）。</li>
+<li><strong>2025 卷 A 六(2)</strong>：\(T\) 双射 ⇒ \(T^*\) 双射、\(TT^*\) 可逆——「双射 ⇒ 逆有界」直接用在这里。</li>
+<li><strong>2025 卷 A 七</strong>：\(T|_{\ker P}:\ker P\to R(T)\) 是有界双射，逆有界给 \(\|Qx\|\le c\|Tx\|\)。</li>
+</ul>
+<div class="pit"><b>坑：</b>定理要<em>双射</em>；只单射或只满射都不够。单侧版本必须补「值域闭」或「满射」。<br>
+<b>坑：</b>下有界 ⇒ 单射 + 值域闭，但不 ⇒ 满射（单侧移位是反例）。</div>
+</div>
+
+<!-- 04 -->
+<div class="thm">
+<div class="th-h"><span class="th-n">04</span><span class="th-t">闭图像定理</span><span class="th-src">开映射 / 逆算子</span></div>
+<p class="lab">陈述</p>
+<div class="st"><p>设 \(X,Y\) 是 Banach 空间，\(T:X\to Y\) 是线性算子。若 \(T\) 的图形
+$$G(T)=\{(x,Tx):x\in X\}$$
+在乘积空间 \(X\times Y\) 中闭（即「\(x_n\to x,\ Tx_n\to y\) \(\Rightarrow\) \(y=Tx\)」），则 \(T\) 有界（连续）。</p></div>
+<p class="lab">证明要点</p>
+<ul>
+<li>\(G(T)\) 是闭子空间，从而是 Banach 空间。投影 \(p:G(T)\to X\)，\(p(x,Tx)=x\)，是连续线性双射。</li>
+<li>由开映射定理（或逆算子定理）\(p^{-1}\) 有界：\(\|(x,Tx)\|\le C\|x\|\)，即 \(\|Tx\|\le C\|x\|\)。</li>
+</ul>
+<p class="lab">用法</p>
+<ul>
+<li><strong>要证有界，但直接估 \(\|Tx\|\) 很难</strong>：改去验证图形闭——这是「用序列检验」的模板：设 \(x_n\to x\) 且 \(Tx_n\to y\)，用已知条件逼出 \(y=Tx\)。</li>
+<li><strong>把「对所有 \(\varphi\) 成立」转成「点相等」</strong>：先得 \(\varphi(y-Tx)=0\ \forall\varphi\)，再用 Hahn–Banach 推论得 \(y=Tx\)（见 2025 卷五）。</li>
+</ul>
+<p class="lab">真题</p>
+<ul>
+<li><strong>2024 卷 A 二</strong>：三条件等价——(1)⇒(3) 用极限唯一，(3)⇔(2) 是定义，(3)⇒(1) 就是本定理。</li>
+<li><strong>2025 卷 A 五</strong>：\(T\) 连续 ⇔ \(\forall\varphi\in Y'\)，\(\varphi\circ T\) 连续。⇐ 方向：由 \(\varphi\circ T\) 连续得 \(\varphi(Tx_n)\to\varphi(Tx)\) 与 \(\varphi(Tx_n)\to\varphi(y)\)，故 \(\varphi(y-Tx)=0\)，由 \(Y'\) 分离点得 \(y=Tx\)，图形闭 ⇒ \(T\) 连续。</li>
+</ul>
+<div class="pit"><b>坑：</b>两个空间都要完备（Banach）。不完备时闭图像定理不成立。<br>
+<b>坑：</b>验证图形闭时，必须同时假设「\(x_n\to x\)」<em>与</em>「\(Tx_n\to y\)」；只假设前者得不出任何东西。</div>
+</div>
+
+<!-- 05 -->
+<div class="thm">
+<div class="th-h"><span class="th-n">05</span><span class="th-t">有界延拓定理（Hahn–Banach）</span><span class="th-src">Zorn</span></div>
+<p class="lab">陈述（分析形式）</p>
+<div class="st"><p>设 \(X\) 是赋范线性空间（实或复），\(M\le X\) 是线性子空间，\(f\in M'\)。则存在 \(F\in X'\) 使
+$$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p></div>
+<p class="lab">三个必会推论</p>
+<ul>
+<li><strong>分离点</strong>：若 \(x_0\ne0\)，存在 \(\varphi\in X'\) 使 \(\|\varphi\|=1\) 且 \(\varphi(x_0)=\|x_0\|\)。于是 \(\|x\|=\sup_{\|\varphi\|\le1}|\varphi(x)|\)，且「\(\varphi(x)=\varphi(y)\ \forall\varphi\)」\(\Rightarrow x=y\)。</li>
+<li><strong>核的余维</strong>：非零 \(f\in X'\) 的核 \(\ker f\) 是余维 1 的闭子空间（\(X/\ker f\cong\mathbb C\)，2025 卷一）。</li>
+<li><strong>对偶的满射性</strong>：\(T\) 下有界 \(\Rightarrow\) \(R(T^*)=X'\)（2024 卷四的算子语言版）。</li>
+</ul>
+<p class="lab">用法</p>
+<ul>
+<li><strong>子空间上的泛函要变成全空间上的泛函</strong>：造好子空间上的 \(g\)（良定义 + 连续），直接延拓，不要自己构造公式。</li>
+<li><strong>要证两点相等</strong>：改证「对一切 \(\varphi\) 取值相等」，再用分离点。这是 2025 卷五最后一步。</li>
+<li><strong>要证存在性</strong>：要找某个泛函/某条支撑超平面，先在小空间上定义好再用定理。</li>
+</ul>
+<p class="lab">真题</p>
+<ul>
+<li><strong>2024 卷 A 四</strong>：\(T\) 下有界 ⇒ \(R(T)\) 上 \(g(Tx)=F(x)\) 良定义且 \(\|g\|\le\|F\|/c\)，Hahn–Banach 延拓到 \(X'\) 得 \(F=f\circ T\)。</li>
+<li><strong>2025 卷 A 一</strong>：非零 \(f\in X'\) 的核是余维 1 的闭子空间——取 \(x_0\) 使 \(f(x_0)\ne0\)，任意 \(x\) 写成 \(cx_0+(x-cx_0)\) 即可，是「余维 1」的初等版。</li>
+<li><strong>2025 卷 A 五</strong>：最后一步「\(\varphi(y-Tx)=0\ \forall\varphi\) ⇒ \(y=Tx\)」就是分离点推论。</li>
+</ul>
+<div class="pit"><b>坑：</b>延拓<em>保范</em>：\(\|F\|=\|f\|\)，不是「\(\|F\|\) 有限就行」。<br>
+<b>坑：</b>复空间可先用实形式（把复空间看作实空间）再补复线性，或直接引用复形式；考场上写「由 Hahn–Banach 延拓定理」通常足够。</div>
+</div>
+
+<h2><span class="no">03</span>总映射：14 题里它们到底出现在哪一步</h2>
+
+<p>把两卷的题按「用到的定理」排成表：一题可能同时踩两条，标出它用在哪一步。</p>
+
+<table class="tb">
+<tr><th class="c" style="width:52px">卷 / 题</th><th style="width:120px">主用定理</th><th>用在哪一步</th></tr>
+<tr><td class="c">2024 二</td><td class="nm">闭图像（+开映射）</td><td>(3)⇒(1)：\(G(T)\) Banach，投影 \(p\) 连续双射，开映射给逆有界 ⇒ \(\|Tx\|\le C\|x\|\)</td></tr>
+<tr><td class="c">2024 三(2)</td><td class="nm">逆算子 / Neumann</td><td>\(\lambda\ne0\) 时 \(\lambda I-T\) 可逆；谱半径公式同理</td></tr>
+<tr><td class="c">2024 四</td><td class="nm">有界延拓</td><td>\(R(T)\) 上 \(g\) 连续（\(\|g\|\le\|F\|/c\)）后延拓到 \(X'\)</td></tr>
+<tr><td class="c">2024 五</td><td class="nm">（紧性 + 自反）</td><td>这题五条都没直接用；靠 Banach–Alaoglu 弱紧 + 紧算子升强收敛</td></tr>
+<tr><td class="c">2024 六</td><td class="nm">（Hilbert 几何）</td><td>极化恒等式 + 等距延拓；辅以闭子空间正交分解</td></tr>
+<tr><td class="c">2024 七</td><td class="nm">一致有界（本体）</td><td>\(F_m\) 闭、\(B=\bigcup F_m\)；有内点 ⇒ 一致有界 ⇒ \(B=X\)</td></tr>
+<tr><td class="c">2025 一</td><td class="nm">有界延拓（推论）</td><td>非零 \(f\) 的核余维 1：\(\ker f\) 闭 + 取 \(x_0\) 张成</td></tr>
+<tr><td class="c">2025 二</td><td class="nm">Baire（直接）</td><td>\(F_n=\{x:\sum|x_k|^p\le n\}\) 闭且无内点 ⇒ 第一纲</td></tr>
+<tr><td class="c">2025 三(2)</td><td class="nm">一致有界</td><td>必要性 (a)：把 \(x_n\) 看成 \(X''\) 元素，逐点有界 ⇒ \(\sup\|x_n\|&lt;\infty\)</td></tr>
+<tr><td class="c">2025 四</td><td class="nm">（紧性 + Riesz）</td><td>五条都没直接用；靠 Bessel + 紧算子 + Riesz 引理</td></tr>
+<tr><td class="c">2025 五</td><td class="nm">闭图像 + 有界延拓</td><td>图形闭靠 \(\varphi\) 分离点；闭性给有界用闭图像定理</td></tr>
+<tr><td class="c">2025 六(2)</td><td class="nm">逆算子</td><td>双射 ⇒ 逆有界；\(TT^*\) 可逆；下有界 ⇒ 值域闭</td></tr>
+<tr><td class="c">2025 七</td><td class="nm">逆算子 + 开映射</td><td>核有限维 ⇒ 商空间双射 ⇒ 逆有界；值域闭靠商空间论证</td></tr>
+</table>
+
+<div class="note a">
+<p style="margin:0"><strong>统计：</strong>14 题里 <strong>9 题</strong>直接用到这五条；2025 卷二用的是它们的共同源头 Baire（不属五条本身）；剩下 3 题（2024 五、2024 六、2025 四）走的是紧性 / Hilbert 几何 / Riesz 引理。出现最多的两步：<em>闭图像</em>（2024 二、2025 五、2025 六的「下有界 ⇒ 值域闭」）与<em>有界延拓</em>（2024 四、2025 一、2025 五）。</p>
+</div>
+
+<h2><span class="no">04</span>三条组合拳：考场上真正要写的是组合</h2>
+
+<div class="thm">
+<div class="th-h"><span class="th-n">A</span><span class="th-t">对偶测连续：闭图像 + 分离点</span><span class="th-src">2025 卷五</span></div>
+<ol>
+<li>假设 \(\varphi\circ T\) 对每个 \(\varphi\) 连续。取 \(x_n\to x\)、\(Tx_n\to y\)。</li>
+<li>\(\varphi(Tx_n)\to\varphi(Tx)\)（由 \(\varphi\circ T\) 连续）且 \(\varphi(Tx_n)\to\varphi(y)\)（\(\varphi\) 连续），故 \(\varphi(y-Tx)=0\ \forall\varphi\)。</li>
+<li>分离点推论给 \(y=Tx\)，图形闭。闭图像定理给 \(T\) 有界、连续。</li>
+</ol>
+<div class="pit"><b>要点：</b>「\(\varphi\) 分离点」与「闭图像」是两步，缺哪一步都接不上。写的时候把「由 Hahn–Banach 推论」报出来。</div>
+</div>
+
+<div class="thm">
+<div class="th-h"><span class="th-n">B</span><span class="th-t">下有界 ⇒ 逆有界 + 延拓：延拓 + 单射</span><span class="th-src">2024 卷四、2025 六(2)</span></div>
+<ol>
+<li>下有界 \(\|Tx\|\ge c\|x\|\) ⇒ 单射，\(R(T)\) 上定义 \(g(Tx)=F(x)\) 良定义。</li>
+<li>\(\|g\|\le\|F\|/c\)，延拓得 \(f\in X'\) 使 \(F=f\circ T\)。</li>
+<li>若还知道 \(R(T)\) 满（或闭 + 稠），逆算子定理给 \(T\) 是 Banach 同构——这就是 2025 六(2) 里「严格正 ⇒ 下有界 ⇒ 值域闭 ⇒ 双射」的骨架。</li>
+</ol>
+</div>
+
+<div class="thm">
+<div class="th-h"><span class="th-n">C</span><span class="th-t">Baire 一条龙：一致有界 + 开映射 + 闭图像</span><span class="th-src">2024 卷二、七；2025 卷三</span></div>
+<ol>
+<li>证明「图形闭 ⇒ 有界」：先得 \(G(T)\) 完备，再对投影用开映射。</li>
+<li>证明「一列算子逐点有界 ⇒ 一致有界」：\(F_m\) 闭集列覆盖全空间，Baire 取到内点。</li>
+<li>证「弱收敛列有界」：把列看作 \(X''\) 里的元素，用一致有界原理。</li>
+</ol>
+<div class="pit"><b>要点：</b>这三条共用一个动作——「把全空间写成可数个闭集之并，然后某一块有内点」。写证明时把这个动作写完整，Baire 就只算一步。</div>
+</div>
+
+<h2><span class="no">05</span>判定红线：五条定理最容易写错的地方</h2>
+
+<ol>
+<li><strong>一致有界原理要求 \(X\) 完备</strong>（\(Y\) 只需赋范）；开映射、逆算子、闭图像都要求 <em>两个</em>空间 Banach。</li>
+<li><strong>开映射要「满射」；逆算子要「双射」；闭图像要「图形闭」。</strong>三个条件不能互换。</li>
+<li><strong>闭图像 ≠ 值域闭</strong>：前者说的是 \(G(T)\)，后者是 \(R(T)\)。2025 卷七考的是后者。</li>
+<li><strong>下有界只给单射 + 值域闭，不给满射</strong>；单侧移位是反例。</li>
+<li><strong>Hahn–Banach 保范</strong>：\(\|F\|=\|f\|\)；只说「延拓」不写保范会丢分。</li>
+<li><strong>「对所有 \(\varphi\) 有 \(\varphi(z)=0\)」要报「分离点」</strong>（Hahn–Banach 推论），不能直接写 \(z=0\)。</li>
+<li><strong>不要把 Hahn–Banach 与 Baire 混在一支</strong>：前者的证明用 Zorn 引理，不用完备性；后者的证明用 Baire。</li>
+<li><strong>弱收敛列有界用的是 \(X''\) 视角</strong>：\(\tau(x_n)\) 逐点有界 ⇒ 一致有界；直接用「弱收敛」本身是循环论证。</li>
+</ol>
+
+<footer>
+<p>素材：2024 卷 A 与 2025 卷 A 两份期末卷（各 7 题 100 分）；页内只引章节与题号。逐题完整解答见 <a href="期末复习指南.html">FA-R1 期末复习指南</a> §03。</p>
+<p>配套页面：<a href="算子范数与共轭空间.html">FA-03 算子范数与共轭空间</a>（算子范数、Neumann 级数、对偶、自反）· <a href="谱与预解式.html">FA-04 谱与预解式</a>（预解式、紧算子）· <a href="单位球-开闭集与完备性.html">FA-02 单位球与完备性</a>（Baire、列紧）。</p>
+<p>版式身份「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="./index.html">← 返回泛函分析索引</a>
+<a href="期末复习指南.html">FA-R1 期末复习指南 →</a>
+</div>
+
+</div>
+</body>
+</html>

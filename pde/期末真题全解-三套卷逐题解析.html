@@ -275,7 +275,7 @@ $$\sup_{0\le t\le T}\int_0^lu^2\,\mathrm dx+\int_0^T\!\!\int_0^lu_x^2\,\mathrm d
 <div class="draft">
 <p><b>(1) 先写标准形再读系数。</b>没有 \(u_{xy}\) 项 ⇒ \(2B=0\)，\(B=0\)；\(A=1\)（\(u_{xx}\) 前）、\(C=xy\)（\(u_{yy}\) 前）。\(\Delta=B^2-AC=-xy\)。</p>
 <p><b>代三个点画符号表。</b>\((1,1)\)：\(\Delta=-1&lt;0\) 椭圆；\((1,-1)\)：\(\Delta=1&gt;0\) 双曲；\((0,1)\)：\(\Delta=0\) 抛物。于是四象限分两类、两条坐标轴退化。</p>
-<p><b>(2) 乘 \(u\) 后逐项落账。</b>\(\int uu_t=\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2\)；分部积分 \(\int a^2uu_{xx}=-a^2\|u_x\|^2\)（边界项 \([a^2uu_x]_0^l=0\) 由零边界消掉）；\(\int fu\le\frac12\|f\|^2+\frac12\|u\|^2\)（CS + AM–GM）。</p>
+<p><b>(2) 乘 \(u\) 后逐项落账。</b>\(\int uu_t=\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2\)；分部积分 \(\int a^2uu_{xx}=-a^2\|u_x\|^2\)（边界项 \([a^2uu_x]_0^l=0\) 由零边界消掉）；\(\int fu\le\frac12\|f\|^2+\frac12\|u\|^2\)（先用 Cauchy–Schwarz \(\int fu\le\|f\|\|u\|\)，再用均值不等式 \(2ab\le a^2+b^2\)，取 \(a=\|f\|,\ b=\|u\|\)）。</p>
 <p><b>合并与丢项。</b>两边乘 2：\(\frac{\mathrm d}{\mathrm dt}\|u\|^2+2a^2\|u_x\|^2\le\|u\|^2+\|f\|^2\)。丢掉非负的 \(2a^2\|u_x\|^2\)，记 \(y=\|u\|^2\) 得 \(y'\le y+\|f\|^2\)，Gronwall 给 \(y(t)\le e^tG\)，其中 \(G=\|\varphi\|^2+\int_0^T\!\!\int_0^lf^2\)。</p>
 <p><b>最后一步别把 \(\|u(T)\|^2\) 丢了。</b>对整段 \(0\) 到 \(T\) 积分（\(I=\int_0^T\!\!\int_0^lu_x^2\)，\(F=\int_0^T\|f\|^2\mathrm ds\)）：左端是 \(\|u(T)\|^2-\|\varphi\|^2+2a^2I\)，右端是 \(\int_0^T\|u\|^2\mathrm ds+F\)。左边 \(\|u(T)\|^2\) 正是题目要的 \(\sup\int u^2\)，不能扔；\(\int_0^T\|u\|^2\mathrm ds\le\int_0^Te^sG\,\mathrm ds=(e^T-1)G\)，与 \(\|\varphi\|^2+F=G\) 合起来恰好 \(e^TG\)。于是 \(\sup\|u\|^2\) 与 \(2a^2I\) 各被 \(e^TG\) 控住；要化成题目里 \(u_x^2\) 系数 1，再除以 \(2a^2\)。</p>
 </div>

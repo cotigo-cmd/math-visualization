@@ -118,7 +118,7 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <tr><td class="n">1</td><td>20</td><td>热方程齐次 Dirichlet + 三角初值，求解</td><td>分离变量 · 分段初值逐段积分，偶次项自动为零</td><td style="white-space:nowrap;font-size:12.4px"><a href="./期末真题全解-三套卷逐题解析.html#a1">解析</a> · <a href="./作业全解-课本习题与真题映射.html#p2-2-2">2·2-2</a></td></tr>
 <tr><td class="n">2</td><td>20</td><td>波动方程混合边界，证能量不等式</td><td>能量法 + Gronwall · 乘 \(u\) 积分 + AM–GM，把 \(\|u_t\|^2\) 换成 \(E\)</td><td style="white-space:nowrap;font-size:12.4px"><a href="./期末真题全解-三套卷逐题解析.html#a2">解析</a> · <a href="./作业全解-课本习题与真题映射.html#p1-6-6">1·6-6</a><br><a href="./作业全解-课本习题与真题映射.html#p4-3-5">4·3-5</a></td></tr>
 <tr><td class="n">3(1)</td><td>10</td><td>Neumann 问题相容性 → \(\psi\) 至少两点为零</td><td>调和方程 · Green 公式 · \(\oint_{\partial\Omega}\psi\,ds=0\) + 连通性定号</td><td style="white-space:nowrap;font-size:12.4px"><a href="./期末真题全解-三套卷逐题解析.html#a3">解析</a> · <a href="./作业全解-课本习题与真题映射.html#p3-3-2">3·3-2</a></td></tr>
-<tr><td class="n">3(2)</td><td>10</td><td>球内正调和函数能否取到 \(u(0)=1,\ u(P)=9\)</td><td>Harnack 不等式 · \(r=1/2\) 时比值被夹在 \([1/3,3]\)</td><td style="white-space:nowrap;font-size:12.4px"><a href="./期末真题全解-三套卷逐题解析.html#a3">解析</a> · <a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a></td></tr>
+<tr><td class="n">3(2)</td><td>10</td><td>球内正调和函数能否取到 \(u(0)=1,\ u(P)=9\)</td><td>Harnack 不等式（三维，平方版）· \(r=1/2\) 时比值被夹在 \([2/9,6]\)</td><td style="white-space:nowrap;font-size:12.4px"><a href="./期末真题全解-三套卷逐题解析.html#a3">解析</a> · <a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a></td></tr>
 <tr><td class="n">4(1)<br>5(1)</td><td>5<br>5</td><td>逐点判类型；构造极值原理失效的反例</td><td>判别式、极值原理条件 · \(\Delta=-xy\) 分象限；反例取 \(\cos x\cos y\)</td><td style="white-space:nowrap;font-size:12.4px"><a href="./期末真题全解-三套卷逐题解析.html#a4">解析</a> · <a href="./作业全解-课本习题与真题映射.html#p4-1-2">4·1-2(2)</a><br><a href="./期末真题全解-三套卷逐题解析.html#a5">解析</a> · <a href="./作业全解-课本习题与真题映射.html#p3-2-8">3·2-8</a></td></tr>
 <tr><td class="n">4(2)</td><td>15</td><td>抛物型方程初边值问题的能量估计</td><td>能量法 · 乘 \(u\) 积分 + 分部积分 + Gronwall</td><td style="white-space:nowrap;font-size:12.4px"><a href="./期末真题全解-三套卷逐题解析.html#a4">解析</a> · <a href="./作业全解-课本习题与真题映射.html#p4-3-5">4·3-5</a></td></tr>
 <tr><td class="n">5(2)</td><td>15</td><td>写出一阶方程的特征线与沿特征线的关系式</td><td>特征线 · \(dx/dt=a\)，沿其解一阶线性 ODE</td><td style="white-space:nowrap;font-size:12.4px"><a href="./期末真题全解-三套卷逐题解析.html#a5">解析</a> · 第五章 01·5</td></tr>
@@ -345,8 +345,8 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <h4>④ Harnack 不等式</h4>
 <p><strong>题面</strong>：球内正调和函数能否取 \(u(0)=1\)、\(u(P)=9\)（\(|P|=\frac12\)）。</p>
 <p><strong>落手</strong>：以球心为参照，\(R=1,\ r=\frac12\) 给</p>
-<div class="eq">$$\frac{R-r}{R+r}\le\frac{u(P)}{u(M)}\le\frac{R+r}{R-r}\ \Longrightarrow\ \frac13\le u(P)\le 3$$</div>
-<p>\(9>3\) 超界，故不存在。上下界都要验，只算一边会漏掉"太小"的反例。</p>
+<div class="eq">$$\frac{R(R-r)}{(R+r)^2}\le\frac{u(P)}{u(M)}\le\frac{R(R+r)}{(R-r)^2}\ \Longrightarrow\ \frac29\le u(P)\le 6$$</div>
+<p>\(9>6\) 超界，故不存在。上下界都要验，只算一边会漏掉"太小"的反例（如 \(\frac15&lt;\frac29\) 也排除；\(\frac14\) 则允许）。<b>这是三维版</b>：分母是平方；二维才是 \(\frac{R-r}{R+r}\) 型（\([\frac13,3]\)），混用会把界算错。</p>
 </div>
 
 <div class="box key">
@@ -434,7 +434,7 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <tr><td class="n">P0</td><td>分离变量五步 + 本征值表四种边界</td><td>100 min</td><td>不看书画出四行表；独立算完卷甲第 1 题</td><td><a href="./分离变量法-热传导方程.html">分离变量法</a></td></tr>
 <tr><td class="n">P0</td><td>极值原理：条件、证明骨架、反例</td><td>60 min</td><td>闭卷写出卷丙第 4 题完整证明；默写 \(\cos x\cos y\) 反例</td><td><a href="./调和方程-定解问题与极值原理.html">极值原理</a></td></tr>
 <tr><td class="n">P0</td><td>能量法三用途</td><td>60 min</td><td>写出阻尼波 \(E'=-c\int u_t^2\)；默写 \(E_0'\le E_0+\frac2\rho E\) 的 AM–GM 一步</td><td><a href="./唯一性-稳定性-渐近性态.html">唯一性与稳定性</a></td></tr>
-<tr><td class="n">P1</td><td>调和四性质 + Harnack 数值界</td><td>50 min</td><td>30 秒内答出圆盘题为什么是 0；Harnack 界当场算出 \([1/3,3]\)</td><td><a href="./调和方程-深层性质与霍普夫原理.html">深层性质</a> · <a href="./调和方程-格林函数与泊松公式.html">格林函数</a></td></tr>
+<tr><td class="n">P1</td><td>调和四性质 + Harnack 数值界</td><td>50 min</td><td>30 秒内答出圆盘题为什么是 0；Harnack 三维界当场算出 \([2/9,6]\)</td><td><a href="./调和方程-深层性质与霍普夫原理.html">深层性质</a> · <a href="./调和方程-格林函数与泊松公式.html">格林函数</a></td></tr>
 <tr><td class="n">P1</td><td>分类（判别式 + 特征线 + 标准形）</td><td>40 min</td><td>两道真题分类题各 5 分钟做完，含参题画出符号表</td><td><a href="./方程分类-判别式特征线与三类比较.html">方程分类</a></td></tr>
 <tr><td class="n">P2</td><td>一阶特征线 + 傅里叶逆变换</td><td>30 min</td><td>三个一阶小题全部口算通过</td><td><a href="./一阶方程组-特征理论与双曲型柯西问题.html">一阶方程组</a> · <a href="./柯西问题-傅里叶变换.html">傅里叶变换</a></td></tr>
 <tr><td class="n">P2</td><td>唯一性 / 对称性 / 单调性三个套路</td><td>20 min</td><td>合上笔记复述五个论证套路</td><td><a href="./唯一性-稳定性-渐近性态.html">唯一性与稳定性</a></td></tr>
@@ -484,8 +484,8 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <p>因为 \(\partial\Omega\) 是闭合曲面（连通无边）。若 \(\psi\) 恰有一个零点 \(x_1\)，则 \(\partial\Omega\setminus\{x_1\}\) 仍连通，\(\psi\) 在其上连续且无零点，故定号，积分 \(\oint\psi\ne0\)，与相容性矛盾。所以要排除"恰好一点"，必须是"至少两点"（或恒为零，此时有无穷多零点）。</p>
 </details>
 
-<details><summary>8. 球内正调和函数，\(u(0)=1\)，能否有 \(u(P)=1/4\)（\(|P|=1/2\)）？</summary>
-<p>不能。Harnack：\(\frac{1-r}{1+r}\le\frac{u(P)}{u(0)}\le\frac{1+r}{1-r}\)，\(r=\frac12\) 给 \(\frac13\le\frac{u(P)}{u(0)}\le3\)，故 \(u(P)\ge\frac13>\frac14\)。两个方向都是硬界。</p>
+<details><summary>8. 球内正调和函数，\(u(0)=1\)，能否有 \(u(P)=1/5\)（\(|P|=1/2\)）？</summary>
+<p>不能。三维 Harnack：\(\frac{R(R-r)}{(R+r)^2}\le\frac{u(P)}{u(0)}\le\frac{R(R+r)}{(R-r)^2}\)，\(R=1,r=\frac12\) 给 \(\frac29\le u(P)\le6\)，故 \(u(P)\ge\frac29>\frac15\)。两个方向都是硬界。<b>易错</b>：若误用二维版 \(\frac{1-r}{1+r}\le\frac{u(P)}{u(0)}\le\frac{1+r}{1-r}\) 会得 \([\frac13,3]\)，从而把 \(u(P)=\frac14\) 也判成"不可能"——实际上 \(\frac14>\frac29\)，是允许的。</p>
 </details>
 
 <details><summary>9. \(u_{xx}+2u_{xy}+u_{yy}=0\) 是什么类型？特征线怎么算？</summary>

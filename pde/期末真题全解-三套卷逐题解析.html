@@ -242,7 +242,7 @@ $$\Delta u=0\ (\Omega),\qquad \frac{\partial u}{\partial\nu}=\psi\ (\Gamma).$$
 <div class="draft">
 <p><b>(1) 先找唯一可用的等式。</b>\(\Delta u=0\) 在 \(\Omega\) 上积分 → 格林公式 \(\oint_\Gamma\partial_\nu u\,\mathrm dS=0\)，即 \(\oint_\Gamma\psi\,\mathrm dS=0\)。这是题目给的"唯一信息"。</p>
 <p><b>一个零点够不够？</b>不够。设 \(\psi\ge0\) 且只有一个零点 \(P\)：在 \(\Gamma\setminus\{P\}\) 上 \(\psi&gt;0\)（连通 + 连续 + 无零点 ⇒ 定号），积分严格 \(&gt;0\)，矛盾。所以至少两个零点。</p>
-<p><b>(2) 直接套 Harnack。</b>\(R=1,\ r=\frac12\)：下界 \(\frac{1-1/2}{1+1/2}=\frac13\)，上界 \(\frac{1+1/2}{1-1/2}=3\)。\(9&gt;3\) 超上界 → 不存在。若问的是 \(u(P)=\frac15&lt;\frac13\)，同样排除（两边都要验）。</p>
+<p><b>(2) 直接套三维 Harnack（分母是平方，别用二维版）。</b>\(R=1,\ r=\frac12\)：下界 \(\frac{R(R-r)}{(R+r)^2}=\frac{1\cdot\frac12}{(3/2)^2}=\frac29\)，上界 \(\frac{R(R+r)}{(R-r)^2}=\frac{1\cdot\frac32}{(1/2)^2}=6\)。\(u(0)=1\) ⇒ \(\frac29\le u(P)\le6\)。\(9&gt;6\) 超上界 → 不存在。若问 \(u(P)=\frac15&lt;\frac29\)，同样排除（两边都要验）；但 \(\frac14&gt;\frac29\) 是<b>允许</b>的。</p>
 </div>
 <span class="lab g">卷面 · 这样写</span>
 <div class="sol">
@@ -251,11 +251,12 @@ $$0=\int_\Omega\Delta u\,\mathrm dx=\oint_\Gamma\frac{\partial u}{\partial\nu}\,
 <p>若 \(\psi\) 无零点：由 \(\Gamma\) 连通、\(\psi\) 连续，\(\psi\) 定号，积分非零，矛盾。<br>
 若 \(\psi\) 恰有一个零点 \(P\)：\(\Gamma\setminus\{P\}\) 仍连通，\(\psi\) 在其上连续且处处不为零，故定号；再由连续性，\(\psi(P)=0\) 只是极限值、不影响符号。于是 \(\psi\) 在整条 \(\Gamma\) 上非负（或非正）且不恒为零，积分严格非零，矛盾。<br>
 所以零点至少两个。<strong>这是 Neumann 问题有解的必要条件</strong>，与"\(\Delta u=0\) 的解在边界上的通量为零"是同一件事。</p>
-<p><strong>(2)</strong> 用 Harnack 不等式：\(B_R\) 内正调和函数满足</p>
-$$\frac{R-r}{R+r}\,u(M)\le u(P)\le\frac{R+r}{R-r}\,u(M),\qquad r=|P-M| .$$
-<p>取 \(M=0\)、\(R=1\)、\(r=\frac12\)：</p>
-$$\frac13\le\frac{u(P)}{u(0)}\le3\ \Longrightarrow\ \frac13\le u(P)\le3 .$$
-<p>而 \(9&gt;3\) 超上界，故<strong>不存在</strong>这样的调和函数。若题目给的是 \(u(P)=\frac15\)，则超下界，同样不存在——两边都要验。</p>
+<p><strong>(2)</strong> 三维 Harnack 不等式（教材 (4.2)，球半径 \(R\)、点距球心 \(r=|P-M|\)）：</p>
+$$\frac{R(R-r)}{(R+r)^2}\,u(M)\le u(P)\le\frac{R(R+r)}{(R-r)^2}\,u(M) .$$
+<p>取 \(M=0\)、\(R=1\)、\(r=\frac12\)：下界 \(\frac{1\cdot\frac12}{(3/2)^2}=\frac29\)，上界 \(\frac{1\cdot\frac32}{(1/2)^2}=6\)，即</p>
+$$\frac29\le\frac{u(P)}{u(0)}\le6\ \Longrightarrow\ \frac29\le u(P)\le6\quad(u(0)=1).$$
+<p>而 \(9&gt;6\) 超上界，故<strong>不存在</strong>这样的调和函数。若题目给的是 \(u(P)=\frac15&lt;\frac29\)，则超下界，同样不存在；而 \(u(P)=\frac14\) 落在 \([2/9,6]\) 内，是允许的——两边都要验。</p>
+<p><strong>为什么与二维不同</strong>：三维泊松核是 \((R^2-r^2)/(4\pi R|M-Q|^3)\)，\(|M-Q|^3\) 在两端给出平方分母 \((R\pm r)^2\)；二维核是 \((R^2-r^2)/(2\pi R|M-Q|^2)\)，分母才是一次方。所以二维比值界是 \(\frac{R-r}{R+r}\le\frac{u}{u(M)}\le\frac{R+r}{R-r}\)（\(r=1/2\) 给 \([\frac13,3]\)），三维是平方版（给 \([\frac29,6]\)）。</p>
 </div>
 <p class="kp"><b>考点</b><span>Green 公式</span><span>Neumann 相容性（必要性）</span><span>Harnack 比值界</span><span>存在性否证</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-3-2">3·3-2</a> 格林第二公式与挖洞技巧 · <a href="./作业全解-课本习题与真题映射.html#p3-1-12">3·1-12</a> Neumann 边界从变分来的那一支 · <a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a> 球面/球体平均（Harnack 的证明基础）</div>

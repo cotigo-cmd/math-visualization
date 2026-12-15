@@ -248,6 +248,7 @@ $$\Delta u=0\ (\Omega),\qquad \frac{\partial u}{\partial\nu}=\psi\ (\Gamma).$$
 <div class="sol">
 <p><strong>(1)</strong> 对 \(\Delta u=0\) 用格林公式：</p>
 $$0=\int_\Omega\Delta u\,\mathrm dx=\oint_\Gamma\frac{\partial u}{\partial\nu}\,\mathrm dS=\oint_\Gamma\psi\,\mathrm dS .$$
+<p>记号说明：三维区域上 \(\mathrm dx=\mathrm dx_1\mathrm dx_2\mathrm dx_3\) 是体积元（有的书写 \(\mathrm dV\)，同一对象）；\(\mathrm dS\) 是二维边界曲面的面元，两者维度不同不能互换。</p>
 <p>若 \(\psi\) 无零点：由 \(\Gamma\) 连通、\(\psi\) 连续，\(\psi\) 定号，积分非零，矛盾。<br>
 若 \(\psi\) 恰有一个零点 \(P\)：\(\Gamma\setminus\{P\}\) 仍连通，\(\psi\) 在其上连续且处处不为零，故定号；再由连续性，\(\psi(P)=0\) 只是极限值、不影响符号。于是 \(\psi\) 在整条 \(\Gamma\) 上非负（或非正）且不恒为零，积分严格非零，矛盾。<br>
 所以零点至少两个。<strong>这是 Neumann 问题有解的必要条件</strong>，与"\(\Delta u=0\) 的解在边界上的通量为零"是同一件事。</p>

@@ -274,9 +274,9 @@ $$\sup_{0\le t\le T}\int_0^lu^2\,\mathrm dx+\int_0^T\!\!\int_0^lu_x^2\,\mathrm d
 <div class="draft">
 <p><b>(1) 先写标准形再读系数。</b>没有 \(u_{xy}\) 项 ⇒ \(2B=0\)，\(B=0\)；\(A=1\)（\(u_{xx}\) 前）、\(C=xy\)（\(u_{yy}\) 前）。\(\Delta=B^2-AC=-xy\)。</p>
 <p><b>代三个点画符号表。</b>\((1,1)\)：\(\Delta=-1&lt;0\) 椭圆；\((1,-1)\)：\(\Delta=1&gt;0\) 双曲；\((0,1)\)：\(\Delta=0\) 抛物。于是四象限分两类、两条坐标轴退化。</p>
-<p><b>(2) 乘 \(u\) 后逐项落账。</b>\(\int uu_t=\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2\)；\(\int uu_{xx}=-\int u_x^2+[uu_x]_0^l=-\|u_x\|^2\)（零边界消掉边界项）；\(\int fu\le\frac12\|f\|^2+\frac12\|u\|^2\)（CS + AM–GM）。</p>
-<p><b>合并与丢项。</b>两边乘 2：\(\frac{\mathrm d}{\mathrm dt}\|u\|^2+2\|u_x\|^2\le\|u\|^2+\|f\|^2\)。丢掉非负的 \(2\|u_x\|^2\) 得到 \(y'\le y+F\) 的形状，Gronwall 给 \(e^t\)。</p>
-<p><b>常数为什么多一个 \(T\)。</b>把 \(\|u\|^2\le e^t(\cdots)\) 代回 \(\int_0^T\|u_x\|^2\) 那一项，右边出现 \(\int_0^Te^s\mathrm ds\le Te^T\)，所以 \(C(T)=1+Te^T\)。</p>
+<p><b>(2) 乘 \(u\) 后逐项落账。</b>\(\int uu_t=\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2\)；分部积分 \(\int a^2uu_{xx}=-a^2\|u_x\|^2\)（边界项 \([a^2uu_x]_0^l=0\) 由零边界消掉）；\(\int fu\le\frac12\|f\|^2+\frac12\|u\|^2\)（CS + AM–GM）。</p>
+<p><b>合并与丢项。</b>两边乘 2：\(\frac{\mathrm d}{\mathrm dt}\|u\|^2+2a^2\|u_x\|^2\le\|u\|^2+\|f\|^2\)。丢掉非负的 \(2a^2\|u_x\|^2\)，记 \(y=\|u\|^2\) 得 \(y'\le y+\|f\|^2\)，Gronwall 给 \(y(t)\le e^tG\)，其中 \(G=\|\varphi\|^2+\int_0^T\!\!\int_0^lf^2\)。</p>
+<p><b>最后一步别把 \(\|u(T)\|^2\) 丢了。</b>对整段 \(0\) 到 \(T\) 积分（\(I=\int_0^T\!\!\int_0^lu_x^2\)，\(F=\int_0^T\|f\|^2\mathrm ds\)）：左端是 \(\|u(T)\|^2-\|\varphi\|^2+2a^2I\)，右端是 \(\int_0^T\|u\|^2\mathrm ds+F\)。左边 \(\|u(T)\|^2\) 正是题目要的 \(\sup\int u^2\)，不能扔；\(\int_0^T\|u\|^2\mathrm ds\le\int_0^Te^sG\,\mathrm ds=(e^T-1)G\)，与 \(\|\varphi\|^2+F=G\) 合起来恰好 \(e^TG\)。于是 \(\sup\|u\|^2\) 与 \(2a^2I\) 各被 \(e^TG\) 控住；要化成题目里 \(u_x^2\) 系数 1，再除以 \(2a^2\)。</p>
 </div>
 <span class="lab g">卷面 · 这样写</span>
 <div class="sol">
@@ -287,15 +287,22 @@ $$\sup_{0\le t\le T}\int_0^lu^2\,\mathrm dx+\int_0^T\!\!\int_0^lu_x^2\,\mathrm d
 <li>\(xy=0\)（两条坐标轴）：\(\Delta=0\)，<strong>抛物（退化）</strong>。</li>
 </ul>
 <p>答案必须写成"分区域"，只报一种类型不给分。数值核对 \(\Delta(1,1)=-1\)、\(\Delta(1,-1)=1\)。</p>
-<p><strong>(2)</strong> 乘 \(u\) 积分（这就是抛物型的标准起手式）：</p>
-$$\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2+\int_0^lu_x^2=\int_0^lfu\le\frac12\|f\|^2+\frac12\|u\|^2 .$$
-<p>（边界项 \(\bigl[uu_x\bigr]_0^l=0\) 由零边界消掉。）于是</p>
-$$\frac{\mathrm d}{\mathrm dt}\|u\|^2+2\|u_x\|^2\le\|u\|^2+\|f\|^2 .$$
-<p>丢掉非负项 \(2\|u_x\|^2\) 得 \(\frac{\mathrm d}{\mathrm dt}\|u\|^2\le\|u\|^2+\|f\|^2\)，Gronwall：</p>
-$$\|u(\cdot,t)\|^2\le e^t\Bigl(\|\varphi\|^2+\int_0^t\|f(\cdot,s)\|^2\mathrm ds\Bigr).$$
-<p>把这条代回原式并对 \(t\) 积分：</p>
-$$2\int_0^T\!\!\int_0^lu_x^2\ \le\ \|\varphi\|^2+\int_0^T\|f\|^2+\int_0^T\|u(\cdot,s)\|^2\mathrm ds\ \le\ (1+Te^T)\Bigl(\|\varphi\|^2+\int_0^T\|f\|^2\Bigr),$$
-<p>故题中估计成立，可取 \(C(T)=1+Te^T\)（指数 \(e^t\) 来自 Gronwall，再对 \(t\) 积一次多出一个 \(T\)）。</p>
+<p><strong>(2)</strong> 记 \(\|u\|=\|u(\cdot,t)\|_{L^2(0,l)}\)，\(F=\int_0^T\!\!\int_0^lf^2\mathrm dx\mathrm dt\)，\(G=\|\varphi\|^2+F\)。方程乘 \(u\) 并在 \((0,l)\) 积分（边界项 \([a^2uu_x]_0^l=0\)）：</p>
+$$\frac12\frac{\mathrm d}{\mathrm dt}\|u\|^2+a^2\|u_x\|^2=\int_0^lfu,$$
+$$\int_0^lfu\le\frac12\|f\|^2+\frac12\|u\|^2 .$$
+<p>两式合并（乘 2）：</p>
+$$\frac{\mathrm d}{\mathrm dt}\|u\|^2+2a^2\|u_x\|^2\le\|u\|^2+\|f\|^2 . \tag{4.1}$$
+<p><strong>第一步：Gronwall 控 \(\|u\|^2\)。</strong>丢掉 \((4.1)\) 左端非负项，令 \(y(t)=\|u(\cdot,t)\|^2\)，则 \(y'\le y+\|f\|^2,\ y(0)=\|\varphi\|^2\)，故</p>
+$$y(t)\le e^t\Bigl(\|\varphi\|^2+\int_0^t\|f\|^2ds\Bigr)\le e^tG,$$
+$$\sup_{0\le t\le T}\|u(\cdot,t)\|^2\le e^TG . \tag{4.2}$$
+<p><strong>第二步：把 \((4.1)\) 对 \(t\in[0,T]\) 积分。</strong>左边保留 \(\|u(T)\|^2\)（记 \(I=\int_0^T\!\!\int_0^lu_x^2\)）：</p>
+$$y(T)-\|\varphi\|^2+2a^2I\le\int_0^Ty(s)ds+F .$$
+<p>由 \(y(s)\le e^sG\) 得 \(\int_0^Ty(s)ds\le\int_0^Te^sG\,ds=(e^T-1)G\)；再丢掉左端 \(-y(T)\le0\)：</p>
+$$2a^2I\le G+(e^T-1)G=e^TG .$$
+<p>把 \((4.2)\) 与 \(2a^2I\le e^TG\) 相加（\(u_x^2\) 前有系数 \(2a^2\)，化成题目系数 1 要除以 \(2a^2\)）：</p>
+$$\sup_{0\le t\le T}\|u\|^2+\int_0^T\!\!\int_0^lu_x^2\ \le\ e^TG+\frac{e^T}{2a^2}G$$
+$$=\ e^T\Bigl(1+\frac1{2a^2}\Bigr)G .$$
+<p>记回原变量即得题中估计，可取 \(C(T)=e^T\bigl(1+\frac1{2a^2}\bigr)\)。（若允许 \(u_x^2\) 前带系数 \(2a^2\)，同一推导直接给 \(\sup\|u\|^2+2a^2I\le2e^TG\)。）</p>
 </div>
 <p class="kp"><b>考点</b><span>判别式 \(\Delta=B^2-AC\)</span><span>分区域作答</span><span>乘 \(u\) 能量估计</span><span>Gronwall</span><span>Poincaré 可用（Dirichlet）</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p4-1-2">4·1-2(2)</a> 同一「系数含变量、\(\Delta\) 变号」结构 · <a href="./作业全解-课本习题与真题映射.html#p4-3-5">4·3-5</a> 同一能量估计模板（Neumann 版） · <a href="./作业全解-课本习题与真题映射.html#p4-3-4">4·3-4</a> 变系数版的账本写法</div>

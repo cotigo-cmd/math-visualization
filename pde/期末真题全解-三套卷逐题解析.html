@@ -771,6 +771,13 @@ $$\max_{\overline\Omega}w=\max_{\partial\Omega}w .$$
 </div>
 <p class="kp"><b>考点</b><span>一致椭圆</span><span>\(c\le0\) 的作用</span><span>\(\mathrm{tr}(AH)\le0\)</span><span>\(\varepsilon e^{\gamma x_1}\) 去严格</span><span>比较原理</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-2-6">3·2-6</a> 常系数版（\(c&lt;0\) 的极值原理） · <a href="./作业全解-课本习题与真题映射.html#p3-5-4">3·5-4</a> 霍普夫版的正性 · <a href="./作业全解-课本习题与真题映射.html#p3-2-8">3·2-8</a> \(c&gt;0\) 的反例</div>
+<details class="qa">
+<summary>丙4 问答：扰动函数原理？还有哪些题用？什么时候用？（点开）</summary>
+<p><b>问：加 \(\varepsilon e^{\gamma x_1}\) 的原理是什么？</b><br>答：把<b>非严格变严格</b>。直接对 \(u\) 在内部极大点只能得 \(Lu\le0\)，与题设 \(Lu\ge0\) 合起来只是 \(Lu=0\)，不是矛盾。取 \(\varphi=e^{\gamma x_1}&gt;0\)，算得 \(L\varphi=e^{\gamma x_1}(\gamma^2a_{11}+\gamma b_1+c)&gt;0\)（\(a_{11}\ge\alpha&gt;0\)，\(\gamma\) 大时 \(\gamma^2\) 主导）；令 \(w=u+\varepsilon\varphi\)，则 \(Lw&gt;0\)。此时若 \(w\) 在内部取正极大就与 \(Lw\le0\) 矛盾，所以 \(\max w\) 在边界；边界上 \(w\le u+\varepsilon e^{\gamma\max x_1}\)，令 \(\varepsilon\to0\) 夹出 \(\max_{\overline\Omega}u\le\max_{\partial\Omega}u\)。\(\varphi\) 负责造严格，\(\varepsilon\) 负责让代价消失。</p>
+<p><b>问：为什么选指数？常数或 \(x_1^2\) 不行吗？</b><br>答：常数 \(\varepsilon\) 给 \(L\varepsilon=\varepsilon c\le0\)，反方向；指数每求导一次放出一个 \(\gamma\)，二阶项带 \(\gamma^2\)、一阶项带 \(\gamma\)，系数有界且 \(a_{11}\ge\alpha&gt;0\)，故 \(\gamma\) 大时 \(\gamma^2\) 项必胜过 \(b_1,c\)；且 \(e^{\gamma x_1}&gt;0\)、在有界区域上有界。纯拉普拉斯时用 \(x_1^2\) 也行（\(\Delta x_1^2=2&gt;0\)）；带一阶项 \(b_1\) 时指数最稳。</p>
+<p><b>问：还有哪些题用到同款/同族做法？</b><br>答：同款严格化：教材第 4 章 §3 定理 3.1（\(\Delta u\ge0\) 弱极值，\(w=u+\varepsilon e^{\lambda x_1}\)）与丙4；热方程极值原理的证明用 \(v=u-\varepsilon t/T\) 造严格。同族“辅助函数/变换”：<a href="./作业全解-课本习题与真题映射.html#p2-4-1">2·4-1</a>、<a href="./作业全解-课本习题与真题映射.html#p2-4-3">2·4-3</a> 乘 \(e^{ct}\) 把带 \(cu\) 的方程化回标准热方程；霍普夫引理用屏障函数 \(v=e^{-\lambda r^2}-e^{-\lambda R^2}\)（教材第 3 章 §5；习题 3·5-3、3·5-6；作业 <a href="./作业全解-课本习题与真题映射.html#p3-5-4">3·5-4</a>、<a href="./作业全解-课本习题与真题映射.html#p3-5-7">3·5-7</a>、<a href="./作业全解-课本习题与真题映射.html#p3-5-8">3·5-8</a> 引用霍普夫引理）。</p>
+<p><b>问：我什么时候用它？</b><br>答：症状是<b>不等式不严格</b>：题设 \(Lu\ge0\)，内部极大只给 \(Lu\le0\)，推不出矛盾；或需要排除等号、证明极值只能在边界取。适用前提：算子一致椭圆、\(c\le0\)、区域有界。若内部极大点本身已能给出严格矛盾（如 3·2-6 中 \(c&lt;0,u&gt;0\) 直接得 \(Lu&lt;0\)），或边界符号已能直接读出（如丙3 的抛物边界），就<b>不必</b>扰动；若方程没有极值原理（波动方程），扰动也没用，改用能量法。完整判据见<a href="./极值原理专题-弱强霍普夫与比较原理.html#when">极值原理专题 §08 症状→工具</a>，证明见<a href="./极值原理专题-弱强霍普夫与比较原理.html#weak">§01.3 一般椭圆算子</a>。</p>
+</details>
 </div>
 
 <div class="ex" id="c5">

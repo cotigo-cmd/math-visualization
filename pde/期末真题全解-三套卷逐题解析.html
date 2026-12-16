@@ -471,6 +471,11 @@ $$\varphi(0)=\varphi''(0)=0,\qquad \varphi'(\pi)=\varphi'''(\pi)=0,\qquad \psi(0
 </div>
 <p class="kp"><b>考点</b><span>分离变量五步</span><span>\(\lambda&lt;0,=0,&gt;0\) 三情形讨论</span><span>混合边界本征值 \((k+\frac12)^2\)</span><span>正交性与 \(\int_0^\pi\sin^2=\frac\pi2\)</span><span>\(B_k\) 除 \(\omega_k\)</span><span>相容性条件</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-3-3">1·3-3(1)</a> 同一套本征函数（\(l=\pi\) 的特例，两个初值各为单个模态） · <a href="./作业全解-课本习题与真题映射.html#p1-3-4">1·3-4</a> 同族边界 + 常源（稳态化）</div>
+<details class="qa">
+<summary>乙2 问答：为什么按书上的三情形写？具体算例怎么代？（点开）</summary>
+<p><b>问：为什么乙2 要按「λ&lt;0、λ=0、λ&gt;0」三情形，还要检验相容条件？</b><br>答：教材第 1 章 §3 的流程是：设 \(u=XT\) → \(X''+\lambda X=0,\ T''+a^2\lambda T=0\)；先解本征问题 \(X(0)=0,\ X'(\pi)=0\)：\(\lambda&lt;0\) 给 \(\sinh/\cosh\) 只能 \(X\equiv0\)；\(\lambda=0\) 给 \(C_1+C_2x\) 也只能零；\(\lambda&gt;0\) 给 \(C_2\mu\cos\mu\pi=0\Rightarrow\mu=k+\frac12\)，故 \(\lambda_k=(k+\frac12)^2\)、\(X_k=\sin((k+\frac12)x)\)（\(k\) 从 0 起，无零模态）。再叠加，用正交性 \(\int_0^\pi\sin^2=\frac\pi2\) 定 \(A_k,B_k\)：位移定 \(A_k\)，速度定 \(B_k\) 且 \(B_k\) 除 \(\omega_k=a(k+\frac12)\)。相容条件：\(\varphi(0)=\varphi''(0)=0,\ \varphi'(\pi)=\varphi'''(\pi)=0,\ \psi(0)=\psi'(\pi)=0\)。</p>
+<p><b>问：具体算例怎么对公式？</b><br>答：取 \(\varphi=\sin\frac{3x}{2}\)（\(k=1\)）、\(\psi=\sin\frac{5x}{2}\)（\(k=2\)）：\(A_1=\frac2\pi\int_0^\pi\sin^2\frac{3x}{2}\,dx=1\)，其余 \(A_k=0\)；\(\omega_2=\frac{5a}{2}\)，\(B_2=\frac{2}{\pi\omega_2}\int_0^\pi\sin^2\frac{5x}{2}\,dx=\frac{2}{5a}\)，其余 \(B_k=0\)，得 \(u=\cos\frac{3at}{2}\sin\frac{3x}{2}+\frac{2}{5a}\sin\frac{5at}{2}\sin\frac{5x}{2}\)。</p>
+</details>
 </div>
 
 <div class="ex" id="b3">
@@ -530,6 +535,12 @@ $$\oint_\Gamma\Bigl(u\frac{\partial}{\partial n}\frac{1}{r_{MM_0}}-\frac{1}{r_{M
 </div>
 <p class="kp"><b>考点</b><span>格林第二公式 (2.3)</span><span>基本解与格林函数构造</span><span>挖洞取极限 (2.5)</span><span>极坐标分离积分</span><span>对称性 / 唯一性校验</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-3-7">3·3-7</a> 同一个圆盘泊松方程（作业求全解，本题只求圆心值） · <a href="./作业全解-课本习题与真题映射.html#p3-3-2">3·3-2</a> 格林第二公式与挖洞极限</div>
+<details class="qa">
+<summary>乙3 问答：格林函数怎么来的？哪条定理允许这样解？卷面为什么改答题体？（点开）</summary>
+<p><b>问：\(G(M,0)=\frac1{2\pi}\ln\frac1r\) 是哪来的？</b><br>答：二维基本解 \(\Phi=\frac1{2\pi}\ln\frac1r\) 除 \(M_0\) 外调和。为消去格林第二公式边界上未知的 \(\partial_n u\)，取 \(g\) 在 \(B_1\) 内调和且 \(g|_{\partial B_1}=\Phi|_{\partial B_1}\)，令 \(G=\Phi-g\)，则 \(G|_{\partial B_1}=0\)。本题 \(M_0=0\)，在 \(r=1\) 上 \(\Phi=0\) ⇒ \(g|_{\partial B_1}=0\)，由极值原理（定理 2.3 推论）\(g\equiv0\)，所以 \(G(M,0)=\frac1{2\pi}\ln\frac1r\)。</p>
+<p><b>问：哪个定理说可以这样解？</b><br>答：教材第 3 章 §2 格林第二公式 (2.3) → 挖洞取极限得基本积分公式 (2.8)；§3 用格林函数消去法向导数得表示式 (3.4)（非齐次版 \(u(M_0)=-\iint_\Omega G\Delta u-\oint_\Gamma u\,\partial_nG\)）。本题 \(u|_{\partial B_1}=0\)，边界项为零，\(u(0,0)=-\frac1{2\pi}\iint_{B_1}x^2y\ln\frac1r\,dA=0\)（极坐标角度积分为 0；另可用奇偶对称）。</p>
+<p><b>问：卷面写法为什么调整？</b><br>答：按「构造 G → 套表示式 → 算积分 → 结论」写成标准解答，删去「30 秒/秒杀/数值器」等教学口吻；草稿纸保留思路。</p>
+</details>
 </div>
 
 <div class="ex" id="b4">
@@ -561,6 +572,11 @@ $$k=\frac{-2\alpha\pm\sqrt{4\alpha^2+12\alpha^2}}{2}=\alpha\ \text{或}\ -3\alph
 </div>
 <p class="kp"><b>考点</b><span>高斯逆变换 = 热核</span><span>\(\Delta=B^2-AC\)（\(2B\) 陷阱）</span><span>含参讨论 \(\alpha=0\) 退化</span><span>特征斜率两族</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p2-3-1">2·3-1(1)</a> 高斯变换（正变换那一半） · <a href="./作业全解-课本习题与真题映射.html#p4-1-5">4·1-5</a> 含参方程的同一套符号表 · <a href="./作业全解-课本习题与真题映射.html#p4-2-2">4·2-2</a> 特征线的几何求法</div>
+<details class="qa">
+<summary>乙4 问答：教材哪里说二阶方程有特征线？u_xy 前的系数怎么读？（点开）</summary>
+<p><b>问：书上没看到二阶方程有“特征线”？</b><br>答：第 4 章 §1「两个自变量的二阶线性方程的化简」式 (1.8) \(a_{11}dy^2-2a_{12}dxdy+a_{22}dx^2=0\) 叫特征方程，其积分曲线叫特征线；式 (1.9) 给斜率 \(k=(a_{12}\pm\sqrt\Delta)/a_{11}\)。第 4 章 §2 推广到 \(n\) 维特征曲面/特征方向，例 1 说明 \(n=2\) 时与 §1 一致；第 5 章 §2 对一阶方程组也用特征线。乙4(2) 的 \(y-\alpha x=c_1,\ y+3\alpha x=c_2\) 就是 §1 意义下的两族特征线。</p>
+<p><b>问：判别式里的 \(a_{12}\) 怎么读？</b><br>答：标准形 \(a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}+\cdots\)；本题 \(u_{xy}\) 系数 \(-2\alpha=2a_{12}\Rightarrow a_{12}=-\alpha\)，\(\Delta=a_{12}^2-a_{11}a_{22}=4\alpha^2\)。特征斜率 \(k^2+2\alpha k-3\alpha^2=0\Rightarrow k=\alpha,-3\alpha\)；\(\alpha=0\) 时退化为 \(u_{xx}+u_y=0\)（抛物）。</p>
+</details>
 </div>
 
 <div class="ex" id="b5">
@@ -588,6 +604,12 @@ $$u(\tau)=e^{-\int_0^\tau c}\Bigl[u(0)+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm d
 </div>
 <p class="kp"><b>考点</b><span>特征线 \(\mathrm dx/\mathrm dt=a\)</span><span>右端含 \(u\) 时沿特征线增长</span><span>积分因子 / 常数变易</span><span>回代验算</span></p>
 <div class="rel"><b>相关作业</b> 作业未布置第五章；模板见 <a href="./一阶方程组-特征理论与双曲型柯西问题.html#single">一阶方程组页 01·5</a>（三题型表 + 五步模板） · ODE 方法总表见 <a href="./ODE方法专题-常数变易积分因子与特征根.html">ODE 方法专题</a> · 同型几何题 <a href="./作业全解-课本习题与真题映射.html#p4-2-2">4·2-2</a></div>
+<details class="qa">
+<summary>乙5 问答：第二问用的是常数变易还是积分因子？怎么用？（点开）</summary>
+<p><b>问：乙5(2) 的核心到底是常数变易法还是积分因子法？</b><br>答：是<strong>积分因子法</strong>，常数变易是等价写法。沿特征线 \(\frac{du}{d\tau}+c(\tau)u=f(\tau)\)，取 \(\mu(\tau)=e^{\int_0^\tau c\,ds}\)，满足 \(\mu'=c\mu,\ \mu(0)=1\)。两边乘 \(\mu\)：\(\mu u'+\mu'u=(\mu u)'=\mu f\)，从 0 积到 \(\tau\) 得 \(\mu(\tau)u(\tau)-u(0)=\int_0^\tau\mu(s)f(s)\,ds\)，故 \(u(\tau)=e^{-\int_0^\tau c}\left[u(0)+\int_0^\tau f(s)e^{\int_0^s c}\,ds\right]\)。</p>
+<p><b>问：常数变易法怎么写？</b><br>答：齐次解 \(u_h=Ce^{-\int c}\)，令 \(C=C(\tau)\) 代入，得 \(C'=fe^{\int c}\)，积分后再乘 \(e^{-\int c}\)，结果与积分因子法完全一样；一阶线性 ODE 两者等价，二阶线性 ODE 才常用常数变易（无单个积分因子）。</p>
+<p><b>问：乙5(1)、丙5(2) 怎么套？</b><br>答：乙5(1) 沿特征线 \(u'=u\Rightarrow u=\varphi(x-t)e^t\)；丙5(2) \(u'+u=t\)，乘 \(\mu=e^t\) 得 \((e^tu)'=te^t\Rightarrow u=t-1+C_0e^{-t}\)，初值给 \(C_0=\varphi(x_0)+1\)。详见 <a href="./ODE方法专题-常数变易积分因子与特征根.html#s1">ODE 方法专题 §1</a>。</p>
+</details>
 </div>
 
 <h2 id="c"><span class="no">03</span>卷丙<span class="sm">100 分 · 两求三证</span></h2>
@@ -699,7 +721,7 @@ $$u_t=u_{xx}+f(x),\quad u(0,t)=u(l,t)=0,\quad u(x,0)=0,$$
 <div class="draft">
 <p><b>(1) 别硬算积分。</b>构造 \(v(x,t)=-u(-x,t)\)：\(v_t=-u_t(-x,t)=-a^2u_{xx}(-x,t)=a^2v_{xx}\)；\(v(x,0)=-\varphi(-x)=\varphi(x)\)（\(\varphi\) 奇）。所以 \(v\) 与 \(u\) 解同一 Cauchy 问题，唯一性给 \(v\equiv u\)。</p>
 <p><b>(2) 令 \(v=u_t\) 的合法性。</b>要能对 \(t\) 求导：原方程对 \(t\) 求导得 \(u_{tt}=u_{xxt}\)，即 \(v_t=v_{xx}\)；边界 \(u(0,t)=0\) 对一切 \(t\) 成立才能求导出 \(v(0,t)=0\)。</p>
-<p><b>初值的符号。</b>\(v(x,0)=u_t(x,0)=u_{xx}(x,0)+f(x)\)，而 \(u(\cdot,0)\equiv0\) ⇒ \(u_{xx}=0\)，故 \(v(x,0)=f(x)\le0\)。极值原理给 \(v\le0\)。</p>
+<p><b>初值的符号。</b>\(v(x,0)=u_t(x,0)=u_{xx}(x,0)+f(x)\)，而 \(u(\cdot,0)\equiv0\) ⇒ \(u_{xx}=0\)，故 \(v(x,0)=f(x)\le0\)。注意用的是<b>最大原理</b>：抛物边界（底边 \(t=0\) 与两侧 \(x=0,l\)）上 \(v\) 都不超过 0（两侧恰为 0，底边 \(\le0\)），所以 \(v\le0\)；最小原理只给 \(v\ge\min f\le0\)，给不出 \(v\ge0\)。</p>
 <p><b>结论方向。</b>\(f\le0\) ⇒ \(u_t\le0\) ⇒ 关于 \(t\) <b>不增</b>；写"不减"就全反了。</p>
 </div>
 <span class="lab g">卷面 · 这样写</span>
@@ -710,11 +732,16 @@ $$v_t=-u_t(-x,t)=-a^2u_{xx}(-x,t)=a^2v_{xx},\qquad v(x,0)=-\varphi(-x)=\varphi(x
 <p><strong>(2)</strong> 令 \(v=u_t\)，对原方程关于 \(t\) 求导（\(f\) 不含 \(t\)）：</p>
 $$v_t=v_{xx};\qquad v(0,t)=v(l,t)=0\ \text{（因 }u\equiv0\text{ 在边界上对一切 }t\text{）};$$
 $$v(x,0)=\bigl(u_{xx}+f\bigr)\big|_{t=0}=0+f(x)\le0 .$$
-<p>于是 \(v\) 满足热方程、零边界、非正初值，由极值原理 \(v\le0\)，即 \(u_t\le0\)：\(u(x_0,t)\) 关于 \(t\) <strong>单调不增</strong>。</p>
+<p>于是 \(v\) 满足热方程、零边界、非正初值。热方程<strong>最大原理</strong>：最大值在抛物边界（\(t=0\) 或 \(x=0,l\)）上取到；抛物边界上 \(v\) 最大为 \(0\)（两侧 \(0\)、底边 \(f\le0\)），故 \(v\le0\)，即 \(u_t\le0\)：\(u(x_0,t)\) 关于 \(t\) <strong>单调不增</strong>。</p>
 <p>符号核对：\(f\le0\) 对应"不增"；若题面写 \(f\ge0\)，结论就是"不减"。这一句写反，整题方向全错。</p>
 </div>
 <p class="kp"><b>考点</b><span>唯一性 + 镜像（对称性套路）</span><span>\(v=u_t\) 满足齐次方程</span><span>极值原理定符号</span><span>边界条件"对一切 \(t\)"才能求导</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p2-4-6">2·4-6</a> <strong>同一道单调性题</strong>（作业版把每一步拆开写了） · <a href="./作业全解-课本习题与真题映射.html#p1-2-10">1·2-10</a> 波动方程的奇偶性（同一套镜像论证）</div>
+<details class="qa">
+<summary>丙3 问答：为什么极值原理给 v≤0 而不是 v≥0？（点开）</summary>
+<p><b>问：为什么不是 \(v\) 的最小值在边界 0 取到、从而 \(v\ge0\)？</b><br>答：热方程极值原理的边界是<b>抛物边界</b>（底边 \(t=0\) + 两侧 \(x=0,l\)），不只是两侧。\(v\) 在两侧是 \(0\)，但底边 \(v(x,0)=f(x)\le0\) 可能是负的，故抛物边界上的最小值是 \(\min f\le0\) 而不是 \(0\)。最小原理只能给 \(v\ge\min f\)（一个非正数），给不出 \(v\ge0\)。要证上界：抛物边界上最大值是 \(\max(0,f)=0\)，最大原理给 \(v\le0\)。</p>
+<p><b>问：换 \(w=-v\) 怎么看得更清？</b><br>答：\(w_t=w_{xx}\)，两侧 \(w=0\)，底边 \(w(x,0)=-f(x)\ge0\)；此时数据全非负，用最小原理得 \(w\ge0\)，即 \(v\le0\)。两种说法是同一件事：数据全非负 ⇒ 解非负（最小原理）；数据全非正 ⇒ 解非正（最大原理）。</p>
+</details>
 </div>
 
 <div class="ex" id="c4">

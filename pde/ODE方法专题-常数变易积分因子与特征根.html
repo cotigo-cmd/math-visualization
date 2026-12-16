@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ODE 方法专题：常数变易、积分因子与特征根（数学物理方程）</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 图号 PDE-ODE。主题：PDE 教材/习题/真题里用到的常微分方程方法，按「方法→步骤→例题→落点」组织。
+  2. 核心：一阶线性 ODE 的积分因子=常数变易；二阶常系数齐次/非齐次；分离变量后的本征值问题；Euler/Bessel；Gronwall；Picard。
+  3. 公式一律 \(...\) / $$...$$；显示公式只写 $$。数值结论由 verify_ode_methods.js 实测。
+  4. 脱敏：只写章节、式号，不写素材来路。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#FBF9F4; --card:#FFFDF9; --ink:#22262B; --muted:#5F6670; --line:#D9D2C4;
+  --red:#A8232A; --red-soft:#F6E7E7; --steel:#2C5B7D; --steel-soft:#E7EEF4;
+  --olive:#5B6B3A; --olive-soft:#EDF0E4; --amber:#8A5A12; --amber-soft:#FBF1DD;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.82 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px 64px}
+.crumb{font-size:13px;margin:18px 0 10px;color:var(--muted)}
+.crumb a{color:var(--steel);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{font-size:27px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em;line-height:1.35}
+p.lead{color:var(--muted);font-size:15px;margin:0 0 8px;max-width:82ch}
+h2{font-size:18px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+  border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:70px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--red);font-weight:600}
+h2 .sm{font-size:12px;color:var(--muted);font-weight:400;font-family:var(--mono)}
+h3{font-size:16px;margin:28px 0 8px;font-weight:660}
+h4{font-size:14.5px;margin:18px 0 4px;font-weight:660;color:var(--steel)}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--steel)}
+.eq{font-size:16px;text-align:center;margin:11px 0;padding:9px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;overflow-x:auto}
+.note{border-left:3px solid var(--red);background:var(--red-soft);padding:9px 14px;margin:14px 0;
+  border-radius:0 8px 8px 0;font-size:13.5px}
+.note.b{border-left-color:var(--steel);background:var(--steel-soft)}
+.note.g{border-left-color:var(--olive);background:var(--olive-soft)}
+.note .h{font-weight:680;display:block;margin-bottom:2px}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;overflow-x:auto;overflow-y:hidden;padding:2px 0;font-size:.92em}
+.tw{overflow-x:auto;margin:12px 0}
+table.tb{border-collapse:collapse;font-size:13.4px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.tb th{background:#F3F0E7;font-weight:650}
+table.tb td.c{text-align:center;white-space:nowrap}
+table.tb.small{font-size:12.8px}
+.bar{position:sticky;top:0;z-index:30;background:rgba(251,249,244,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -22px 16px;padding:8px 22px}
+.bar .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.bar a{font-size:12px;text-decoration:none;color:var(--steel);border:1px solid var(--line);
+  background:var(--card);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.bar a:hover{background:var(--steel-soft)}
+.ex{border:1px solid var(--line);border-radius:11px;background:var(--card);
+  padding:12px 15px 10px;margin:16px 0;scroll-margin-top:86px}
+.ex .exh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
+  border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:7px}
+.ex .exn{font-family:var(--mono);font-size:11.5px;font-weight:700;
+  color:#fff;background:var(--red);border-radius:5px;padding:1px 7px}
+.ex .ext{font-weight:680;font-size:14.8px;flex:1 1 auto}
+.ex .exm{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+.ex .lab{font-size:10.5px;letter-spacing:.1em;color:var(--red);font-weight:650;
+  display:block;margin:8px 0 1px;font-family:var(--mono)}
+.ex .lab.g{color:var(--olive)}
+.ex p{margin:5px 0;font-size:14px}
+.ex .sol{background:#F6FAF3;border-left:3px solid var(--olive);padding:4px 12px 7px;
+  border-radius:0 7px 7px 0;margin:2px 0 0}
+.ex .sol p{margin:5px 0}
+.warn{font-size:13px;color:#6B5526;background:var(--amber-soft);border-radius:7px;padding:6px 10px;margin-top:7px}
+.kp{font-size:12.5px;margin:8px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--steel)}
+.kp span{display:inline-block;font-size:11.5px;padding:0 7px;margin:2px 4px 2px 0;
+  border-radius:999px;background:var(--steel-soft);color:#1E3F57;border:1px solid #C9DCEA}
+.rel{font-size:12.8px;margin-top:7px;padding:6px 10px;border-radius:7px;
+  background:#F7F5EE;border:1px dashed var(--line);color:#4C4941}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--red)}
+.rel a{font-weight:600;text-decoration:none;border-bottom:1px solid #B9C9D6}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .wrap{max-width:none;padding:0 6mm}
+  .bar,.crumb,footer{display:none}
+  .ex,.note,table.tb,.eq{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">数学物理方程</a></p>
+
+<div class="bar">
+  <div class="row">
+    <a href="#s0">总表</a><a href="#s1">一阶线性</a><a href="#s2">二阶常系数</a>
+    <a href="#s3">变系数</a><a href="#s4">Gronwall</a><a href="#s5">Picard</a>
+    <a href="#s6">易错</a><a href="#s7">索引</a>
+    <a href="./特征理论专题-特征线特征面与算子分解.html">特征理论专题</a>
+    <a href="./期末真题全解-三套卷逐题解析.html">真题全解</a>
+  </div>
+</div>
+
+<h1>ODE 方法专题：常数变易、积分因子与特征根</h1>
+<p class="lead">PDE 里真正动笔算的常微分方程其实只有几类：<strong>沿特征线的一阶线性 ODE</strong>（用积分因子 / 常数变易法）、<strong>分离变量后的二阶常系数 ODE 与本征值问题</strong>（用特征根 / 三情形讨论）、<strong>受迫振动</strong>（用待定系数 / 常数变易 / 杜哈梅）、<strong>变系数二阶 ODE</strong>（降阶、Euler、Bessel）、以及能量估计里的 <strong>Gronwall 微分不等式</strong>。本页把教材、习题、三套真题里出现的 ODE 方法逐一拆开，每条都给标准步骤、完整算例和落点。</p>
+
+<!-- ================= 00 ================= -->
+<h2 id="s0"><span class="no">00</span>总表：PDE 的哪一步，用哪个 ODE 方法<span class="sm">先看落点</span></h2>
+<div class="tw">
+<table class="tb">
+<tr><th style="width:23%">ODE 方法</th><th>PDE 里的出现位置</th><th style="width:25%">教材 / 真题 / 作业</th></tr>
+<tr>
+  <td><strong>一阶线性 ODE</strong><br>积分因子 = 常数变易</td>
+  <td>沿特征线把一阶线性 PDE 化成 \(\mathrm du/\mathrm d\tau+c\,u=f\)；也用于 Gronwall 的显式解</td>
+  <td>第 5 章 §2–3；乙 5、丙 5、甲 5(2)；甲 2、甲 4(2)</td>
+</tr>
+<tr>
+  <td><strong>可分离变量 ODE</strong></td>
+  <td>热方程分离变量后的 \(T'+a^2\lambda T=0\)</td>
+  <td>第 2 章 §2；甲 1、乙 2、丙 2</td>
+</tr>
+<tr>
+  <td><strong>二阶常系数齐次 ODE</strong></td>
+  <td>波动方程分离变量后的 \(T''+a^2\lambda T=0\)；本征值问题 \(X''+\lambda X=0\)</td>
+  <td>第 1 章 §3、第 2 章 §2；甲 1、乙 2、丙 2</td>
+</tr>
+<tr>
+  <td><strong>本征值问题</strong><br>（三情形 + 边界条件）</td>
+  <td>分离变量中的 \(X''+\lambda X=0\) 配合 Dirichlet / Neumann / 混合 / Robin 边界</td>
+  <td>第 1 章 §3、第 2 章 §2；乙 2、丙 2、甲 1；作业 1·3-3、1·3-4</td>
+</tr>
+<tr>
+  <td><strong>二阶常系数非齐次</strong><br>待定系数 / 常数变易 / 杜哈梅</td>
+  <td>源项展开后的 \(T_k''+\omega_k^2T_k=g_k(t)\)；齐次化原理</td>
+  <td>第 1 章 §3；丙 2；作业 1·3-4、1·2-9</td>
+</tr>
+<tr>
+  <td><strong>降阶 / Euler / Bessel</strong></td>
+  <td>极坐标分离后的径向方程 \(r^2R''+rR'-n^2R=0\)（Euler）；圆域分离出的 Bessel 方程</td>
+  <td>第 2 章 §2 圆域；第 3 章极坐标；第 2 章 (2.39)</td>
+</tr>
+<tr>
+  <td><strong>Gronwall 不等式</strong></td>
+  <td>能量估计 \(y'\le ay+b\) 的收尾</td>
+  <td>第 1 章 §6、第 4 章 §3；甲 2、甲 4(2)；作业 4·3-5、4·3-7</td>
+</tr>
+<tr>
+  <td><strong>逐次逼近（Picard）</strong></td>
+  <td>一阶双曲方程组柯西问题的积分方程迭代</td>
+  <td>第 5 章 §3（见一阶方程组页）</td>
+</tr>
+</table>
+</div>
+
+<!-- ================= 01 ================= -->
+<h2 id="s1"><span class="no">01</span>一阶线性 ODE：积分因子与常数变易<span class="sm">乙 5(2) 的完整来源</span></h2>
+
+<h3>1.1 标准形与两种等价推导</h3>
+<p>一阶线性 ODE 的标准形是</p>
+$$y'(x)+P(x)y=Q(x).\tag{1.1}$$
+<p><strong>齐次情形</strong> \(Q=0\)：分离变量 \(\mathrm dy/y=-P\,\mathrm dx\)，得</p>
+$$y_h(x)=C\,e^{-\int P(x)\,\mathrm dx}.\tag{1.2}$$
+<p><strong>常数变易法</strong>：把常数 \(C\) 换成未知函数 \(C(x)\)，设 \(y=C(x)e^{-\int P}\)。求导：</p>
+$$y'=C'e^{-\int P}-P C e^{-\int P}=C'e^{-\int P}-P y .$$
+<p>代回 (1.1)：\(C'e^{-\int P}-Py+Py=Q\)，即</p>
+$$C'(x)=Q(x)\,e^{\int P(x)\,\mathrm dx}\ \Longrightarrow\ C(x)=\int Q(x)e^{\int P(x)\,\mathrm dx}\,\mathrm dx+C_0 .$$
+<p>所以通解为</p>
+$$\boxed{\,y(x)=e^{-\int P(x)\,\mathrm dx}\left[C_0+\int Q(x)e^{\int P(x)\,\mathrm dx}\,\mathrm dx\right]\,}\tag{1.3}$$
+<p><strong>积分因子法</strong>：两边乘 \(\mu(x)=e^{\int P}\)，左边变成 \((\mu y)'=\mu Q\)，积分即得同一结果。两种说法是同一件事：常数变易法从齐次解出发、让常数动起来；积分因子法直接把方程凑成全导数。</p>
+
+<div class="note b">
+<span class="h">怎么选？</span>
+<p style="margin:4px 0"><strong>右端是 \(Q(x)\) 的一般函数</strong>（如 \(t\)、\(\sin t\)、\(e^{-t}\)）→ 两种方法都行，常数变易法写起来更直观；<strong>右端是 0</strong> → 直接分离变量；<strong>右端含 \(y\) 的系数</strong>（如 \(u_t+u_x=u\) 沿特征线化成 \(u'=u\)）→ 先把 \(y\) 项移到左边写成标准形，再判断 \(P\) 的符号。</p>
+</div>
+
+<h3>1.2 沿特征线的 ODE：乙 5(2) 的常数变易写法</h3>
+<p>一阶线性 PDE \(a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)\) 的特征线参数化为</p>
+$$\frac{\mathrm dx}{\mathrm d\tau}=a(x,t),\qquad \frac{\mathrm dt}{\mathrm d\tau}=b(x,t),$$
+<p>沿特征线 \(u\) 满足</p>
+$$\frac{\mathrm du}{\mathrm d\tau}+c\bigl(x(\tau),t(\tau)\bigr)u=f\bigl(x(\tau),t(\tau)\bigr).\tag{1.4}$$
+<p>这就是 (1.1) 的标准形，其中自变量是 \(\tau\)，\(P(\tau)=c(x(\tau),t(\tau))\)，\(Q(\tau)=f(x(\tau),t(\tau))\)。设 \(\tau=0\) 对应初值点，\(u(0)=u_0\)：</p>
+<p><strong>第一步（齐次解）</strong>：\(\dfrac{\mathrm du_h}{\mathrm d\tau}+c\,u_h=0\Rightarrow u_h=C e^{-\int_0^\tau c\,\mathrm ds}\)。</p>
+<p><strong>第二步（常数变易）</strong>：令 \(u=C(\tau)e^{-\int_0^\tau c\,\mathrm ds}\)，代入 (1.4)：</p>
+$$C'(\tau)e^{-\int_0^\tau c\,\mathrm ds}=f(\tau)\ \Longrightarrow\ C'(\tau)=f(\tau)e^{\int_0^\tau c\,\mathrm ds}.$$
+<p><strong>第三步（积分并定常数）</strong>：</p>
+$$C(\tau)=u_0+\int_0^\tau f(s)\,e^{\int_0^s c(r)\,\mathrm dr}\,\mathrm ds,$$
+<p>所以</p>
+$$\boxed{\,u(\tau)=e^{-\int_0^\tau c(x(s),t(s))\,\mathrm ds}\left[u_0+\int_0^\tau f(x(s),t(s))\,e^{\int_0^s c(x(r),t(r))\,\mathrm dr}\,\mathrm ds\right]\,}\tag{1.5}$$
+<p>这就是乙 5(2) 的“沿特征线的解式”。注意三层积分：最外层 \(-\int_0^\tau c\)，中间 \(f(s)\) 前的 \(e^{\int_0^s c}\)，里面的 \(c\) 要沿特征线 \(x(r),t(r)\) 取值。若 \(b\ne0\)，可用 \(t\) 当参数，\(\mathrm dx/\mathrm dt=a/b\)，沿其解 \(\mathrm du/\mathrm dt+c\,u=f\)，公式形状不变（把 \(\tau\) 换成 \(t\)）。</p>
+
+<div class="ex" id="ex-b5">
+<div class="exh"><span class="exn">乙·5(2)</span><span class="ext">一般一阶线性方程的特征线与解式</span><span class="exm">10 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p>对一般的一阶线性方程 \(a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)\)，写出特征线方程与沿特征线的解式。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p>取参数 \(\tau\)，令特征线满足</p>
+$$\frac{\mathrm dx}{\mathrm d\tau}=a(x,t),\qquad \frac{\mathrm dt}{\mathrm d\tau}=b(x,t),$$
+<p>等价地 \(\mathrm dx/a=\mathrm dt/b\)。沿特征线</p>
+$$\frac{\mathrm du}{\mathrm d\tau}=u_x\frac{\mathrm dx}{\mathrm d\tau}+u_t\frac{\mathrm dt}{\mathrm d\tau}=au_x+bu_t=f-cu,$$
+<p>即 \(\dfrac{\mathrm du}{\mathrm d\tau}+c\,u=f\)。其齐次解为 \(Ce^{-\int_0^\tau c}\)，用常数变易法令 \(u=C(\tau)e^{-\int_0^\tau c}\)，得 \(C'=fe^{\int_0^\tau c}\)，故</p>
+$$u(\tau)=e^{-\int_0^\tau c}\left[u_0+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm ds\right].$$
+<p>（这里 \(c,f\) 均沿特征线 \(x(\tau),t(\tau)\) 取值；若 \(b\equiv1\)，就是 \(\mathrm du/\mathrm dt+cu=f\) 的标准解。）</p>
+</div>
+</div>
+
+<h3>1.3 两道直接落点：乙 5(1) 与丙 5(2)</h3>
+
+<div class="ex" id="ex-b51">
+<div class="exh"><span class="exn">乙·5(1)</span><span class="ext">齐次情形：\(u_t+u_x=u\)</span><span class="exm">10 分 · ★</span></div>
+<span class="lab">原题</span>
+<p>求解 \(u_t+u_x=u\)，\(u(x,0)=\varphi(x)\)。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p>特征线 \(\mathrm dx/\mathrm dt=1\Rightarrow x=x_0+t\)。沿特征线</p>
+$$\frac{\mathrm du}{\mathrm dt}=u\ \Longrightarrow\ \frac{\mathrm du}{\mathrm dt}-u=0 .$$
+<p>这是 (1.1) 中 \(P=-1,Q=0\) 的齐次情形，通解 \(u=Ce^{t}\)。由 \(t=0\) 时 \(u=\varphi(x_0)\) 得 \(C=\varphi(x_0)\)，回代 \(x_0=x-t\)：</p>
+$$\boxed{\,u(x,t)=\varphi(x-t)e^{t}\,}$$
+</div>
+</div>
+
+<div class="ex" id="ex-c52">
+<div class="exh"><span class="exn">丙·5(2)</span><span class="ext">非齐次：\(u_t+u_x+u=t\)，常数变易法完整算</span><span class="exm">10 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p>求解 \(u_t+u_x+u=t\)，\(u(x,0)=\varphi(x)\)。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p><strong>① 特征线。</strong>\(\mathrm dx/\mathrm dt=1\Rightarrow x=x_0+t\)。</p>
+<p><strong>② 沿特征线的 ODE。</strong>\(\dfrac{\mathrm du}{\mathrm dt}+u=t\)（标准形中 \(P=1,\ Q=t\)）。</p>
+<p><strong>③ 齐次解。</strong>\(u_h=Ce^{-\int 1\,\mathrm dt}=Ce^{-t}\)。</p>
+<p><strong>④ 常数变易。</strong>令 \(u=C(t)e^{-t}\)，代入：</p>
+$$C'(t)e^{-t}-C(t)e^{-t}+C(t)e^{-t}=t\ \Longrightarrow\ C'(t)=t\,e^{t}.$$
+<p>分部积分：</p>
+$$C(t)=\int t e^{t}\,\mathrm dt=(t-1)e^{t}+C_0 .$$
+<p>故 \(u=C(t)e^{-t}=t-1+C_0e^{-t}\)。</p>
+<p><strong>⑤ 用初值定 \(C_0\)。</strong>\(t=0,\ x=x_0\) 时 \(u=\varphi(x_0)\)：</p>
+$$\varphi(x_0)=-1+C_0\ \Longrightarrow\ C_0=\varphi(x_0)+1 .$$
+<p>回代 \(x_0=x-t\)：</p>
+$$\boxed{\,u(x,t)=t-1+\bigl(\varphi(x-t)+1\bigr)e^{-t}\,}$$
+<p>验算：\(u_t=1-\bigl(\varphi(x-t)+1\bigr)e^{-t}-\varphi'(x-t)e^{-t}\)，\(u_x=\varphi'(x-t)e^{-t}\)，故 \(u_t+u_x+u=t\)。</p>
+</div>
+</div>
+
+<div class="tw">
+<table class="tb small">
+<tr><th>沿特征线的 ODE</th><th>方法</th><th>解</th><th>落点</th></tr>
+<tr><td>\(u'=u\)</td><td>分离变量（或 \(P=-1,Q=0\)）</td><td>\(Ce^{t}\)</td><td>乙 5(1)</td></tr>
+<tr><td>\(u'+u=t\)</td><td>常数变易 / 积分因子 \(e^t\)</td><td>\(t-1+Ce^{-t}\)</td><td>丙 5(2)</td></tr>
+<tr><td>\(u'+cu=f(\tau)\)</td><td>一般公式 (1.5)</td><td>\(e^{-\int c}\bigl[u_0+\int f e^{\int c}\bigr]\)</td><td>乙 5(2)、甲 5(2)</td></tr>
+<tr><td>\(u'+cu=0\)</td><td>分离变量</td><td>\(Ce^{-\int c}\)</td><td>甲 5(2) 齐次部分</td></tr>
+</table>
+</div>
+
+<!-- ================= 02 ================= -->
+<h2 id="s2"><span class="no">02</span>分离变量后的二阶 ODE 与本征值问题<span class="sm">甲 1、乙 2、丙 2 的共同底盘</span></h2>
+
+<h3>2.1 热方程：一阶可分离 ODE</h3>
+<p>\(u_t=a^2u_{xx}\) 分离 \(u=X(x)T(t)\) 得</p>
+$$\frac{T'}{a^2T}=\frac{X''}{X}=-\lambda\ \Longrightarrow\ T'+a^2\lambda T=0,\quad X''+\lambda X=0 .$$
+<p>\(T\) 方程是 (1.1) 中 \(P=a^2\lambda,Q=0\) 的齐次情形：\(T(t)=Ce^{-a^2\lambda t}\)。热方程所有模态都按指数衰减，衰减率 \(a^2\lambda_k\) 由本征值决定。</p>
+
+<h3>2.2 波动方程：二阶常系数齐次 ODE</h3>
+<p>\(u_{tt}=a^2u_{xx}\) 分离得</p>
+$$T''+a^2\lambda T=0,\qquad X''+\lambda X=0 .$$
+<p>令 \(\omega=a\sqrt{\lambda}\)（\(\lambda&gt;0\)），\(T\) 方程是</p>
+$$T''+\omega^2T=0 .\tag{2.1}$$
+<p>特征方程 \(r^2+\omega^2=0\Rightarrow r=\pm i\omega\)，通解</p>
+$$T(t)=A\cos\omega t+B\sin\omega t .\tag{2.2}$$
+<p>初值对应：\(T(0)=A\)，\(T'(0)=\omega B\)。所以 \(u(x,0)=\varphi\) 给 \(A_k\)，\(u_t(x,0)=\psi\) 给 \(B_k\)（要除以 \(\omega_k\)）——这就是波动分离变量里“速度初值多除一个 \(\omega_k\)”的来源。</p>
+
+<h4>二阶常系数齐次方程的三类特征根（总表）</h4>
+<div class="tw">
+<table class="tb">
+<tr><th>特征根</th><th>通解</th><th>PDE 里出现的例子</th></tr>
+<tr><td>相异实根 \(r_1\ne r_2\)</td><td>\(C_1e^{r_1t}+C_2e^{r_2t}\)</td><td>过阻尼/双曲型时间方程</td></tr>
+<tr><td>重根 \(r_1=r_2=r\)</td><td>\((C_1+C_2t)e^{rt}\)</td><td>临界阻尼；Euler 方程重根类似</td></tr>
+<tr><td>共轭复根 \(\alpha\pm i\beta\)</td><td>\(e^{\alpha t}(C_1\cos\beta t+C_2\sin\beta t)\)</td><td>无阻尼波动 \(r=\pm i\omega\)</td></tr>
+</table>
+</div>
+
+<h3>2.3 本征值问题 \(X''+\lambda X=0\)：必须分 \(\lambda\) 三情形</h3>
+<p>以两端固定（Dirichlet）为例，要 \(X(0)=X(l)=0\)。教材第 1 章 §3 的做法是分三种情况：</p>
+<ul>
+<li>\(\lambda&lt;0\)：\(X=C_1e^{\sqrt{-\lambda}x}+C_2e^{-\sqrt{-\lambda}x}\)，边界条件迫使 \(C_1=C_2=0\)；</li>
+<li>\(\lambda=0\)：\(X=C_1+C_2x\)，边界条件迫使 \(C_1=C_2=0\)；</li>
+<li>\(\lambda&gt;0\)：\(X=C_1\cos\sqrt{\lambda}x+C_2\sin\sqrt{\lambda}x\)，\(X(0)=0\Rightarrow C_1=0\)，\(X(l)=0\Rightarrow \sin\sqrt{\lambda}l=0\Rightarrow\sqrt{\lambda}=k\pi/l\)。</li>
+</ul>
+<p>于是 \(\lambda_k=(k\pi/l)^2\)，\(X_k=\sin(k\pi x/l)\)，\(k=1,2,\dots\)。完整边界表（与<a href="./期末真题全解-三套卷逐题解析.html#b2">乙 2</a>、<a href="./期末真题全解-三套卷逐题解析.html#c2">丙 2</a>、<a href="./期末真题全解-三套卷逐题解析.html#a1">甲 1</a> 对应）：</p>
+<div class="tw">
+<table class="tb small">
+<tr><th>边界条件（\(0&lt;x&lt;l\)）</th><th>本征函数 \(X_k\)</th><th>本征值 \(\lambda_k\)</th><th>指标起点</th></tr>
+<tr><td>\(X(0)=X(l)=0\)（Dirichlet）</td><td>\(\sin\frac{k\pi x}{l}\)</td><td>\(\left(\frac{k\pi}{l}\right)^2\)</td><td>\(k=1,2,\dots\)</td></tr>
+<tr><td>\(X'(0)=X'(l)=0\)（Neumann）</td><td>\(\cos\frac{k\pi x}{l}\)</td><td>\(\left(\frac{k\pi}{l}\right)^2\)</td><td>\(k=0,1,2,\dots\)（有零模态）</td></tr>
+<tr><td>\(X(0)=X'(l)=0\)（混合）</td><td>\(\sin\frac{(2k+1)\pi x}{2l}\)</td><td>\(\left(\frac{(2k+1)\pi}{2l}\right)^2\)</td><td>\(k=0,1,2,\dots\)（无零模态）</td></tr>
+<tr><td>\(X'(0)=X(l)=0\)（混合）</td><td>\(\cos\frac{(2k+1)\pi x}{2l}\)</td><td>\(\left(\frac{(2k+1)\pi}{2l}\right)^2\)</td><td>\(k=0,1,2,\dots\)</td></tr>
+<tr><td>\(X(0)=0,\ X'(l)+hX(l)=0\)（Robin）</td><td>\(\sin\sqrt{\lambda_k}x\)</td><td>超越方程 \(\sqrt{\lambda}\cos\sqrt{\lambda}l+h\sin\sqrt{\lambda}l=0\)</td><td>图解法/数值求根</td></tr>
+</table>
+</div>
+<p>考试落点：乙 2 是 \(l=\pi\) 的混合边界，\(\lambda_k=(k+\frac12)^2\)、\(X_k=\sin((k+\frac12)x)\)；丙 2 是 \(l\) 一般的混合边界，\(\beta_k=\frac{(2k-1)\pi}{2l}\)（与上式 \(k\) 平移一位）；甲 1 是 Dirichlet 边界加三角初值。注意 Neumann 的 \(k=0\) 模态 \(X_0=1,\lambda_0=0\) 要保留，混合边界没有零模态。</p>
+
+<h3>2.4 非齐次 \(T''+\omega^2T=g(t)\)：待定系数、常数变易、杜哈梅</h3>
+<p>源项展开后，每个模态满足受迫振动方程</p>
+$$T''+\omega^2T=g(t).\tag{2.3}$$
+<p><strong>情形 A：\(g\) 为常数 \(g_0\)。</strong>设特解 \(T_p=A\)：代入得 \(\omega^2A=g_0\Rightarrow A=g_0/\omega^2\)。故通解</p>
+$$T=A\cos\omega t+B\sin\omega t+\frac{g_0}{\omega^2}.$$
+<p><strong>情形 B：共振源 \(g(t)=\cos\omega t\)。</strong>因为齐次解已有 \(\cos\omega t,\sin\omega t\)，试解要乘 \(t\)：设 \(T_p=t(B\cos\omega t+C\sin\omega t)\)，代入得 \(B=0,\ C=\frac{1}{2\omega}\)，即</p>
+$$T_p=\frac{t}{2\omega}\sin\omega t .$$
+<p><strong>情形 C：一般 \(g(t)\)。</strong>常数变易法：设齐次基本解 \(y_1=\cos\omega t,\ y_2=\sin\omega t\)，Wronskian \(W=y_1y_2'-y_1'y_2=\omega\)，则</p>
+$$T_p(t)=-y_1(t)\int\frac{y_2(t)g(t)}{W}\,\mathrm dt+y_2(t)\int\frac{y_1(t)g(t)}{W}\,\mathrm dt .$$
+<p>取零初值 \(T(0)=T'(0)=0\) 时，上式化为<strong>杜哈梅公式</strong></p>
+$$\boxed{\,T(t)=\frac{1}{\omega}\int_0^t g(s)\sin\omega(t-s)\,\mathrm ds\,}\tag{2.4}$$
+<p>这就是齐次化原理在单个模态上的样子：把源项在时刻 \(s\) 的脉冲 \(\sin\omega(t-s)/\omega\) 叠加起来。热方程/波动方程的齐次化原理 \(u=\int_0^t U(t-s)f(s)\mathrm ds\) 是同一个“常数变易”的无穷维版本。</p>
+
+<div class="ex" id="ex-c2">
+<div class="exh"><span class="exn">丙·2 / 作业 1·3-4</span><span class="ext">常数源 + 混合边界：受迫模态的零初值解</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>求解 \(u_{tt}-a^2u_{xx}=g\ (0&lt;x&lt;l,\ t&gt;0)\)，\(u(0,t)=0,\ u_x(l,t)=0\)，\(u(x,0)=0,\ u_t(x,0)=\sin\frac{\pi x}{2l}\)，其中 \(g\) 为常数。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p>本征函数 \(\sin\beta_kx\)，\(\beta_k=\frac{(2k-1)\pi}{2l}\)，\(\omega_k=a\beta_k\)。设 \(u=\sum_kT_k(t)\sin\beta_kx\)，则</p>
+$$T_k''+\omega_k^2T_k=g_k,\qquad g_k=\frac2l\int_0^l g\sin\beta_kx\,\mathrm dx=\frac{2g}{l\beta_k}.$$
+<p>由常数源情形 A，特解 \(T_{p,k}=g_k/\omega_k^2=\frac{2g}{la^2\beta_k^3}\)。通解</p>
+$$T_k=A_k\cos\omega_kt+B_k\sin\omega_kt+\frac{g_k}{\omega_k^2}.$$
+<p>零初值 \(T_k(0)=0\Rightarrow A_k=-g_k/\omega_k^2\)；初速度只有 \(k=1\) 模态，\(T_k'(0)=\delta_{k1}\)（因 \(\frac2l\int_0^l\sin^2\frac{\pi x}{2l}\mathrm dx=1\)），故 \(B_k=\delta_{k1}/\omega_1\)。所以</p>
+$$T_k(t)=\frac{g_k}{\omega_k^2}\bigl(1-\cos\omega_kt\bigr)+\delta_{k1}\frac{\sin\omega_1t}{\omega_1}.$$
+<p>合起来就是</p>
+$$u(x,t)=\sum_{k\ge1}\left[\frac{2g}{la^2\beta_k^3}\bigl(1-\cos\omega_kt\bigr)+\delta_{k1}\frac{\sin\omega_1t}{\omega_1}\right]\sin\beta_kx .$$
+<p>（也可用稳态化：先求 \(W=-\frac{g}{2a^2}x^2+\frac{gl}{a^2}x\) 使 \(-a^2W''=g\)，再令 \(u=W+v\)；两条路给出同一函数，见<a href="./作业全解-课本习题与真题映射.html#p1-3-4">作业 1·3-4</a>。）</p>
+</div>
+</div>
+
+<!-- ================= 03 ================= -->
+<h2 id="s3"><span class="no">03</span>变系数二阶 ODE：降阶、Euler、Bessel<span class="sm">极坐标分离与圆域</span></h2>
+
+<h3>3.1 降阶公式</h3>
+<p>若已知二阶线性齐次方程 \(y''+P(x)y'+Q(x)y=0\) 的一个非零解 \(y_1\)，令 \(y=y_1v\)，则</p>
+$$v''+\Bigl(2\frac{y_1'}{y_1}+P\Bigr)v'=0 .$$
+<p>记 \(w=v'\)，这是关于 \(w\) 的一阶可分离方程，解得 \(w=\dfrac{e^{-\int P}}{y_1^2}\)，再积分：</p>
+$$y_2(x)=y_1(x)\int\frac{e^{-\int P(x)\,\mathrm dx}}{y_1(x)^2}\,\mathrm dx .\tag{3.1}$$
+<p>公式的用途：知道一个特解（例如猜出来的 \(e^{rx}\)、\(x^m\)、\(\sin x\)）就能造出第二个线性无关解；Euler 方程的重根情形 \((C_1+C_2\ln x)x^m\) 也由此而来。</p>
+
+<h3>3.2 Euler 方程与极坐标径向方程</h3>
+<p>形如</p>
+$$x^2y''+a\,xy'+by=0\tag{3.2}$$
+<p>的方程叫 Euler 方程。试 \(y=x^m\)：\(x^2y''=m(m-1)x^m\)，\(xy'=mx^m\)，代入得指标方程</p>
+$$m(m-1)+am+b=0 .\tag{3.3}$$
+<p>两根 \(m_1,m_2\)：相异实根给 \(x^{m_1},x^{m_2}\)；重根给 \(x^m,x^m\ln x\)；共轭复根 \(\alpha\pm i\beta\) 给 \(x^\alpha\cos(\beta\ln x),x^\alpha\sin(\beta\ln x)\)。</p>
+<p>二维拉普拉斯方程在极坐标下分离 \(u=R(r)\Theta(\theta)\)，角向 \(\Theta''+\mu\Theta=0\) 给 \(\mu=n^2\)，径向方程是</p>
+$$r^2R''+rR'-n^2R=0,$$
+<p>即 (3.2) 中 \(a=1,b=-n^2\)：\(m^2-n^2=0\Rightarrow m=\pm n\)。所以</p>
+$$R(r)=\begin{cases}C_1r^n+C_2r^{-n},&n\ge1,\\ C_1+C_2\ln r,&n=0.\end{cases}$$
+<p>圆盘内要求 \(r\to0\) 有界，去掉 \(r^{-n}\) 与 \(\ln r\)，只剩 \(r^n\)；圆环/外部区域则两者都保留。</p>
+
+<h3>3.3 圆域分离出的 Bessel 方程</h3>
+<p>热方程或波动方程在圆盘 \(r&lt;R\) 上分离变量，时间因子给出 \(T'= -\lambda T\)（热）或 \(T''+\lambda T=0\)（波），空间因子 \(V(r,\theta)=R(r)\Theta(\theta)\) 满足 Helmholtz 方程 \(\Delta V+\lambda V=0\)。再分离 \(\Theta''+\mu\Theta=0\Rightarrow\mu=n^2\)，径向方程是</p>
+$$r^2R''+rR'+(\lambda r^2-n^2)R=0 .$$
+<p>作代换 \(\rho=\sqrt{\lambda}\,r\)，化为 \(n\) 阶 Bessel 方程</p>
+$$\rho^2R''+\rho R'+(\rho^2-n^2)R=0 .\tag{3.4}$$
+<p>在 \(\rho=0\) 有界的解（差常数倍）是第一类 Bessel 函数</p>
+$$J_n(\rho)=\sum_{k=0}^{\infty}\frac{(-1)^k}{k!(n+k)!}\Bigl(\frac{\rho}{2}\Bigr)^{2k+n}.$$
+<p>边界 \(R(R)=0\) 要求 \(J_n(\sqrt{\lambda}R)=0\)。设 \(J_n\) 的正根为 \(\mu_1^{(n)}&lt;\mu_2^{(n)}&lt;\cdots\)，则</p>
+$$\lambda_{n,m}=\left(\frac{\mu_m^{(n)}}{R}\right)^2,\qquad R_{n,m}(r)=J_n\!\left(\frac{\mu_m^{(n)}}{R}r\right).$$
+<p>正交关系带权 \(r\)：\(\int_0^R J_n(\mu_m^{(n)}r/R)J_n(\mu_k^{(n)}r/R)\,r\,\mathrm dr=0\ (m\ne k)\)。这部分是教材第 2 章 §2 圆域分离变量的内容；三套真题未直接考，但它是“分离变量 + 变系数 ODE”在二维圆域的唯一出口。</p>
+
+<!-- ================= 04 ================= -->
+<h2 id="s4"><span class="no">04</span>Gronwall 微分不等式：把 ≤ 当成一阶线性 ODE 解<span class="sm">甲 2、甲 4(2) 的收尾</span></h2>
+<p>能量估计常化成</p>
+$$y'(t)\le a(t)y(t)+b(t),\qquad y(0)=y_0 .\tag{4.1}$$
+<p>把 \(y\) 当作未知函数，这正是一阶线性 ODE 的不等式版。乘积分因子 \(e^{-\int_0^t a}\)：</p>
+$$\frac{\mathrm d}{\mathrm dt}\Bigl(e^{-\int_0^t a(s)\,\mathrm ds}y(t)\Bigr)\le b(t)e^{-\int_0^t a(s)\,\mathrm ds}.$$
+<p>从 \(0\) 到 \(t\) 积分：</p>
+$$\boxed{\,y(t)\le y_0\,e^{\int_0^t a(s)\,\mathrm ds}+\int_0^t b(s)\,e^{\int_s^t a(r)\,\mathrm dr}\,\mathrm ds\,}\tag{4.2}$$
+<p>常数情形 \(a\equiv1,\ b\equiv F\)：\(y(t)\le e^t y_0+F(e^t-1)\)。这正是甲 2 的估计 \(E_0(t)\le e^tE_0(0)+\frac2\rho(e^t-1)E(0)\)；甲 4(2) 里 \(y=\|u\|^2\)、\(F=\|f\|^2\)，得到 \(y(t)\le e^t(\|\varphi\|^2+\int_0^t\|f\|^2)\)。注意：Gronwall 不是“解方程”，是把微分不等式通过同一个积分因子变成可积的导数不等式。</p>
+
+<!-- ================= 05 ================= -->
+<h2 id="s5"><span class="no">05</span>补充：Picard 逐次逼近（第 5 章 §3）<span class="sm">存在性工具</span></h2>
+<p>严格双曲的一阶方程组经对角化后写成 \(V_{i,t}+\lambda_i V_{i,x}=\sum_j\alpha_{ij}V_j+\beta_i\)，\(V_i(x,0)=\varphi_i(x)\)。沿第 \(i\) 族特征线 \(L_i:\mathrm dx/\mathrm dt=\lambda_i\) 积分，得到沃尔泰拉型积分方程组</p>
+$$V_i(x,t)=\varphi_i(x_i)+\int_{L_i}\Bigl(\sum_{j=1}^{N}\alpha_{ij}V_j+\beta_i\Bigr)\mathrm d\tau .$$
+<p>取 \(V_i^{(0)}(x,t)=\varphi_i(x_i)\)，迭代</p>
+$$V_i^{(n+1)}(x,t)=\varphi_i(x_i)+\int_0^t\Bigl(\sum_{j=1}^{N}\alpha_{ij}V_j^{(n)}+\beta_i\Bigr)\Big|_{x=x_i(\tau;x,t)}\mathrm d\tau .$$
+<p>记 \(M=\max_G\{|V^{(0)}|,|V^{(1)}|\}\)、\(A=\max_G|\alpha_{ij}|\)，归纳可得相邻误差按阶乘衰减：</p>
+$$\bigl|V_i^{(n+1)}(x,t)-V_i^{(n)}(x,t)\bigr|\le 2M\frac{(ANt)^n}{n!}\to0,$$
+<p>故迭代一致收敛到解。这是 ODE 的 Picard–Lindelöf 存在唯一性定理在 PDE 一阶双曲组上的版本；详细交互与实测见<a href="./一阶方程组-特征理论与双曲型柯西问题.html#cauchy">一阶方程组页 §04</a>。</p>
+
+<!-- ================= 06 ================= -->
+<h2 id="s6"><span class="no">06</span>怎么选、最容易错在哪<span class="sm">一页对照</span></h2>
+<div class="tw">
+<table class="tb">
+<tr><th style="width:34%">你遇到的 ODE</th><th>方法</th><th>关键提醒</th></tr>
+<tr><td>\(y'+P(x)y=Q(x)\)</td><td>积分因子 \(e^{\int P}\) 或常数变易</td><td>先化标准形；\(P\) 的符号决定指数增长还是衰减</td></tr>
+<tr><td>\(y'+cy=f(\tau)\)（沿特征线）</td><td>常数变易，公式 (1.5)</td><td>\(c,f\) 沿特征线取值；\(f(s)\) 的指数是 \(\int_0^s c\)，外层是 \(-\int_0^\tau c\)</td></tr>
+<tr><td>\(y'=-ky\)（热方程时间因子）</td><td>分离变量</td><td>\(y=Ce^{-kt}\)，\(k=a^2\lambda&gt;0\) 时衰减</td></tr>
+<tr><td>\(y''+\omega^2y=0\)</td><td>特征根 \(\pm i\omega\)</td><td>通解 \(A\cos\omega t+B\sin\omega t\)；\(B\) 由 \(y'(0)/\omega\) 定</td></tr>
+<tr><td>\(X''+\lambda X=0\) + 边界</td><td>\(\lambda\) 三情形 + 边界代入</td><td>Neumann 保留 \(k=0\)；混合边界从 \(k=0\) 起且无零模态；Robin 是超越方程</td></tr>
+<tr><td>\(y''+\omega^2y=g_0\)（常数源）</td><td>待定系数</td><td>特解 \(g_0/\omega^2\)；零初值解 \(\frac{g_0}{\omega^2}(1-\cos\omega t)\)</td></tr>
+<tr><td>\(y''+\omega^2y=\cos\omega t\)</td><td>共振：试解乘 \(t\)</td><td>\(y_p=\frac{t}{2\omega}\sin\omega t\)；不乘 \(t\) 会无解</td></tr>
+<tr><td>\(y''+\omega^2y=g(t)\)，零初值</td><td>杜哈梅 / 常数变易</td><td>\(\frac1\omega\int_0^t g(s)\sin\omega(t-s)\,\mathrm ds\)</td></tr>
+<tr><td>\(x^2y''+axy'+by=0\)</td><td>Euler：试 \(x^m\)</td><td>重根用 \(x^m\ln x\)；极坐标径向 \(n=0\) 给 \(\ln r\)</td></tr>
+<tr><td>圆域 Helmholtz 径向方程</td><td>Bessel：代换 \(\rho=\sqrt\lambda r\)</td><td>有界解 \(J_n\)；边界零点 \(\mu_m^{(n)}\) 定本征值</td></tr>
+<tr><td>\(y'\le a(t)y+b(t)\)</td><td>Gronwall（积分因子）</td><td>不等号方向保持；显式写出常数，不写“存在 \(C\)”</td></tr>
+</table>
+</div>
+
+<div class="note">
+<span class="h">五个高频错误</span>
+<ol style="margin:4px 0 0">
+<li><strong>标准形没移项。</strong>乙 5(1) 是 \(u_t+u_x=u\)，沿特征线是 \(u'=u\) 即 \(u'-u=0\)，\(P=-1\) 不是 \(P=1\)；写成 \(u'+u=0\) 会得 \(e^{-t}\)。</li>
+<li><strong>常数变易漏定常数。</strong>丙 5(2) 通解 \(t-1+C_0e^{-t}\) 里的 \(C_0\) 要由 \(u(x_0,0)=\varphi(x_0)\) 定，得 \(\varphi(x_0)+1\)，不是 \(\varphi(x_0)\)。</li>
+<li><strong>积分因子指数嵌套写错。</strong>公式 (1.5) 中 \(f(s)\) 乘的是 \(e^{\int_0^s c}\)，不是 \(e^{\int_0^\tau c}\)；两处都沿特征线。</li>
+<li><strong>本征值起点搞错。</strong>Neumann \(k=0\) 有零模态；混合边界 \(X(0)=X'(l)=0\) 是 \(k=0,1,\dots\) 的 \((2k+1)\pi/(2l)\)，不是 \(k\pi/l\)。</li>
+<li><strong>共振不乘 \(t\)。</strong>\(y''+\omega^2y=\cos\omega t\) 的特解必须含 \(t\)，否则与齐次解同型，代入左边为 0。</li>
+</ol>
+</div>
+
+<!-- ================= 07 ================= -->
+<h2 id="s7"><span class="no">07</span>真题 / 习题索引<span class="sm">从题回到方法</span></h2>
+<div class="tw">
+<table class="tb small">
+<tr><th>题号</th><th>ODE 方法</th><th>关键一步</th><th>链接</th></tr>
+<tr><td>乙 5(1)(2)</td><td>一阶线性 ODE：齐次分离 + 常数变易</td><td>沿特征线 \(u'+cu=f\)，公式 (1.5)</td><td><a href="./期末真题全解-三套卷逐题解析.html#b5">真题解析</a></td></tr>
+<tr><td>丙 5(1)(2)</td><td>一阶线性 ODE：积分因子 / 常数变易</td><td>\(u'+u=t\) 用 \((e^tu)'=te^t\)</td><td><a href="./期末真题全解-三套卷逐题解析.html#c5">真题解析</a></td></tr>
+<tr><td>甲 5(2)</td><td>一般一阶线性方程的特征线 + 积分因子</td><td>\(\mathrm du/\mathrm d\tau+cu=f\) 的通解</td><td><a href="./期末真题全解-三套卷逐题解析.html#a5">真题解析</a></td></tr>
+<tr><td>乙 2</td><td>本征值问题：混合边界三情形</td><td>\(\lambda_k=(k+\frac12)^2\)，\(X_k=\sin((k+\frac12)x)\)</td><td><a href="./期末真题全解-三套卷逐题解析.html#b2">真题解析</a></td></tr>
+<tr><td>丙 2</td><td>受迫模态 \(T''+\omega^2T=g_k\) + 混合边界</td><td>常数特解 \(g_k/\omega_k^2\)，零初值给 \(1-\cos\omega_kt\)</td><td><a href="./期末真题全解-三套卷逐题解析.html#c2">真题解析</a></td></tr>
+<tr><td>甲 1</td><td>分离变量 + Dirichlet 本征值</td><td>\(T'+n^2\pi^2T=0\Rightarrow e^{-n^2\pi^2t}\)</td><td><a href="./期末真题全解-三套卷逐题解析.html#a1">真题解析</a></td></tr>
+<tr><td>甲 2 / 甲 4(2)</td><td>Gronwall 不等式</td><td>\(y'\le y+F\Rightarrow y\le e^ty_0+F(e^t-1)\)</td><td><a href="./能量法与先验估计.html">能量法页</a></td></tr>
+<tr><td>作业 1·3-3</td><td>单个本征模态的初值</td><td>不用积分，直接读 \(A_k,B_k\)</td><td><a href="./作业全解-课本习题与真题映射.html#p1-3-3">作业全解</a></td></tr>
+<tr><td>作业 1·3-4</td><td>常源 + 混合边界：稳态化或受迫 ODE</td><td>\(T_k''+\omega_k^2T_k=g_k\)</td><td><a href="./作业全解-课本习题与真题映射.html#p1-3-4">作业全解</a></td></tr>
+<tr><td>作业 1·2-9</td><td>齐次化原理（杜哈梅）</td><td>源项脉冲叠加</td><td><a href="./作业全解-课本习题与真题映射.html#p1-2-9">作业全解</a></td></tr>
+<tr><td>作业 4·3-5 / 4·3-7</td><td>Gronwall / 强衰减估计</td><td>乘 \(u\) + 积分因子</td><td><a href="./作业全解-课本习题与真题映射.html#p4-3-5">作业全解</a></td></tr>
+</table>
+</div>
+
+<footer>
+<p>数学物理方程 · ODE 方法专题（PDE-ODE）。依据教材第 1 章 §3、§6，第 2 章 §2，第 4 章 §3，第 5 章 §2–3 编写；与<a href="./特征理论专题-特征线特征面与算子分解.html">特征理论专题</a>、<a href="./分离变量法-热传导方程.html">分离变量</a>、<a href="./能量法与先验估计.html">能量法</a>、<a href="./期末真题全解-三套卷逐题解析.html">真题全解</a>互相索引。数值校验脚本：工作区 <code>verify_ode_methods.js</code>。</p>
+</footer>
+
+</div>
+</body>
+</html>

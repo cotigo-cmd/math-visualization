@@ -1147,11 +1147,14 @@ $$\boxed{\,u_{\xi\xi}+u_{\eta\eta}+u_\eta=0\,}$$
 $$y+\sin x-2x=C_1,\qquad y+\sin x+2x=C_2 .$$
 <p>取 \(\xi=y+\sin x-2x,\ \eta=y+\sin x+2x\)。此时由特征线的构造，\(A=a\xi_x^2+2b\xi_x\xi_y+c\xi_y^2=0\) 与 \(C=0\)（可直接代 \(\xi_x=\cos x-2,\ \xi_y=1\) 验证），而</p>
 $$B=a\xi_x\eta_x+b(\xi_x\eta_y+\xi_y\eta_x)+c\xi_y\eta_y=(\cos^2x-4)-2\cos^2x-(3+\sin^2x)=-8,$$
-<p>故二阶部分 \(=2Bu_{\xi\eta}=-16u_{\xi\eta}\)。一阶项 \(-yu_y=-y(u_\xi+u_\eta)\)。于是</p>
-$$\boxed{\,u_{\xi\eta}+\frac{y}{16}\bigl(u_\xi+u_\eta\bigr)=0\,}$$
-<p>（\(y\) 用 \(\xi,\eta\) 表示：\(\xi+\eta=2(y+\sin x)\)、\(\eta-\xi=4x\)，即 \(y=\frac{\xi+\eta}{2}-\sin\frac{\eta-\xi}{4}\)。）</p>
+<p>故二阶部分 \(=2Bu_{\xi\eta}=-16u_{\xi\eta}\)。一阶项有两笔：一是 \(-yu_y=-y(u_\xi+u_\eta)\)；二是 \(u_{xx}\) 换元时因 \(\xi_x=\cos x-2,\ \eta_x=\cos x+2\) 依赖 \(x\) 产生的修正项：由 \(u_x=(\cos x-2)u_\xi+(\cos x+2)u_\eta\) 再对 \(x\) 求导，得</p>
+$$u_{xx}=\cdots+(\cos x-2)^2u_{\xi\xi}+2(\cos^2x-4)u_{\xi\eta}+(\cos x+2)^2u_{\eta\eta}-\sin x\,(u_\xi+u_\eta),$$
+<p>即额外贡献 \(-\sin x(u_\xi+u_\eta)\)。合起来原方程为</p>
+$$-16u_{\xi\eta}-(\sin x+y)(u_\xi+u_\eta)=0 .$$
+<p>除以 \(-16\)，并用 \(\xi+\eta=2(y+\sin x)\) 把 \(\sin x+y\) 换成 \(\frac{\xi+\eta}{2}\)：</p>
+$$\boxed{\,u_{\xi\eta}+\frac{\xi+\eta}{32}\bigl(u_\xi+u_\eta\bigr)=0\,}$$
 </div>
-<div class="warn">易错：\(B\) 算错一个因子 2（矩阵里说"二阶部分 = \(A u_{\xi\xi}+2Bu_{\xi\eta}+Cu_{\eta\eta}\)"，若把 \(2B\) 当 \(B\) 会差 2 倍）；忘记把 \(y\) 换成 \(\xi,\eta\) 的表达式（标准形里不允许留旧变量）。</div>
+<div class="warn">易错：\(B\) 算错一个因子 2（矩阵里说"二阶部分 = \(A u_{\xi\xi}+2Bu_{\xi\eta}+Cu_{\eta\eta}\)"，若把 \(2B\) 当 \(B\) 会差 2 倍）；变系数换元时 \(u_{xx}\) 会因 \(\xi_x,\eta_x\) 依赖 \(x\) 多出一阶项 \(-\sin x(u_\xi+u_\eta)\)，不能只算 \(-yu_y\)；标准形里不允许留旧变量 \(y\)。</div>
 </div>
 
 <div class="ex" id="p4-1-3-5">

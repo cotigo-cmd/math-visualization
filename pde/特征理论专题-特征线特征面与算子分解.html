@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特征理论专题：特征线、特征面与算子分解（数学物理方程）</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 图号 PDE-CHAR。主题：把「特征理论 = 把 PDE 化成 ODE」这句话说准，按教材第 4 章 §1–2、第 5 章 §2 展开，配习题与三套真题。
+  2. 结构：00 判断 → 01 二阶 → 02 一阶 → 03 算子分解 → 04 习题 → 05 真题 → 06 易错 → 07 速查。
+  3. 公式一律 \(...\) / $$...$$；显示公式只写 $$。数值结论先跑 verify_char_theory.js。
+  4. 脱敏：只写章节、式号，不写素材来路。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#FBF9F4; --card:#FFFDF9; --ink:#22262B; --muted:#5F6670; --line:#D9D2C4;
+  --red:#A8232A; --red-soft:#F6E7E7; --steel:#2C5B7D; --steel-soft:#E7EEF4;
+  --olive:#5B6B3A; --olive-soft:#EDF0E4; --amber:#8A5A12; --amber-soft:#FBF1DD;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.82 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:0 22px 64px}
+.crumb{font-size:13px;margin:18px 0 10px;color:var(--muted)}
+.crumb a{color:var(--steel);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+h1{font-size:27px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em;line-height:1.35}
+p.lead{color:var(--muted);font-size:15px;margin:0 0 8px;max-width:82ch}
+h2{font-size:18px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+  border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;scroll-margin-top:70px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--red);font-weight:600}
+h2 .sm{font-size:12px;color:var(--muted);font-weight:400;font-family:var(--mono)}
+h3{font-size:16px;margin:28px 0 8px;font-weight:660}
+p{margin:9px 0}
+ul,ol{margin:9px 0;padding-left:22px}
+li{margin:3px 0}
+a{color:var(--steel)}
+.eq{font-size:16px;text-align:center;margin:11px 0;padding:9px 12px;background:var(--card);
+  border:1px solid var(--line);border-radius:9px;overflow-x:auto}
+.note{border-left:3px solid var(--red);background:var(--red-soft);padding:9px 14px;margin:14px 0;
+  border-radius:0 8px 8px 0;font-size:13.5px}
+.note.b{border-left-color:var(--steel);background:var(--steel-soft)}
+.note.g{border-left-color:var(--olive);background:var(--olive-soft)}
+.note .h{font-weight:680;display:block;margin-bottom:2px}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;overflow-x:auto;overflow-y:hidden;padding:2px 0;font-size:.92em}
+.tw{overflow-x:auto;margin:12px 0}
+table.tb{border-collapse:collapse;font-size:13.4px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.tb th{background:#F3F0E7;font-weight:650}
+table.tb td.c{text-align:center;white-space:nowrap}
+table.tb.small{font-size:12.8px}
+.bar{position:sticky;top:0;z-index:30;background:rgba(251,249,244,.96);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);margin:0 -22px 16px;padding:8px 22px}
+.bar .row{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.bar a{font-size:12px;text-decoration:none;color:var(--steel);border:1px solid var(--line);
+  background:var(--card);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.bar a:hover{background:var(--steel-soft)}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:14px 0}
+.flow .fbox{flex:1 1 170px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 13px}
+.flow .fbox b{display:block;font-size:13.5px;color:var(--steel);margin-bottom:2px}
+.flow .fbox span{font-size:12.6px;color:var(--muted);display:block;line-height:1.65}
+.flow .farrow{display:flex;align-items:center;font-size:12px;color:var(--red);font-family:var(--mono);padding:0 2px}
+.ex{border:1px solid var(--line);border-radius:11px;background:var(--card);
+  padding:12px 15px 10px;margin:16px 0;scroll-margin-top:86px}
+.ex .exh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;
+  border-bottom:1px dashed var(--line);padding-bottom:6px;margin-bottom:7px}
+.ex .exn{font-family:var(--mono);font-size:11.5px;font-weight:700;
+  color:#fff;background:var(--red);border-radius:5px;padding:1px 7px}
+.ex .ext{font-weight:680;font-size:14.8px;flex:1 1 auto}
+.ex .exm{font-size:11.5px;color:var(--muted);font-family:var(--mono)}
+.ex .lab{font-size:10.5px;letter-spacing:.1em;color:var(--red);font-weight:650;
+  display:block;margin:8px 0 1px;font-family:var(--mono)}
+.ex .lab.g{color:var(--olive)}
+.ex p{margin:5px 0;font-size:14px}
+.ex .sol{background:#F6FAF3;border-left:3px solid var(--olive);padding:4px 12px 7px;
+  border-radius:0 7px 7px 0;margin:2px 0 0}
+.ex .sol p{margin:5px 0}
+.warn{font-size:13px;color:#6B5526;background:var(--amber-soft);border-radius:7px;padding:6px 10px;margin-top:7px}
+figure{margin:18px 0}
+figcaption{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+svg.fig{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.kp{font-size:12.5px;margin:8px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--steel)}
+.kp span{display:inline-block;font-size:11.5px;padding:0 7px;margin:2px 4px 2px 0;
+  border-radius:999px;background:var(--steel-soft);color:#1E3F57;border:1px solid #C9DCEA}
+.rel{font-size:12.8px;margin-top:7px;padding:6px 10px;border-radius:7px;
+  background:#F7F5EE;border:1px dashed var(--line);color:#4C4941}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--red)}
+.rel a{font-weight:600;text-decoration:none;border-bottom:1px solid #B9C9D6}
+footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+@media print{
+  body{background:#fff;font-size:11.5px}
+  .wrap{max-width:none;padding:0 6mm}
+  .bar,.crumb,footer{display:none}
+  .ex,.note,table.tb,.eq,figure{page-break-inside:avoid}
+}
+@media (max-width:620px){
+  .flow .farrow{display:none}
+  .flow .fbox{flex:1 1 100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">数学物理方程</a></p>
+
+<div class="bar">
+  <div class="row">
+    <a href="#s0">判断</a><a href="#s1">二阶</a><a href="#s2">一阶</a><a href="#s3">算子分解</a>
+    <a href="#s4">习题</a><a href="#s5">真题</a><a href="#s6">易错</a><a href="#s7">速查</a>
+    <a href="./方程分类-判别式特征线与三类比较.html">方程分类</a>
+    <a href="./一阶方程组-特征理论与双曲型柯西问题.html">一阶方程组</a>
+  </div>
+</div>
+
+<h1>特征理论专题：从二阶标准形到沿特征线的 ODE</h1>
+<p class="lead">一句话：<strong>方向对，但要分两层说。</strong>一阶方程沿特征曲线确实化成 ODE；二阶方程的特征理论先做主部化简（特征坐标把二阶项化成标准形），双曲时主部还能分解成两个沿特征方向的一阶输运算子，再逐个化成 ODE。椭圆型没有实特征线，抛物型只有一族——这决定了哪些方程能“沿特征线走”。本页按教材第 4 章 §1–2、第 5 章 §2 的顺序，配习题与三套真题。</p>
+
+<!-- ================= 00 ================= -->
+<h2 id="s0"><span class="no">00</span>先把判断说准<span class="sm">四句话，改三处</span></h2>
+
+<div class="tw">
+<table class="tb">
+<tr><th style="width:24%">常见说法</th><th>准确版本</th><th style="width:20%">教材依据</th></tr>
+<tr>
+  <td>特征理论致力于把 PDE 化成 ODE</td>
+  <td><strong>一阶线性/拟线性方程</strong>：限制在特征曲线上，PDE 变成 ODE。<strong>二阶方程</strong>：先化标准形；双曲型主部可分解为两个一阶输运算子，再各沿特征线解 ODE；化到 \(u_{\xi\eta}=\cdots\) 这一步本身仍是 PDE。</td>
+  <td>第 4 章 §1–2；第 5 章 §2–3</td>
+</tr>
+<tr>
+  <td>假设一个自变量是另一个自变量的函数</td>
+  <td>两个自变量时，特征曲线可写成 \(y=y(x)\) 或 \(x=x(t)\)；\(n\) 个自变量时，特征对象是 \((n-1)\) 维<strong>特征超曲面</strong> \(\varphi(x)=0\)，满足一阶方程 \(\sum a_{ij}\varphi_{x_i}\varphi_{x_j}=0\)，一般不是单个函数的图像。</td>
+  <td>第 4 章 §2 式 (2.7)</td>
+</tr>
+<tr>
+  <td>通过可逆线性变换把二阶“非交叉项”消除</td>
+  <td>常系数：可逆线性变换可把主部二次型对角化。变系数：用<strong>特征坐标</strong> \(\xi=\varphi_1(x,y),\ \eta=\varphi_2(x,y)\)（非线性、可逆）消掉 \(\bar a_{11},\bar a_{22}\)；双曲型只剩 \(\bar a_{12}u_{\xi\eta}\)，抛物型留 \(u_{\eta\eta}\)，椭圆型化到 \(u_{\xi\xi}+u_{\eta\eta}\)。</td>
+  <td>第 4 章 §1 式 (1.6)–(1.17)</td>
+</tr>
+<tr>
+  <td>交叉项写成一个偏微分乘一个微分算子</td>
+  <td>对主部可因式分解：\(a_{11}\partial_x^2+2a_{12}\partial_x\partial_y+a_{22}\partial_y^2=a_{11}(\partial_x+k_1\partial_y)(\partial_x+k_2\partial_y)\)，其中 \(k_1,k_2\) 是两条特征线的斜率。每个因子是沿特征方向的方向导数。<strong>低阶项不一定能一起干净分解</strong>；变系数时还会多出一阶修正项。</td>
+  <td>第 4 章 §1；第 5 章 §2 引理 2.2</td>
+</tr>
+</table>
+</div>
+
+<div class="note b">
+<span class="h">三条边界条件（不然会把“方向对”用成“处处对”）</span>
+<ul style="margin:4px 0 0">
+<li><strong>不是所有类型都有实特征线。</strong>\(\Delta=a_{12}^2-a_{11}a_{22}&lt;0\) 时无实特征线（椭圆），\(\Delta=0\) 时只有一族（抛物）。沿实特征线化 ODE 只对双曲型（或一阶双曲系统）成立。</li>
+<li><strong>初值曲线不能是特征线。</strong>一阶方程初值曲线满足 \(a\,t_0'(s)-b\,x_0'(s)\ne0\)（即不与特征方向相切），才能沿特征线把初值唯一地搬出去；二阶方程给 Cauchy 数据也要求初始曲线非特征，否则法向导数定不出来（弱间断可沿特征线传播）。</li>
+<li><strong>“化成 ODE”是沿一条特征线说的。</strong>一条特征线上的解是一个含初值参数的 ODE 解；整个区域上的解是把这一族 ODE 解拼起来，特征线相交（拟线性）时还会出现激波/多值。</li>
+</ul>
+</div>
+
+<h3>三层降维：一张图记住</h3>
+<div class="flow">
+  <div class="fbox"><b>① 二阶 PDE</b><span>\(a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}+\cdots=0\)<br>主部 + 低阶项</span></div>
+  <div class="farrow">特征坐标<br>ξ=φ₁, η=φ₂ →</div>
+  <div class="fbox"><b>② 标准形（仍是 PDE）</b><span>双曲：\(u_{\xi\eta}=Au_\xi+Bu_\eta+Cu+D\)<br>抛物：\(u_{\eta\eta}=\cdots\)；椭圆：\(u_{\xi\xi}+u_{\eta\eta}=\cdots\)</span></div>
+  <div class="farrow">主部因式分解<br>令 v=u_η →</div>
+  <div class="fbox"><b>③ 一阶输运（沿特征线 = ODE）</b><span>\(v_\xi+\cdots=0\)<br>固定 η，对 ξ 是 ODE；解出 v 再积分一次得 u</span></div>
+</div>
+
+<!-- ================= 01 ================= -->
+<h2 id="s1"><span class="no">01</span>课本 · 二阶方程的特征理论<span class="sm">第 4 章 §1–2</span></h2>
+
+<h3>1.1 主部、判别式与三种类型</h3>
+<p>两个自变量 \((x,y)\) 的二阶线性方程写成</p>
+$$a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}+b_1u_x+b_2u_y+cu=f,\tag{1.1}$$
+<p>其中 \(u_{xy}\) 前的系数是 \(2a_{12}\)。分类只看二阶项（主部）：</p>
+$$\Delta=a_{12}^2-a_{11}a_{22}.$$
+<div class="tw">
+<table class="tb">
+<tr><th>判别式</th><th>类型</th><th>特征线</th><th>标准形（局部）</th></tr>
+<tr><td class="c">\(\Delta&gt;0\)</td><td>双曲型</td><td>两族不同实特征线</td><td>\(u_{\xi\eta}=Au_\xi+Bu_\eta+Cu+D\)（或 \(u_{ss}-u_{tt}=\cdots\)）</td></tr>
+<tr><td class="c">\(\Delta=0\)</td><td>抛物型（退化）</td><td>一族实特征线（重根）</td><td>\(u_{\eta\eta}=Au_\xi+Bu_\eta+Cu+D\)</td></tr>
+<tr><td class="c">\(\Delta&lt;0\)</td><td>椭圆型</td><td>无实特征线</td><td>\(u_{\xi\xi}+u_{\eta\eta}=Au_\xi+Bu_\eta+Cu+D\)</td></tr>
+</table>
+</div>
+
+<h3>1.2 特征方程、特征坐标与标准形</h3>
+<p>作可逆自变量变换 \(\xi=\xi(x,y),\ \eta=\eta(x,y)\)，二阶项系数按链式法则变为（教材式 (1.6)）</p>
+$$\begin{aligned}
+\bar a_{11}&=a_{11}\xi_x^2+2a_{12}\xi_x\xi_y+a_{22}\xi_y^2,\\
+2\bar a_{12}&=2\bigl[a_{11}\xi_x\eta_x+a_{12}(\xi_x\eta_y+\xi_y\eta_x)+a_{22}\xi_y\eta_y\bigr],\\
+\bar a_{22}&=a_{11}\eta_x^2+2a_{12}\eta_x\eta_y+a_{22}\eta_y^2 .
+\end{aligned}$$
+<p>要消掉 \(\bar a_{11},\bar a_{22}\)，就让 \(\xi,\eta\) 分别满足一阶方程</p>
+$$a_{11}\varphi_x^2+2a_{12}\varphi_x\varphi_y+a_{22}\varphi_y^2=0 .$$
+<p>它的积分曲线由常微分方程（<strong>特征方程</strong>）给出：</p>
+$$a_{11}\,\mathrm dy^2-2a_{12}\,\mathrm dx\,\mathrm dy+a_{22}\,\mathrm dx^2=0,\tag{1.8}$$
+<p>当 \(a_{11}\ne0\) 时，特征线斜率 \(k=\mathrm dy/\mathrm dx\) 满足</p>
+$$a_{11}k^2-2a_{12}k+a_{22}=0\quad\Longrightarrow\quad k=\frac{a_{12}\pm\sqrt{\Delta}}{a_{11}} .\tag{1.9}$$
+<p>\(\Delta&gt;0\) 得两个不同实斜率，取两族积分曲线 \(\varphi_1=c,\ \varphi_2=c\) 作 \(\xi=\varphi_1,\ \eta=\varphi_2\)，则 \(\bar a_{11}=\bar a_{22}=0\)，方程化为 \(u_{\xi\eta}=\cdots\)。注意：这一步<strong>把纯二阶项消掉了，留下的是交叉项 \(u_{\xi\eta}\)</strong>，不是把交叉项消掉。</p>
+
+<div class="note g">
+<span class="h">例：波动方程为什么化到 \(u_{\xi\eta}=0\)</span>
+<p style="margin:4px 0">\(u_{tt}-a^2u_{xx}=0\) 的特征方程是 \((a_{11}=1,a_{12}=0,a_{22}=-a^2)\)：\(\mathrm dt^2-a^2\mathrm dx^2=0\)，即 \(\mathrm dx/\mathrm dt=\pm a\)，两族特征线 \(x+at=c,\ x-at=c\)。取</p>
+$$\xi=x+at,\qquad \eta=x-at .$$
+<p style="margin:4px 0">由 \(\partial_t=a\partial_\xi-a\partial_\eta\)、\(\partial_x=\partial_\xi+\partial_\eta\)，</p>
+$$u_{tt}-a^2u_{xx}=-4a^2u_{\xi\eta}=0\ \Longrightarrow\ u_{\xi\eta}=0 .$$
+<p style="margin:4px 0">先对 \(\xi\) 积分得 \(u_\eta=f(\eta)\)，再对 \(\eta\) 积分得 \(u=\varphi(\xi)+\psi(\eta)=\varphi(x+at)+\psi(x-at)\)——这就是达朗贝尔公式。注意这里做了<strong>两次一阶积分</strong>，对应后面的“两个输运算子”。</p>
+</div>
+
+<figure>
+<svg class="fig" viewBox="0 0 680 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="两族特征线网格">
+  <defs>
+    <clipPath id="clip1"><rect x="40" y="30" width="600" height="220"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="680" height="280" fill="#FFFDF9"/>
+  <g clip-path="url(#clip1)" stroke-width="1.5">
+    <!-- family xi = x + t = c : blue -->
+    <g stroke="#2C5B7D" opacity="0.75">
+      <line x1="140" y1="250" x2="-60" y2="50"/>
+      <line x1="240" y1="250" x2="40" y2="50"/>
+      <line x1="340" y1="250" x2="140" y2="50"/>
+      <line x1="440" y1="250" x2="240" y2="50"/>
+      <line x1="540" y1="250" x2="340" y2="50"/>
+      <line x1="640" y1="250" x2="440" y2="50"/>
+      <line x1="740" y1="250" x2="540" y2="50"/>
+    </g>
+    <!-- family eta = x - t = c : red -->
+    <g stroke="#A8232A" opacity="0.75">
+      <line x1="140" y1="250" x2="340" y2="50"/>
+      <line x1="240" y1="250" x2="440" y2="50"/>
+      <line x1="340" y1="250" x2="540" y2="50"/>
+      <line x1="440" y1="250" x2="640" y2="50"/>
+      <line x1="540" y1="250" x2="740" y2="50"/>
+      <line x1="640" y1="250" x2="840" y2="50"/>
+      <line x1="40" y1="250" x2="240" y2="50"/>
+    </g>
+  </g>
+  <!-- axes -->
+  <line x1="40" y1="250" x2="650" y2="250" stroke="#22262B" stroke-width="1.2"/>
+  <line x1="340" y1="250" x2="340" y2="35" stroke="#22262B" stroke-width="1.2"/>
+  <text x="654" y="254" font-size="12" fill="#5F6670">x</text>
+  <text x="348" y="34" font-size="12" fill="#5F6670">t</text>
+  <text x="48" y="266" font-size="11.5" fill="#5F6670">t=0：初值线</text>
+  <!-- point P at x=0.6,t=1.2 -> px 400,130 -->
+  <circle cx="400" cy="130" r="4" fill="#22262B"/>
+  <text x="408" y="126" font-size="12.5" fill="#22262B" font-weight="600">P(x,t)</text>
+  <!-- dashed back to initial line -->
+  <line x1="400" y1="130" x2="520" y2="250" stroke="#2C5B7D" stroke-dasharray="4 3" stroke-width="1.4"/>
+  <line x1="400" y1="130" x2="280" y2="250" stroke="#A8232A" stroke-dasharray="4 3" stroke-width="1.4"/>
+  <circle cx="520" cy="250" r="3.5" fill="#2C5B7D"/>
+  <circle cx="280" cy="250" r="3.5" fill="#A8232A"/>
+  <text x="527" y="243" font-size="11.5" fill="#2C5B7D">ξ = x+at = 常数</text>
+  <text x="205" y="243" font-size="11.5" fill="#A8232A">η = x−at = 常数</text>
+  <text x="452" y="196" font-size="11.5" fill="#5F6670">P 的依赖区间</text>
+</svg>
+<figcaption>两族特征线把 \((x,t)\) 平面分成网格：蓝线 \(\xi=x+at=\) 常数，红线 \(\eta=x-at=\) 常数。过 \(P\) 的两条特征线反推到 \(t=0\)，截出 \(P\) 的依赖区间；\(u_{\xi\eta}=0\) 的解 \(\varphi(\xi)+\psi(\eta)\) 分别沿两族传播。</figcaption>
+</figure>
+
+<h3>1.3 特征面、特征方向与弱间断（\(n\) 维）</h3>
+<p>对 \(n\) 个自变量的二阶线性方程 \(\sum_{i,j}a_{ij}u_{x_ix_j}+\cdots=0\)，设曲面 \(S:\varphi(x_1,\dots,x_n)=0\)。若 \(u\) 的二阶导数在 \(S\) 上有第一类间断（弱间断），而方程与一阶导数在 \(S\) 两侧成立，则法向 \((\varphi_{x_1},\dots,\varphi_{x_n})\) 必须让主部退化：</p>
+$$\sum_{i,j=1}^{n}a_{ij}\frac{\partial\varphi}{\partial x_i}\frac{\partial\varphi}{\partial x_j}=0\qquad(\text{在 }S\text{ 上}).\tag{2.7}$$
+<p>满足它的曲面称为<strong>特征曲面</strong>；固定一点，方向 \(\alpha=(\alpha_1,\dots,\alpha_n)\) 满足</p>
+$$\sum_{i,j=1}^{n}a_{ij}\alpha_i\alpha_j=0\tag{2.8}$$
+<p>时称为该点的<strong>特征方向</strong>（过该点以 \(\alpha\) 为法向的超平面是特征平面，其包络是特征锥）。几个对照：</p>
+<div class="tw">
+<table class="tb small">
+<tr><th>方程</th><th>主部二次型</th><th>特征方向/特征面</th></tr>
+<tr><td>三维波动 \(u_{tt}-a^2\Delta u=0\)</td><td>\(\alpha_t^2-a^2|\alpha_x|^2\)</td><td>\(|\alpha_x|=|\alpha_t|/a\)：光锥；特征面是波阵面</td></tr>
+<tr><td>拉普拉斯 \(\Delta u=0\)</td><td>\(\alpha_1^2+\cdots+\alpha_n^2\)</td><td>只有零解，无实特征方向（椭圆）</td></tr>
+<tr><td>热方程 \(u_t-a^2u_{xx}=0\)</td><td>\(-a^2\alpha_x^2\)</td><td>\(\alpha_x=0\)：法向沿 \(t\) 轴，特征面为 \(t=\) 常数（抛物，只有一族）</td></tr>
+<tr><td>\(u_{xy}+u_{yz}+u_{zx}=0\)</td><td>\(\xi_1\xi_2+\xi_2\xi_3+\xi_3\xi_1\)</td><td>特征锥 \(xy+yz+zx=0\)（见习题 4·2-7）</td></tr>
+</table>
+</div>
+<p>“弱间断沿特征面传播”是特征面名字的来源：在特征面上给 \(u\) 和一阶导数，不能唯一决定二阶导数；反过来，解的光滑性只能沿非特征方向提升。</p>
+
+<!-- ================= 02 ================= -->
+<h2 id="s2"><span class="no">02</span>课本 · 一阶：沿特征线把 PDE 变成 ODE<span class="sm">第 5 章 §2–3</span></h2>
+
+<h3>2.1 单个一阶线性/拟线性方程</h3>
+<p>先看线性方程</p>
+$$a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t).\tag{2.1}$$
+<p>把特征曲线参数化为 \(x=x(\tau),t=t(\tau)\)，令</p>
+$$\frac{\mathrm dx}{\mathrm d\tau}=a(x,t),\qquad \frac{\mathrm dt}{\mathrm d\tau}=b(x,t).\tag{2.2}$$
+<p>沿这条曲线，\(u\) 对 \(\tau\) 的全导数正好是左端的主部：</p>
+$$\frac{\mathrm du}{\mathrm d\tau}=u_x\frac{\mathrm dx}{\mathrm d\tau}+u_t\frac{\mathrm dt}{\mathrm d\tau}=a u_x+b u_t,$$
+<p>代入方程即得沿特征线的 ODE：</p>
+$$\boxed{\ \frac{\mathrm du}{\mathrm d\tau}+c\bigl(x(\tau),t(\tau)\bigr)u=f\bigl(x(\tau),t(\tau)\bigr)\ }\tag{2.3}$$
+<p>等价地写成对称形式 \(\dfrac{\mathrm dx}{a}=\dfrac{\mathrm dt}{b}=\dfrac{\mathrm du}{f-cu}\)。若 \(b\ne0\)，可以取 \(t\) 作参数，特征线写成 \(x=x(t)\)，满足 \(\mathrm dx/\mathrm dt=a/b\)，沿其 \(\mathrm du/\mathrm dt+c\,u=f\)。若初值给在曲线 \(\Gamma_0:(x_0(s),t_0(s))\) 上，只要</p>
+$$a(x_0,t_0)\,t_0'(s)-b(x_0,t_0)\,x_0'(s)\ne0,$$
+<p>即初值曲线不与特征线相切，就能用初值沿特征线唯一地推进。拟线性方程 \(a(x,t,u)u_x+b(x,t,u)u_t=c(x,t,u)\) 的特征线方程右端依赖 \(u\)，特征线可能相交，解在相交处出现多值/激波。</p>
+
+<h3>2.2 一阶线性方程组：特征值就是特征速度</h3>
+<p>\(N\) 个未知函数的一阶线性方程组（教材式 (2.1)）写成</p>
+$$U_t+A(x,t)U_x+B(x,t)U+C(x,t)=0,\qquad U=(u_1,\dots,u_N)^{\mathrm T}.\tag{2.4}$$
+<p>把曲线写成 \(x=x(t)\)，沿其 \(U\) 的导数与方程联立，要求不能唯一解出所有一阶偏导数的条件给出<strong>特征方程</strong></p>
+$$\det\bigl(A(x,t)-\lambda I\bigr)=0,\qquad \lambda=\frac{\mathrm dx}{\mathrm dt}.\tag{2.5}$$
+<p>若每点有 \(N\) 个两两相异的实根 \(\lambda_1&lt;\cdots&lt;\lambda_N\)，称<strong>严格双曲型</strong>；有复根且无实根则为椭圆型。对应每个 \(\lambda_k\)，取右特征向量 \(r_k\)（\(Ar_k=\lambda_k r_k\)），令 \(R=(r_1,\dots,r_N)\)，作未知函数变换 \(U=RV\)，可把方程组化为对角型（引理 2.2）：</p>
+$$\frac{\partial V_i}{\partial t}+\lambda_i(x,t)\frac{\partial V_i}{\partial x}=\sum_{j=1}^{N}\alpha_{ij}(x,t)V_j+\beta_i(x,t).\tag{2.6}$$
+<p>沿第 \(i\) 族特征线 \(\mathrm dx/\mathrm dt=\lambda_i\)，上式左边就是全导数：</p>
+$$\frac{\mathrm dV_i}{\mathrm dt}=\sum_{j=1}^{N}\alpha_{ij}V_j+\beta_i .\tag{2.7}$$
+<p>这就是“PDE 化 ODE”在方程组层面的准确含义：<strong>未知函数变换（对角化）+ 沿特征线求全导数</strong>。注意右端一般还耦合着其他 \(V_j\)，所以沿一条特征线得到的是一个 \(N\) 元一阶 ODE 系统；只有当右端解耦时才是单个 ODE。</p>
+
+<div class="note g">
+<span class="h">例：声学方程组与黎曼不变量（教材例 3）</span>
+<p style="margin:4px 0">一维声学方程组（\(\rho_0,c_0&gt;0\) 为常数）</p>
+$$u_t+\frac{c_0^2}{\rho_0}\rho_x=0,\qquad \rho_t+\rho_0u_x=0 .$$
+<p style="margin:4px 0">写成 (2.4)：\(A=\begin{pmatrix}0&amp;c_0^2/\rho_0\\ \rho_0&amp;0\end{pmatrix}\)，\(\det(A-\lambda I)=\lambda^2-c_0^2=0\)，故 \(\lambda=\pm c_0\)，严格双曲，特征线 \(x\mp c_0t=\) 常数。取组合</p>
+$$v_1=\rho_0u+c_0\rho,\qquad v_2=\rho_0u-c_0\rho .$$
+<p style="margin:4px 0">直接求导并用原方程组消元：</p>
+$$\frac{\partial v_1}{\partial t}+c_0\frac{\partial v_1}{\partial x}=0,\qquad \frac{\partial v_2}{\partial t}-c_0\frac{\partial v_2}{\partial x}=0 .$$
+<p style="margin:4px 0">于是 \(v_1\) 沿 \(x-c_0t=\) 常数不变，\(v_2\) 沿 \(x+c_0t=\) 常数不变——两个黎曼不变量各自被一条特征线搬运。</p>
+</div>
+
+<!-- ================= 03 ================= -->
+<h2 id="s3"><span class="no">03</span>算子分解：交叉项 = 两个方向导数的乘积<span class="sm">把“两次一阶”写出来</span></h2>
+
+<h3>3.1 主部的因式分解</h3>
+<p>常系数主部 \(L_2=a_{11}\partial_x^2+2a_{12}\partial_x\partial_y+a_{22}\partial_y^2\) 可写成</p>
+$$L_2=a_{11}\bigl(\partial_x+k_1\partial_y\bigr)\bigl(\partial_x+k_2\partial_y\bigr),\tag{3.1}$$
+<p>其中 \(k_1,k_2\) 是特征方程 \(a_{11}k^2-2a_{12}k+a_{22}=0\) 的两个根（\(\Delta&gt;0\) 时 \(k_1\ne k_2\) 为实数）。验证：展开右边，\(\partial_x\partial_y\) 系数是 \(a_{11}(k_1+k_2)=2a_{12}\)，\(\partial_y^2\) 系数是 \(a_{11}k_1k_2=a_{22}\)。每个因子 \(\partial_x+k\partial_y\) 正是沿斜率 \(k\) 的特征曲线 \(y=kx+\text{常数}\) 的方向导数：沿曲线参数化 \(x\mapsto(x,kx+c)\)，\(\mathrm d/\mathrm dx=\partial_x+k\partial_y\)。</p>
+
+<h3>3.2 波动方程：两次一阶输运</h3>
+<p>\(u_{tt}-a^2u_{xx}=(\partial_t-a\partial_x)(\partial_t+a\partial_x)u=0\)。令</p>
+$$v=u_t+a u_x .$$
+<p>则 \(v\) 满足一阶输运方程 \(v_t-a v_x=0\)，其解沿特征线 \(x+at=\) 常数守恒：\(v=f(x+at)\)（\(f\) 任意光滑）。再解</p>
+$$u_t+a u_x=f(x+at).$$
+<p>沿特征线 \(x-at=\) 常数（令 \(x=x_0+at\)）对 \(t\) 积分：\(\mathrm du/\mathrm dt=f(x_0+2at)\)，积分得 \(u=\varphi(x-at)+\psi(x+at)\)。这与 §1.2 用特征坐标两次积分得到的结果一致；区别只是这里把“两次积分”解释成了“沿两族特征线各解一个输运方程”。</p>
+
+<div class="note b">
+<span class="h">注意：化成标准形 ≠ 化成 ODE</span>
+<p style="margin:4px 0">\(u_{\xi\eta}=Au_\xi+Bu_\eta+Cu+D\) 仍是两个自变量的 PDE。令 \(p=u_\xi,\ q=u_\eta\)，则 \(u_\xi=p,\ u_\eta=q\)，且</p>
+$$p_\eta=q_\xi=Ap+Bq+Cu+D .$$
+<p style="margin:4px 0">这是沿特征线的一阶 ODE <strong>系统</strong>（\(p,q,u\) 耦合），不是单个 ODE。只有当 \(A=B=C=D=0\)（如纯波动方程）时才解耦成两个独立的输运方程；一般低阶项会把两个特征方向耦合起来，需要 Riemann 函数/积分方程等工具。</p>
+</div>
+
+<h3>3.3 变系数与低阶项：能分解到什么程度</h3>
+<p>变系数时 \(k_1,k_2\) 依赖 \(x,y\)，形式上的乘积会多出一阶项。例如</p>
+$$(\partial_x+k_1(x)\partial_y)(\partial_x+k_2(x)\partial_y)u=u_{xx}+(k_1+k_2)u_{xy}+k_1k_2u_{yy}+k_2'(x)u_y,$$
+<p>比主部多出 \(k_2'(x)u_y\)（\(\partial_x\) 作用到了系数 \(k_2(x)\) 上）。所以教材的做法不是硬分解整个算子，而是先用特征坐标把主部化成标准形，再处理低阶项；对常系数方程，若想连一阶项一起消掉，可再作未知函数变换 \(u=e^{\lambda\xi+\mu\eta}w\)（习题 4·1-4）。</p>
+
+<!-- ================= 04 ================= -->
+<h2 id="s4"><span class="no">04</span>课本习题选讲<span class="sm">第 4 章 §1–2</span></h2>
+
+<div class="ex" id="ex4134">
+<div class="exh"><span class="exn">4·1-3(4)</span><span class="ext">双曲型变系数：特征坐标 + 低阶项</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>化方程 \(u_{xx}-(2\cos x)u_{xy}-(3+\sin^2x)u_{yy}-yu_y=0\) 为标准形式。</p>
+<span class="lab g">解答</span>
+<div class="sol">
+<p><strong>① 判类型。</strong>与 (1.1) 对照：\(a_{11}=1,\ a_{12}=-\cos x,\ a_{22}=-(3+\sin^2x)\)，故</p>
+$$\Delta=a_{12}^2-a_{11}a_{22}=\cos^2x+3+\sin^2x=4&gt;0,$$
+<p>方程在平面上处处双曲。</p>
+<p><strong>② 特征线。</strong>由 (1.9)，斜率</p>
+$$\frac{\mathrm dy}{\mathrm dx}=a_{12}\pm\sqrt{\Delta}=-\cos x\pm2 .$$
+<p>分别积分：\(\frac{\mathrm dy}{\mathrm dx}=-\cos x+2\Rightarrow y+\sin x-2x=C_1\)；\(\frac{\mathrm dy}{\mathrm dx}=-\cos x-2\Rightarrow y+\sin x+2x=C_2\)。取特征坐标</p>
+$$\xi=y+\sin x-2x,\qquad \eta=y+\sin x+2x .$$
+<p>雅可比 \(\xi_x\eta_y-\xi_y\eta_x=(\cos x-2)-(\cos x+2)=-4\ne0\)，变换可逆。</p>
+<p><strong>③ 二阶项。</strong>\(\xi_x=\cos x-2,\ \xi_y=1,\ \eta_x=\cos x+2,\ \eta_y=1\)。由构造，\(\bar a_{11}=\bar a_{22}=0\)；计算交叉项系数：</p>
+$$\begin{aligned}
+\bar a_{12}&=a_{11}\xi_x\eta_x+a_{12}(\xi_x\eta_y+\xi_y\eta_x)+a_{22}\xi_y\eta_y\\
+&=(\cos^2x-4)+(-\cos x)(2\cos x)-(3+\sin^2x)\\
+&=-8 .
+\end{aligned}$$
+<p>故二阶部分为 \(2\bar a_{12}u_{\xi\eta}=-16u_{\xi\eta}\)。</p>
+<p><strong>④ 一阶项（别漏 \(u_{xx}\) 换元时冒出的项）。</strong>由 \(u_x=(\cos x-2)u_\xi+(\cos x+2)u_\eta\) 再对 \(x\) 求导，注意 \(\xi_x,\eta_x\) 依赖 \(x\)，得</p>
+$$\begin{aligned}
+u_{xx}&=(\cos x-2)^2u_{\xi\xi}+2(\cos^2x-4)u_{\xi\eta}+(\cos x+2)^2u_{\eta\eta}\\
+&\quad-\sin x\,(u_\xi+u_\eta).
+\end{aligned}$$
+<p>所以除了二阶部分 \(-16u_{\xi\eta}\) 外，\(u_{xx}\) 还贡献一阶项 \(-\sin x(u_\xi+u_\eta)\)；再加上 \(-yu_y=-y(u_\xi+u_\eta)\)，原方程化为</p>
+$$-16u_{\xi\eta}-(\sin x+y)(u_\xi+u_\eta)=0 .$$
+<p>两边除以 \(-16\)，并利用 \(\xi+\eta=2(y+\sin x)\) 得 \(\sin x+y=\frac{\xi+\eta}{2}\)，故标准形为</p>
+$$\boxed{\,u_{\xi\eta}+\frac{\xi+\eta}{32}\bigl(u_\xi+u_\eta\bigr)=0\,}$$
+</div>
+<div class="warn">易错：\(\bar a_{12}\) 是 \(u_{\xi\eta}\) 系数的一半（这里 \(\bar a_{12}=-8\)，所以是 \(-16u_{\xi\eta}\)）；变系数换元时 \(u_{xx}\) 会产生 \(-\sin x(u_\xi+u_\eta)\) 这类一阶修正项，不能只算 \(-yu_y\)。</div>
+</div>
+
+<div class="ex" id="ex415">
+<div class="exh"><span class="exn">4·1-5</span><span class="ext">含参方程何时能线性变换成弦振动方程</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>给定含参数 \(\alpha\) 的方程 \(u_{xx}+4u_{xy}-\alpha u_{yy}=0\)。当 \(\alpha\) 取何值时，可通过自变量的线性变换 \((x,y)\mapsto(t,z)\) 化成弦振动方程 \(u_{tt}-u_{zz}=0\)？</p>
+<span class="lab g">解答</span>
+<div class="sol">
+<p>弦振动方程是非退化双曲型，先要求原方程双曲非退化：</p>
+$$\Delta=a_{12}^2-a_{11}a_{22}=2^2-1\cdot(-\alpha)=4+\alpha&gt;0\iff\alpha&gt;-4 .$$
+<p>当 \(\alpha&gt;-4\) 时，取线性变换</p>
+$$t=x,\qquad z=\frac{2x-y}{\sqrt{4+\alpha}},\qquad \det\frac{\partial(t,z)}{\partial(x,y)}=-\frac{1}{\sqrt{4+\alpha}}\ne0 .$$
+<p>由链式法则 \(\partial_x=\partial_t+\frac{2}{\sqrt{4+\alpha}}\partial_z\)、\(\partial_y=-\frac{1}{\sqrt{4+\alpha}}\partial_z\)，代入：</p>
+$$\begin{aligned}
+u_{xx}&=u_{tt}+\frac{4}{\sqrt{4+\alpha}}u_{tz}+\frac{4}{4+\alpha}u_{zz},\\
+4u_{xy}&=-\frac{4}{\sqrt{4+\alpha}}u_{tz}-\frac{8}{4+\alpha}u_{zz},\\
+-\alpha u_{yy}&=-\frac{\alpha}{4+\alpha}u_{zz},
+\end{aligned}$$
+<p>三式相加，\(u_{tz}\) 项抵消，\(u_{zz}\) 系数为 \(\frac{4-8-\alpha}{4+\alpha}=-1\)，故化为 \(u_{tt}-u_{zz}=0\)。</p>
+<p>\(\alpha=-4\) 时 \(\Delta=0\)，主部退化（抛物），不能化成非退化波动方程；\(\alpha&lt;-4\) 时 \(\Delta&lt;0\)，椭圆型，也不能。故充要条件为</p>
+$$\boxed{\ \alpha&gt;-4\ }$$
+</div>
+</div>
+
+<div class="ex" id="ex4131">
+<div class="exh"><span class="exn">4·1-3(1)</span><span class="ext">椭圆型：复特征斜率取实部/虚部</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>化方程 \(u_{xx}+4u_{xy}+5u_{yy}+u_x+2u_y=0\) 为标准形式。</p>
+<span class="lab g">解答</span>
+<div class="sol">
+<p>\(a_{11}=1,\ a_{12}=2,\ a_{22}=5\)，\(\Delta=4-5=-1&lt;0\)：椭圆型。特征方程</p>
+$$k^2-4k+5=0\Longrightarrow k=2\pm i .$$
+<p>取实变换 \(\xi=y-2x,\ \eta=x\)（\(\eta\) 任取与 \(\xi\) 函数无关的量）。则 \(u_x=-2u_\xi+u_\eta,\ u_y=u_\xi\)，继续求导：</p>
+$$u_{xx}=4u_{\xi\xi}-4u_{\xi\eta}+u_{\eta\eta},\quad u_{xy}=-2u_{\xi\xi}+u_{\xi\eta},\quad u_{yy}=u_{\xi\xi}.$$
+<p>代入二阶部分：\((4-8+5)u_{\xi\xi}+(-4+4)u_{\xi\eta}+u_{\eta\eta}=u_{\xi\xi}+u_{\eta\eta}\)；一阶部分：\(u_x+2u_y=(-2u_\xi+u_\eta)+2u_\xi=u_\eta\)。故</p>
+$$\boxed{\,u_{\xi\xi}+u_{\eta\eta}+u_\eta=0\,}$$
+</div>
+<div class="warn">椭圆型没有实特征线，不能用 \(\Delta&gt;0\) 的“两族实特征线”公式；复斜率 \(2\pm i\) 只用来构造实变换。</div>
+</div>
+
+<div class="ex" id="ex422">
+<div class="exh"><span class="exn">4·2-2</span><span class="ext">过给定直线的特征平面</span><span class="exm">★★</span></div>
+<span class="lab">原题</span>
+<p>对波动方程 \(u_{tt}-a^2(u_{xx}+u_{yy})=0\)，求过直线 \(l:t=0,\ y=2x\) 的特征平面。</p>
+<span class="lab g">解答</span>
+<div class="sol">
+<p>设特征平面为 \(\alpha t+\beta x+\gamma y=0\)。它包含直线 \(l\)：对一切 \(x\)，\((x,2x,0)\) 满足平面方程，故</p>
+$$\beta x+2\gamma x=0\quad\forall x\Longrightarrow\beta=-2\gamma .$$
+<p>法向 \((\alpha,\beta,\gamma)\) 满足特征方程 \(\alpha^2-a^2(\beta^2+\gamma^2)=0\)，代入 \(\beta=-2\gamma\)：</p>
+$$\alpha^2=a^2(4\gamma^2+\gamma^2)=5a^2\gamma^2\Longrightarrow \alpha=\pm\sqrt5\,a\gamma .$$
+<p>取 \(\gamma=1\)，得两个特征平面</p>
+$$\boxed{\,y=2x\mp\sqrt5\,a\,t\,}$$
+</div>
+</div>
+
+<div class="ex" id="ex427">
+<div class="exh"><span class="exn">4·2-7</span><span class="ext">三变量：主部矩阵与特征锥</span><span class="exm">★★★</span></div>
+<span class="lab">原题</span>
+<p>说明方程 \(u_{xy}+u_{yz}+u_{zx}=0\) 是双曲型方程，并求出它过原点的特征锥面。</p>
+<span class="lab g">解答</span>
+<div class="sol">
+<p>把主部写成对称矩阵：交叉项 \(u_{xy},u_{yz},u_{zx}\) 的系数各为 \(1=2a_{ij}\)，故 \(a_{ij}=\frac12\ (i\ne j)\)，</p>
+$$A=\frac12\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}=\frac12(J-I),\qquad J=\mathbf 1\mathbf 1^{\mathrm T}.$$
+<p>\(J\) 的特征值为 \(3,0,0\)，故 \(A\) 的特征值为 \(1,-\frac12,-\frac12\)：两负一正，二次型不定，方程在每点为双曲型。</p>
+<p>特征方程 \(\sum a_{ij}\xi_i\xi_j=0\)，即</p>
+$$\xi_1\xi_2+\xi_2\xi_3+\xi_3\xi_1=0 .$$
+<p>这就是过原点的特征锥面（把 \((\xi_1,\xi_2,\xi_3)\) 换成 \((x,y,z)\)）：</p>
+$$\boxed{\,xy+yz+zx=0\,}$$
+<p>用恒等式 \(2(xy+yz+zx)=(x+y+z)^2-(x^2+y^2+z^2)\)，锥面等价于</p>
+$$(x+y+z)^2=x^2+y^2+z^2 .$$
+<p>在单位球面上，锥面方向满足 \((x+y+z)^2=1\)，即与轴 \((1,1,1)\) 的夹角余弦绝对值为 \(1/\sqrt3\)，半顶角 \(\arccos(1/\sqrt3)\approx54.7^\circ\)。</p>
+</div>
+</div>
+
+<div class="rel"><b>更多习题</b> 其余第 4 章习题（4·1-2 判类型、4·1-3 各小题、4·2-1 特征方向）见 <a href="./作业全解-课本习题与真题映射.html">作业全解</a> 的 §1–§2；第 5 章习题未布置，一阶方程组的标准做法见 <a href="./一阶方程组-特征理论与双曲型柯西问题.html">一阶方程组页</a>。</div>
+
+<!-- ================= 05 ================= -->
+<h2 id="s5"><span class="no">05</span>真题精讲<span class="sm">三套卷里的特征题</span></h2>
+
+<div class="ex" id="ex-b4">
+<div class="exh"><span class="exn">乙·4(2)</span><span class="ext">含参分类 + 两族特征线</span><span class="exm">10 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p>讨论方程 \(u_{xx}-2\alpha u_{xy}-3\alpha^2u_{yy}+\alpha u_x+u_y=0\) 的类型（\(\alpha\) 为参数），并求 \(\alpha\ne0\) 时的两族特征线。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p>与 (1.1) 对照：\(a_{11}=1,\ 2a_{12}=-2\alpha\Rightarrow a_{12}=-\alpha,\ a_{22}=-3\alpha^2\)。判别式</p>
+$$\Delta=a_{12}^2-a_{11}a_{22}=\alpha^2+3\alpha^2=4\alpha^2\ge0 .$$
+<p>因此：\(\alpha\ne0\) 时 \(\Delta&gt;0\)，方程处处双曲；\(\alpha=0\) 时 \(\Delta=0\)，方程退化为 \(u_{xx}+u_y=0\)，为抛物型。</p>
+<p>\(\alpha\ne0\) 时特征斜率满足</p>
+$$k^2+2\alpha k-3\alpha^2=0\Longrightarrow (k-\alpha)(k+3\alpha)=0\Longrightarrow k=\alpha\ \text{或}\ -3\alpha .$$
+<p>积分得两族特征线</p>
+$$\boxed{\,y-\alpha x=c_1,\qquad y+3\alpha x=c_2\,}$$
+<p>取特征坐标 \(\xi=y-\alpha x,\ \eta=y+3\alpha x\)，可进一步化为标准形</p>
+$$u_{\xi\eta}-\frac{1-\alpha^2}{16\alpha^2}u_\xi-\frac{3\alpha^2+1}{16\alpha^2}u_\eta=0 .$$
+<p>（\(\alpha=1\) 时即 \(u_{\xi\eta}=\frac14u_\eta\)，完整链式法则见 <a href="./方程分类-判别式特征线与三类比较.html#stdform">方程分类页 §02·5</a>。）</p>
+</div>
+<div class="warn">易错：把 \(u_{xy}\) 的系数 \(-2\alpha\) 直接当 \(a_{12}\)，\(\Delta\) 会算成 \(7\alpha^2\)；标准约定是 \(2a_{12}=-2\alpha\Rightarrow a_{12}=-\alpha\)，才得到 \(\Delta=4\alpha^2\)。</div>
+</div>
+
+<div class="ex" id="ex-b5">
+<div class="exh"><span class="exn">乙·5</span><span class="ext">一阶特征线：解 \(u_t+u_x=u\) 与一般公式</span><span class="exm">10+10 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 求解 \(u_t+u_x=u\ (t&gt;0,\ -\infty&lt;x&lt;\infty)\)，\(u(x,0)=\varphi(x)\)。<br>
+<strong>(2)</strong> 对一般的一阶线性方程 \(a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)\)，写出特征线方程与沿特征线的解式。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p><strong>(1)</strong> 特征线满足 \(\mathrm dx/\mathrm dt=1\)，故 \(x=x_0+t\)（\(x_0\) 为 \(t=0\) 时的位置）。沿特征线</p>
+$$\frac{\mathrm du}{\mathrm dt}=u\Longrightarrow u=C e^{t}.$$
+<p>由 \(t=0\) 时 \(u(x_0,0)=\varphi(x_0)\) 得 \(C=\varphi(x_0)\)，回代 \(x_0=x-t\)：</p>
+$$\boxed{\,u(x,t)=\varphi(x-t)e^{t}\,}$$
+<p>验算：\(u_t=-\varphi'(x-t)e^t+\varphi(x-t)e^t,\ u_x=\varphi'(x-t)e^t\)，故 \(u_t+u_x=\varphi(x-t)e^t=u\)。</p>
+<p><strong>(2)</strong> 取参数 \(\tau\)，特征线由</p>
+$$\frac{\mathrm dx}{\mathrm d\tau}=a(x,t),\qquad \frac{\mathrm dt}{\mathrm d\tau}=b(x,t)$$
+<p>给出（等价于 \(\mathrm dx/a=\mathrm dt/b\)）。沿特征线</p>
+$$\frac{\mathrm du}{\mathrm d\tau}+c(x,t)u=f(x,t).$$
+<p>设 \(\tau=0\) 对应特征线上一点 \((x_0,t_0)\)，记 \(u_0=u(x_0,t_0)\)，则用积分因子 \(e^{\int_0^\tau c\,\mathrm ds}\)：</p>
+$$u(\tau)=e^{-\int_0^\tau c(x(s),t(s))\,\mathrm ds}\left[u_0+\int_0^\tau f(x(s),t(s))\,e^{\int_0^s c(x(r),t(r))\,\mathrm dr}\,\mathrm ds\right].$$
+<p>若 \(b\ne0\)，可把特征线写成 \(x=x(t)\)，\(\mathrm dx/\mathrm dt=a/b\)，沿其解 \(\mathrm du/\mathrm dt+c\,u=f\)。</p>
+</div>
+</div>
+
+<div class="ex" id="ex-c5">
+<div class="exh"><span class="exn">丙·5</span><span class="ext">一阶 Cauchy 问题两小题</span><span class="exm">20 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p><strong>(1)</strong> 求解 \(u_t+u_x=0,\ u(x,0)=g(x)\)。<br>
+<strong>(2)</strong> 求解 \(u_t+u_x+u=t,\ u(x,0)=\varphi(x)\)。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p><strong>(1)</strong> 特征线 \(\mathrm dx/\mathrm dt=1\Rightarrow x=x_0+t\)；沿其 \(\mathrm du/\mathrm dt=0\Rightarrow u=g(x_0)=g(x-t)\)。</p>
+$$\boxed{\,u(x,t)=g(x-t)\,}$$
+<p><strong>(2)</strong> 特征线同上 \(x=x_0+t\)。沿其</p>
+$$\frac{\mathrm du}{\mathrm dt}+u=t .$$
+<p>乘积分因子 \(e^t\)：\(\frac{\mathrm d}{\mathrm dt}(e^tu)=te^t\)，积分得</p>
+$$e^tu=(t-1)e^t+C\Longrightarrow u=t-1+Ce^{-t}.$$
+<p>由 \(t=0,\ x=x_0\) 时 \(u=\varphi(x_0)\)：\(\varphi(x_0)=-1+C\Rightarrow C=\varphi(x_0)+1\)。回代 \(x_0=x-t\)：</p>
+$$\boxed{\,u(x,t)=t-1+\bigl(\varphi(x-t)+1\bigr)e^{-t}\,}$$
+<p>验算：\(u_t=1-\bigl(\varphi(x-t)+1\bigr)e^{-t}-\varphi'(x-t)e^{-t},\ u_x=\varphi'(x-t)e^{-t}\)，故 \(u_t+u_x+u=t\)。</p>
+</div>
+</div>
+
+<div class="ex" id="ex-a5">
+<div class="exh"><span class="exn">甲·5(2)</span><span class="ext">一般一阶线性方程的特征线与沿特征线关系</span><span class="exm">15 分 · ★★</span></div>
+<span class="lab">原题</span>
+<p>写出一阶线性方程 \(a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)\) 的特征线方程，以及沿特征线 \(u\) 所满足的关系式。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p>令曲线 \(x=x(\tau),t=t(\tau)\) 满足特征方程</p>
+$$\frac{\mathrm dx}{\mathrm d\tau}=a(x,t),\qquad \frac{\mathrm dt}{\mathrm d\tau}=b(x,t),$$
+<p>等价地 \(\mathrm dx/a=\mathrm dt/b\)（当 \(a,b\ne0\)）。沿此曲线</p>
+$$\frac{\mathrm du}{\mathrm d\tau}=u_x\frac{\mathrm dx}{\mathrm d\tau}+u_t\frac{\mathrm dt}{\mathrm d\tau}=au_x+bu_t=f-cu,$$
+<p>即</p>
+$$\boxed{\ \frac{\mathrm du}{\mathrm d\tau}+c\bigl(x(\tau),t(\tau)\bigr)u=f\bigl(x(\tau),t(\tau)\bigr)\ }$$
+<p>这是关于 \(\tau\) 的一阶线性 ODE，解为</p>
+$$u(\tau)=e^{-\int_0^\tau c\,\mathrm ds}\left[u(0)+\int_0^\tau f\,e^{\int_0^s c\,\mathrm dr}\,\mathrm ds\right].$$
+<p>也可写成对称形式 \(\dfrac{\mathrm dx}{a}=\dfrac{\mathrm dt}{b}=\dfrac{\mathrm du}{f-cu}\)；若 \(b\equiv1\)，就是 \(\mathrm dx/\mathrm dt=a,\ \mathrm du/\mathrm dt+cu=f\)。</p>
+</div>
+</div>
+
+<div class="ex" id="ex-a4">
+<div class="exh"><span class="exn">甲·4(1)</span><span class="ext">分区域判类型</span><span class="exm">5 分 · ★</span></div>
+<span class="lab">原题</span>
+<p>判定方程 \(u_{xx}+xy\,u_{yy}=0\) 在平面上各点的类型。</p>
+<span class="lab g">卷面</span>
+<div class="sol">
+<p>\(a_{11}=1,\ a_{12}=0,\ a_{22}=xy\)，故</p>
+$$\Delta=a_{12}^2-a_{11}a_{22}=-xy .$$
+<p>所以：\(xy&gt;0\)（第一、三象限）时 \(\Delta&lt;0\)，椭圆型；\(xy&lt;0\)（第二、四象限）时 \(\Delta&gt;0\)，双曲型；\(xy=0\)（两条坐标轴）时 \(\Delta=0\)，抛物型（退化）。答案必须分区域写。</p>
+</div>
+</div>
+
+<!-- ================= 06 ================= -->
+<h2 id="s6"><span class="no">06</span>易错清单与对账表<span class="sm">考场上最常翻的车</span></h2>
+
+<div class="tw">
+<table class="tb">
+<tr><th style="width:22%">易错点</th><th>正确做法</th><th style="width:24%">对照</th></tr>
+<tr><td>把 \(u_{xy}\) 的系数直接当 \(a_{12}\)</td><td>标准形里交叉项写成 \(2a_{12}u_{xy}\)，所以 \(a_{12}=\frac12\times(u_{xy}\text{ 的系数})\)；判别式 \(\Delta=a_{12}^2-a_{11}a_{22}\)。</td><td>乙 4(2)、4·1-3(4)</td></tr>
+<tr><td>特征方程符号写反</td><td>\(a_{11}\,\mathrm dy^2-2a_{12}\,\mathrm dx\,\mathrm dy+a_{22}\,\mathrm dx^2=0\)；斜率 \(k=\mathrm dy/\mathrm dx\) 满足 \(a_{11}k^2-2a_{12}k+a_{22}=0\)。</td><td>4·1-3(4)</td></tr>
+<tr><td>\(a_{11}=0\) 时硬套斜率公式</td><td>如 \(u_{xy}=0\)：特征方程 \(-2a_{12}\,\mathrm dx\mathrm dy=0\)，直接得 \(\mathrm dx=0\) 或 \(\mathrm dy=0\) 两族；不要除以 \(a_{11}\)。</td><td>—</td></tr>
+<tr><td>\(\xi,\eta\) 取自同一族特征线</td><td>双曲型必须取两族不同的积分曲线，否则雅可比为零、变换不可逆；换元后要检查 \(\xi_x\eta_y-\xi_y\eta_x\ne0\)。</td><td>4·1-3(4)</td></tr>
+<tr><td>只换二阶项、不换一阶项</td><td>\(u_x,u_y\) 也要走链式法则；\(u_{\xi\eta}\) 的系数是 \(2\bar a_{12}\) 不是 \(\bar a_{12}\)；最后把旧变量用 \(\xi,\eta\) 表示。</td><td>4·1-3(4)</td></tr>
+<tr><td>椭圆型找实特征线</td><td>\(\Delta&lt;0\) 无实特征；复斜率取实部/虚部构造实变换，标准形为 \(u_{\xi\xi}+u_{\eta\eta}=\cdots\)。</td><td>4·1-3(1)</td></tr>
+<tr><td>一阶方程初值曲线是特征线</td><td>初值曲线须满足 \(a\,t_0'-b\,x_0'\ne0\)；否则不能沿特征线定解（Cauchy 数据与特征方向相切）。</td><td>乙 5、丙 5</td></tr>
+<tr><td>以为标准形 \(u_{\xi\eta}=\cdots\) 已经是 ODE</td><td>它是标准形 PDE；要再令 \(p=u_\xi,q=u_\eta\) 得沿特征线的一阶 ODE 系统，或对纯波动作两次输运。</td><td>§03</td></tr>
+<tr><td>一阶方程组只看 \(\Delta\) 符号</td><td>方程组看 \(\det(A-\lambda I)=0\) 的根：\(N\) 个相异实根为严格双曲；有复根无实根为椭圆；重根但仍有 \(N\) 个线性无关特征向量为双曲。</td><td>第 5 章 §2</td></tr>
+</table>
+</div>
+
+<!-- ================= 07 ================= -->
+<h2 id="s7"><span class="no">07</span>速查表<span class="sm">一张表带走</span></h2>
+
+<div class="tw">
+<table class="tb small">
+<tr><th>对象</th><th>方程 / 条件</th><th>关键公式</th></tr>
+<tr><td>二阶方程（2 变量）</td><td>\(a_{11}u_{xx}+2a_{12}u_{xy}+a_{22}u_{yy}+\cdots=0\)</td><td>\(\Delta=a_{12}^2-a_{11}a_{22}\)；\(\Delta&gt;0\) 双曲，\(=0\) 抛物，\(&lt;0\) 椭圆</td></tr>
+<tr><td>特征方程（2 变量）</td><td>特征线 \(y=y(x)\)</td><td>\(a_{11}\,\mathrm dy^2-2a_{12}\,\mathrm dx\mathrm dy+a_{22}\,\mathrm dx^2=0\)；\(k=(a_{12}\pm\sqrt\Delta)/a_{11}\)</td></tr>
+<tr><td>特征坐标</td><td>\(\xi=\varphi_1,\ \eta=\varphi_2\)（两族特征线）</td><td>\(\bar a_{11}=\bar a_{22}=0\)；双曲 \(\to u_{\xi\eta}=\cdots\)；抛物 \(\to u_{\eta\eta}=\cdots\)；椭圆 \(\to u_{\xi\xi}+u_{\eta\eta}=\cdots\)</td></tr>
+<tr><td>主部因式分解（常系数）</td><td>\(L_2=a_{11}\partial_x^2+2a_{12}\partial_x\partial_y+a_{22}\partial_y^2\)</td><td>\(a_{11}(\partial_x+k_1\partial_y)(\partial_x+k_2\partial_y)\)，\(k_i\) 为特征斜率</td></tr>
+<tr><td>一阶线性方程</td><td>\(au_x+bu_t+cu=f\)</td><td>\(\mathrm dx/\mathrm d\tau=a,\ \mathrm dt/\mathrm d\tau=b,\ \mathrm du/\mathrm d\tau+cu=f\)</td></tr>
+<tr><td>一阶方程组</td><td>\(U_t+AU_x+BU+C=0\)</td><td>\(\det(A-\lambda I)=0\)；沿 \(\mathrm dx/\mathrm dt=\lambda_i\) 得 \(\mathrm dV_i/\mathrm dt=\sum\alpha_{ij}V_j+\beta_i\)</td></tr>
+<tr><td>\(n\) 维特征面</td><td>\(S:\varphi(x)=0\)</td><td>\(\sum a_{ij}\varphi_{x_i}\varphi_{x_j}=0\)；特征方向 \(\sum a_{ij}\alpha_i\alpha_j=0\)</td></tr>
+<tr><td>非特征初值条件</td><td>一阶：初值曲线 \((x_0(s),t_0(s))\)</td><td>\(a\,t_0'-b\,x_0'\ne0\)</td></tr>
+</table>
+</div>
+
+<div class="note g">
+<span class="h">三句话总结</span>
+<ol style="margin:4px 0 0">
+<li><strong>一阶</strong>：沿特征线，PDE 直接变 ODE（线性方程是单个 ODE，方程组是耦合 ODE 系统）。</li>
+<li><strong>二阶双曲</strong>：特征坐标先化标准形 \(u_{\xi\eta}=\cdots\)；主部因式分解后是两个沿特征方向的一阶算子，纯波动可拆成两次输运。</li>
+<li><strong>椭圆/抛物</strong>：没有两族实特征线；椭圆无实特征，抛物只有一族，不能照搬“沿实特征线化 ODE”。</li>
+</ol>
+</div>
+
+<footer>
+<p>数学物理方程 · 特征理论专题（PDE-CHAR）。依据教材第 4 章 §1–2、第 5 章 §2–3 编写；习题选讲与 <a href="./作业全解-课本习题与真题映射.html">作业全解</a>、<a href="./期末真题全解-三套卷逐题解析.html">期末真题全解</a> 互相索引。数值校验脚本：工作区 <code>verify_char_theory.js</code>（多项式恒等式与一阶方程残差）。</p>
+<p>配套：<a href="./方程分类-判别式特征线与三类比较.html">方程分类与标准形</a> · <a href="./一阶方程组-特征理论与双曲型柯西问题.html">一阶方程组</a> · <a href="./期末复习指南-真题考点地图.html">考点地图</a></p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -374,23 +374,76 @@ $$u_{tt}=a^2u_{xx}\ (0&lt;x&lt;\pi,\ t&gt;0),\quad u(0,t)=0,\ u_x(\pi,t)=0,\quad
 <p>（\(\varphi,\psi\) 适当光滑且满足相容条件。）</p>
 <span class="lab">草稿纸 · 这样想</span>
 <div class="draft">
-<p><b>本征值先试 \(\sin\mu x\)。</b>\(X(0)=0\) 自动满足；\(X'(\pi)=\mu\cos\mu\pi=0\) ⇒ \(\mu\pi=(k+\frac12)\pi\) ⇒ \(\mu=k+\frac12\)，\(k=0,1,2,\dots\)</p>
-<p><b>核对两个数。</b>\(k=0\)：\(\lambda=\frac14\)（不是 0）；\(k=1\)：\(\lambda=\frac94=2.25\)。常数模态被 \(X(0)=0\) 排除，所以没有 \(\lambda=0\)。</p>
-<p><b>系数。</b>正交归一 \(\int_0^\pi\sin^2\mu x\,\mathrm dx=\frac\pi2\)，所以 \(A_k=\frac2\pi\int\varphi\sin\)；速度项的系数多除一个 \(\omega_k=a\mu_k\)。</p>
-<p><b>自检。</b>令 \(t=0\)：级数要还原 \(\varphi\)；对 \(t\) 求导令 \(t=0\)：要还原 \(\psi\)。</p>
+<p><b>照教材第 1 章 §3 的流程走，不要直接背本征值。</b>设 \(u(x,t)=X(x)T(t)\)（要求是非平凡特解），代入 \(u_{tt}=a^2u_{xx}\)，两边除以 \(a^2XT\)：</p>
+$$X(x)T''(t)=a^2X''(x)T(t)\ \Longrightarrow\ \frac{T''(t)}{a^2T(t)}=\frac{X''(x)}{X(x)}=-\lambda .$$
+<p>左边只含 \(t\)、右边只含 \(x\)，要恒等只能同为常数，记为 \(-\lambda\)（\(\lambda\) 待定）。于是拆出两个常微分方程</p>
+$$X''+\lambda X=0,\qquad T''+a^2\lambda T=0,$$
+<p>边界条件跟着 \(X\) 走：\(u(0,t)=0\Rightarrow X(0)=0\)；对 \(x\) 求导后 \(u_x(\pi,t)=0\Rightarrow X'(\pi)=0\)。第二个条件是 \(X'\) 不是 \(X\)——这是混合边界与两端固定的唯一区别。</p>
+
+<p><b>书上对 \(\lambda\) 分三种情况逐一讨论，\(\lambda\le0\) 必须亲手排除。</b></p>
+<ul>
+<li>\(\lambda&lt;0\)：记 \(\mu=\sqrt{-\lambda}&gt;0\)，通解 \(X=C_1e^{\mu x}+C_2e^{-\mu x}\)。\(X(0)=0\Rightarrow C_2=-C_1\)，故 \(X=2C_1\sinh\mu x\)，\(X'=2C_1\mu\cosh\mu x\)。代入 \(X'(\pi)=0\)：\(2C_1\mu\cosh(\mu\pi)=0\)；\(\mu&gt;0\) 且 \(\cosh(\mu\pi)&gt;0\)，只能 \(C_1=0\)，\(X\equiv0\)，无非平凡解。</li>
+<li>\(\lambda=0\)：\(X=C_1+C_2x\)。\(X(0)=0\Rightarrow C_1=0\)；\(X'=C_2\)，\(X'(\pi)=C_2=0\)，\(X\equiv0\)，也无解。</li>
+<li>\(\lambda&gt;0\)：记 \(\mu=\sqrt\lambda&gt;0\)，通解 \(X=C_1\cos\mu x+C_2\sin\mu x\)。\(X(0)=0\Rightarrow C_1=0\)；\(X'=C_2\mu\cos\mu x\)，\(X'(\pi)=C_2\mu\cos(\mu\pi)=0\)。要非平凡必须 \(C_2\ne0\)，于是 \(\cos(\mu\pi)=0\)，即 \(\mu\pi=(k+\tfrac12)\pi\)，\(\mu_k=k+\tfrac12\)，\(k=0,1,2,\dots\)</li>
+</ul>
+<p><b>清点本征值与本征函数：</b>\(\lambda_k=\mu_k^2=(k+\tfrac12)^2=\frac14,\frac94,\frac{25}4,\dots\)；\(X_k(x)=\sin\bigl((k+\tfrac12)x\bigr)\)。没有 \(\lambda=0\) 的常数模态（它过不了 \(X(0)=0\)）；\(k\) 从 0 起，第一模态的 \(\mu_0=\frac12\)。</p>
+
+<p><b>再解 \(T\) 方程。</b>把 \(\lambda=\lambda_k\) 代回 \(T''+a^2\lambda_kT=0\)，记 \(\omega_k=a\mu_k=a(k+\tfrac12)\)，通解</p>
+$$T_k(t)=A_k\cos\omega_kt+B_k\sin\omega_kt .$$
+<p>叠加得 \(u=\sum_{k\ge0}\bigl(A_k\cos\omega_kt+B_k\sin\omega_kt\bigr)\sin\mu_kx\)。</p>
+
+<p><b>定系数——积分要动手算出来。</b>令 \(t=0\)：\(\sum A_k\sin\mu_kx=\varphi(x)\)；对 \(t\) 求导后令 \(t=0\)：\(\sum\omega_kB_k\sin\mu_kx=\psi(x)\)。两边乘 \(\sin\mu_jx\) 在 \([0,\pi]\) 上积分，靠正交性只剩 \(j=k\) 一项。先算归一化积分：</p>
+$$M_k=\int_0^\pi\sin^2\mu_kx\,\mathrm dx=\int_0^\pi\frac{1-\cos2\mu_kx}{2}\,\mathrm dx=\frac{\pi}{2}-\frac{\sin2\mu_k\pi}{4\mu_k}=\frac{\pi}{2},$$
+<p>因为 \(2\mu_k\pi=(2k+1)\pi\)，整倍 \(\pi\) 的正弦为零。再验正交性：\(k\ne j\) 时积化和差</p>
+$$2\sin\mu_kx\sin\mu_jx=\cos(\mu_k-\mu_j)x-\cos(\mu_k+\mu_j)x,$$
+<p>其中 \(\mu_k\mp\mu_j=k\mp j\) 都是非零整数（\(k,j\ge0\)），\(\int_0^\pi\cos(mx)\,\mathrm dx=\frac{\sin m\pi}{m}=0\)，故 \(\int_0^\pi\sin\mu_kx\sin\mu_jx\,\mathrm dx=0\)。于是</p>
+$$A_k=\frac{1}{M_k}\int_0^\pi\varphi(x)\sin\mu_kx\,\mathrm dx=\frac{2}{\pi}\int_0^\pi\varphi(x)\sin\mu_kx\,\mathrm dx,$$
+$$\omega_kB_k=\frac{2}{\pi}\int_0^\pi\psi(x)\sin\mu_kx\,\mathrm dx\ \Longrightarrow\ B_k=\frac{2}{\pi a(k+\frac12)}\int_0^\pi\psi(x)\sin\mu_kx\,\mathrm dx .$$
+<p>除的是 \(\omega_k=a(k+\frac12)\)，不是 \(k+\frac12\)——速度初值多一个频率因子，这里最容易漏。</p>
+
+<p><b>拿一组具体初值走一遍系数公式。</b>取 \(\varphi(x)=\sin\frac{3x}{2}\)（\(k=1\)）、\(\psi(x)=\sin\frac{5x}{2}\)（\(k=2\)）。先验边界相容：\(\mu_1=\frac32\)，\(\varphi'(x)=\frac32\cos\frac{3x}{2}\)，\(\varphi'(\pi)=\frac32\cos\frac{3\pi}{2}=0\) ✓；\(\psi'(\pi)=\frac52\cos\frac{5\pi}{2}=0\) ✓。套公式：\(A_1=\frac2\pi\int_0^\pi\sin^2\frac{3x}{2}\,\mathrm dx=\frac2\pi\cdot\frac\pi2=1\)，其余 \(A_k=0\)；\(\omega_2=\frac{5a}{2}\)，\(B_2=\frac{2}{\pi\omega_2}\int_0^\pi\sin^2\frac{5x}{2}\,\mathrm dx=\frac{2}{\pi}\cdot\frac{2}{5a}\cdot\frac\pi2=\frac{2}{5a}\)，其余 \(B_k=0\)。代回去</p>
+$$u=\cos\frac{3at}{2}\sin\frac{3x}{2}+\frac{2}{5a}\sin\frac{5at}{2}\sin\frac{5x}{2},$$
+<p>自检 \(t=0\)：得 \(\sin\frac{3x}{2}=\varphi\) ✓；求导令 \(t=0\)：\(\frac{2}{5a}\cdot\frac{5a}{2}\sin\frac{5x}{2}=\sin\frac{5x}{2}=\psi\) ✓。</p>
 </div>
 <span class="lab g">卷面 · 这样写</span>
 <div class="sol">
-<p>本征问题 \(X''+\lambda X=0\)、\(X(0)=0\)、\(X'(\pi)=0\)：</p>
-$$\lambda_k=\Bigl(k+\frac12\Bigr)^2,\qquad X_k=\sin\Bigl(k+\frac12\Bigr)x,\quad k=0,1,2,\dots$$
-<p>（注意 \(k\) 从 0 起，\(\lambda_0=\frac14\) 而不是 0——混合边界没有常数模态。）叠加：</p>
-$$u=\sum_{k\ge0}\Bigl[A_k\cos a\bigl(k+\tfrac12\bigr)t+B_k\sin a\bigl(k+\tfrac12\bigr)t\Bigr]\sin\bigl(k+\tfrac12\bigr)x,$$
-$$A_k=\frac{2}{\pi}\int_0^\pi\varphi(x)\sin\bigl(k+\tfrac12\bigr)x\,\mathrm dx,\qquad
-B_k=\frac{2}{\pi a\bigl(k+\tfrac12\bigr)}\int_0^\pi\psi(x)\sin\bigl(k+\tfrac12\bigr)x\,\mathrm dx .$$
-<p>自检：\(t=0\) 时级数应还原 \(\varphi\)；对 \(t\) 求导后令 \(t=0\) 应还原 \(\psi\)。数值核对：本征函数在 \(x\in\{0.3,1.1,2.4\}\) 上 \(X''+\lambda X\) 的相对残差 \(&lt;10^{-5}\)，\(X'(\pi)\) 残差 \(&lt;10^{-12}\)。</p>
+<p><strong>① 分离变量。</strong>设非平凡解 \(u(x,t)=X(x)T(t)\)，代入 \(u_{tt}=a^2u_{xx}\) 并除以 \(a^2XT\)：</p>
+$$\frac{T''(t)}{a^2T(t)}=\frac{X''(x)}{X(x)}=-\lambda,$$
+<p>故有 \(X''+\lambda X=0\) 与 \(T''+a^2\lambda T=0\)。边界条件 \(u(0,t)=0,\ u_x(\pi,t)=0\) 给出本征问题的边界条件</p>
+$$X(0)=0,\qquad X'(\pi)=0 .$$
+<p><strong>② 解本征问题（按 \(\lambda\) 的符号分三种情形）。</strong></p>
+<ul style="margin:4px 0">
+<li><strong>\(\lambda&lt;0\)</strong>：令 \(\mu=\sqrt{-\lambda}&gt;0\)，\(X=C_1e^{\mu x}+C_2e^{-\mu x}\)。由 \(X(0)=0\) 得 \(C_2=-C_1\)，即 \(X=2C_1\sinh\mu x\)，\(X'=2C_1\mu\cosh\mu x\)。由 \(X'(\pi)=0\) 得 \(2C_1\mu\cosh(\mu\pi)=0\)，而 \(\mu\cosh(\mu\pi)&gt;0\)，故 \(C_1=0\)，\(X\equiv0\)。</li>
+<li><strong>\(\lambda=0\)</strong>：\(X=C_1+C_2x\)。由 \(X(0)=0\) 得 \(C_1=0\)；由 \(X'(\pi)=C_2=0\) 得 \(C_2=0\)，\(X\equiv0\)。</li>
+<li><strong>\(\lambda&gt;0\)</strong>：令 \(\mu=\sqrt\lambda&gt;0\)，\(X=C_1\cos\mu x+C_2\sin\mu x\)。由 \(X(0)=0\) 得 \(C_1=0\)；\(X'=C_2\mu\cos\mu x\)，由 \(X'(\pi)=0\) 得
+$$C_2\mu\cos(\mu\pi)=0 .$$
+非平凡解要求 \(C_2\ne0\)，所以 \(\cos(\mu\pi)=0\)，即 \(\mu\pi=(k+\tfrac12)\pi\)，于是</li>
+</ul>
+$$\lambda_k=\Bigl(k+\frac12\Bigr)^2,\qquad X_k(x)=\sin\Bigl(k+\frac12\Bigr)x,\qquad k=0,1,2,\dots$$
+<p>（\(k\) 从 0 起，\(\lambda_0=\frac14\)；\(\lambda=0\) 的常数解被 \(X(0)=0\) 排除，所以级数里没有常数项。）</p>
+<p><strong>③ 解 \(T\) 方程并叠加。</strong>把 \(\lambda=\lambda_k\) 代入，记</p>
+$$\omega_k=a\mu_k=a\Bigl(k+\frac12\Bigr),$$
+<p>则 \(T_k''+\omega_k^2T_k=0\)，通解 \(T_k=A_k\cos\omega_kt+B_k\sin\omega_kt\)。由叠加原理设</p>
+$$u(x,t)=\sum_{k=0}^{\infty}\Bigl[A_k\cos\omega_kt+B_k\sin\omega_kt\Bigr]\sin\mu_kx . \tag{2.1}$$
+<p><strong>④ 用初值定系数（正交性与归一化）。</strong>令 \(t=0\) 及对 \(t\) 求导后令 \(t=0\)：</p>
+$$\varphi(x)=\sum_{k=0}^{\infty}A_k\sin\mu_kx,\qquad \psi(x)=\sum_{k=0}^{\infty}\omega_kB_k\sin\mu_kx . \tag{2.2}$$
+<p>先算归一化积分：</p>
+$$M_k=\int_0^\pi\sin^2\mu_kx\,\mathrm dx=\int_0^\pi\frac{1-\cos2\mu_kx}{2}\,\mathrm dx=\frac{\pi}{2}-\frac{\sin2\mu_k\pi}{4\mu_k}=\frac{\pi}{2},$$
+<p>因 \(2\mu_k\pi=(2k+1)\pi\)。当 \(k\ne j\) 时，由积化和差 \(\mu_k\pm\mu_j=k\pm j\in\mathbb Z\)、\(\int_0^\pi\cos(mx)\,\mathrm dx=\frac{\sin m\pi}{m}=0\)，得</p>
+$$\int_0^\pi\sin\mu_kx\sin\mu_jx\,\mathrm dx=0\qquad(k\ne j).$$
+<p>对 \((2.2)\) 第一式两边乘 \(\sin\mu_jx\) 并积分，用正交性只余 \(k=j\) 项，得</p>
+$$A_k=\frac{2}{\pi}\int_0^\pi\varphi(x)\sin\Bigl(k+\frac12\Bigr)x\,\mathrm dx . \tag{2.3}$$
+<p>同理对 \((2.2)\) 第二式，\(\omega_kB_k=\frac{2}{\pi}\int_0^\pi\psi(x)\sin\mu_kx\,\mathrm dx\)，即</p>
+$$B_k=\frac{2}{\pi\omega_k}\int_0^\pi\psi(x)\sin\Bigl(k+\frac12\Bigr)x\,\mathrm dx=\frac{2}{\pi a\bigl(k+\frac12\bigr)}\int_0^\pi\psi(x)\sin\Bigl(k+\frac12\Bigr)x\,\mathrm dx . \tag{2.4}$$
+<p><strong>⑤ 结论。</strong>把 \((2.3)\)、\((2.4)\) 代回 \((2.1)\)，即得所求形式解：</p>
+$$\boxed{\,u(x,t)=\sum_{k=0}^{\infty}\Bigl[A_k\cos a\bigl(k+\tfrac12\bigr)t+B_k\sin a\bigl(k+\tfrac12\bigr)t\Bigr]\sin\bigl(k+\tfrac12\bigr)x\,}$$
+<p>其中 \(A_k,B_k\) 由 \((2.3)\)、\((2.4)\) 给出。若写成 \((2k+1)\) 形式：\(\omega_k=\frac{(2k+1)a}{2}\)、\(X_k=\sin\frac{(2k+1)x}{2}\)、\(\lambda_k=\frac{(2k+1)^2}{4}\)。自检：\(t=0\) 时级数还原 \(\varphi\)；对 \(t\) 求导后令 \(t=0\) 还原 \(\psi\)；每项满足 \(X_k(0)=0\) 与 \(X_k'(\pi)=\mu_k\cos(\mu_k\pi)=0\)。数值核对：本征函数在 \(x\in\{0.3,1.1,2.4\}\) 上 \(X''+\lambda X\) 的相对残差 \(&lt;10^{-5}\)，\(X'(\pi)\) 残差 \(&lt;10^{-12}\)。</p>
+<p><strong>相容性（教材定理 3.1 的混合边界版）。</strong>要与上面逐项求导的级数相容，初始函数需 \(\varphi\in C^3,\psi\in C^2\)，并满足端点条件</p>
+$$\varphi(0)=\varphi''(0)=0,\qquad \varphi'(\pi)=\varphi'''(\pi)=0,\qquad \psi(0)=\psi'(\pi)=0 .$$
+<p>（来源：边界恒为零 \(\Rightarrow\) 对 \(t\) 求导仍为零，再用方程 \(u_{tt}=a^2u_{xx}\) 换成 \(x\) 的导数；例如 \(u(0,t)=0\Rightarrow u_{tt}(0,t)=0\Rightarrow\varphi''(0)=0\)。）</p>
 </div>
-<p class="kp"><b>考点</b><span>混合边界本征值 \((k+\frac12)^2\)</span><span>\(k\) 从 0 起</span><span>波动的 \(\cos/\sin\) 双系</span><span>系数归一化 \(\frac2\pi\)</span></p>
-<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-3-3">1·3-3(1)</a> 同一套本征函数（\(l=\pi\) 的特例） · <a href="./作业全解-课本习题与真题映射.html#p1-3-4">1·3-4</a> 同族边界 + 常源</div>
+<p class="kp"><b>考点</b><span>分离变量五步</span><span>\(\lambda&lt;0,=0,&gt;0\) 三情形讨论</span><span>混合边界本征值 \((k+\frac12)^2\)</span><span>正交性与 \(\int_0^\pi\sin^2=\frac\pi2\)</span><span>\(B_k\) 除 \(\omega_k\)</span><span>相容性条件</span></p>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-3-3">1·3-3(1)</a> 同一套本征函数（\(l=\pi\) 的特例，两个初值各为单个模态） · <a href="./作业全解-课本习题与真题映射.html#p1-3-4">1·3-4</a> 同族边界 + 常源（稳态化）</div>
 </div>
 
 <div class="ex" id="b3">

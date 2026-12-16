@@ -573,18 +573,35 @@ $$u(\tau)=e^{-\int_0^\tau c}\Bigl[u(0)+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm d
 <strong>(2)</strong> 问球体平均公式 \(u(M_0)=\dfrac{1}{|B_R|}\displaystyle\int_{B_R(M_0)}u\,\mathrm dx\) 是否成立，并说明理由。</p>
 <span class="lab">草稿纸 · 这样想</span>
 <div class="draft">
-<p><b>证法选择。</b>对 \(R\) 求导证"与 \(R\) 无关"最省：\(A(R)=\frac{1}{4\pi}\oint_{S^2}u(M_0+R\omega)\mathrm d\omega\)，求导后 \(\nabla u\cdot\omega\) 用格林换成 \(\int_{B_R}\Delta u=0\)。</p>
-<p><b>另一头。</b>\(R\to0\) 时 \(A(R)\to u(M_0)\)（\(u\) 连续）。所以 \(A(R)\equiv u(M_0)\)。</p>
-<p><b>球体平均一行。</b>\(\int_0^R 4\pi\rho^2u(M_0)\mathrm d\rho=\frac{4\pi R^3}{3}u(M_0)\)，而左边就是 \(\int_{B_R}u\)。所以球体公式成立，它是球面公式的推论。</p>
-<p><b>别答反。</b>下调和（\(\Delta u\ge0\)）时只有 \(u(M_0)\le\) 球体平均，等号是调和独有的。</p>
+<p><b>总思路：把「对 \(R\) 的依赖」消掉。</b>要证球面平均等于心点值，只需两件事：① 平均 \(A(R)\) 与半径 \(R\) 无关（对 \(R\) 求导得 0）；② \(R\to0^+\) 时它趋于 \(u(M_0)\)（连续性）。两者一夹，\(A(R)\equiv u(M_0)\)。</p>
+<p><b>求导前先归一化。</b>直接对 \(\frac1{4\pi R^2}\oint_{\partial B_R}u\,dS\) 求导要同时动 \(R^{-2}\) 和积分域，容易乱。令 \(x=M_0+R\omega\)（\(\omega\in S^2\) 是单位球面上的点），面积元 \(dS=R^2\,d\omega\)，因子 \(R^2\) 恰好约掉：\(A(R)=\frac1{4\pi}\oint_{S^2}u(M_0+R\omega)\,d\omega\)。现在只有被积函数里含 \(R\)。</p>
+<p><b>求导 + 换回体积分。</b>\(A'(R)=\frac1{4\pi}\oint_{S^2}\nabla u\cdot\omega\,d\omega\)。在球面 \(\partial B_R\) 上外法向就是 \(\omega\)，且 \(\oint_{\partial B_R}(\cdots)dS=\oint_{S^2}(\cdots)R^2d\omega\)，所以 \(A'(R)=\frac1{4\pi R^2}\oint_{\partial B_R}\partial_\nu u\,dS\)。再用散度定理 \(=\frac1{4\pi R^2}\int_{B_R}\Delta u\,dx=0\)。这一步把「球面上的通量」换成了「球内的 \(\Delta u\)」，而调和的定义就是 \(\Delta u=0\)。</p>
+<p><b>起点 \(R\to0\)。</b>\(u\) 连续 ⇒ 对任意 \(\varepsilon&gt;0\)，\(R\) 足够小时 \(|u(M_0+R\omega)-u(M_0)|&lt;\varepsilon\) 对一切 \(\omega\) 成立；在 \(S^2\) 上取平均，误差仍 \(&lt;\varepsilon\)，故 \(A(R)\to u(M_0)\)。常数 + 极限 = 恒等。</p>
+<p><b>(2) 把球体切成球面。</b>球坐标 \(dx=\rho^2d\rho\,d\omega\)：\(\int_{B_R}u\,dx=\int_0^R\bigl(\oint_{\partial B_\rho}u\,dS\bigr)d\rho\)。括号里用 (1) 换成 \(4\pi\rho^2u(M_0)\)，再积分 \(\int_0^R4\pi\rho^2d\rho=\frac{4\pi R^3}{3}\)；除以球的体积就是球体平均。做数值自检：\(u\equiv1\) 时两边都是 \(|B_R|\)，\(4\pi\rho^2\) 这个权重不能漏。</p>
 </div>
 <span class="lab g">卷面 · 这样写</span>
 <div class="sol">
-<p><strong>(1)</strong> 标准做法：令 \(A(R)=\frac{1}{4\pi R^2}\oint_{\partial B_R}u\,\mathrm dS\)，证明 \(A'(R)=0\) 且 \(A(R)\to u(M_0)\)。</p>
-<p>算 \(A'(R)\)：把球面写成 \(M=M_0+R\omega\)，用格林公式把球面积分转成体积分，\(\Delta u=0\) 给 \(A'(R)=\frac{1}{4\pi R^2}\int_{B_R}\Delta u\,\mathrm dx=0\)。于是 \(A(R)\) 为常数；由 \(u\) 连续，\(A(R)\to u(M_0)\)（\(R\to0\)）。故 \(A(R)\equiv u(M_0)\)。</p>
-<p><strong>(2)</strong> 成立，且是 (1) 的推论。对 \(\rho\) 从 0 积到 \(R\)：</p>
-$$\int_{B_R}u\,\mathrm dx=\int_0^R\Bigl(\oint_{\partial B_\rho}u\,\mathrm dS\Bigr)\mathrm d\rho=\int_0^Ru(M_0)\,4\pi\rho^2\,\mathrm d\rho=\frac{4\pi R^3}{3}u(M_0),$$
-<p>除以 \(|B_R|=\frac{4\pi R^3}{3}\) 即得。<strong>注意反向不成立</strong>：对一般的下调和（\(\Delta u\ge0\)）只能给不等式 \(u(M_0)\le\) 球体平均（见作业 4·3-1）；"球体平均 = 心点值"是调和函数独有的。</p>
+<p><strong>(1)</strong> 分四步：归一化 → 求导 → 散度定理 → 取极限。</p>
+<p><b>第一步（归一化到单位球面）。</b>\(u\) 在 \(\Omega\) 内调和，取 \(0&lt;\rho\le R\)。令 \(x=M_0+\rho\omega\)，\(\omega\in S^2\)，则 \(dS=\rho^2d\omega\)，\(\oint_{\partial B_\rho}dS=4\pi\rho^2\)，球面平均可写成</p>
+$$A(\rho)=\frac{1}{4\pi\rho^2}\oint_{\partial B_\rho(M_0)}u\,dS,$$
+$$=\frac1{4\pi}\oint_{S^2}u(M_0+\rho\omega)\,d\omega .$$
+<p><b>第二步（对 \(\rho\) 求导）。</b>因 \(u\in C^2\)，可在积分号下求导：</p>
+$$A'(\rho)=\frac1{4\pi}\oint_{S^2}\nabla u(M_0+\rho\omega)\cdot\omega\,d\omega .$$
+<p><b>第三步（换回 \(\partial B_\rho\)，用散度定理）。</b>在 \(\partial B_\rho\) 上，单位外法向 \(\nu(x)=\omega=(x-M_0)/\rho\)，且 \(dS=\rho^2d\omega\)，所以</p>
+$$A'(\rho)=\frac1{4\pi\rho^2}\oint_{\partial B_\rho}\frac{\partial u}{\partial\nu}\,dS,$$
+$$=\frac1{4\pi\rho^2}\int_{B_\rho}\Delta u\,dx=0 .$$
+<p>最后一步用了散度定理与 \(\Delta u=0\)。于是 \(A(\rho)\) 在 \((0,R]\) 上为常数。</p>
+<p><b>第四步（令 \(\rho\to0^+\)）。</b>由 \(u\) 在 \(M_0\) 连续，任给 \(\varepsilon&gt;0\)，存在 \(\delta&gt;0\)，使 \(0&lt;\rho&lt;\delta\) 时对一切 \(\omega\in S^2\) 有 \(|u(M_0+\rho\omega)-u(M_0)|&lt;\varepsilon\)。而 \(A(\rho)-u(M_0)\) 正是该逐点误差在 \(S^2\) 上的平均（\(S^2\) 面积为 \(4\pi\)），取绝对值后用逐点界：</p>
+$$|A(\rho)-u(M_0)|\le\frac1{4\pi}\oint_{S^2}\varepsilon\,d\omega=\varepsilon .$$
+<p>即 \(\lim_{\rho\to0^+}A(\rho)=u(M_0)\)。结合 \(A\) 为常数，得 \(A(R)=u(M_0)\)，即</p>
+$$u(M_0)=\frac1{4\pi R^2}\oint_{\partial B_R(M_0)}u\,dS .$$
+<p><strong>(2)</strong> 成立，是 (1) 的推论——把球体沿半径切成球面。以 \(M_0\) 为原点用球坐标，\(dx=\rho^2d\rho\,d\omega\)，于是</p>
+$$\int_{B_R}u\,dx=\int_0^R\Bigl(\oint_{\partial B_\rho}u\,dS\Bigr)d\rho,$$
+$$=\int_0^Ru(M_0)\,4\pi\rho^2\,d\rho=\frac{4\pi R^3}{3}u(M_0).$$
+<p>这里 \(dS=\rho^2d\omega\) 是半径 \(\rho\) 球面的面积元；括号里的等式用了 (1)（对每个 \(\rho\le R\)）。两边除以球的体积 \(|B_R|=\frac{4\pi R^3}{3}\)，得</p>
+$$\frac1{|B_R|}\int_{B_R(M_0)}u\,dx=u(M_0),$$
+<p>故球体平均公式成立。</p>
+<p><strong>补充：Δu≥0 时为什么只有不等式。</strong>若只设 \(\Delta u\ge0\)（下调和），第三步变成 \(A'(\rho)=\frac1{4\pi\rho^2}\int_{B_\rho}\Delta u\,dx\ge0\)，球面平均随 \(\rho\) 递增，于是 \(A(\rho)\ge A(0^+)=u(M_0)\)，球体平均也 \(\ge u(M_0)\)；一般取不到等号（见作业 4·3-1）。等号恒成立只对调和函数（\(\Delta u=0\)）。</p>
 </div>
 <p class="kp"><b>考点</b><span>球面平均定理</span><span>\(\Delta u=0\) ⇒ 平均与半径无关</span><span>球体平均 = 对 \(\rho\) 积分</span><span>调和 vs 下调和</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a> <strong>同一命题</strong>（球体平均 = 心点值，作业含反向说明） · <a href="./作业全解-课本习题与真题映射.html#p4-3-1">4·3-1</a> 下调和时的不等式版本</div>

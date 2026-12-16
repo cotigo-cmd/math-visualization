@@ -603,7 +603,7 @@ $$u(\tau)=e^{-\int_0^\tau c}\Bigl[u(0)+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm d
 <p>若 \(b\equiv1\)（时间规范化），上式就是 \(\mathrm du/\mathrm dt+c\,u=f\) 的标准解。<strong>三个必须写出的件</strong>：特征线方程、沿线的 ODE、ODE 的解（含积分因子）。</p>
 </div>
 <p class="kp"><b>考点</b><span>特征线 \(\mathrm dx/\mathrm dt=a\)</span><span>右端含 \(u\) 时沿特征线增长</span><span>积分因子 / 常数变易</span><span>回代验算</span></p>
-<div class="rel"><b>相关作业</b> 作业未布置第五章；模板见 <a href="./一阶方程组-特征理论与双曲型柯西问题.html#single">一阶方程组页 01·5</a>（三题型表 + 五步模板） · ODE 方法总表见 <a href="./ODE方法专题-常数变易积分因子与特征根.html">ODE 方法专题</a> · 同型几何题 <a href="./作业全解-课本习题与真题映射.html#p4-2-2">4·2-2</a></div>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p5-2-1">5·2-1</a> 特征线与沿特征线的关系式 · <a href="./作业全解-课本习题与真题映射.html#p5-2-2">5·2-2</a> 沿特征线解一阶方程（同型 \(u_t+u_x=u\)） · 模板见 <a href="./一阶方程组-特征理论与双曲型柯西问题.html#single">一阶方程组页 01·5</a> · ODE 总表见 <a href="./ODE方法专题-常数变易积分因子与特征根.html">ODE 方法专题</a> · 同型几何题 <a href="./作业全解-课本习题与真题映射.html#p4-2-2">4·2-2</a></div>
 <details class="qa">
 <summary>乙5 问答：第二问用的是常数变易还是积分因子？怎么用？（点开）</summary>
 <p><b>问：乙5(2) 的核心到底是常数变易法还是积分因子法？</b><br>答：是<strong>积分因子法</strong>，常数变易是等价写法。沿特征线 \(\frac{du}{d\tau}+c(\tau)u=f(\tau)\)，取 \(\mu(\tau)=e^{\int_0^\tau c\,ds}\)，满足 \(\mu'=c\mu,\ \mu(0)=1\)。两边乘 \(\mu\)：\(\mu u'+\mu'u=(\mu u)'=\mu f\)，从 0 积到 \(\tau\) 得 \(\mu(\tau)u(\tau)-u(0)=\int_0^\tau\mu(s)f(s)\,ds\)，故 \(u(\tau)=e^{-\int_0^\tau c}\left[u(0)+\int_0^\tau f(s)e^{\int_0^s c}\,ds\right]\)。</p>
@@ -803,7 +803,7 @@ $$\boxed{\,u(x,t)=t-1+\bigl(\varphi(x-t)+1\bigr)e^{-t}\,}$$
 <p>验算：\(u_t=1-\bigl(\varphi(x-t)+1\bigr)e^{-t}-{\varphi}'(x-t)e^{-t}\)，\(u_x={\varphi}'(x-t)e^{-t}\)，相加得 \(u_t+u_x+u=t\) ✓。</p>
 </div>
 <p class="kp"><b>考点</b><span>特征线 \(\mathrm dx/\mathrm dt=1\)</span><span>沿特征线含 \(u\) 的 ODE</span><span>积分因子 \(e^t\)</span><span>回代与验算</span></p>
-<div class="rel"><b>相关作业</b> 作业未布置第五章；三题型模板见 <a href="./一阶方程组-特征理论与双曲型柯西问题.html#single">一阶方程组页 01·5</a>（含"右端含 \(f\)"那一行的积分核） · 卷乙 5(2) 的通用公式就在这一题上面</div>
+<div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p5-2-1">5·2-1</a> 特征线与沿特征线的关系式 · <a href="./作业全解-课本习题与真题映射.html#p5-2-2">5·2-2</a> 同型一阶方程（\(u_t+u_x=u\)） · 三题型模板见 <a href="./一阶方程组-特征理论与双曲型柯西问题.html#single">一阶方程组页 01·5</a> · 卷乙 5(2) 的通用公式就在这一题上面</div>
 </div>
 
 <h2 id="map"><span class="no">04</span>三卷变体对照：同一个考点，三种出法</h2>

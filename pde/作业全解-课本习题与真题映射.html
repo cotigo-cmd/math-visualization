@@ -1502,7 +1502,10 @@ V_{2t}=-V_1+\dfrac2pV_2 .
 <p><strong>(2)</strong> 写成 \(U_t=AU_x\)：</p>
 $$A=\begin{pmatrix}x&1\\a^2&x\end{pmatrix},\qquad
 \det(\lambda I-A)=(\lambda-x)^2-a^2,$$
-<p>特征根 \(\lambda_\pm=x\pm a\)（\(a>0\) 时互异实根）。对应左特征向量：\(\lambda_+\) 取 \((a,1)\)，\(\lambda_-\) 取 \((-a,1)\)（检查 \((a,1)A=(x+a)(a,1)\)，\((-a,1)A=(x-a)(-a,1)\)）。令</p>
+<p>特征根 \(\lambda_\pm=x\pm a\)（\(a>0\) 时互异实根）。求左特征向量 \(\ell=(\alpha,\beta)\) 要解 \(\ell A=\lambda\ell\)。以 \(\lambda_+=x+a\) 为例：</p>
+$$(\alpha,\beta)A=(\alpha x+\beta a^2,\ \alpha+\beta x),$$
+$$(x+a)(\alpha,\beta)=\bigl((x+a)\alpha,\ (x+a)\beta\bigr).$$
+<p>比较第一分量：\(\alpha x+\beta a^2=(x+a)\alpha\Rightarrow \beta a^2=a\alpha\Rightarrow \alpha=a\beta\)；第二分量 \(\alpha+\beta x=(x+a)\beta\) 同样化为 \(\alpha=a\beta\)（两式不独立）。取 \(\beta=1\)（特征向量可乘任意非零常数）得 \(\ell_+=(a,1)\)。对 \(\lambda_-=x-a\)，第一分量给 \(\beta a^2=-a\alpha\Rightarrow \alpha=-a\beta\)，取 \(\beta=1\) 得 \(\ell_-=(-a,1)\)。等价地，解 \((A^T-\lambda I)\ell^T=0\) 得到同一结果。令</p>
 $$V_+=au+v,\qquad V_-=-au+v .$$
 <p>于是</p>
 $$V_{+,t}=a u_t+v_t=a(xu_x+v_x)+(a^2u_x+xv_x)=(x+a)(au_x+v_x)=(x+a)V_{+,x},$$
@@ -1538,6 +1541,11 @@ W_{3t}+2W_{3x}=3W_1+2W_2+W_3 .
 <p>每个方程的左端只含一个未知函数沿一个特征方向 \(\frac{dx}{dt}=\lambda_k\) 的导数：\(W_1,W_2,W_3\) 分别沿斜率 \(11,1,2\) 的特征线传播；右端的零阶项允许出现其他 \(W_j\)，不影响“对角型”的定义。</p>
 </div>
 <div class="warn">易错：(1) 少了 \(p'=\cos x\) 带来的 \(-\frac{2\cos x}{p}v\)（\(V_1=u+\frac2p v\) 的系数含 \(x\)，求 \(x\) 偏导必产生这一项）；(2) 把特征方程写成 \(V_t+\lambda V_x=0\)——这里系统是 \(U_t=AU_x\)，对角后是 \(V_t-\lambda V_x=0\)；(3) 第三式先忘了除以 3，导致 \(A\) 的第三行写成 \([-3,0,6]\)、特征根和特征向量全错；还要检查 \(L\) 可逆（\(\det L=-18\)）而不仅是“猜三个组合”。</div>
+<details class="qa">
+<summary>5·2-4 问答：第(2)问左特征向量是怎么求的？（点开）</summary>
+<p><b>问：\((a,1)\) 与 \((-a,1)\) 怎么来的？</b><br>答：左特征向量是行向量 \(\ell=(\alpha,\beta)\)，满足 \(\ell A=\lambda\ell\)。写出 \((\alpha,\beta)A=(\alpha x+\beta a^2,\ \alpha+\beta x)\)。对 \(\lambda_+=x+a\)：比较第一分量 \(\alpha x+\beta a^2=(x+a)\alpha\Rightarrow \beta a^2=a\alpha\Rightarrow \alpha=a\beta\)，取 \(\beta=1\) 得 \((a,1)\)。对 \(\lambda_-=x-a\)：\(\alpha x+\beta a^2=(x-a)\alpha\Rightarrow \beta a^2=-a\alpha\Rightarrow \alpha=-a\beta\)，取 \(\beta=1\) 得 \((-a,1)\)。第二分量给的是同一个方程，不提供新信息；特征向量可乘任意非零常数。</p>
+<p><b>问：为什么用左特征向量而不是右特征向量？</b><br>答：要作 \(V=\ell U\) 使 \(V_t=\ell U_t=\ell AU_x=\lambda\ell U_x=\lambda V_x\)，需要的是 \(\ell A=\lambda\ell\)（左特征向量）。也可直接解 \((A^T-\lambda I)\ell^T=0\) 得到同一组解；右特征向量 \(Ar=\lambda r\) 用在逆变换/坐标变换里，本题求出 \(V_\pm\) 后直接相加减即可。</p>
+</details>
 </div>
 
 <div class="note g">

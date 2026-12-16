@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极值原理专题 — 弱、强、霍普夫：三层强度与用法 · 数学物理方程</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --bg:#ffffff; --text:#1f2328; --muted:#57606a; --border:#d0d7de;
+  --accent:#185FA5; --accent-dark:#0C447C; --accent-soft:#E6F1FB;
+  --coral:#D85A30; --coral-soft:#FAECE7; --purple:#534AB7; --purple-soft:#EEEDFE;
+  --teal:#0F6E56; --teal-soft:#E1F5EE; --amber:#8A5A00; --amber-soft:#FDF3E3;
+  --card:#f6f8fa;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 80px}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:28px;line-height:1.35;margin:0 0 12px;font-weight:600}
+h2{font-size:22px;margin:64px 0 16px;font-weight:600;padding-top:8px;border-top:1px solid var(--border)}
+h2 .no{color:var(--accent);font-family:var(--mono);font-size:16px;margin-right:10px;font-weight:400}
+h3{font-size:17px;margin:36px 0 10px;font-weight:600}
+h4{font-size:15px;margin:22px 0 6px;font-weight:600;color:var(--accent-dark)}
+p{margin:12px 0}
+.hero{padding:56px 0 8px}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:790px;margin:0}
+nav{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--border);z-index:10;margin:24px 0 0}
+nav .wrap{padding:10px 20px;display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--accent);text-decoration:none}
+.eq{font-family:Georgia,"Times New Roman",serif;font-size:17.5px;text-align:center;
+  margin:20px 0;padding:14px 16px;background:var(--card);border-radius:8px;overflow-x:auto}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin:16px 0}
+.note{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.warn{border-left:3px solid var(--coral);background:var(--coral-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.key{border-left:3px solid var(--purple);background:var(--purple-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+.mem{border-left:3px solid var(--teal);background:var(--teal-soft);padding:10px 16px;
+  border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
+th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:600}
+tr:nth-child(even) td{background:#fafbfc}
+td.c,th.c{text-align:center}
+.ctl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0;font-size:14px}
+.ctl input[type=range]{flex:1;min-width:150px;accent-color:var(--accent)}
+.ctl label{color:var(--muted);white-space:nowrap}
+button{font:inherit;font-size:13.5px;padding:5px 14px;border:1px solid var(--border);
+  border-radius:7px;background:#fff;color:var(--text);cursor:pointer}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:500}
+.val{font-family:var(--mono);font-weight:600;font-size:14px;white-space:nowrap}
+figure{margin:20px 0}
+figcaption{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+canvas.plot{width:100%;height:auto;background:#fff;border:1px solid var(--border);border-radius:8px;display:block}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.kv .cell{background:var(--card);border-radius:8px;padding:10px 14px}
+.kv .k{font-size:12.5px;color:var(--muted)}
+.kv .v{font-family:var(--mono);font-size:17px;font-weight:600;color:var(--accent-dark)}
+.kv .v.sm{font-size:14.5px}
+mjx-container{display:block!important;margin:.35em 0!important}
+mjx-container[display="true"]>svg{display:block;margin:0 auto}
+p mjx-container,li mjx-container,td mjx-container,h2 mjx-container,h3 mjx-container,h4 mjx-container{display:inline-block!important;margin:0!important;vertical-align:baseline}
+p mjx-container>svg,li mjx-container>svg,td mjx-container>svg,h2 mjx-container>svg,h3 mjx-container>svg,h4 mjx-container>svg{display:inline!important;margin:0!important;vertical-align:-1px}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%!important;
+  overflow-x:auto;overflow-y:hidden;padding:2px 0;text-align:center}
+mjx-container[jax="SVG"]:not([display="true"]){max-width:100%}
+mjx-container[jax="SVG"]:not([display="true"]) svg{max-width:100%;height:auto}
+#mjx-offline{background:#fdf6ec;border:1px solid #EF9F27;border-radius:8px;padding:8px 14px;font-size:13px;color:#854F0B;margin:14px 0}
+#mjx-offline[hidden]{display:none}
+footer{margin-top:80px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:var(--muted)}
+ul.tight li{margin:6px 0}
+ol.tight li{margin:6px 0}
+.step{display:flex;gap:14px;margin:10px 0;align-items:flex-start}
+.step .n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;margin-top:2px}
+.step .b{flex:1}
+.step .b b{display:block}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:1px 7px;border-radius:4px;
+  background:var(--teal-soft);color:var(--teal);margin-right:8px;vertical-align:2px}
+.tag.p{background:var(--purple-soft);color:var(--purple)}
+.tag.a{background:var(--amber-soft);color:var(--amber)}
+.tag.c{background:var(--coral-soft);color:var(--coral)}
+.grp{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.qa{border-top:1px dashed var(--border);padding-top:12px;margin-top:12px}
+.qa:first-child{border-top:0;padding-top:0;margin-top:0}
+.q{font-weight:600;margin:0 0 4px}
+@media (max-width:640px){
+  h1{font-size:23px}
+  .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table{font-size:13px}
+  th,td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<div id="mjx-offline" hidden>公式渲染器（MathJax）未能加载，当前为离线模式：公式以 LaTeX 源码显示，排版受影响但内容不受影响。</div>
+
+<div class="hero"><div class="wrap">
+<h1>极值原理专题</h1>
+<p class="lead">极值原理不是一条定理，而是一族按<strong>强度</strong>排好的三层结论：<strong>弱极值原理</strong>只说「最大值在边界上达到」；<strong>强极值原理</strong>说「非常数（连通区域）在内部取不到最大值」；<strong>霍普夫极值原理</strong>说「在边界最值点，沿内方向的导数严格不为零」。三层一层比一层强，强在哪儿、代价是什么，第 04 节专门回答。教材 5 处、习题 17 道、期末真题 4 题，全部挂在这三层上——本页把它们放在一张表里，按「症状 → 用哪条」查。</p>
+</div></div>
+
+<nav><div class="wrap">
+<a href="#map">三层谱系</a>
+<a href="#weak">弱极值原理</a>
+<a href="#strong">强极值原理</a>
+<a href="#compare">比较原理与热版</a>
+<a href="#hopf">霍普夫：强在哪</a>
+<a href="#book">教材 5 处</a>
+<a href="#hw">习题 17 道</a>
+<a href="#exam">真题 4 题</a>
+<a href="#when">什么时候用</a>
+<a href="#mem">条件与反例</a>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ============ 00 ============ -->
+<h2 id="map"><span class="no">00</span>三层谱系：一句话各管什么</h2>
+
+<p>把三条结论并排写出来，差别一眼可见。设 \(\Omega\) 有界且<strong>连通</strong>，\(u\) 在 \(\Omega\) 内调和、在 \(\overline\Omega\) 上连续（一般椭圆方程的情形见 §03）。</p>
+
+<figure>
+<svg viewBox="0 0 680 292" width="100%" role="img" aria-label="极值原理三层强度谱系">
+  <defs>
+    <marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect x="8" y="18" width="203" height="112" rx="9" fill="#E6F1FB" stroke="#185FA5"/>
+  <text x="109" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#0C447C">① 弱极值原理</text>
+  <text x="109" y="62" text-anchor="middle" font-size="11.5" fill="#1f2328">max u 在边界上达到</text>
+  <text x="109" y="80" text-anchor="middle" font-size="11" fill="#57606a">位置命题</text>
+  <text x="109" y="102" text-anchor="middle" font-size="10.5" fill="#57606a">允许内部也有点达到同值</text>
+  <text x="109" y="118" text-anchor="middle" font-size="10.5" fill="#57606a">（常数、下调和函数）</text>
+
+  <rect x="238" y="18" width="203" height="112" rx="9" fill="#EEEDFE" stroke="#534AB7"/>
+  <text x="339" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#3F3A8C">② 强极值原理</text>
+  <text x="339" y="62" text-anchor="middle" font-size="11.5" fill="#1f2328">非常数 ⇒ 内部取不到 max</text>
+  <text x="339" y="80" text-anchor="middle" font-size="11" fill="#57606a">位置 + 唯一性</text>
+  <text x="339" y="102" text-anchor="middle" font-size="10.5" fill="#57606a">内部若达到最大值 ⇒ 恒为常数</text>
+  <text x="339" y="118" text-anchor="middle" font-size="10.5" fill="#57606a">（要靠平均值定理）</text>
+
+  <rect x="468" y="18" width="204" height="112" rx="9" fill="#FAECE7" stroke="#D85A30"/>
+  <text x="570" y="42" text-anchor="middle" font-size="13" font-weight="600" fill="#993C1D">③ 霍普夫极值原理</text>
+  <text x="570" y="62" text-anchor="middle" font-size="11.5" fill="#1f2328">边界最值点 ∂u/∂ν 严格 ≠ 0</text>
+  <text x="570" y="80" text-anchor="middle" font-size="11" fill="#57606a">斜率命题（一阶、定量）</text>
+  <text x="570" y="102" text-anchor="middle" font-size="10.5" fill="#57606a">最小点沿内方向 ∂u/∂ν &gt; 0</text>
+  <text x="570" y="118" text-anchor="middle" font-size="10.5" fill="#57606a">（辅助函数 + 极值论证）</text>
+
+  <path d="M213 74 L234 74" stroke="#57606a" stroke-width="1.4" marker-end="url(#m1)"/>
+  <text x="223" y="66" text-anchor="middle" font-size="10" fill="#57606a">加强</text>
+  <path d="M443 74 L464 74" stroke="#57606a" stroke-width="1.4" marker-end="url(#m1)"/>
+  <text x="453" y="66" text-anchor="middle" font-size="10" fill="#57606a">再强</text>
+
+  <path d="M464 128 C 410 150, 380 150, 339 134" stroke="#57606a" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#m1)"/>
+  <text x="400" y="146" text-anchor="middle" font-size="10" fill="#57606a">可推出 ②（习题 1）</text>
+
+  <rect x="8" y="170" width="664" height="106" rx="9" fill="#fff" stroke="#d0d7de"/>
+  <text x="22" y="192" font-size="12.5" font-weight="600" fill="#1f2328">反向走不通，各有一个反例：</text>
+  <text x="22" y="214" font-size="11.5" fill="#57606a">弱 ⇏ 强：u ≡ 1 满足弱（max 在边界达到），但在内部也取到最大值，不满足强。</text>
+  <text x="22" y="234" font-size="11.5" fill="#57606a">强 ⇏ 斜率：强只说「内部取不到」，对边界最值点的导数一无所言；Hopf 才给出 ∂u/∂ν 的严格符号。</text>
+  <text x="22" y="254" font-size="11.5" fill="#57606a">Hopf ⇏ 无条件：需要边界点有内切球 + 方向导数存在 + 该点确实是最值点 + u 非常数；缺一条就失效。</text>
+  <text x="22" y="270" font-size="11" fill="#993C1D">一句话：弱管「在哪儿」、强管「内部能不能取」，Hopf 管「边界点那一步怎么走」。</text>
+</svg>
+<figcaption>图 1 · 三层强度谱系。实线箭头是「加强结论」，虚线箭头是「Hopf 可以反推强极值原理」。</figcaption>
+</figure>
+
+<table>
+<tr><th>结论</th><th>一句话</th><th>教材出处</th><th>主要用途</th></tr>
+<tr><td><strong>弱极值原理</strong></td><td>下调和（Δu≥0）⇒ max 在边界达到；上调和 ⇒ min 在边界达到</td><td>第 4 章 §3 定理 3.1；第 2 章 §4 定理 4.1（热）</td><td>最大模估计、比较原理、热方程唯一性与稳定性</td></tr>
+<tr><td><strong>强极值原理</strong></td><td>非常数调和 ⇒ 内部取不到上界/下界</td><td>第 3 章 §2 定理 2.3 及推论 1、2</td><td>Dirichlet 内/外问题唯一与稳定、比较原理的严格性</td></tr>
+<tr><td><strong>霍普夫极值原理</strong></td><td>边界最值点处，沿与内法向成锐角的 ν：∂u/∂ν 严格 &gt;0（最小）或 &lt;0（最大）</td><td>第 3 章 §5 定理 5.1（球）、5.2（一般区域）</td><td>Neumann / Robin 问题唯一性、正性、边界引理</td></tr>
+</table>
+
+<div class="key">
+<p><strong>先给结论</strong>：三层不是三个平行定理，而是一条「<strong>弱 ⇐ 强 ⇐ 霍普夫</strong>」的加强链（箭头从右往左推）。真题里的用法也按这条链分：<em>要唯一性/比较</em>用弱或强；<em>要卡边界上的法向导数不为零</em>（Neumann、Robin、正性）只能用霍普夫；考「构造反例」考的是 c≤0 与椭圆性。</p>
+</div>
+
+<!-- ============ 01 ============ -->
+<h2 id="weak"><span class="no">01</span>弱极值原理：位置命题，也是最常用的一条</h2>
+
+<h3>1.1 陈述与证明（两行）</h3>
+
+<p>设 \(\Omega\) 有界，\(u\in C^2(\Omega)\cap C(\overline\Omega)\)。称 \(\Delta u\ge0\) 的函数为<strong>下调和函数</strong>（也称次调和），\(\Delta u\le0\) 为<strong>上调和函数</strong>。则</p>
+
+<div class="eq">$$\Delta u\ge0\ \text{in }\Omega\quad\Longrightarrow\quad\max_{\overline\Omega}u=\max_{\Gamma}u$$</div>
+
+<div class="eq">$$\Delta u\le0\ \text{in }\Omega\quad\Longrightarrow\quad\min_{\overline\Omega}u=\min_{\Gamma}u$$</div>
+
+<p>证明分两步，第二步是全书反复出现的「<strong>严格化</strong>」技巧：</p>
+
+<div class="step"><div class="n">1</div><div class="b"><b>先证严格不等式 Δu &gt; 0</b>
+<p>若内部点 \(P\) 是极大点，则 \(\partial^2 u/\partial x_i^2(P)\le0\) 对每个 \(i\) 成立，于是 \(\Delta u(P)\le0\)，与 \(\Delta u(P)&gt;0\) 矛盾。所以极大点只能在边界。</p></div></div>
+
+<div class="step"><div class="n">2</div><div class="b"><b>非严格 Δu ≥ 0：加一个「严格下调和」的扰动</b>
+<p>取 \(w=u+\varepsilon e^{\lambda x_1}\)（\(\varepsilon&gt;0,\ \lambda&gt;0\)），则</p>
+<div class="eq">$$\Delta w=\Delta u+\varepsilon\lambda^{2}e^{\lambda x_1}&gt;0$$</div>
+<p>于是 \(\max_{\overline\Omega}u\le\max_{\overline\Omega}w=\max_{\Gamma}w\le\max_{\Gamma}u+\varepsilon\max_{\Gamma}e^{\lambda x_1}\)。令 \(\varepsilon\to0^{+}\)，得 \(\max_{\overline\Omega}u\le\max_{\Gamma}u\)；反向显然。</p></div></div>
+
+<div class="note">
+<p><strong>为什么扰动要选指数：</strong>一次求导出 \(\lambda\)、两次出 \(\lambda^{2}\)，二阶项带正号主导，所以「再加一项正的拉普拉斯」总能做到。换成多项式 \(x_1^2\) 也行（\(\Delta x_1^2=2&gt;0\)），指数只是通用套路；到一般椭圆方程（§01.3）里指数还能压过一阶项 \(b_1\)，这才是它不可替代的地方。</p>
+</div>
+
+<h3>1.2 它比强极值原理弱在哪：允许「内部也达到同值」</h3>
+
+<p>弱极值原理只说「\(\max_{\overline\Omega}u=\max_{\Gamma}u\)」——<strong>最大值这个数能在边界上取到</strong>，但它没有说内部点一定严格更小。下面三种情形都满足弱极值原理：</p>
+
+<figure>
+<svg viewBox="0 0 680 210" width="100%" role="img" aria-label="弱极值原理允许的三种接触形态">
+  <!-- 三个小剖面图 -->
+  <text x="104" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#0C447C">常数 / 平台接触</text>
+  <rect x="18" y="28" width="172" height="112" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <path d="M30 60 L178 60" stroke="#534AB7" stroke-width="2" fill="none"/>
+  <text x="104" y="164" text-anchor="middle" font-size="11" fill="#57606a">弱 ✓　强 ✗　Hopf ✗</text>
+  <text x="104" y="182" text-anchor="middle" font-size="10.5" fill="#57606a">u ≡ 1：处处同值，∂=0</text>
+
+  <text x="340" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#0C447C">严格尖接触</text>
+  <rect x="254" y="28" width="172" height="112" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <path d="M268 52 C 300 58, 320 120, 340 118 C 362 116, 378 60, 412 52" stroke="#D85A30" stroke-width="2" fill="none"/>
+  <line x1="340" y1="118" x2="340" y2="98" stroke="#0F6E56" stroke-width="1.6"/>
+  <text x="340" y="164" text-anchor="middle" font-size="11" fill="#57606a">弱 ✓　强 ✓　Hopf ✓（∂ₙ≠0）</text>
+  <text x="340" y="182" text-anchor="middle" font-size="10.5" fill="#57606a">非常数调和：内部严格低</text>
+
+  <text x="576" y="18" text-anchor="middle" font-size="12" font-weight="600" fill="#0C447C">内部取到最大</text>
+  <rect x="490" y="28" width="172" height="112" rx="6" fill="#f6f8fa" stroke="#d0d7de"/>
+  <path d="M504 120 C 530 60, 550 44, 576 44 C 602 44, 622 60, 648 120" stroke="#185FA5" stroke-width="2" fill="none"/>
+  <text x="576" y="164" text-anchor="middle" font-size="11" fill="#57606a">弱 ✓（max 也在边界）　强 ✗</text>
+  <text x="576" y="182" text-anchor="middle" font-size="10.5" fill="#57606a">c&gt;0 时 Δu=-cu，内点可取极大</text>
+</svg>
+<figcaption>图 2 · 弱极值原理允许的三种接触形态。只有中间那种同时满足强极值原理与霍普夫结论。</figcaption>
+</figure>
+
+<h3>1.3 一般椭圆算子（真题丙·4 的全部内容）</h3>
+
+<p>把 \(\Delta\) 换成带低阶项的算子（\(i,j\) 从 1 到 \(n\)）</p>
+
+<div class="eq">$$Lu=\sum_{i,j}a_{ij}(x)u_{x_ix_j}+\sum_{i}b_i(x)u_{x_i}+c(x)u$$</div>
+
+<p>假设 \((a_{ij})\) <strong>一致椭圆</strong>（存在 \(\alpha&gt;0\) 使 \(\sum a_{ij}\xi_i\xi_j\ge\alpha|\xi|^2\)）、\(c\le0\)。则 \(Lu\ge0\) 推出弱极值原理。</p>
+
+<p>证明与 §01.1 同构，但有两处必须换：</p>
+
+<ul class="tight">
+<li><strong>内部极大点给出 \(Lu\le0\)（不是 \(&lt;0\)）。</strong>极大点处 \(\nabla u=0\)、Hessian 半负定，而 \(A=(a_{ij})\) 正定，故 \(\sum a_{ij}u_{ij}=\operatorname{tr}(AH)\le0\)；又 \(c\le0\) 且 \(u&gt;0\) 时 \(cu\le0\)。三项相加得 \(Lu\le0\)。但题目假设 \(Lu\ge0\)——<strong>合起来只是 \(Lu=0\)，不是矛盾</strong>。所以「直接取内部极大点」证不通，必须先造严格不等式。</li>
+<li><strong>扰动函数要能压过一阶项：</strong>取 \(w=u+\varepsilon e^{\gamma x_1}\)，则</li>
+</ul>
+
+<div class="eq">$$L(e^{\gamma x_1})=e^{\gamma x_1}\bigl(\gamma^{2}a_{11}+\gamma b_1+c\bigr)&gt;0\qquad(\gamma\text{ 充分大})$$</div>
+
+<p>这里 \(a_{11}\ge\alpha&gt;0\) 让 \(\gamma^{2}\) 项主导，\(b_1,c\) 被压住。然后对 \(w\) 用内部极大论证得 \(\max w\) 在边界，再令 \(\varepsilon\to0\)。这就是真题丙·4 的标准答案，也是<strong>一致椭圆与 \(c\le0\) 两个条件各自不可或缺</strong>的出处（去掉椭圆性：Hessian 的迹不再受控；去掉 \(c\le0\)：极大点处 \(cu\) 变正，抵消 \(\le0\)）。</p>
+
+<div class="warn">
+<p>易错：把「内部极大」论证写成「\(Lu(x_0)\le0\) 与 \(Lu\ge0\) 矛盾」。只有严格不等式 \(Lu&gt;0\) 才能与 \(\le0\) 矛盾；原题给的是 \(\ge0\)。真题里这一处是主要扣分点。</p>
+</div>
+
+<!-- ============ 02 ============ -->
+<h2 id="strong"><span class="no">02</span>强极值原理：非常数函数内部取不到极值</h2>
+
+<h3>2.1 陈述与两个推论</h3>
+
+<p>设 \(u\) 在 \(\Omega\) 内调和，\(\Omega\) 连通。若 \(u\) 不恒等于常数，则 \(u\) 在 \(\Omega\) 的任何内点上都取不到它在 \(\overline\Omega\) 上的上界或下界（教材第 3 章 §2 定理 2.3）。</p>
+
+<p>两个推论（做题直接用这两个）：</p>
+
+<div class="card">
+<p><strong>推论 1（位置）</strong>：在有限区域 \(\Omega\) 内调和、在 \(\overline\Omega\) 上连续的函数，必在 \(\Gamma\) 上取得最大值和最小值。</p>
+<p><strong>推论 2（比较原理）</strong>：\(u,v\) 调和且连续到边界，若在 \(\Gamma\) 上 \(u\le v\)，则在 \(\Omega\) 内 \(u\le v\)；并且只有 \(u\equiv v\) 时等号才能在内部成立。</p>
+</div>
+
+<p>推论 2 有两种用法，都高频：<strong>唯一性</strong>（取 \(u=w,\ v=0\)：二阶差函数零边界 ⇒ 零内部）；<strong>上下解夹逼</strong>（找到边界上控制 \(u\) 的调和函数 \(v\)，就得到内部的控制）。</p>
+
+<h3>2.2 证明路线：球平均 → 球链蔓延</h3>
+
+<div class="step"><div class="n">1</div><div class="b"><b>内部最大点 M₀</b>
+<p>设在 \(M_0\in\Omega\) 取到上界 \(m\)。以 \(M_0\) 为心、\(R\) 为半径作球 \(K\)，使 \(\overline K\subset\Omega\)。由平均值公式，对任意 \(r\le R\) 的球面 \(S_r\)：</p>
+<div class="eq">$$m=u(M_0)=\frac{1}{4\pi r^{2}}\iint_{S_r}u\,\mathrm dS\le m$$</div>
+<p>取等号迫使 \(u\equiv m\) 在 \(S_r\) 上（若球面上有一点 \(&lt;m\)，由连续性它的邻域内更小，平均就 \(&lt;m\)）。</p></div></div>
+
+<div class="step"><div class="n">2</div><div class="b"><b>球内全是 m</b>
+<p>对每个 \(r\le R\) 都有 \(u\equiv m\) 在 \(S_r\) 上，所以整个球 \(K\) 上 \(u\equiv m\)。</p></div></div>
+
+<div class="step"><div class="n">3</div><div class="b"><b>球链蔓延到整 Ω</b>
+<p>任取 \(M_1\in\Omega\)，用折线连接 \(M_0,M_1\)。沿折线用有限个小球 \(K_1=K,K_2,\dots,K_n\) 覆盖，每个球心落在前一个球中；依次得每个球上 \(u\equiv m\)，特别 \(u(M_1)=m\)。由 \(M_1\) 任意，\(u\equiv m\) 于 \(\Omega\)，与「非常数」矛盾。</p></div></div>
+
+<div class="note">
+<p><strong>三个前提各有作用</strong>：<em>非常数</em>——常数函数就是反例；<em>Ω 连通</em>——否则各连通分支可以取不同的常数值（强极值原理只在每个连通分支上成立；推论 1 的整体最大最小值可能在不同分支上）；<em>调和（Δu=0）</em>——平均值公式只为调和函数成立，所以这条路只对调和方程。最后这一点，正是霍普夫极值原理要超越它的地方（§04）。</p>
+</div>
+
+<h3>2.3 怎么用它做题</h3>
+
+<ul class="tight">
+<li><strong>证唯一性（Dirichlet 内问题）</strong>：两解之差 \(w\) 调和、边界为零。推论 1 给 \(w\) 的最大最小值都是零 ⇒ \(w\equiv0\)。</li>
+<li><strong>证稳定性</strong>：边界数据相差 \(\varepsilon\)，则差函数在 \(\Gamma\) 上 \(|\cdot|\le\varepsilon\)，由推论 1 在内部也 \(\le\varepsilon\)（\(L^\infty\) 稳定性一步到位，不需要能量法）。</li>
+<li><strong>外问题唯一性</strong>：设 \(v\) 在外区域调和、边界为零且 \(v\to0\)（无穷远）。取大球 \(\Gamma_R\) 使 \(R\) 足够大，则 \(\Gamma\cup\Gamma_R\) 上 \(v\) 取不到最大值，与推论 1 矛盾（教材第 3 章 §2 定理 2.5）。</li>
+<li><strong>正性/符号</strong>：若边界上 \(u\ge0\) 且 \(u\) 调和，则内部 \(u\ge0\)（取 \(u=u,\ v=0\) 用推论 2）。</li>
+</ul>
+
+<!-- ============ 03 ============ -->
+<h2 id="compare"><span class="no">03</span>比较原理、最大模估计与热传导版本</h2>
+
+<h3>3.1 热传导方程：弱极值原理的「抛物边界」</h3>
+
+<p>对 \(u_t=a^2u_{xx}\) 在矩形 \(R_T=\{0&lt;x&lt;l,\ 0&lt;t&lt;T\}\) 上（教材第 2 章 §4 定理 4.1）：最大值与最小值必在<strong>抛物边界</strong>上取到，即</p>
+
+<div class="eq">$$\Gamma_T=\{(0,t),(l,t):0\le t\le T\}\ \cup\ \{(x,0):0\le x\le l\}$$</div>
+
+<p>注意它包含<strong>底边 \(t=0\)</strong>（初值），不包含顶边 \(t=T\)。所以「极值在边界」在热方程里是「在 \(t=0\) 和两侧」。证明用辅助函数 \(v=u-\varepsilon\frac{t}{T}\) 一类的扰动（造 \(v_t-a^2v_{xx}&gt;0\)：在内部极大点 \(v_t\ge0\)、\(v_{xx}\le0\)，故 \(v_t-a^2v_{xx}\ge0\)，与 \(>0\) 矛盾），再令 \(\varepsilon\to0\)。</p>
+
+<p>三条直接推论，都在真题里出现过：</p>
+
+<table>
+<tr><th>题目</th><th>做法</th><th>用的是哪一条</th></tr>
+<tr><td>初边值问题唯一性（定理 4.2）</td><td>差函数齐次、零初值、零边界 ⇒ 抛物边界上为零 ⇒ 内部为零</td><td>热弱极值原理（抛物边界）</td></tr>
+<tr><td>稳定性</td><td>差函数边界/初值被 \(\delta\) 控 ⇒ \(|w|\le\delta\)</td><td>同上（最大模估计）</td></tr>
+<tr><td>\(u_t\) 的单调性（真题丙·3(2)）</td><td>令 \(v=u_t\)，则 \(v_t=a^2v_{xx}\)，\(v|_{\text{两侧}}=0\)，\(v(x,0)=f(x)\le0\)（用 \(t=0\) 的方程算）⇒ 抛物边界上 \(v\le0\) ⇒ \(v\le0\)</td><td>热弱极值原理</td></tr>
+</table>
+
+<p>第二、三类边界（\(\partial u/\partial n+\sigma u=g\) 或 \(\sigma=0\)）时，定理 4.1 的「边界上直接读值」不成立，要先把边界条件化成能读符号的形式，或对差函数构造辅助函数 \(v=e^{-\lambda t}u\)（把带 \(cu\) 项的问题变回标准热方程）。教材第 2 章 §4 定理 4.3 后面那段就是讲这件事。</p>
+
+<div class="note">
+<p><strong>热方程的「强」版？</strong>热方程也有强极值原理与霍普夫引理（第 4 章 §4 三类方程比较里明确点了名：椭圆与抛物都有），但教材第 2 章只证了弱版（定理 4.1）。本页不展开抛物强极值原理——考纲里的用法，弱版已经够：单调性、唯一性、稳定性都只用到「极值在抛物边界」。</p>
+</div>
+
+<h3>3.2 带一阶/零阶项的热方程：先变换，再谈极值</h3>
+
+<p>若方程是 \(u_t-a^2u_{xx}-cu=0\)（\(c&gt;0\)），它是「源随温度增长」的，不能直接套极值原理（热会自己变大）。标准动作是除以 \(e^{ct}\)：令 \(u=e^{ct}v\)，则 \(v_t=a^2v_{xx}\)，再用极值原理。习题 2·4-1、2·4-3 就是这一招；结论带因子 \(e^{ct}\)（\(|u|\le Me^{ct}\)）。</p>
+
+<div class="warn">
+<p>易错：对 \(u_t=a^2u_{xx}+cu\)（\(c&gt;0\)）直接用「内部极大点处 \(u_t\ge0\)、\(u_{xx}\le0\)」——方程给 \(u_t=a^2u_{xx}+cu\)，在极大点右边可能是正（\(cu&gt;0\)），矛盾造不出来。所以必须先做 \(e^{-ct}\) 变换。这也是 §08「c 的符号」那一行。</p>
+</div>
+
+<h3>3.3 最大模估计（第 4 章 §3 定理 3.2 / 3.3）</h3>
+
+<p>弱极值原理的直接产物：对 \(\Delta u=f\)、\(u|_\Gamma=\varphi\)，有</p>
+
+<div class="eq">$$\max_{\overline\Omega}|u|\le\max_{\Gamma}|\varphi|+C\max_{\Omega}|f|$$</div>
+
+<p>其中 \(C\) 只依赖区域直径（教材给 \(C=e^{\lambda d}-1\) 型显式常数）。证明套路：拿边界控制的比较函数 \(v\) 去夹 \(u\)（\(u\le v\le\ldots\)），再对 \(-u\) 做一遍。第 4 章 §3 的 (3.4) 与抛物版 (3.9) 都是这个模板。</p>
+
+<!-- ============ 04 ============ -->
+<h2 id="hopf"><span class="no">04</span>霍普夫极值原理：它到底强在哪</h2>
+
+<p>这一节回答两个问题：霍普夫极值原理<b>说什么</b>，以及教材说它「是更强的结果」——<b>强在哪</b>。</p>
+
+<h3>4.1 陈述：球版与一般区域版</h3>
+
+<p><strong>球版（定理 5.1）。</strong>设 \(u\) 在球 \(B_R\) 内调和、在闭球上连续，且对球内所有点 \(M\) 有</p>
+
+<div class="eq">$$u(M)&gt;u(M_0),\qquad M_0\in\partial B_R\ \text{是球面上的定点}$$</div>
+
+<p>若 \(u\) 在 \(M_0\) 处沿方向 \(\nu\) 的方向导数存在，且 \(\nu\) 与<strong>内法向</strong>成锐角，则</p>
+
+<div class="eq">$$\frac{\partial u}{\partial\nu}(M_0)&gt;0$$</div>
+
+<p>把 \(u\) 换成 \(-u\) 就得到最大值点的版本：若 \(M_0\) 是球面上的最大值点且 \(u\) 非常数，则沿与内法向成锐角的任意方向 \(\partial u/\partial\nu(M_0)&lt;0\)。严格不等式是核心——不是 \(\ge0\)，是 \(&gt;0\)。</p>
+
+<p><strong>一般区域版（定理 5.2）。</strong>设 \(\Omega\) 满足<strong>内切球条件</strong>：对边界 \(\Gamma\) 上任一点 \(M\)，都能作一个含于 \(\Omega\)（连边界）且在 \(M\) 与 \(\Gamma\) 相切的球 \(K_M\)。若非常数调和函数 \(u\in C(\overline\Omega)\) 在边界点 \(M_0\) 取最小（最大）值，且在该点沿与内法向成锐角的方向 \(\nu\) 的方向导数存在，则</p>
+
+<div class="eq">$$\frac{\partial u}{\partial\nu}(M_0)&gt;0\quad(\text{最小点})\qquad\text{或}\qquad&lt;0\quad(\text{最大点})$$</div>
+
+<div class="note">
+<p><strong>为什么还要「内切球条件」？</strong>球版只处理球；一般区域要靠「在 \(M_0\) 处内贴一个球 \(K_{M_0}\)」把球版搬过去：由强极值原理，\(u\) 在 \(K_{M_0}\) 的内点严格大于 \(u(M_0)\)，于是 \(K_{M_0}\) 上满足球版的前提。如果边界在 \(M_0\) 处是尖的（内切球退化），就找不到这样的球，结论可以失效。<strong>「更强」是有条件的强，不是无条件的强。</strong></p>
+</div>
+
+<h3>4.2 证明骨架：先拿 \(\ge0\)，再用辅助函数把它变成 \(&gt;0\)</h3>
+
+<div class="step"><div class="n">1</div><div class="b"><b>先平移：令 \(u(M_0)=0\)</b>
+<p>减去常数不影响导数。此时 \(u\ge0\) 在球内、\(u(M_0)=0\)。沿与内法向成锐角的方向走，函数从最小点「往上走」，所以</p>
+<div class="eq">$$\frac{\partial u}{\partial\nu}(M_0)\ge0$$</div>
+<p>这一步是白送的（沿 \(\nu\) 差分 \(\ge0\) 取极限）。剩下的活：证明等号不能成立。</p></div></div>
+
+<div class="step"><div class="n">2</div><div class="b"><b>造辅助函数 \(v\)：在球面上为零、内部为负、且严格下调和</b>
+<p>教材取（球心在原点、半径 \(R\)）</p>
+<div class="eq">$$v(M)=e^{-a r^{2}}-e^{-aR^{2}},\qquad r=|M|$$</div>
+<p>它满足三条：(1) 球面 \(r=R\) 上 \(v=0\)；(2) 球壳 \(R/2\le r\le R\) 上 \(\Delta v&gt;0\)（\(a\) 充分大即可）；(3) \(\partial v/\partial r&lt;0\)，故沿内法向 \(\partial v/\partial\nu&gt;0\)。</p></div></div>
+
+<div class="step"><div class="n">3</div><div class="b"><b>用 \(w=u-\varepsilon v\) 把「\(\ge0\) 且不能为 0」逼出来</b>
+<p>在球壳 \(D=\{R/2\le r\le R\}\) 上，\(\Delta w=-\varepsilon\Delta v&lt;0\)，所以 \(w\) 不能在内点取到极小值（极值原理）。边界两片：</p>
+<ul class="tight">
+<li>外球面 \(r=R\)：\(v=0\)，故 \(w=u\ge0\)；</li>
+<li>内球面 \(r=R/2\)：\(v&lt;0\) 且 \(u&gt;0\)（\(u\) 在球内除 \(M_0\) 外严格正），取 \(\varepsilon&gt;0\) 充分小就能让 \(w=u-\varepsilon v&gt;0\)。</li>
+</ul>
+<p>边界两片都 \(\ge0\) 且内部不能取极小 ⇒ 整个 \(D\) 上 \(w\ge0\)。</p></div></div>
+
+<div class="step"><div class="n">4</div><div class="b"><b>两个不等式一夹</b>
+<p>在 \(M_0\) 处：\(w(M_0)=u(M_0)-\varepsilon v(M_0)=0\)，所以 \(w\) 在 \(M_0\) 沿 \(\nu\) 的方向导数 \(\ge0\)；而</p>
+<div class="eq">$$\begin{aligned}
+\frac{\partial u}{\partial\nu}(M_0)&=\frac{\partial w}{\partial\nu}(M_0)+\varepsilon\frac{\partial v}{\partial\nu}(M_0)\\
+&\ge\varepsilon\frac{\partial v}{\partial\nu}(M_0)&gt;0
+\end{aligned}$$</div>
+<p>等号被彻底排除。<strong>辅助函数 \(v\) 是「比较函数」：它把边界点处的平坦接触改造成严格下降。</strong></p></div></div>
+
+<div class="warn">
+<p>一个常见疑问（教材习题 3）：能不能只要求 \(v\) 条件 (1)(3) 而不要 (2) \(\Delta v&gt;0\)？不能。没有 \(\Delta v&gt;0\)，\(w=u-\varepsilon v\) 的严格极值论证就断了——而「严格极值」正是把 \(\ge\) 变成 \(&gt;\) 的引擎。习题 3 考的就是这个「为什么 \(v\) 必须 \(\Delta v&gt;0\)」。</p>
+</div>
+
+<h3>4.3 强在哪：五个层次</h3>
+
+<p>把教材里「更强的结果」这句话拆开，是五件具体的事。</p>
+
+<table>
+<tr><th class="c">#</th><th>层次</th><th>极值原理（弱 / 强）</th><th>霍普夫极值原理</th></tr>
+<tr><td class="c">1</td><td><strong>位置 → 斜率</strong></td><td>只说最值在哪取到（弱：max 在边界；强：非常数内部取不到）</td><td>直接说边界最值点处<strong>一阶导数</strong>的严格符号：最小点 \(\partial u/\partial\nu&gt;0\)，最大点 \(&lt;0\)</td></tr>
+<tr><td class="c">2</td><td><strong>严格、定量</strong></td><td>不等式可以是等号（常数函数处处取到最大值）</td><td>严格不等号，排除「边界平台 / 一阶平坦接触」：最值只能以尖接触的方式出现在边界上</td></tr>
+<tr><td class="c">3</td><td><strong>逻辑更强</strong></td><td>——</td><td>Hopf ⇒ 强极值原理（教材第 3 章 §5 注、习题 1）：强极值原理成了 Hopf 的推论</td></tr>
+<tr><td class="c">4</td><td><strong>方法更强</strong></td><td>定理 2.3 的证明用了<strong>平均值公式</strong>，只对调和方程成立</td><td>证明只用「极值原理 + 辅助函数」，不碰平均值公式 ⇒ 可推广到一般椭圆方程 \(\Delta u+\sum b_iu_{x_i}+cu=0\ (c\le0)\)（习题 6）与抛物方程（第 4 章 §4）</td></tr>
+<tr><td class="c">5</td><td><strong>用途更强</strong></td><td>对边界上的法向导数一无所言 ⇒ 证不了 Neumann 唯一性</td><td>Neumann 唯一性（定理 5.3）的关键一步就是 Hopf：最小在边界取到 ⇒ 该点 \(\partial u/\partial n\ne0\)，与 \(\partial u/\partial n=0\) 矛盾</td></tr>
+</table>
+
+<h4>逐条展开</h4>
+
+<p><strong>① 位置 → 斜率。</strong>弱极值原理给的是「\(\max_{\overline\Omega}u=\max_{\Gamma}u\)」，这是一个关于<em>数值</em>的等式；强极值原理补上「非常数 ⇒ 内部严格小」，仍是一个<em>位置</em>命题。二者都不回答：「在边界最大点那儿，函数是怎么离开边界的？是斜着下去，还是贴着边界平平地上去？」霍普夫回答的正是这个：只要 \(u\) 非常数、方向导数存在，它就<strong>必须斜着下去</strong>（\(\partial u/\partial\nu&lt;0\)）——一阶信息，比「在哪儿取到」细一个层级。</p>
+
+<p><strong>② 严格性排除了什么。</strong>看下面的对照：在边界最值点，弱极值原理允许三种接触方式全部合法——常数式平台（导数为零）、尖接触（导数严格）、以及内部取到最大（弱也不管）。强极值原理排除了第三种。霍普夫排除了第一种。所以「强」的具体含义是：<strong>边界最值点的法向导数不允许等于零</strong>——这就把一个几何图像（接触必须有正斜率）写成了可以用的估计。</p>
+
+<p><strong>③ 逻辑上更强：Hopf 能推出强极值原理。</strong>教材在 §5 的注里明说：「利用霍普夫极值原理可以证明本章定理 2.3 所述的强极值原理（留作习题）」（即习题 1）。反方向不成立的理由很直接：强极值原理的陈述里根本没有出现导数，你不可能从一个不含导数的命题推出一个关于导数的严格不等式。所以「更强」在逻辑上是有方向的：<strong>Hopf ⇒ 强 ⇒ 弱</strong>，箭头不能倒着走。</p>
+
+<p><strong>④ 方法上更强：不依赖平均值定理。</strong>强极值原理（定理 2.3）的证明靠球面平均值公式——那是调和函数独有的性质，换到 \(\Delta u+\sum b_iu_{x_i}+cu=0\) 就没有平均值公式可用了。霍普夫的证明只用了两样：极值原理（弱版）+ 一个显式的辅助函数 \(v=e^{-ar^2}-e^{-aR^2}\)。这两样对一般椭圆方程照样成立（把 \(\Delta\) 换成 \(L\)，只需 \(\lambda^2a_{11}+\lambda b_1+c&gt;0\) 对充分大的 \(\lambda\)），所以教材注里说「利用它能导出广泛得多的方程的强极值原理」。习题 6 就是让你把 Hopf 搬到 \(c\le0\) 的一般椭圆算子上。这也是第 4 章 §4 三类方程比较里说「椭圆与抛物都有霍普夫极值原理」的依据。</p>
+
+<p><strong>⑤ 用途上更强：Neumann 唯一性只能靠它。</strong>看定理 5.3 的证明：\(u_1,u_2\) 是同一 Neumann 问题的两个解，差 \(u\) 满足 \(\partial u/\partial n|_\Gamma=0\)。假设 \(u\) 非常数，由极值原理它的最小值在边界某点 \(M_0\) 取到——到这里极值原理用完了，没有任何矛盾；能制造矛盾的只有一句：在最小点 \(M_0\)，沿内法向（外法向的相反方向）导数严格为正，也就是<strong>外法向导数严格为负、不等于零</strong>，与 \(\partial u/\partial n=0\) 冲突。所以 \(u\) 只能恒为常数。<strong>没有霍普夫，「Neumann 解唯一到常数」这个结论在教材里就没有第二个办法（能量法能救，但那是另一条路，且要给正则性）。</strong>习题 3·5-4（边界条件 \(\partial u/\partial n+\sigma u=g&gt;0\) 时 \(u&gt;0\)）、3·5-7（\(\Delta u-u=0\) 且 \(\partial u/\partial n=0\) 只能 \(u\equiv0\)）用的是同一个矛盾句。</p>
+
+<div class="key">
+<p><strong>一句话回答「强在哪」</strong>：极值原理管「最大值在哪儿、内部能不能取到」；霍普夫管「在边界最值点，函数离开边界的那一步的斜率」——它把位置命题升级成一阶导数的<strong>严格</strong>符号命题，逻辑上能反推强极值原理，方法上不靠平均值公式所以能推广到一般椭圆/抛物方程，用途上补齐了 Neumann/Robin 唯一性缺的那一块。<br><strong>代价</strong>：要内切球条件、要方向导数存在、要该点确实是最值点、要函数非常数。</p>
+</div>
+
+<h3>4.4 交互：霍普夫那句「严格 &gt; 0」能不能当场验证</h3>
+
+<p>取单位球 \(B_1\)（看 \(z=0\) 的截面）、极坐标参数化边界点 \(M_0=(\cos\theta,\sin\theta,0)\)。选一个函数，拖 \(\theta\) 与方向角 \(\alpha\)（\(\nu\) 与内法向的夹角），面板会算 \(\partial u/\partial n\)（内法向）、\(\partial u/\partial\nu\)，并给出数值侧证：球内网格最小值与边界最小值的差（强极值原理「内部严格大」的数值证据）、以及沿内法向的剖面切线（Hopf 那句 \(\partial u/\partial\nu&gt;0\) 的数值证据）。</p>
+
+<div class="card">
+<div class="grp" id="hopfU">
+<button id="hbtn0" class="on">u = x（线性调和）</button>
+<button id="hbtn1">u = x² − y²（调和）</button>
+<button id="hbtn2">u = xy（调和）</button>
+<button id="hbtn3">u = 1（常数：反例）</button>
+<button id="hbtn4">u = x²+y²+z²（不调和）</button>
+</div>
+<div class="ctl"><label>边界点角度 θ</label><input type="range" id="hTh" min="0" max="360" step="5" value="180"><span class="val" id="hThv">180°</span></div>
+<div class="ctl"><label>ν 与内法向夹角 α</label><input type="range" id="hAl" min="0" max="85" step="5" value="30"><span class="val" id="hAlv">30°</span></div>
+<canvas id="hCv" class="plot" width="640" height="300"></canvas>
+<div class="kv">
+<div class="cell"><div class="k">M₀ 的类型</div><div class="v sm" id="hType">—</div></div>
+<div class="cell"><div class="k">∂u/∂n（内法向）</div><div class="v sm" id="hDn">—</div></div>
+<div class="cell"><div class="k">∂u/∂ν（方向导数）</div><div class="v sm" id="hDv">—</div></div>
+<div class="cell"><div class="k">Hopf 判定</div><div class="v sm" id="hVerd">—</div></div>
+</div>
+<div class="kv">
+<div class="cell"><div class="k">球内最小值（网格实测）</div><div class="v sm" id="hIn">—</div></div>
+<div class="cell"><div class="k">边界最小值（实测）</div><div class="v sm" id="hBd">—</div></div>
+<div class="cell"><div class="k">内 − 边（强极值证据）</div><div class="v sm" id="hGap">—</div></div>
+<div class="cell"><div class="k">剖面斜率（差分）</div><div class="v sm" id="hSl">—</div></div>
+</div>
+<p style="font-size:13.5px;color:var(--muted);margin:6px 0 0" id="hMsg">—</p>
+</div>
+
+<p>读数解读（看完再拖）：</p>
+
+<ul class="tight">
+<li>选 <strong>u = x</strong>，拖 \(\theta\)：全圆上最小点在 \(\theta=180^\circ\)，那里 \(\partial u/\partial n=1&gt;0\)；最大点在 \(\theta=0^\circ\)，\(\partial u/\partial n=-1&lt;0\)；其他 \(\theta\) 既非最小也非最大，霍普夫<strong>不适用</strong>（但面板照样显示导数，是 \(-cos\theta\)）。</li>
+<li>选 <strong>u = x²−y²</strong>：最小点在 \(\theta=90^\circ,270^\circ\)，\(\partial u/\partial n=2&gt;0\)。把 \(\alpha\) 拖到 \(0^\circ\to85^\circ\)，\(\partial u/\partial\nu=2\cos\alpha&gt;0\) 一直成立（在极值点处切向导数分量为零，所以方向导数只乘 \(\cos\alpha\)）。</li>
+<li>选 <strong>u = xy</strong>：最小点在对角方向，\(\partial u/\partial n=1&gt;0\)。</li>
+<li>选 <strong>u = 1</strong>：\(\partial u/\partial n=0\)、内边差 \(=0\)——<strong>「非常数」这个前提不可去</strong>：弱成立，强与 Hopf 都不成立。</li>
+<li>选 <strong>u = x²+y²+z²</strong>：边界处处是最大值点，但最小值在球心（内部）。内 − 边 \(=-1&lt;0\)——强/弱极值原理的「最小」版本失效，霍普夫无对象可谈（<strong>调和前提不可去</strong>）。</li>
+</ul>
+
+<h3>4.5 代价清单：强是有条件的强</h3>
+
+<table>
+<tr><th>条件</th><th>少了它会怎样</th><th>谁违反它</th></tr>
+<tr><td>\(u\) 在 \(M_0\) 沿 \(\nu\) 可导</td><td>方向导数不存在，结论无从谈起（教材章程要求 \(C^1(\overline\Omega)\)）</td><td>只给连续到边界的解</td></tr>
+<tr><td>\(M_0\) 确实是（边界上的）最小/最大点</td><td>没有极值点，方向导数符号不确定</td><td>交互里任意 \(\theta\) 的普通点</td></tr>
+<tr><td>\(u\) 非常数</td><td>\(\partial u/\partial\nu=0\)</td><td>u ≡ 1</td></tr>
+<tr><td>边界满足内切球条件（一般区域）</td><td>无法用球版；尖点处可失效</td><td>带尖角的区域</td></tr>
+<tr><td>\(u\) 调和（或下/上调和）</td><td>球内可能取到更小值，Hopf 不适用</td><td>u = r²</td></tr>
+</table>
+
+<div class="note">
+<p>教材 §5 习题 6 把 Hopf 推广到 \(c\le0\) 的一般椭圆方程；习题 1 用 Hopf 反推强极值原理；习题 3 追问辅助函数为什么必须 \(\Delta v&gt;0\)。辅助函数参数 \(a\) 的阈值（为什么 \(a\) 要「充分大」、\(R/2\) 这个球壳从哪里来）在<a href="./调和方程-深层性质与霍普夫原理.html#hopf">深层性质页 §05</a>有交互演示，这里不重复。</p>
+</div>
+
+<!-- ============ 05 ============ -->
+<h2 id="book"><span class="no">05</span>教材 5 处用法：每处拧的是哪一层</h2>
+
+<table>
+<tr><th class="c">#</th><th>位置</th><th>得到什么</th><th>用哪层</th><th>关键动作</th></tr>
+<tr><td class="c">①</td><td>第 2 章 §4（定理 4.1–4.3）</td><td>热方程极值原理、初边值问题唯一与稳定</td><td>弱（抛物边界）</td><td>极大点论证 + 扰动；第二/三类边界先造辅助函数</td></tr>
+<tr><td class="c">②</td><td>第 3 章 §2（定理 2.3、推论 1、2；定理 2.4、2.5）</td><td>强极值原理、比较原理、Dirichlet 内/外问题唯一与稳定</td><td>强</td><td>球平均 + 球链；差函数套推论</td></tr>
+<tr><td class="c">③</td><td>第 3 章 §5（定理 5.1–5.4，注）</td><td>霍普夫极值原理、Neumann 内/外问题唯一性</td><td>霍普夫</td><td>辅助函数 \(v=e^{-ar^2}-e^{-aR^2}\)；在边界最小点说 \(\partial u/\partial n\ne0\)</td></tr>
+<tr><td class="c">④</td><td>第 4 章 §3（定理 3.1–3.3）</td><td>下调和函数弱极值原理、最大模估计 (3.4)(3.9)</td><td>弱（一般 \(\Delta\) / 抛物）</td><td>\(w=u+\varepsilon e^{\lambda x_1}\) 去严格；比较函数夹逼</td></tr>
+<tr><td class="c">⑤</td><td>第 4 章 §4（三类方程比较）</td><td>椭圆/抛物有强极值与 Hopf，波动没有</td><td>对照</td><td>波动反例；用能量法代替</td></tr>
+</table>
+
+<h4>① 第 2 章 §4：热传导（弱版的第一次出场）</h4>
+<p>定理 4.1 说最大值、最小值在「侧边 + 底边」上取到（抛物边界）。它比椭圆情形弱一档：只有位置，没有「内部取不到」的强版。用处是唯一性（定理 4.2）、稳定性、以及第二/三类边界时的变形（定理 4.3 及其后）。</p>
+
+<h4>② 第 3 章 §2：强极值原理与比较原理</h4>
+<p>定理 2.3（强）+ 推论 1（位置）+ 推论 2（比较）。随后立刻用它们推出 Dirichlet 内问题唯一稳定（定理 2.4）与外问题唯一（定理 2.5）。这一处是「强极值原理」的标准用法：差函数 + 边界零。</p>
+
+<h4>③ 第 3 章 §5：霍普夫极值原理</h4>
+<p>定理 5.1（球）、5.2（内切球条件的一般区域）给出边界最值点的法向导数严格符号；定理 5.3（Neumann 内问题唯一到常数）、5.4（Neumann 外问题唯一）是直接推论。注里点明两件事：它能证强极值原理；它能推广到更一般的方程（习题 6）。</p>
+
+<h4>④ 第 4 章 §3：下调和与最大模估计</h4>
+<p>定理 3.1 把「Δu=0」放宽到「Δu≥0」并证明弱极值原理（下调和函数不必再调和）；定理 3.2、3.3 给出 \(\max|u|\) 的显式界 (3.4)、(3.9)。这一处是<strong>弱版最完整的形态</strong>：不要求调和，只要求不等号方向对。</p>
+
+<h4>⑤ 第 4 章 §4：三类方程比较</h4>
+<p>教材明确写：调和方程与热传导方程都有极值原理，霍普夫极值原理与强极值原理也都有；<strong>波动方程没有</strong>（习题 4·4-3 让你举例说明弦振动方程不成立极值原理）。所以波动方程的唯一性/稳定性只能走能量法——这也是为什么「能量法」和「极值原理」是并行的两条路，而不是互相替代。</p>
+
+<div class="note">
+<p>定位提示：定理 2.3 在 §2「格林公式及其应用」的极值原理小节，定理 5.1、5.2 在 §5「霍普夫极值原理」，第 4 章定理 3.1 在 §3「先验估计」。本页只写章节与定理号。</p>
+</div>
+
+<!-- ============ 06 ============ -->
+<h2 id="hw"><span class="no">06</span>习题 17 道：按「用哪条」归类</h2>
+
+<p>下表覆盖教材第 2 章 §4、第 3 章 §2 / §5、第 4 章 §3 / §4 里与极值原理有关的题。<strong>已解</strong>的给出作业全解锚点；未解的给「思路三两句」。</p>
+
+<table>
+<tr><th>题号</th><th>考什么</th><th>用哪条</th><th>关键一步</th></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p2-4-1">2·4-1</a></td><td>\(u_t=a^2u_{xx}+cu,\ c\ge0\) 的唯一性与稳定性</td><td>弱（热）；先变换</td><td>令 \(u=e^{ct}v\) 化回标准热方程，再套极值原理；直接套不成立</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p2-4-3">2·4-3</a></td><td>\(|u|\le Me^{ct}\)，把边值与初值一起控住</td><td>弱（热）；先变换</td><td>\(v=e^{-ct}u\) 满足热方程、抛物边界被 \(M\) 控 ⇒ \(|v|\le M\)</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p2-4-6">2·4-6</a></td><td>\(u(x_0,t)\) 关于 \(t\) 单调不增</td><td>弱（热）；抛物边界</td><td>令 \(v=u_t\)：\(v_t=v_{xx}\)、两侧 \(v=0\)、\(v(x,0)=f(x)\le0\)</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a></td><td>球体平均 = 球心值（卷丙 1 原命题）</td><td>平均值定理（强极值原理的原料）</td><td>球面平均对 \(\rho\) 积分，带面积权 \(4\pi\rho^2\)</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p3-2-6">3·2-6</a></td><td>常系数椭圆（\(c&lt;0\)）的（强）极值原理</td><td>强（极值点论证）</td><td>内部极大点：\(\nabla u=0\)、\(\operatorname{tr}(AH)\le0\)、\(cu&gt;0\) 矛盾</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p3-2-8">3·2-8</a></td><td>反例：\(c&gt;0\) 时极值原理失效</td><td>反例构造</td><td>\(\Omega=(0,\pi)^2,\ u=\sin x\sin y\)：\(\Delta u=-2u\)，内部 max=1 &gt; 边界 0</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p3-5-4">3·5-4</a></td><td>\(-\Delta u+cu=f&gt;0\)、边界 \(g&gt;0\) ⇒ \(u&gt;0\)</td><td>弱 + 霍普夫</td><td>反设 \(\min u\le0\)：内部（\(\Delta u=cu-f&lt;0\) 矛盾）与边界（Hopf 给 \(\partial u/\partial n&lt;0\)，边界条件给 \(\partial u/\partial n=g-\sigma u&gt;0\)）两支都要排掉</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p3-5-7">3·5-7</a></td><td>\(\Delta u-u=0\) 且 \(\partial u/\partial n=0\)，能不能严格正？</td><td>弱（下调和）+ 霍普夫</td><td>\(\Delta u=u&gt;0\) ⇒ max 在边界 ⇒ 边界最大值点 Hopf 给 \(\partial u/\partial n&gt;0\)，与 \(=0\) 矛盾</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p3-5-8">3·5-8</a></td><td>椭圆环上 \(\max|u|\)</td><td>弱 + 霍普夫（陷阱）</td><td>内边界条件 \(\partial u/\partial n+(1-x)u=0\) 对正最大值不矛盾（Hopf 只给负），要另找内边界的上界；答案 \(\sqrt3\)</td></tr>
+<tr><td>3·5-1</td><td>用霍普夫极值原理证明强极值原理</td><td>霍普夫 ⇒ 强</td><td>教材 §5 的习题 1，用来说明「Hopf ⇒ 强极值原理」的逻辑方向（§04.3 ③）；具体论证留作练习，本页不展开</td></tr>
+<tr><td>3·5-2</td><td>边界满足定理 5.2 条件时，第三边值问题（\(\sigma&gt;0\)）解唯一</td><td>弱 + 霍普夫</td><td>差函数齐次：\(\partial u/\partial n+\sigma u=0\)。若 \(u\) 非常数，最小值在边界取到；若 \(u_{\min}&lt;0\) 则 Hopf 给 \(\partial u/\partial n&lt;0\) 而 \(\partial u/\partial n=-\sigma u_{\min}&gt;0\)，矛盾；若 \(u_{\min}=0\) 同理</td></tr>
+<tr><td>3·5-3</td><td>为什么辅助函数 \(v\) 在整个球内做不到 \(\Delta v&gt;0\)</td><td>霍普夫的证明细节</td><td>条件 (1) 球面 \(v=0\) 加 (3) 沿内法向 \(\partial v/\partial\nu&gt;0\) ⇒ 球内 \(v&gt;0\)；而「整球 \(\Delta v&gt;0\) + 边界 0」由弱极值原理给 \(v\le0\)，矛盾。所以 \(\Delta v&gt;0\) 只能要求在球壳 \(r\ge R/2\) 上成立，(3) 给内球面 \(v&lt;0\) 留了余地</td></tr>
+<tr><td>3·5-5</td><td>\(\sigma\) 变号 ⇒ Robin 问题解不唯一</td><td>反例（Hopf 失效的界限）</td><td>单位圆盘、\(\sigma=-1\)、\(g=0\)：\(u_1=0\) 与 \(u_2=x\) 都是解</td></tr>
+<tr><td>3·5-6</td><td>一般椭圆（正定 \(a_{ij}\)、\(c\le0\)）的霍普夫极值原理</td><td>霍普夫的推广</td><td>仍取 \(v=e^{-\lambda r^2}-e^{-\lambda R^2}\)；\(Lv\) 的 \(\lambda^2\) 项是 \(4\lambda^2a_{ij}x_ix_j e^{-\lambda r^2}\ge4\alpha\lambda^2r^2e^{-\lambda r^2}&gt;0\)，\(\lambda\) 充分大时压过 \(O(\lambda)\) 与 \(O(1)\) 项</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p4-3-1">4·3-1</a></td><td>下调和函数：球体平均 ≥ 心点值</td><td>弱（下调和）</td><td>\(\Delta u\ge0\) ⇒ 球面平均对半径单调不减 ⇒ 沿半径积分</td></tr>
+<tr><td><a href="./作业全解-课本习题与真题映射.html#p4-3-7">4·3-7</a></td><td>\(c\) 充分负时不必 Gronwall 也稳（能量法）</td><td>能量法（不是极值原理）</td><td>对照题：同一结论用乘 \(u\) 分部积分得到；说明两条路都能走</td></tr>
+<tr><td>4·4-3</td><td>举例说明弦振动方程不成立极值原理</td><td>反例</td><td>\(u=x^2+t^2\) 满足 \(u_{tt}=u_{xx}\)（=2），在正方形 \((-1,1)\times(-1,1)\) 内部 \((0,0)\) 取严格最小 \(0\)，边界最小 \(1\)</td></tr>
+</table>
+
+<h3>6.1 三道「不像极值原理」的题其实是它</h3>
+
+<div class="card">
+<div class="qa">
+<p class="q">习题 2·4-6（单调性）</p>
+<p>题面只有方程与初边值，没有「极值」字样。信号：要证 \(u(x_0,t)\) 关于 \(t\) 的符号，而初值里出现 \(f\le0\)。做法是对 \(t\) 求导把问题转成「同一个方程 + 抛物边界上 \(v\le0\)」，再用热弱极值原理。真题丙·3(2) 是同一道题。</p>
+</div>
+<div class="qa">
+<p class="q">习题 3·5-4（正性）</p>
+<p>题面是「证明 \(u&gt;0\)」。反设最小值 \(\le0\)，按极值原理它必在闭区域上取到；分「内部」与「边界」两支：内部用方程矛盾，边界用 Hopf 与边界条件矛盾。这道题是「内部 + 边界」双支论证的标准模板。</p>
+</div>
+<div class="qa">
+<p class="q">习题 3·5-8（椭圆环最大值）</p>
+<p>陷阱题：内边界是 Robin 型 \(\partial u/\partial n+(1-x)u=0\)，它<strong>不</strong>把 \(|u|\) 压到外边界以下。极值原理只能告诉你「若内边界取正最大值 \(M\)，则 Hopf 给 \(\partial u/\partial n&lt;0\)，而边界条件给 \(\partial u/\partial n=-(1-x)M\le0\)」，两者相容，排除不了。真正的上界要从「解本身」或「在 \((1,0)\) 处 \(1-x=0\) 的严格 Hopf 矛盾」里取。极值原理用得到但不「一步到底」。</p>
+</div>
+</div>
+
+<!-- ============ 07 ============ -->
+<h2 id="exam"><span class="no">07</span>真题 4 题：考的是同一族工具</h2>
+
+<table>
+<tr><th>卷·题</th><th>分值</th><th>要你做什么</th><th>用哪条</th><th>作答要点</th></tr>
+<tr><td><a href="./期末真题全解-三套卷逐题解析.html#a5">甲·5(1)</a></td><td class="c">5</td><td>举例说明 \(c&gt;0\) 时 \(\Delta u+cu=0\) 不成立极值原理</td><td>反例构造</td><td>\(\Omega=(-\tfrac\pi2,\tfrac\pi2)^2\)、\(u=\cos x\cos y\)：\(\Delta u=-2u\) 取 \(c=2\)；内部 \(u(0,0)=1&gt;0=\max_\Gamma u\)。构造口诀「让本征值恰好被 \(c\) 抵消」</td></tr>
+<tr><td><a href="./期末真题全解-三套卷逐题解析.html#c3">丙·3(2)</a></td><td class="c">10</td><td>\(u_t=u_{xx}+f(x),\ f\le0\)，零初值零边界 ⇒ \(u(x_0,t)\) 单调不增</td><td>弱（热，抛物边界）</td><td>令 \(v=u_t\)；\(v_t=v_{xx}\)、\(v|_{\text{两侧}}=0\)、\(v(x,0)=f\le0\) ⇒ 抛物边界最大为 0 ⇒ \(v\le0\)</td></tr>
+<tr><td><a href="./期末真题全解-三套卷逐题解析.html#c4">丙·4</a></td><td class="c">20</td><td>\(Lu\ge0,\ c\le0\)、一致椭圆 ⇒ \(\max_{\overline\Omega}u=\max_{\partial\Omega}u\)</td><td>弱（一般椭圆）</td><td>内部极大点只能给 \(Lu\le0\)（不是矛盾）；造 \(w=u+\varepsilon e^{\gamma x_1}\)、\(\gamma\) 大 ⇒ \(Lw&gt;0\)，再用内部极大论证，最后 \(\varepsilon\to0\)</td></tr>
+<tr><td><a href="./期末真题全解-三套卷逐题解析.html#c1">丙·1</a></td><td class="c">20</td><td>球面平均定理 + 球体平均；\(g\equiv0\) 的中间步</td><td>强极值原理推论 1（间接）</td><td>\(g\) 在球内调和、边界为零 ⇒ 由推论 1 \(g\equiv0\) —— 极值原理在这里是「配角」</td></tr>
+</table>
+
+<div class="key">
+<p><strong>命题规律（三套卷统计）</strong>：极值原理出场 3 次（三套卷各有一处），合计 <strong>35 分直接</strong>（甲 5 + 丙 3(2) 10 + 丙 4 20），另有丙 1 间接用到 20 分。题型三种：<strong>反例构造</strong>（小，5 分）、<strong>单调性</strong>（中，10 分）、<strong>一般算子的弱极值原理</strong>（大，20 分）。复习优先级：<em>先把丙 4 的「εe^{γx₁} 去严格」背到能闭卷写，再记一个反例，最后练单调性。</em></p>
+</div>
+
+<!-- ============ 08 ============ -->
+<h2 id="when"><span class="no">08</span>什么时候用：症状 → 工具</h2>
+
+<table>
+<tr><th>症状（你要证什么）</th><th>首选</th><th>落手第一行</th><th>别用错</th></tr>
+<tr><td>Dirichlet（内问题）唯一性 / 稳定性</td><td>强极值原理（推论 1）</td><td>差函数 \(w\) 调和、边界为零 ⇒ \(\max w=\min w=0\)</td><td>外问题要先在无穷远加条件；无界区域要加增长条件</td></tr>
+<tr><td>Neumann 唯一到常数</td><td>霍普夫（定理 5.3）</td><td>非常数 ⇒ 最小值在边界 ⇒ 该点 \(\partial u/\partial n\ne0\)，与 \(=0\) 矛盾</td><td>只靠极值原理证不出（无矛盾）；差函数定性后是「常数」</td></tr>
+<tr><td>Robin 正性 / 唯一性（\(\sigma&gt;0\)）</td><td>弱 + 霍普夫</td><td>反设最小值 \(\le0\) 在边界取到 ⇒ Hopf 给 \(\partial u/\partial n&lt;0\)，边界条件给 \(\partial u/\partial n=g-\sigma u&gt;0\)</td><td>\(\sigma\) 变号时结论失效（3·5-5 反例）</td></tr>
+<tr><td>证明 \(u&gt;0\) 或 \(u\ge0\)</td><td>强（比较）或弱 + Hopf</td><td>反设最小点，分「内部」「边界」两支</td><td>只做内部一支会丢分；边界一支必须引 Hopf</td></tr>
+<tr><td>热方程的单调性 / 唯一性 / 稳定性</td><td>热弱极值原理（抛物边界）</td><td>记 \(\Gamma_T\) = 两侧 + 底边（含 \(t=0\)）</td><td>抛物边界<strong>不含</strong>顶边 \(t=T\)；带 \(cu\) 先做 \(e^{-ct}\) 变换</td></tr>
+<tr><td>最大模估计 \(\max|u|\le\cdots\)</td><td>弱极值原理 + 比较函数</td><td>构造上解 \(v\) 使 \(Lv\ge0,\ v\ge|u|\) 在边界</td><td>先处理 \(|u|\) 的符号：分别夹 \(u\) 与 \(-u\)</td></tr>
+<tr><td>一般椭圆算子 \(Lu\ge0,\ c\le0\) 的弱极值</td><td>弱（扰动严格化）</td><td>\(w=u+\varepsilon e^{\gamma x_1}\)，\(\gamma\) 大 ⇒ \(Lw&gt;0\)</td><td>直接取内部极大点只能得 \(Lw\le0\)（不是矛盾）</td></tr>
+<tr><td>反例：极值原理失效</td><td>反例构造</td><td>取区域与 \(u\) 使 \(\Delta u\) 被 \(c\) 抵消：\(\cos x\cos y\) 或 \(\sin x\sin y\)</td><td>\(c\le0\) 时构造不出；别举常数函数</td></tr>
+<tr><td>波动方程唯一性/稳定性</td><td>能量法</td><td>乘 \(u_t\) 积分</td><td>波动<strong>没有</strong>极值原理（\(u=x^2+t^2\) 反例）</td></tr>
+<tr><td>边界点法向导数「不能等于零」</td><td>霍普夫</td><td>说清四点：边界点、最值点、非常数、方向 \(\nu\) 与内法向锐角</td><td>常数函数、非极值点、非调和函数都不适用</td></tr>
+</table>
+
+<!-- ============ 09 ============ -->
+<h2 id="mem"><span class="no">09</span>条件与反例清单 + 速查</h2>
+
+<h3>9.1 每个条件都值一个反例</h3>
+
+<table>
+<tr><th>条件</th><th>用在哪条</th><th>去掉后</th></tr>
+<tr><td>\(c\le0\)（或 \(c\equiv0\)）</td><td>一般椭圆弱极值</td><td>极大点处 \(cu&gt;0\) 抵消 Hessian 的 \(\le0\)；反例 \(\Delta u+2u=0,\ u=\cos x\cos y\)</td></tr>
+<tr><td>一致椭圆（\(a_{ij}\) 正定）</td><td>一般椭圆弱极值</td><td>主部方向不定，极大点处 \(\sum a_{ij}u_{ij}\) 不再受控；退化成波动型就没有极值原理</td></tr>
+<tr><td>连通</td><td>强极值原理</td><td>两个分支各取不同常数，内部可以取到最大值</td></tr>
+<tr><td>有界</td><td>弱/强（最大值存在）</td><td>外问题要加无穷远条件 \(\lim_{|x|\to\infty}u=0\)（定理 2.5、5.4）</td></tr>
+<tr><td>\(u\) 非常数</td><td>强、霍普夫</td><td>\(u\equiv1\)：弱 ✓，强 ✗，\(\partial u/\partial n=0\)</td></tr>
+<tr><td>边界内切球条件</td><td>霍普夫（一般区域）</td><td>尖点处不能内贴球；球版本（定理 5.1）不需要</td></tr>
+<tr><td>在边界点沿 \(\nu\) 可导</td><td>霍普夫</td><td>方向导数不存在，结论无意义；通常设 \(C^1(\overline\Omega)\)</td></tr>
+<tr><td>\(\sigma&gt;0\)（Robin）</td><td>Robin 唯一/正性</td><td>\(\sigma=-1\)：\(u_2=x\) 是齐次 Robin 的非零解（3·5-5）</td></tr>
+</table>
+
+<h3>9.2 波动没有极值原理（习题 4·4-3 的标准反例）</h3>
+
+<p>\(u(x,t)=x^2+t^2\) 满足弦振动方程 \(u_{tt}=u_{xx}\)（两边都等于 2）。在正方形 \((-1,1)\times(-1,1)\) 内，它在内部点 \((0,0)\) 取到严格最小值 \(0\)，而边界上最小值是 \(1\)：<strong>内部取到了比整个边界都小的值</strong>，最小值原理失效。所以波动方程的定解问题唯一性/稳定性只能靠能量法。</p>
+
+<h3>9.3 速查表</h3>
+
+<table>
+<tr><th>你要做的事</th><th>用哪条</th><th>写出第一行</th></tr>
+<tr><td>证 Dirichlet 唯一</td><td>强（推论 1）</td><td>差函数调和、\(\Gamma\) 上零 ⇒ 最大最小都是零</td></tr>
+<tr><td>证 Neumann 唯一到常数</td><td>霍普夫</td><td>非常数 ⇒ 边界最小点 \(\partial u/\partial n\ne0\) 与 \(=0\) 矛盾</td></tr>
+<tr><td>证 Robin 唯一（\(\sigma&gt;0\)）</td><td>霍普夫</td><td>同上：\(\partial u/\partial n=-\sigma u\) 与 Hopf 反号矛盾</td></tr>
+<tr><td>证 \(u&gt;0\) / \(u\ge0\)</td><td>强 + Hopf</td><td>反设最小点：内部（方程矛盾）+ 边界（Hopf 矛盾）</td></tr>
+<tr><td>证单调性</td><td>热弱（抛物边界）</td><td>\(v=u_t\)：齐次热方程 + \(v|_{\text{两侧}}=0\) + \(v(x,0)=f\)</td></tr>
+<tr><td>证 \(|u|\le M\)</td><td>弱 + 比较函数</td><td>构造 \(v\) 使 \(Lv\ge0\)，边界 \(v\ge|u|\)</td></tr>
+<tr><td>证一般 \(Lu\ge0\) 的弱极值</td><td>弱（严格化）</td><td>\(w=u+\varepsilon e^{\gamma x_1}\)，\(\gamma\) 大 ⇒ \(Lw&gt;0\) ⇒ \(\varepsilon\to0\)</td></tr>
+<tr><td>构造反例</td><td>反例</td><td>\(c=\lambda\) 抵消 \(-\Delta\) 的本征值；\(\cos x\cos y\) 或 \(\sin x\sin y\)</td></tr>
+<tr><td>证强极值原理</td><td>平均值 + 球链（或 Hopf 反推）</td><td>内部最大点 ⇒ 球面平均取等 ⇒ \(u\equiv m\) 在球内，沿折线蔓延</td></tr>
+<tr><td>证 Hopf 的辅助函数存在</td><td>\(v=e^{-ar^2}-e^{-aR^2}\)</td><td>\(\Delta v=[-6a+4a^2r^2]e^{-ar^2}\)，\(r\ge R/2\) 时 \(a\) 大即 \(&gt;0\)</td></tr>
+</table>
+
+<div class="mem">
+<p><strong>四句话记住这一页</strong><br>
+① 弱管「在哪儿」（max 在边界），强管「内部能不能取」（非常数取不到），Hopf 管「边界那一步的斜率」（\(\partial u/\partial\nu\) 严格非零）。<br>
+② 三层强度：弱 ⇐ 强 ⇐ Hopf；反例是 u≡1（弱✓强✗）与 u=r²（强✗）。<br>
+③ 弱极值证明的两件套：内部极大点 \(\Delta u\le0\)；不严格就加 \(\varepsilon e^{\lambda x_1}\)。<br>
+④ 霍普夫的四个前提：边界点、最值点、非常数、\(\nu\) 与内法向成锐角；辅助函数只在一个球壳上满足 \(\Delta v&gt;0\)。</p>
+</div>
+
+<footer>
+<p>相关页面：<a href="./调和方程-定解问题与极值原理.html">定解问题与极值原理</a>（强极值原理完整证明与交互）、<a href="./调和方程-深层性质与霍普夫原理.html#hopf">深层性质与霍普夫原理</a>（Hopf 证明细节与辅助函数 a 阈值交互）、<a href="./期末真题全解-三套卷逐题解析.html">期末真题全解</a>（甲5(1)、丙3(2)、丙4 完整解答）、<a href="./作业全解-课本习题与真题映射.html">作业全解</a>（习题 17 道的完整解答）、<a href="./期末复习指南-真题考点地图.html">期末复习指南</a>（考点地图 §4.3）、<a href="./格林公式与散度-换向器与用法地图.html">格林公式与散度</a>（极值原理的老搭档：格林公式）。</p>
+<p><a href="./index.html">← 返回数学物理方程目录</a> · 本页为跨章专题页 · 数值结论由本页脚本实测（读数闸门 <code>verify_readout_mp.js</code>）</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+function fmt(x,d){ if(Math.abs(x)<1e-12) x=0; return x.toFixed(d===undefined?4:d); }
+var PI = Math.PI;
+
+/* ================= 霍普夫检验台 ================= */
+var FUNCS = [
+  { id:0, key:"x",     name:"u = x（线性调和）",
+    u:function(x,y){ return x; }, gx:function(x,y){ return 1; }, gy:function(x,y){ return 0; },
+    mins:[180], maxs:[0] },
+  { id:1, key:"x2-y2", name:"u = x² − y²（调和）",
+    u:function(x,y){ return x*x - y*y; }, gx:function(x,y){ return 2*x; }, gy:function(x,y){ return -2*y; },
+    mins:[90,270], maxs:[0,180] },
+  { id:2, key:"xy",    name:"u = xy（调和）",
+    u:function(x,y){ return x*y; }, gx:function(x,y){ return y; }, gy:function(x,y){ return x; },
+    mins:[135,315], maxs:[45,225] },
+  { id:3, key:"1",     name:"u = 1（常数：反例）",
+    u:function(x,y){ return 1; }, gx:function(x,y){ return 0; }, gy:function(x,y){ return 0; },
+    mins:[], maxs:[] },
+  { id:4, key:"r2",    name:"u = x²+y²+z²（不调和）",
+    u:function(x,y){ return x*x + y*y; }, gx:function(x,y){ return 2*x; }, gy:function(x,y){ return 2*y; },
+    mins:[], maxs:[] }
+];
+
+var state = { u: 0, th: 180, al: 30 };
+
+function angDist(a, b){
+  var d = Math.abs(a - b) % 360;
+  return d > 180 ? 360 - d : d;
+}
+function near(list, th){
+  for (var i = 0; i < list.length; i++) if (angDist(th, list[i]) <= 2.6) return true;
+  return false;
+}
+
+/* 边界点类型：最小点 / 最大点 / 非极值点 / 常数 / 边界非最值 */
+function typeOf(u, thDeg){
+  var f = FUNCS[u];
+  if (u === 3) return { code: "const", text: "常数" };
+  if (u === 4) return { code: "interior", text: "边界非最值" };
+  if (near(f.mins, thDeg)) return { code: "min", text: "最小点" };
+  if (near(f.maxs, thDeg)) return { code: "max", text: "最大点" };
+  return { code: "none", text: "非极值点" };
+}
+
+/* M0=(cosθ, sinθ, 0)，内法向 n=(−cosθ, −sinθ)，切向 τ=(sinθ, −cosθ) */
+function evalAt(u, thDeg, alDeg){
+  var f = FUNCS[u];
+  var th = thDeg * PI / 180, al = alDeg * PI / 180;
+  var c = Math.cos(th), s = Math.sin(th);
+  var ninx = -c, niny = -s;
+  var taux = s, tauy = -c;
+  var x = c, y = s;
+  var dnd = f.gx(x, y) * ninx + f.gy(x, y) * niny;
+  var dtau = f.gx(x, y) * taux + f.gy(x, y) * tauy;
+  var dv = Math.cos(al) * dnd + Math.sin(al) * dtau;
+  return { x: x, y: y, ninx: ninx, niny: niny, taux: taux, tauy: tauy, dnd: dnd, dtau: dtau, dv: dv };
+}
+
+/* 沿内法向的剖面斜率（数值差分），应与 dnd 一致 */
+function profileSlope(u, thDeg){
+  var f = FUNCS[u];
+  var th = thDeg * PI / 180, c = Math.cos(th), s = Math.sin(th);
+  var h = 1e-5;
+  var v0 = f.u(c, s);
+  var v1 = f.u(c * (1 - h), s * (1 - h));
+  return (v1 - v0) / h;
+}
+
+/* 球内（r<=0.96）网格最小值、边界最小值（720 点） */
+function scanMin(u){
+  var f = FUNCS[u], best = 1e9, x, y, r, v;
+  for (x = -0.96; x <= 0.9601; x += 0.04){
+    for (y = -0.96; y <= 0.9601; y += 0.04){
+      r = Math.sqrt(x * x + y * y);
+      if (r <= 0.96 + 1e-9){
+        v = f.u(x, y);
+        if (v < best) best = v;
+      }
+    }
+  }
+  return best;
+}
+function boundaryMin(u){
+  var f = FUNCS[u], best = 1e9, k, th, v;
+  for (k = 0; k < 720; k++){
+    th = k * PI / 360;
+    v = f.u(Math.cos(th), Math.sin(th));
+    if (v < best) best = v;
+  }
+  return best;
+}
+
+function drawH(){
+  var cv = $("hCv"); if (!cv || !cv.getContext) return;
+  var g = cv.getContext("2d");
+  var W = 640, H = 300;
+  g.clearRect(0, 0, W, H);
+
+  var f = FUNCS[state.u];
+  var th = state.th * PI / 180, al = state.al * PI / 180;
+  var c = Math.cos(th), s = Math.sin(th);
+  var ev = evalAt(state.u, state.th, state.al);
+
+  /* ---- 左：单位圆截面 ---- */
+  var cx = 150, cy = 150, R = 92;
+  g.beginPath(); g.arc(cx, cy, R, 0, 2 * PI);
+  g.fillStyle = "#f6f8fa"; g.fill();
+  g.strokeStyle = "#d0d7de"; g.lineWidth = 1.6; g.stroke();
+
+  /* 球心 */
+  g.beginPath(); g.arc(cx, cy, 2.5, 0, 2 * PI); g.fillStyle = "#8a9199"; g.fill();
+
+  /* M0 与内法向 */
+  var mx = cx + R * c, my = cy - R * s;
+  var nxs = ev.ninx, nys = -ev.niny;   /* 屏幕坐标内法向（y 向下） */
+  arrow(g, mx, my, mx + nxs * 58, my + nys * 58, "#0F6E56");
+  /* ν 方向（与内法向夹角 α） */
+  var vx = Math.cos(al) * nxs + Math.sin(al) * (ev.taux);
+  var vy = Math.cos(al) * nys + Math.sin(al) * (-ev.tauy);
+  arrow(g, mx, my, mx + vx * 74, my + vy * 74, "#D85A30");
+
+  g.beginPath(); g.arc(mx, my, 4, 0, 2 * PI); g.fillStyle = "#185FA5"; g.fill();
+  g.fillStyle = "#185FA5"; g.font = "12.5px system-ui,sans-serif";
+  if (mx > 46) g.fillText("M₀", mx - 24, my - 8); else g.fillText("M₀", mx + 8, my - 8);
+  g.fillStyle = "#0F6E56"; g.font = "11.5px system-ui,sans-serif";
+  g.fillText("n（内法向）", cx - 30, cy + R + 18);
+  g.fillStyle = "#D85A30";
+  g.fillText("ν（α 为夹角）", cx - 42, cy - R - 12);
+  g.fillStyle = "#57606a"; g.font = "12px system-ui,sans-serif";
+  g.fillText("θ = " + state.th + "°", 12, 22);
+
+  /* ---- 右：沿内法向的剖面 v(t)=u((1−t)M₀), t∈[0,2] ---- */
+  var x0 = 360, x1 = 626, yc = 150, yS = 88;
+  g.strokeStyle = "#e5e9ed"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(x0 - 10, yc); g.lineTo(x1, yc); g.stroke();
+  g.beginPath(); g.moveTo(x0, 34); g.lineTo(x0, 268); g.stroke();
+
+  var t, px, py, v, started = false;
+  g.beginPath();
+  for (t = 0; t <= 2.0001; t += 0.01){
+    v = f.u(c * (1 - t), s * (1 - t));
+    px = x0 + (x1 - x0) * t / 2;
+    py = yc - v * yS;
+    if (py < 30) py = 30; if (py > 270) py = 270;
+    if (!started){ g.moveTo(px, py); started = true; } else g.lineTo(px, py);
+  }
+  g.strokeStyle = "#185FA5"; g.lineWidth = 2; g.stroke();
+
+  /* t=0 处切线：斜率 = ∂u/∂n（沿内法向） */
+  var v0 = f.u(c, s);
+  var y0p = yc - v0 * yS;
+  var tA = 0.0, tB = 0.42;
+  var vB = v0 + ev.dnd * tB;
+  g.beginPath();
+  g.moveTo(x0 + (x1 - x0) * tA / 2, y0p);
+  g.lineTo(x0 + (x1 - x0) * tB / 2, yc - vB * yS);
+  g.strokeStyle = "#D85A30"; g.lineWidth = 1.8; g.stroke();
+
+  g.fillStyle = "#185FA5"; g.beginPath(); g.arc(x0, y0p, 4, 0, 2 * PI); g.fill();
+  g.fillStyle = "#57606a"; g.font = "11.5px system-ui,sans-serif";
+  g.fillText("t = 0（M₀）", x0 + 4, y0p - 10);
+  g.fillText("t = 2（对径点）", x1 - 92, 284);
+  g.fillStyle = "#D85A30";
+  g.fillText("切线斜率 = ∂u/∂n = " + fmt(ev.dnd, 3), x0 + 70, 44);
+  g.fillStyle = "#57606a";
+  g.fillText("沿内法向的剖面 u((1−t)M₀)", x0 + 60, 62);
+}
+
+function arrow(g, x1, y1, x2, y2, color){
+  var dx = x2 - x1, dy = y2 - y1, L = Math.sqrt(dx * dx + dy * dy);
+  if (L < 0.5) return;
+  g.strokeStyle = color; g.fillStyle = color; g.lineWidth = 1.6;
+  g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke();
+  var ux = dx / L, uy = dy / L, hl = 6.5;
+  g.beginPath();
+  g.moveTo(x2, y2);
+  g.lineTo(x2 - ux * hl - uy * hl * 0.5, y2 - uy * hl + ux * hl * 0.5);
+  g.lineTo(x2 - ux * hl + uy * hl * 0.5, y2 - uy * hl - ux * hl * 0.5);
+  g.closePath(); g.fill();
+}
+
+function verdictOf(u, tp, dv){
+  if (tp.code === "const") return { cls: "na", text: "不适用（非常数缺失）" };
+  if (tp.code === "interior") return { cls: "na", text: "不适用（内部取到更小）" };
+  if (tp.code === "none") return { cls: "na", text: "不适用（非极值点）" };
+  if (tp.code === "min"){
+    if (dv > 1e-9) return { cls: "ok", text: "成立：∂u/∂ν > 0" };
+    return { cls: "bad", text: "不成立：∂u/∂ν ≤ 0" };
+  }
+  if (tp.code === "max"){
+    if (dv < -1e-9) return { cls: "ok", text: "成立：∂u/∂ν < 0" };
+    return { cls: "bad", text: "不成立：∂u/∂ν ≥ 0" };
+  }
+  return { cls: "na", text: "—" };
+}
+
+function updateH(){
+  var ev = evalAt(state.u, state.th, state.al);
+  var tp = typeOf(state.u, state.th);
+  var vd = verdictOf(state.u, tp, ev.dv);
+  var inMin = scanMin(state.u);
+  var bdMin = boundaryMin(state.u);
+  var gap = inMin - bdMin;
+  var sl = profileSlope(state.u, state.th);
+
+  $("hThv").textContent = state.th + "°";
+  $("hAlv").textContent = state.al + "°";
+  $("hType").textContent = tp.text;
+  $("hDn").textContent = fmt(ev.dnd, 4);
+  $("hDv").textContent = fmt(ev.dv, 4);
+  $("hVerd").textContent = vd.text;
+  $("hIn").textContent = fmt(inMin, 4);
+  $("hBd").textContent = fmt(bdMin, 4);
+  $("hGap").textContent = fmt(gap, 4);
+  $("hSl").textContent = fmt(sl, 4);
+
+  var msg;
+  if (tp.code === "min"){
+    msg = "M₀ 是最小点：∂u/∂ν = " + fmt(ev.dv, 3) + " > 0——这正是霍普夫「严格」那一句。把 α 拖到 85°，仍然 >0（极值点处切向导数为零，只剩 cosα 倍）。";
+  } else if (tp.code === "max"){
+    msg = "M₀ 是最大点：∂u/∂ν = " + fmt(ev.dv, 3) + " < 0——符号与最小点相反，绝对值同样严格不为零。";
+  } else if (tp.code === "const"){
+    msg = "常数函数：∂u/∂n = 0，内 − 边 = 0。弱极值原理成立（max 在边界达到），强与霍普夫都不成立——「非常数」这个前提不可去。";
+  } else if (tp.code === "interior"){
+    msg = "不调和（Δu = 6）：最小值在球心（内部），球内最小值 0 比边界最小值 1 小——内 − 边 = −1 < 0，极值原理（最小版）失效，霍普夫无对象可谈。";
+  } else {
+    msg = "M₀ 不是极值点：导数 ∂u/∂ν 为 " + fmt(ev.dv, 3) + "，霍普夫不适用（它只对最值点作断言）。拖动 θ 到最小点（" +
+      (FUNCS[state.u].mins.length ? FUNCS[state.u].mins.join("°、") + "°" : "—") + "）再看。";
+  }
+  if (state.u === 3 || state.u === 4) msg += "";
+  $("hMsg").textContent = msg;
+  drawH();
+}
+
+function setFunc(k){
+  if (!(k >= 0 && k < FUNCS.length)) return null;
+  state.u = k;
+  for (var i = 0; i < FUNCS.length; i++){
+    var bt = $("hbtn" + i);
+    if (bt) bt.className = (i === k) ? "on" : "";
+  }
+  updateH();
+  return FUNCS[k].key;
+}
+function setAngles(th, al){
+  state.th = ((Math.round(th) % 360) + 360) % 360;
+  state.al = Math.max(0, Math.min(85, Math.round(al)));
+  var e1 = $("hTh"), e2 = $("hAl");
+  if (e1) e1.value = String(state.th);
+  if (e2) e2.value = String(state.al);
+  updateH();
+}
+
+/* ================= 绑定 ================= */
+function bindAll(){
+  var i, bt, el;
+  for (i = 0; i < FUNCS.length; i++){
+    bt = $("hbtn" + i);
+    if (bt) bt.addEventListener("click", (function(k){
+      return function(){ setFunc(k); };
+    })(i));
+  }
+  el = $("hTh");
+  if (el) el.addEventListener("input", function(){
+    state.th = ((parseInt(this.value, 10) || 0) % 360 + 360) % 360;
+    updateH();
+  });
+  el = $("hAl");
+  if (el) el.addEventListener("input", function(){
+    state.al = Math.max(0, Math.min(85, parseInt(this.value, 10) || 0));
+    updateH();
+  });
+}
+
+bindAll();
+updateH();
+
+setTimeout(function(){
+  try{
+    if (!document.querySelector("mjx-container")) {
+      var o = $("mjx-offline"); if (o) o.hidden = false;
+    }
+  }catch(e){}
+}, 5000);
+
+window.MP = {
+  FUNCS: FUNCS,
+  state: state,
+  evalAt: evalAt,
+  typeOf: typeOf,
+  profileSlope: profileSlope,
+  scanMin: scanMin,
+  boundaryMin: boundaryMin,
+  verdictOf: verdictOf,
+  setFunc: setFunc,
+  setAngles: setAngles,
+  update: updateH
+};
+})();
+</script>
+</body>
+</html>
+
+

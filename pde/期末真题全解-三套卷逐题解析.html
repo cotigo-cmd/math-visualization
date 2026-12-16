@@ -556,7 +556,7 @@ $$u=\varphi(x_0)e^{t}=\varphi(x-t)e^{t}.$$
 $$\frac{\mathrm du}{\mathrm d\tau}+c\,u=f .$$
 <p>用积分因子 \(e^{\int_0^\tau c}\)：</p>
 $$u(\tau)=e^{-\int_0^\tau c}\Bigl[u(0)+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm ds\Bigr].$$
-<p>（也可用<strong>常数变易法</strong>：齐次解 \(u_h=Ce^{-\int_0^\tau c}\)，令 \(C=C(\tau)\) 代入得 \(C'=f e^{\int_0^\tau c}\)，积分即得上式；两种写法完全等价。）</p>
+<p>（上面就是<strong>积分因子法</strong>：乘 \(\mu=e^{\int_0^\tau c}\) 后由 \(\mu'=c\mu\) 得 \((\mu u)'=\mu f\)，积分即得；若令齐次解中的常数为 \(C(\tau)\)，就是常数变易法，给出同一式。详见 <a href="./ODE方法专题-常数变易积分因子与特征根.html#s1">ODE 方法专题 §1.2</a>。）</p>
 <p>若 \(b\equiv1\)（时间规范化），上式就是 \(\mathrm du/\mathrm dt+c\,u=f\) 的标准解。<strong>三个必须写出的件</strong>：特征线方程、沿线的 ODE、ODE 的解（含积分因子）。</p>
 </div>
 <p class="kp"><b>考点</b><span>特征线 \(\mathrm dx/\mathrm dt=a\)</span><span>右端含 \(u\) 时沿特征线增长</span><span>积分因子 / 常数变易</span><span>回代验算</span></p>

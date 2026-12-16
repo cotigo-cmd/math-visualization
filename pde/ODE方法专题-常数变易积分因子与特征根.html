@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ODE 方法专题：常数变易、积分因子与特征根（数学物理方程）</title>
+<title>ODE 方法专题：积分因子、常数变易与特征根（数学物理方程）</title>
 <!--
   维护说明（给未来的自己）：
   1. 图号 PDE-ODE。主题：PDE 教材/习题/真题里用到的常微分方程方法，按「方法→步骤→例题→落点」组织。
@@ -114,8 +114,8 @@ footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-si
   </div>
 </div>
 
-<h1>ODE 方法专题：常数变易、积分因子与特征根</h1>
-<p class="lead">PDE 里真正动笔算的常微分方程其实只有几类：<strong>沿特征线的一阶线性 ODE</strong>（用积分因子 / 常数变易法）、<strong>分离变量后的二阶常系数 ODE 与本征值问题</strong>（用特征根 / 三情形讨论）、<strong>受迫振动</strong>（用待定系数 / 常数变易 / 杜哈梅）、<strong>变系数二阶 ODE</strong>（降阶、Euler、Bessel）、以及能量估计里的 <strong>Gronwall 微分不等式</strong>。本页把教材、习题、三套真题里出现的 ODE 方法逐一拆开，每条都给标准步骤、完整算例和落点。</p>
+<h1>ODE 方法专题：积分因子、常数变易与特征根</h1>
+<p class="lead">PDE 里真正动笔算的常微分方程其实只有几类：<strong>沿特征线的一阶线性 ODE</strong>（主用积分因子，常数变易是等价写法）、<strong>分离变量后的二阶常系数 ODE 与本征值问题</strong>（用特征根 / 三情形讨论）、<strong>受迫振动</strong>（用待定系数 / 常数变易 / 杜哈梅）、<strong>变系数二阶 ODE</strong>（降阶、Euler、Bessel）、以及能量估计里的 <strong>Gronwall 微分不等式</strong>。本页把教材、习题、三套真题里出现的 ODE 方法逐一拆开，每条都给标准步骤、完整算例和落点。</p>
 
 <!-- ================= 00 ================= -->
 <h2 id="s0"><span class="no">00</span>总表：PDE 的哪一步，用哪个 ODE 方法<span class="sm">先看落点</span></h2>
@@ -168,38 +168,44 @@ footer{margin-top:50px;padding-top:16px;border-top:1px solid var(--line);font-si
 <!-- ================= 01 ================= -->
 <h2 id="s1"><span class="no">01</span>一阶线性 ODE：积分因子与常数变易<span class="sm">乙 5(2) 的完整来源</span></h2>
 
-<h3>1.1 标准形与两种等价推导</h3>
+<h3>1.1 标准形与积分因子（常数变易是等价说法）</h3>
 <p>一阶线性 ODE 的标准形是</p>
 $$y'(x)+P(x)y=Q(x).\tag{1.1}$$
 <p><strong>齐次情形</strong> \(Q=0\)：分离变量 \(\mathrm dy/y=-P\,\mathrm dx\)，得</p>
 $$y_h(x)=C\,e^{-\int P(x)\,\mathrm dx}.\tag{1.2}$$
-<p><strong>常数变易法</strong>：把常数 \(C\) 换成未知函数 \(C(x)\)，设 \(y=C(x)e^{-\int P}\)。求导：</p>
-$$y'=C'e^{-\int P}-P C e^{-\int P}=C'e^{-\int P}-P y .$$
-<p>代回 (1.1)：\(C'e^{-\int P}-Py+Py=Q\)，即</p>
-$$C'(x)=Q(x)\,e^{\int P(x)\,\mathrm dx}\ \Longrightarrow\ C(x)=\int Q(x)e^{\int P(x)\,\mathrm dx}\,\mathrm dx+C_0 .$$
-<p>所以通解为</p>
-$$\boxed{\,y(x)=e^{-\int P(x)\,\mathrm dx}\left[C_0+\int Q(x)e^{\int P(x)\,\mathrm dx}\,\mathrm dx\right]\,}\tag{1.3}$$
-<p><strong>积分因子法</strong>：两边乘 \(\mu(x)=e^{\int P}\)，左边变成 \((\mu y)'=\mu Q\)，积分即得同一结果。两种说法是同一件事：常数变易法从齐次解出发、让常数动起来；积分因子法直接把方程凑成全导数。</p>
+<p><strong>积分因子法（乙 5(2) 实际用的）</strong>：找一个函数 \(\mu(x)\)，使 \((\mu y)'=\mu y'+\mu P y\) 正好等于方程左端乘 \(\mu\)。比较 \((\mu y)'=\mu y'+\mu' y\)，需要</p>
+$$\mu'(x)=P(x)\mu(x)\ \Longrightarrow\ \mu(x)=e^{\int P(x)\,\mathrm dx}$$
+<p>（常数倍无关紧要，通常取积分下限使 \(\mu(0)=1\)）。把 (1.1) 两边乘 \(\mu\)：</p>
+$$(\mu y)'=\mu Q\ \Longrightarrow\ \mu y=\int \mu Q\,\mathrm dx+C_0\ \Longrightarrow\ y=e^{-\int P}\left[C_0+\int Q(x)e^{\int P(x)\,\mathrm dx}\,\mathrm dx\right].\tag{1.3}$$
+<p>核心动作只有两句：<strong>① 认 \(\mu'=P\mu\)；② 乘 \(\mu\) 后左端变成全导数 \((\mu y)'\)。</strong></p>
+<p><strong>常数变易法（等价推导）</strong>：从齐次解 \(y_h=Ce^{-\int P}\) 出发，把常数换成 \(C(x)\)：\(y=C(x)e^{-\int P}\)。求导 \(y'=C'e^{-\int P}-Py\)，代回 (1.1) 得</p>
+$$C'(x)=Q(x)e^{\int P(x)\,\mathrm dx}\ \Longrightarrow\ C(x)=\int Q(x)e^{\int P(x)\,\mathrm dx}\,\mathrm dx+C_0,$$
+<p>同样得到 (1.3)。两种说法是同一公式的两种起点：积分因子把整个方程凑成全导数；常数变易让齐次解里的常数动起来。一阶线性 ODE 两者完全等价；二阶线性 ODE 没有单个积分因子，才更多用常数变易、待定系数或杜哈梅。</p>
 
 <div class="note b">
 <span class="h">怎么选？</span>
-<p style="margin:4px 0"><strong>右端是 \(Q(x)\) 的一般函数</strong>（如 \(t\)、\(\sin t\)、\(e^{-t}\)）→ 两种方法都行，常数变易法写起来更直观；<strong>右端是 0</strong> → 直接分离变量；<strong>右端含 \(y\) 的系数</strong>（如 \(u_t+u_x=u\) 沿特征线化成 \(u'=u\)）→ 先把 \(y\) 项移到左边写成标准形，再判断 \(P\) 的符号。</p>
+<p style="margin:4px 0"><strong>乙 5(2) 这类 \(\mathrm du/\mathrm d\tau+c(\tau)u=f(\tau)\)</strong> → 优先积分因子 \(\mu=e^{\int_0^\tau c}\)，一行就能看出 \((\mu u)'=\mu f\)；<strong>右端是 0</strong> → 直接分离变量；<strong>右端含 \(u\) 的项</strong>（如 \(u_t+u_x=u\) 沿特征线化成 \(u'=u\)）→ 先移项写成标准形 \(u'-u=0\)，再判断 \(P\) 的符号。</p>
 </div>
 
-<h3>1.2 沿特征线的 ODE：乙 5(2) 的常数变易写法</h3>
+<h3>1.2 沿特征线的 ODE：积分因子怎么用（乙 5(2)）</h3>
 <p>一阶线性 PDE \(a(x,t)u_x+b(x,t)u_t+c(x,t)u=f(x,t)\) 的特征线参数化为</p>
 $$\frac{\mathrm dx}{\mathrm d\tau}=a(x,t),\qquad \frac{\mathrm dt}{\mathrm d\tau}=b(x,t),$$
 <p>沿特征线 \(u\) 满足</p>
 $$\frac{\mathrm du}{\mathrm d\tau}+c\bigl(x(\tau),t(\tau)\bigr)u=f\bigl(x(\tau),t(\tau)\bigr).\tag{1.4}$$
-<p>这就是 (1.1) 的标准形，其中自变量是 \(\tau\)，\(P(\tau)=c(x(\tau),t(\tau))\)，\(Q(\tau)=f(x(\tau),t(\tau))\)。设 \(\tau=0\) 对应初值点，\(u(0)=u_0\)：</p>
-<p><strong>第一步（齐次解）</strong>：\(\dfrac{\mathrm du_h}{\mathrm d\tau}+c\,u_h=0\Rightarrow u_h=C e^{-\int_0^\tau c\,\mathrm ds}\)。</p>
-<p><strong>第二步（常数变易）</strong>：令 \(u=C(\tau)e^{-\int_0^\tau c\,\mathrm ds}\)，代入 (1.4)：</p>
-$$C'(\tau)e^{-\int_0^\tau c\,\mathrm ds}=f(\tau)\ \Longrightarrow\ C'(\tau)=f(\tau)e^{\int_0^\tau c\,\mathrm ds}.$$
-<p><strong>第三步（积分并定常数）</strong>：</p>
-$$C(\tau)=u_0+\int_0^\tau f(s)\,e^{\int_0^s c(r)\,\mathrm dr}\,\mathrm ds,$$
-<p>所以</p>
-$$\boxed{\,u(\tau)=e^{-\int_0^\tau c(x(s),t(s))\,\mathrm ds}\left[u_0+\int_0^\tau f(x(s),t(s))\,e^{\int_0^s c(x(r),t(r))\,\mathrm dr}\,\mathrm ds\right]\,}\tag{1.5}$$
-<p>这就是乙 5(2) 的“沿特征线的解式”。注意三层积分：最外层 \(-\int_0^\tau c\)，中间 \(f(s)\) 前的 \(e^{\int_0^s c}\)，里面的 \(c\) 要沿特征线 \(x(r),t(r)\) 取值。若 \(b\ne0\)，可用 \(t\) 当参数，\(\mathrm dx/\mathrm dt=a/b\)，沿其解 \(\mathrm du/\mathrm dt+c\,u=f\)，公式形状不变（把 \(\tau\) 换成 \(t\)）。</p>
+<p>这就是 (1.1) 的标准形，其中自变量是 \(\tau\)，\(P(\tau)=c(x(\tau),t(\tau))\)，\(Q(\tau)=f(x(\tau),t(\tau))\)。设 \(\tau=0\) 对应初值点，\(u(0)=u_0\)。</p>
+<p><strong>第一步：求积分因子。</strong> \(\mu(\tau)=e^{\int_0^\tau c(x(s),t(s))\,\mathrm ds}\)，它满足</p>
+$$\frac{\mathrm d\mu}{\mathrm d\tau}=c(\tau)\mu(\tau),\qquad \mu(0)=1 .$$
+<p><strong>第二步：乘 \(\mu\) 凑成全导数。</strong>用 \(\mu'=c\mu\)：</p>
+$$\mu\frac{\mathrm du}{\mathrm d\tau}+c\mu u=\mu\frac{\mathrm du}{\mathrm d\tau}+\mu' u=\frac{\mathrm d}{\mathrm d\tau}(\mu u)=\mu f .$$
+<p><strong>第三步：从 \(0\) 积到 \(\tau\)。</strong></p>
+$$\mu(\tau)u(\tau)-\mu(0)u(0)=\int_0^\tau \mu(s)f(s)\,\mathrm ds .$$
+<p>由 \(\mu(0)=1\)，两边除以 \(\mu(\tau)\)：</p>
+$$\boxed{\,u(\tau)=\frac{1}{\mu(\tau)}\left[u_0+\int_0^\tau f(s)\mu(s)\,\mathrm ds\right],\qquad
+\mu(\tau)=e^{\int_0^\tau c(x(s),t(s))\,\mathrm ds}\,}\tag{1.5}$$
+<p>写开就是</p>
+$$u(\tau)=e^{-\int_0^\tau c(x(s),t(s))\,\mathrm ds}\left[u_0+\int_0^\tau f(x(s),t(s))\,e^{\int_0^s c(x(r),t(r))\,\mathrm dr}\,\mathrm ds\right].$$
+<p>注意三层积分：最外层 \(-\int_0^\tau c\)，\(f(s)\) 前是 \(\mu(s)=e^{\int_0^s c}\)，里面的 \(c\) 要沿特征线 \(x(r),t(r)\) 取值。若 \(b\ne0\)，可用 \(t\) 当参数，\(\mathrm dx/\mathrm dt=a/b\)，沿其解 \(\mathrm du/\mathrm dt+c\,u=f\)，公式形状不变（把 \(\tau\) 换成 \(t\)）。</p>
+<p><strong>常数变易法给出的式子一样</strong>：令 \(u=C(\tau)e^{-\int_0^\tau c}=C(\tau)/\mu(\tau)\)，代入 (1.4) 得 \(C'(\tau)=f(\tau)\mu(\tau)\)，积分即 \(C(\tau)=u_0+\int_0^\tau f(s)\mu(s)\mathrm ds\)，再除以 \(\mu(\tau)\)，正是 (1.5)。</p>
 
 <div class="ex" id="ex-b5">
 <div class="exh"><span class="exn">乙·5(2)</span><span class="ext">一般一阶线性方程的特征线与解式</span><span class="exm">10 分 · ★★</span></div>
@@ -211,9 +217,12 @@ $$\boxed{\,u(\tau)=e^{-\int_0^\tau c(x(s),t(s))\,\mathrm ds}\left[u_0+\int_0^\ta
 $$\frac{\mathrm dx}{\mathrm d\tau}=a(x,t),\qquad \frac{\mathrm dt}{\mathrm d\tau}=b(x,t),$$
 <p>等价地 \(\mathrm dx/a=\mathrm dt/b\)。沿特征线</p>
 $$\frac{\mathrm du}{\mathrm d\tau}=u_x\frac{\mathrm dx}{\mathrm d\tau}+u_t\frac{\mathrm dt}{\mathrm d\tau}=au_x+bu_t=f-cu,$$
-<p>即 \(\dfrac{\mathrm du}{\mathrm d\tau}+c\,u=f\)。其齐次解为 \(Ce^{-\int_0^\tau c}\)，用常数变易法令 \(u=C(\tau)e^{-\int_0^\tau c}\)，得 \(C'=fe^{\int_0^\tau c}\)，故</p>
-$$u(\tau)=e^{-\int_0^\tau c}\left[u_0+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm ds\right].$$
-<p>（这里 \(c,f\) 均沿特征线 \(x(\tau),t(\tau)\) 取值；若 \(b\equiv1\)，就是 \(\mathrm du/\mathrm dt+cu=f\) 的标准解。）</p>
+<p>即 \(\dfrac{\mathrm du}{\mathrm d\tau}+c\,u=f\)。乘积分因子 \(\mu(\tau)=e^{\int_0^\tau c}\)（满足 \(\mu'=c\mu\)），左边凑成全导数：</p>
+$$\mu\frac{\mathrm du}{\mathrm d\tau}+\mu' u=\frac{\mathrm d}{\mathrm d\tau}(\mu u)=\mu f .$$
+<p>从 \(0\) 到 \(\tau\) 积分，\(\mu(0)=1\)，故</p>
+$$u(\tau)=\frac{1}{\mu(\tau)}\left[u_0+\int_0^\tau \mu(s)f(s)\,\mathrm ds\right]
+=e^{-\int_0^\tau c}\left[u_0+\int_0^\tau f(s)e^{\int_0^s c}\,\mathrm ds\right].$$
+<p>（这里 \(c,f\) 均沿特征线 \(x(\tau),t(\tau)\) 取值；若 \(b\equiv1\)，就是 \(\mathrm du/\mathrm dt+cu=f\) 的标准解。用常数变易法令 \(u=C(\tau)e^{-\int_0^\tau c}\) 也得到同一式。）</p>
 </div>
 </div>
 

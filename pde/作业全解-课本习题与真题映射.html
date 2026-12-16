@@ -1451,14 +1451,19 @@ $$\frac{\partial u_2}{\partial t}=b(x,t)\frac{\partial u_1}{\partial x}+a(x,t)\f
 $$A=\begin{pmatrix}a&-b\\ b&a\end{pmatrix}.$$
 <p>一阶方程组的类型由系数矩阵 \(A\) 的特征根决定（对应特征方向 \(\frac{dx}{dt}=\lambda\)）：</p>
 $$\det(\lambda I-A)=(\lambda-a)^2+b^2=0\ \Longrightarrow\ \lambda=a\pm ib .$$
-<p>因此逐点看 \(b(x,t)\)：</p>
+<p>教材对两个自变量的一阶线性方程组只划 <strong>严格双曲、双曲、椭圆</strong> 三类（没有“抛物型”这一类）。按定义逐点看 \(b(x,t)\)：</p>
 <ul style="margin:4px 0">
-<li>\(b(x,t)\ne0\)：\(\lambda\) 是一对共轭复根，没有实特征方向 ⇒ <strong>椭圆型</strong>；</li>
-<li>\(b(x,t)=0\)：\(\lambda_1=\lambda_2=a\)（重实根），且 \(A=aI\)，方程组解耦为两个同向的一阶方程 \(u_{1t}-a u_{1x}=f_1\)、\(u_{2t}-a u_{2x}=f_2\) ⇒ <strong>抛物型（退化）</strong>。若 \(b\) 在区域内有零点，则零点处为抛物退化、其余处为椭圆型。</li>
+<li>\(b(x,t)\ne0\)：\(\lambda\) 是一对共轭复根，没有实特征根 ⇒ <strong>椭圆型</strong>；</li>
+<li>\(b(x,t)=0\)：\(\lambda_1=\lambda_2=a\)（重实根），且 \(A=aI\)，特征向量空间是 2 维（有 \(N=2\) 个线性无关的特征向量）⇒ 按教材定义仍是<strong>双曲型（非严格）</strong>，此时方程组解耦为两个同向的一阶方程 \(u_{1t}-a u_{1x}=f_1\)、\(u_{2t}-a u_{2x}=f_2\)。</li>
 </ul>
-<p>\(a(x,t)\) 只改变特征速度的位置（把特征线平移），不改变类型；判别只看 \(b^2\) 是否为零。</p>
+<p>若 \(b\) 在区域内既有零点又非零，则零点处为非严格双曲、其余点处为椭圆 ⇒ 整个区域上既非一致双曲也非一致椭圆（教材：不属于上述两类，需要时另行分类）。\(a(x,t)\) 只改变特征速度的位置（把特征线平移），不改变类型；类型只看 \(b^2\) 是否为零。</p>
 </div>
-<div class="warn">易错：把 \(-b\) 与 \(+b\) 当成一正一负的实特征根（那不是把矩阵当成 \(\begin{pmatrix}a&-b\\-b&a\end{pmatrix}\) 了）；本题矩阵是 \(\begin{pmatrix}a&-b\\ b&a\end{pmatrix}\)，复特征根 \(a\pm ib\)。另：\(b\equiv0\) 时是重根抛物，不要误判为“双曲退化”。</div>
+<div class="warn">易错：把 \(b=0\) 判成“抛物型”——教材一阶方程组没有抛物型；重实根且能找到 \(N\) 个线性无关特征向量按定义是（非严格）双曲型，只有特征向量不够时才落入双曲/椭圆两类之外。另：把 \(-b\) 与 \(+b\) 当成一正一负的实特征根（那需矩阵 \(\begin{pmatrix}a&-b\\-b&a\end{pmatrix}\)，本题是 \(\begin{pmatrix}a&-b\\ b&a\end{pmatrix}\)，特征根 \(a\pm ib\)）。</div>
+<details class="qa">
+<summary>5·2-3 问答：为什么不是抛物型？b=0 到底算什么？（点开）</summary>
+<p><b>问：书上没有一阶方程组的抛物型，为什么解答里写抛物型？</b><br>答：写错了，已改。教材只定义严格双曲（两个互异实根）、双曲（有实根且能找到 \(N\) 个线性无关特征向量）、椭圆（无实根）三类。本题 \(b=0\) 时 \(\lambda_1=\lambda_2=a\) 是重实根，\(A=aI\) 的特征向量空间为 2 维（满）⇒ 按定义是<strong>非严格双曲型</strong>（两个方程解耦），不是抛物型；抛物型是二阶方程的分类名称，不能照搬。</p>
+<p><b>问：若 \(b\) 在区域内有零点或变号？</b><br>答：分类逐点：\(b\ne0\) 处无实特征根（椭圆），\(b=0\) 处非严格双曲 ⇒ 整个区域上既非一致双曲也非一致椭圆，属于教材所说“不属于上述两类、可另行划定”的混合情形。</p>
+</details>
 </div>
 
 <div class="ex" id="p5-2-4">
@@ -1492,7 +1497,7 @@ $$ \begin{cases}
 V_{1t}+pV_{1x}=-\dfrac2pV_1+\Bigl(\dfrac4{p^2}-\dfrac{2\cos x}{p}\Bigr)V_2-x,\\[1mm]
 V_{2t}=-V_1+\dfrac2pV_2 .
 \end{cases}$$
-<p>注：在 \(p=0\)（\(x=\frac{3\pi}2+2k\pi\)）处 \(A=\begin{pmatrix}0&2\\0&0\end{pmatrix}\) 有重根 \(0\) 但只有一个线性无关的特征向量，不可对角化；上面的变换在这些退化点失效，需单独看成抛物退化临界点。</p>
+<p>注：在 \(p=0\)（\(x=\frac{3\pi}2+2k\pi\)）处 \(A=\begin{pmatrix}0&2\\0&0\end{pmatrix}\) 有重根 \(0\) 但只有一个线性无关的特征向量，不可对角化；上面的变换在这些退化点失效，按教材分类它既非严格双曲也非椭圆（特征向量不够，属于上述两类之外），需单独讨论。</p>
 
 <p><strong>(2)</strong> 写成 \(U_t=AU_x\)：</p>
 $$A=\begin{pmatrix}x&1\\a^2&x\end{pmatrix},\qquad

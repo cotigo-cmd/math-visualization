@@ -282,7 +282,7 @@ ul.tight li{margin:6px 0}
 \ \Longrightarrow\ e^{-\lambda t}z(t)\le e^{0}z(0)=0
 \ \Longrightarrow\ z(t)\le0 .$$</div>
 <p><b>第四步：收口。</b>\(z\le0\) 即 \(y\le Y\)，就是定理的结论。证完——没有用到 \(F\) 的具体形状，也没有任何估计技巧。</p>
-<p>三件顺便得到的事：① 若不等式反向（\(y'\ge\lambda y+F\)），同一证明给 \(y\ge Y\)，只需把 \(\le\) 全部翻过来；② 若 \(\lambda=\lambda(t)\) 依赖时间，把 \(e^{\lambda(t-s)}\) 换成 \(e^{\int_s^t\lambda(\tau)\mathrm d\tau}\)，四步一字不改；③ 原始形式是<b>积分不等式</b> \(y(t)\le y(0)+\int_0^t\bigl(\lambda y(s)+F(s)\bigr)\mathrm ds\)，把它写成 \(z=y-\int(\lambda y+F)\) 再对 \(e^{-\lambda t}z\) 求导，得到的是同一个证明（Bellman 1943 把它推广到非线性核，所以也叫 Bellman–Gronwall）。</p>
+<p>三件顺便得到的事：① 若不等式反向（\(y'\ge\lambda y+F\)），同一证明给 \(y\ge Y\)，只需把 \(\le\) 全部翻过来；② 若 \(\lambda=\lambda(t)\) 依赖时间，把 \(e^{\lambda(t-s)}\) 换成 \(e^{\int_s^t\lambda(\tau)\mathrm d\tau}\)，四步一字不改；③ 原始形式是<b>积分不等式</b> \(y(t)\le y(0)+\int_0^t\bigl(\lambda y(s)+F(s)\bigr)\mathrm ds\)：令 \(Z(t)=y(0)+\int_0^t(\lambda y+F)\mathrm ds\)，则 \(y\le Z\)，从而 \(Z'=\lambda y+F\le\lambda Z+F\)，对 \(Z\) 用微分版（\(Z(0)=y(0)\)）即得 \(y\le Z\le Y\)，是同一个证明（Bellman 1943 把它推广到非线性核，所以也叫 Bellman–Gronwall）。</p>
 
 <h3>3.1 交互：界什么时候被穿破</h3>
 
@@ -335,8 +335,10 @@ ul.tight li{margin:6px 0}
 <tr><td>\(y'\le\lambda y+F(t)\)</td><td>\(y(t)\le e^{\lambda t}y(0)+\displaystyle\int_0^te^{\lambda(t-s)}F(s)\,ds\)</td></tr>
 </tbody>
 </table>
-<p>第一行用于抛物型先验估计与阻尼波能量（本页两处都用到），第二行是非齐次源项随时间变化的情形。系数依赖 \(t\) 时用更一般的形式：</p>
-<div class="eq">$$y'\le g(t)y+F(t)\ \Longrightarrow\ y(t)\le e^{\int_0^tg}\Big(y(0)+\int_0^tF(s)\,e^{-\int_0^sg}\,ds\Big)$$</div>
+<p>第一行用于抛物型先验估计与阻尼波能量（本页两处都用到），第二行是非齐次源项随时间变化的情形。系数依赖 \(t\) 时用更一般的形式（\(g,F\) 连续）：</p>
+<div class="eq">$$y'\le g(t)y+F(t)\ \Longrightarrow\ y(t)\le e^{\int_0^tg(\tau)\,\mathrm d\tau}\Bigl(y(0)+\int_0^tF(s)\,e^{-\int_0^s g(\tau)\,\mathrm d\tau}\,\mathrm ds\Bigr)$$</div>
+<div class="eq">$$=\ y(0)\,e^{\int_0^tg(\tau)\,\mathrm d\tau}+\int_0^tF(s)\,e^{\int_s^tg(\tau)\,\mathrm d\tau}\,\mathrm ds .$$</div>
+<p>两种写法等价：把外层指数按 \(\int_0^t g=\int_0^s g+\int_s^t g\) 拆开后乘进积分即可。证法与 3.0 相同，乘积分因子 \(e^{-G(t)}\)（\(G(t)=\int_0^tg(\tau)\,\mathrm d\tau\)）把左边凑成全导数。取 \(g\equiv\lambda\)（常数）就退回上一张表的标准形式。</p>
 
 <div class="key">
 <p><strong>卷甲第 2 题的特殊之处</strong>：它把 AM–GM 和 Gronwall 串起来用。从 \(E_0'=2\int uu_t\) 出发，先估计</p>
@@ -397,8 +399,7 @@ ul.tight li{margin:6px 0}
 <b>能量法</b>　两边乘 \(u\) 积分，分部积分并用 \(u|_{\partial\Omega}=0\) 消边界项：
 $$0=\int_\Omega uLu=\int_\Omega c\,u^2-\int_\Omega\sum_{i,j}a_{ij}u_{x_i}u_{x_j}-\int_\Omega\sum_ib_iu_{x_i}u .$$
 若 \(b_i\equiv0\)，右端两项同号（\(\le0\)），只能 \(\int c u^2=0\)、\(\int a_{ij}u_{x_i}u_{x_j}=0\)，由正定性（\(c&lt;0\) 或 \(\sum a_{ij}u_{x_i}u_{x_j}\ge\alpha|\nabla u|^2\)）得 \(u\equiv0\)。<br>
-<b>注意</b>：\(b_i
-e0\) 时交叉项 \(\int b_iu_{x_i}u\) 无定号，要先吸收（这正是 §02 的 \(\varepsilon\)-不等式），或改乘 \(u\) 再配一个权和。
+<b>注意</b>：\(b_i\ne0\) 时交叉项 \(\int b_iu_{x_i}u\) 无定号，要先吸收（这正是 §02 的 \(\varepsilon\)-不等式），或改乘 \(u\) 再配一个权和。
 </div>
 
 <div class="card">

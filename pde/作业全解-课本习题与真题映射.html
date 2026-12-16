@@ -91,6 +91,14 @@ table.tb tr.hi td{background:#FBF4EE}
 .ex .sol{background:#F6FAF3;border-left:3px solid var(--olive);padding:4px 12px 6px;
   border-radius:0 7px 7px 0;margin:2px 0 0}
 .ex .sol p{margin:5px 0}
+details.qa{border:1px solid #E1D2C0;border-radius:7px;padding:0 11px;margin:9px 0 2px;background:#FFFDF6}
+details.qa>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:#8C2A22;
+  list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.4px;margin:5px 0}
 .ex .warn{font-size:13px;color:#6B5526;background:#FBF3DE;border-radius:7px;padding:5px 10px;margin-top:7px}
 .ex.prov{border-left:3px solid var(--steel)}
 .tagk{display:inline-block;font-family:var(--mono);font-size:10.5px;padding:0 5px;border-radius:4px;
@@ -1326,6 +1334,11 @@ $$\tilde E(0)=\frac12\bigl(\|\psi\|^2+a^2\|\varphi'\|^2\bigr)+\frac{a^2k}{2}\var
 <p><strong>稳定性</strong>：上式左边含 \(\|u_t\|^2+a^2\|u_x\|^2+a^2k\,u(l)^2\)，右边只含初值 \(\|\psi\|,\|\varphi'\|,\varphi(l)\) 与源项 \(\|f\|_{L^2(Q_T)}\)；放大因子 \(e^{AT}\) 中 <strong>\(A\) 只依赖 \(a,l\) 与 \(b,b_0,c\) 的上界，不含 \(T\)</strong>，只有 \(e^{AT}\) 依赖时间长度。这正是"数据小扰动 → 解小扰动"的定量形式。</p>
 </div>
 <div class="warn">三个易错点：① <strong>不换修正能量</strong>就直接放大——那会把 \(-a^2ku(l)u_t(l)\) 留在 \(E'\) 里，无论怎么用 \(2|uv|\le u^2+v^2\) 都合不回 \(E\)（它含 \(u(l)\) 而不是 \(L^2\) 范数）；把 \(u(l)^2\) 丢进 \(\tilde E\) 才是唯一的"干净"出路。② Poincaré 常数：\(\int u^2\le l^2\int u_x^2\) 用的是 \(u(0)=0\)；若换成 \(u(l)=0\) 得到的常数一样，但若两端都不为零就必须另立条件。③ \(A\) 与 \(T\) 无关、只有 \(e^{AT}\) 依赖 \(T\)——写成"\(C(T)\)"会丢掉这个结构，卷面上是可见的降档。</div>
+<details class="qa">
+<summary>4·3-4 问答：不等式放大为什么这么配、每一步在放什么？（点开）</summary>
+<p><b>问：为什么不能直接放大，要先换修正能量？</b><br>答：乘 \(u_t\) 后会出现边界项 \(-a^2k\,u(l,t)u_t(l,t)\)，它含端点值 \(u(l)\) 而不是 \(L^2\) 范数，用 \(2|uv|\le u^2+v^2\) 放不掉。把 \(\frac{a^2k}{2}u(l)^2\) 并入能量得 \(\tilde E=E+\frac{a^2k}{2}u(l)^2\)，边界项恰是它的导数，精确抵消。</p>
+<p><b>问：右端四项怎么放大？</b><br>答：统一用 AM–GM \(2|uv|\le u^2+v^2\) 把交叉项拆成平方，再用三条辅助不等式换成 \(E\)：\(\|u_t\|^2\le\frac{2}{\rho}E\) 类（能量定义）、\(\|u\|^2\le l^2\|u_x\|^2\)（Poincaré，用左端 \(u(0)=0\)）、端点/导数界；每项系数取上确界 \(B_1,B_0,B_2\)，合并成 \(\tilde E'\le A\tilde E+\frac12\|f\|^2\)。要点是 \(\tilde E\ge E\) 把右端统一成 \(\tilde E\)，且 \(A\) 只依赖 \(a,l,b,b_0,c\) 的界，不含 \(T\)。</p>
+</details>
 </div>
 
 <div class="ex" id="p4-3-5">

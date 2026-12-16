@@ -49,6 +49,14 @@ nav a:hover{color:var(--accent);text-decoration:none}
   border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
 .key{border-left:3px solid var(--purple);background:var(--purple-soft);padding:10px 16px;
   border-radius:0 8px 8px 0;margin:16px 0;font-size:14px}
+details.qa{border:1px solid var(--border);border-radius:7px;padding:0 12px;margin:14px 0 2px;background:#FAFBFD}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13.5px;font-weight:650;color:var(--accent-dark);
+  list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:10px}
+details.qa p{font-size:14px;margin:6px 0}
 table{border-collapse:collapse;width:100%;margin:16px 0;font-size:14px}
 th,td{border:1px solid var(--border);padding:8px 12px;text-align:left;vertical-align:top}
 th{background:var(--card);font-weight:600}
@@ -345,6 +353,11 @@ ul.tight li{margin:6px 0}
 <div class="eq">$$2\int_\Omega uu_t\le 2\|u\|\,\|u_t\|\le \|u\|^2+\|u_t\|^2=E_0+\frac{2}{\rho}E$$</div>
 <p>右边是 \(E_0\) 的一次式加常数，正好是 Gronwall 的标准形，于是 \(E_0(t)\le e^tE_0(0)+\frac{2}{\rho}E(0)\left(e^t-1\right)\)。注意最后一步用到了 \(\|u_t\|^2\le\frac{2}{\rho}E\)（因为 \(E\) 里就有 \(\frac{\rho}{2}\|u_t\|^2\)）——<strong>能量表达式本身提供了把交叉项换成常数的那把钥匙</strong>。</p>
 </div>
+<details class="qa">
+<summary>本节问答：Gronwall 的一般形式（g(t)）是不是写错了？条件怎么记？（点开）</summary>
+<p><b>问：更一般形式 \(y'\le g(t)y+F(t)\) 是不是写错了？</b><br>答：原式的结构 \(e^{\int_0^tg}\bigl(y(0)+\int_0^tFe^{-\int_0^sg}ds\bigr)\) 是对的，但漏写了积分变量 \(g(\tau)\,\mathrm d\tau\)，看着像没积分。规范写法：\(y(t)\le e^{\int_0^tg(\tau)\mathrm d\tau}\bigl(y(0)+\int_0^tF(s)e^{-\int_0^sg(\tau)\mathrm d\tau}ds\bigr)=y(0)e^{\int_0^tg}+\int_0^tF(s)e^{\int_s^tg}\,\mathrm ds\)。取 \(g\equiv\lambda\) 就退回标准形式。</p>
+<p><b>问：用之前要查哪些条件？</b><br>答：四条前提：\(y\in C^1[0,T]\)；不等式在整段成立；\(\lambda\)（或 \(g\)）只依赖 \(t\)、不依赖 \(y\)；\(F\) 可积（通常非负）。三条红线：反向 \(y'\ge\lambda y+F\) 不能直接套上界公式；\(\lambda\) 不能放大（放大一倍界从 \(e^t\) 变 \(e^{2t}\)）；卷面写「由 Gronwall 不等式」即可，不必重证。</p>
+</details>
 
 <!-- ============ 04 ============ -->
 <h2 id="uses"><span class="no">04</span>三种用途：同一台机器的三个出口</h2>

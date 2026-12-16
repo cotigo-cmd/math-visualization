@@ -84,6 +84,14 @@ table.tb.small{font-size:12.6px}
   border-radius:0 7px 7px 0;margin:2px 0 0}
 .ex .draft p{margin:5px 0}
 .ex .draft b{color:#8C2A22}
+details.qa{border:1px solid #E1D2C0;border-radius:7px;padding:0 11px;margin:9px 0 2px;background:#FFFDF6}
+details.qa>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:#8C2A22;
+  list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.4px;margin:5px 0}
 .ex .lab.g{color:var(--olive)}
 .ex .sol p{margin:5px 0}
 .kp{font-size:12.5px;margin:8px 0 0;line-height:1.9}
@@ -187,6 +195,10 @@ $$\boxed{\,u(x,t)=\frac{4}{\pi^2}\sum_{k\ge0}\frac{(-1)^k}{(2k+1)^2}\,e^{-(2k+1)
 </div>
 <p class="kp"><b>考点</b><span>分离变量五步</span><span>分段初值积分</span><span>偶次项自动为零</span><span>首模态衰减率</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p2-2-2">2·2-2</a> 同一三角初值、同一 \(b_n\) 技巧（作业给的是 \(a\) 一般的版本） · <a href="./作业全解-课本习题与真题映射.html#p2-2-1">2·2-1</a> 混合边界本征值对照</div>
+<details class="qa">
+<summary>甲1 问答：为什么是 sin(nπx) 而不是 sin(nπx/2)？（点开）</summary>
+<p><b>问：甲1 的 \(\sin\) 里到底有没有 \(\frac12\) 系数？</b><br>答：没有。区间是 \(0&lt;x&lt;1\)，两端零边界 \(X(0)=X(1)=0\) 给 \(\sin\sqrt\lambda=\sin k\pi=0\) ⇒ \(\sqrt\lambda=k\pi\)，所以 \(X_k=\sin k\pi x\)、\(\lambda_k=k^2\pi^2\)。只有区间换成 \([0,2]\) 时才有 \(\sin\frac{k\pi x}{2}\)。</p>
+</details>
 </div>
 
 <div class="ex" id="a2">
@@ -229,6 +241,11 @@ $$y(t)\le e^ty(0)+\int_0^te^{t-s}F\,\mathrm ds=e^tE_0(0)+\frac{2}{\rho}\bigl(e^t
 </div>
 <p class="kp"><b>考点</b><span>能量守恒（乘 \(u_t\)）</span><span>乘 \(u\) 得 \(L^2\) 估计</span><span>AM–GM 拆交叉项</span><span>Gronwall 显式解</span><span>第三类边界消边界项</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-6-6">1·6-6</a> 同一边界条件（\(\partial u/\partial n+\sigma u_t=0\)）的能量递减 · <a href="./作业全解-课本习题与真题映射.html#p4-3-5">4·3-5</a> 乘 \(u\) 得 \(L^2\) 估计的同一台机器</div>
+<details class="qa">
+<summary>甲2 问答：第一步为什么分三块能量？归并后哪两项为零？（点开）</summary>
+<p><b>问：第一步的能量为什么由三块钱组成？</b><br>答：\(E=\int_\Omega(\frac{\rho}{2}u_t^2+\frac{T}{2}|\nabla u|^2)dx+\int_{\partial\Omega}\frac{\sigma}{2}u^2dS\)：动能、弹性能、边界势，三块都非负（\(\rho,T,\sigma&gt;0\)）且都对 \(t\) 可导。</p>
+<p><b>问：格林第一公式之后为什么只剩两项，且都为零？</b><br>答：\(\int_\Omega\nabla u\cdot\nabla u_t\,dx=\oint_{\partial\Omega}u_t\partial_\nu u\,dS-\int_\Omega u_t\Delta u\,dx\)。代回后按公共因子 \(u_t\) 归并成 \(E'=\int_\Omega u_t(\rho u_{tt}-T\Delta u)\,dx+\oint_{\partial\Omega}u_t(T\partial_\nu u+\sigma u)\,dS\)。体积分被方程 \(\rho u_{tt}=T\Delta u\) 掐成 0；边界积分被条件 \(T\partial_\nu u+\sigma u=0\) 掐成 0，所以 \(E'\equiv0\)、\(E(t)=E(0)\)。</p>
+</details>
 </div>
 
 <div class="ex" id="a3">
@@ -261,6 +278,11 @@ $$\frac29\le\frac{u(P)}{u(0)}\le6\ \Longrightarrow\ \frac29\le u(P)\le6\quad(u(0
 </div>
 <p class="kp"><b>考点</b><span>Green 公式</span><span>Neumann 相容性（必要性）</span><span>Harnack 比值界</span><span>存在性否证</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-3-2">3·3-2</a> 格林第二公式与挖洞技巧 · <a href="./作业全解-课本习题与真题映射.html#p3-1-12">3·1-12</a> Neumann 边界从变分来的那一支 · <a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a> 球面/球体平均（Harnack 的证明基础）</div>
+<details class="qa">
+<summary>甲3 问答：Harnack 为何是平方版？体积分为何写 dx？（点开）</summary>
+<p><b>问：Harnack 为什么和书上（二维）不一样？</b><br>答：题在 \(\mathbb R^3\)，三维泊松核分母是 \(|M-Q|^3\)，两端合成 \((R\pm r)^2\)，所以是平方版：\(\frac{R(R-r)}{(R+r)^2}\le\frac{u(P)}{u(M)}\le\frac{R(R+r)}{(R-r)^2}\)；二维分母一次方，才是 \(\frac{R-r}{R+r}\) 版。\(r=\frac12\) 时三维给 \([\frac29,6]\)，\(9&gt;6\) 超上界，排除；二维只给 \([\frac13,3]\)。</p>
+<p><b>问：为什么体积分写 dx 不是 dV？</b><br>答：在 \(\mathbb R^3\) 上 \(dx=dx_1dx_2dx_3\) 就是体积元（有的书写 \(dV\)，同一对象）；\(\Gamma\) 是二维曲面，面元写 \(dS\)。\(\int_\Omega\Delta u\,dx=\oint_\Gamma\partial_\nu u\,dS\) 正是散度定理，两种测度不能互换维度。</p>
+</details>
 </div>
 
 <div class="ex" id="a4">
@@ -307,6 +329,11 @@ $$=\ e^T\Bigl(1+\frac1{2a^2}\Bigr)G .$$
 </div>
 <p class="kp"><b>考点</b><span>判别式 \(\Delta=B^2-AC\)</span><span>分区域作答</span><span>乘 \(u\) 能量估计</span><span>Gronwall</span><span>Poincaré 可用（Dirichlet）</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p4-1-2">4·1-2(2)</a> 同一「系数含变量、\(\Delta\) 变号」结构 · <a href="./作业全解-课本习题与真题映射.html#p4-3-5">4·3-5</a> 同一能量估计模板（Neumann 版） · <a href="./作业全解-课本习题与真题映射.html#p4-3-4">4·3-4</a> 变系数版的账本写法</div>
+<details class="qa">
+<summary>甲4 问答：最后不等式漏了哪项？AM–GM 是什么？（点开）</summary>
+<p><b>问：甲4(2) 最后的不等式为什么不是题目要求？漏了哪一项？</b><br>答：题目要的是 \(\sup_t\|u\|^2+\int\!\!\int u_x^2\)。把 (4.1) 对 \(t\) 积分得 \(y(T)-\|\varphi\|^2+2a^2I\le\int_0^Ty\,ds+F\)，左边的 \(y(T)=\|u(T)\|^2\) 正是 \(\sup\) 项，不能丢。保留它，并用 \(y(s)\le e^sG\) 得 \(\int_0^Ty\,ds\le(e^T-1)G\)，于是 \(2a^2I\le e^TG\)，再与 \(\sup\|u\|^2\le e^TG\) 相加：\(\sup\|u\|^2+I\le e^T(1+\frac1{2a^2})G\)，故 \(C(T)=e^T(1+\frac1{2a^2})\)。之前把 \(y(T)\) 丢了（也漏了 \(a^2\) 系数），只估了梯度项，所以不是题目要的不等式。</p>
+<p><b>问：AM–GM 是什么？</b><br>答：算术平均 ≥ 几何平均：\(\frac{a+b}{2}\ge\sqrt{ab}\)（\(a,b\ge0\)），能量估计里用等价形式 \(2ab\le a^2+b^2\)（由 \((a-b)^2\ge0\)）。这里先用 Cauchy–Schwarz：\(\int fu\le\|f\|\|u\|\)，再取 \(a=\|f\|,\ b=\|u\|\) 得 \(\|f\|\|u\|\le\frac12\|f\|^2+\frac12\|u\|^2\)，把交叉项拆成「已知源项 + 待估项」。</p>
+</details>
 </div>
 
 <div class="ex" id="a5">
@@ -605,6 +632,11 @@ $$\frac1{|B_R|}\int_{B_R(M_0)}u\,dx=u(M_0),$$
 </div>
 <p class="kp"><b>考点</b><span>球面平均定理</span><span>\(\Delta u=0\) ⇒ 平均与半径无关</span><span>球体平均 = 对 \(\rho\) 积分</span><span>调和 vs 下调和</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p3-2-3">3·2-3</a> <strong>同一命题</strong>（球体平均 = 心点值，作业含反向说明） · <a href="./作业全解-课本习题与真题映射.html#p4-3-1">4·3-1</a> 下调和时的不等式版本</div>
+<details class="qa">
+<summary>丙1 问答：为什么要对 R 求导？球体平均为什么是推论？（点开）</summary>
+<p><b>问：证球面平均为什么要绕道对半径求导？</b><br>答：平均值 \(A(\rho)\) 里含未知的 \(u\)，直接算不了；求导后 \(\nabla u\cdot\omega\) 变成球面通量，用散度定理换成体积分 \(\int_{B_\rho}\Delta u\,dx\)，而 \(\Delta u=0\) 立刻给 \(A'(\rho)=0\)：平均值与半径无关。再用连续性取 \(\rho\to0^+\) 得 \(A(\rho)\equiv u(M_0)\)。</p>
+<p><b>问：球体平均为什么是球面平均的推论？</b><br>答：把球体沿半径切片：\(\int_{B_R}u\,dx=\int_0^R(\oint_{\partial B_\rho}u\,dS)d\rho\)（球坐标 \(dx=\rho^2d\rho\,d\omega\)）。每个 \(\rho\) 的球面积分由 (1) 等于 \(u(M_0)\cdot4\pi\rho^2\)，积出 \(\frac{4\pi R^3}{3}u(M_0)\)，除以 \(|B_R|=\frac{4\pi R^3}{3}\) 即得。权重 \(4\pi\rho^2\) 来自面积元 \(dS=\rho^2d\omega\)，不能漏。</p>
+</details>
 </div>
 
 <div class="ex" id="c2">
@@ -621,7 +653,15 @@ $$u_{tt}-a^2u_{xx}=g\ (0&lt;x&lt;l,\ t&gt;0),\quad u(0,t)=0,\ u_x(l,t)=0,\quad u
 <p><b>但它不是 \(t\to\infty\) 的极限。</b>波动方程没有阻尼，\(v\) 是自由振荡，不会衰减到 0；\(u\) 只是绕着 \(W\) 振荡（时间平均趋于 \(W\)）。只有热方程或带阻尼的波动，\(v\) 才指数衰减、\(u\to W\)，那才是真正的长时间稳态。能用稳态化的判据：<b>源与 \(t\) 无关、边界条件也与 \(t\) 无关</b>；源是 \(g(x,t)\) 时稳态化失效，只能走齐次化原理或受迫模态展开。</p>
 <p><b>相关知识点：</b><a href="./分离变量法-热传导方程.html#steady">分离变量法 §5.2 带常数源：先减稳态</a>（热方程版完整流程 + 判据） · <a href="./ODE方法专题-常数变易积分因子与特征根.html#forced">ODE 专题 §2.4 非齐次受迫模态</a>（不先求 \(W\)、直接展开的另一条路） · <a href="./唯一性-稳定性-渐近性态.html#expdecay">渐近性态 §06</a>（\(v\) 衰减、\(u\to W\) 成立的场合） · <a href="./作业全解-课本习题与真题映射.html#p1-3-4">作业 1·3-4</a>（同型题，两种写法对照）。</p>
 <p><b>把源搬到初值。</b>\(u=W+v\) ⇒ \(v\) 齐次、零边界、\(v|_{0}=-W\)、\(v_t|_{0}=\sin\frac{\pi x}{2l}\)。</p>
+<p><b>本征函数／本征解是什么。</b>对 \(v\) 的齐次边界 \(v(0,t)=0,\ v_x(l,t)=0\)，先找能分离变量的非零解 \(X(x)T(t)\)。空间因子要满足本征值问题 \(X''+\lambda X=0,\ X(0)=0,\ X'(l)=0\)。它不是对每个 λ 都有非零解：由 \(X(0)=0\) 得 \(X=c\sin\sqrt\lambda x\)，再由 \(X'(l)=c\sqrt\lambda\cos\sqrt\lambda l=0\) 得 \(\sqrt\lambda l=\frac{\pi}{2},\frac{3\pi}{2},\dots\)，即 \(\lambda_k=\beta_k^2,\ \beta_k=\frac{(2k-1)\pi}{2l}\ (k=1,2,\dots)\)。对应的 \(X_k(x)=\sin\beta_kx\) 叫<b>本征函数</b>（固有函数），\(\lambda_k\) 叫<b>本征值</b>；乘积 \(X_k(x)\cos\omega_kt,\ X_k(x)\sin\omega_kt\) 这类驻波模态可笼统叫本征解。λ≤0 只有零解；混合边界 \(k\) 从 1 起，没有常数模态。</p>
+<p><b>\(v\) 的标准形式怎么来。</b>设 \(v=X(x)T(t)\) 代入 \(v_{tt}=a^2v_{xx}\)：\(\frac{X''}{X}=\frac{T''}{a^2T}=-\lambda\)（左边只含 x、右边只含 t，只能同等于常数）。空间方程加边界给出上面那族 \(X_k\)；时间方程是 \(T_k''+\omega_k^2T_k=0\)（\(\omega_k=a\beta_k\)），解为 \(T_k=A_k\cos\omega_kt+B_k\sin\omega_kt\)。每个乘积解都满足齐次方程和齐次边界，由叠加原理（本征函数族完备）叠加得</p>
+$$v(x,t)=\sum_{k\ge1}\bigl(A_k\cos\omega_kt+B_k\sin\omega_kt\bigr)\sin\beta_kx .$$
+<p>这就是标准形式：所有驻波的叠加，第 k 个模态空间形状 \(\sin\beta_kx\)、频率 \(\omega_k\)。</p>
+<p><b>\(A_k,B_k\) 由两个初值定，靠正交性解耦。</b>代 \(t=0\)：</p>
+$$v(x,0)=\sum_{k\ge1}A_k\sin\beta_kx=-W(x),\qquad v_t(x,0)=\sum_{k\ge1}\omega_kB_k\sin\beta_kx=\sin\beta_1x .$$
+<p>本征函数正交：\(\int_0^l\sin\beta_kx\sin\beta_jx\,dx=\frac l2\delta_{kj}\)。第一式乘 \(\sin\beta_jx\) 积 0 到 l，只有 \(k=j\) 项留下：\(A_j\frac l2=-\int_0^lW\sin\beta_jx\,dx\)，即 \(A_j=-\frac2l\int_0^lW\sin\beta_jx\,dx\)；第二式同乘同积：\(\omega_jB_j\frac l2=\frac l2\delta_{j1}\)，即 \(B_j=\delta_{j1}/\omega_1\)。对应关系：<b>位移初值定 \(A_k\)（cos 项），速度初值定 \(B_k\)（sin 项）</b>；时间方向二阶所以要两个初值，热方程时间一阶只需一个初值、只剩一个系数。</p>
 <p><b>首模态系数为什么是 \(1/\omega_1\)。</b>\((2/l)\int_0^l\sin^2\frac{\pi x}{2l}\mathrm dx=1\)，所以 \(B_1\) 的投影就是 \(1\)，再除 \(\omega_1\)。</p>
+<p><b>相关知识点：</b><a href="./分离变量法-热传导方程.html#map">分离变量五步法</a> · <a href="./分离变量法-热传导方程.html#eig">四种齐次边界的固有值总表 / §5.1 波动方程</a>（同一套 \(X_k,\lambda_k\)，波动只多一个时间系数） · <a href="./ODE方法专题-常数变易积分因子与特征根.html#s2">ODE 专题 §2 本征值问题与受迫模态</a> · <a href="./作业全解-课本习题与真题映射.html#p1-3-1">作业 1·3-1(2)</a> 同一边界族的齐次版。</p>
 </div>
 <span class="lab g">卷面 · 这样写</span>
 <div class="sol">
@@ -638,6 +678,14 @@ $$u=\sum_{k\ge1}\Bigl[\frac{2g}{la^2\beta_k^3}\bigl(1-\cos\omega_kt\bigr)+\delta
 </div>
 <p class="kp"><b>考点</b><span>常数源稳态化</span><span>混合边界本征值 \(\bigl(\frac{(2k-1)\pi}{2l}\bigr)^2\)</span><span>零初值与源项的冲突</span><span>首模态初速度</span></p>
 <div class="rel"><b>相关作业</b> <a href="./作业全解-课本习题与真题映射.html#p1-3-4">1·3-4</a> <strong>同型</strong>（常源 + 混合边界 + 首模态初速度，作业还给两种写法对照） · <a href="./作业全解-课本习题与真题映射.html#p1-3-1">1·3-1(2)</a> 同一边界族的齐次版</div>
+<details class="qa">
+<summary>丙2 问答：稳态解·本征解·v 标准形·A_k/B_k（点开）</summary>
+<p><b>问：什么是稳态解？</b><br>答：不含 \(t\) 的 \(W(x)\)，使 \(u=W\) 成为原方程的静态特解；代入 \(u_{tt}-a^2u_{xx}=g\) 得 \(-a^2W''=g\)，边界照取 \(W(0)=0,\ W'(l)=0\)。作用是吸走源项：\(v=u-W\) 变齐次。波动无阻尼时 \(v\) 自由振荡，\(u\) 不趋于 \(W\)；只有热方程或带阻尼波动才有 \(v\to0,\ u\to W\)。能用稳态化：源与边界都不含 \(t\)。</p>
+<p><b>问：什么是本征解／本征函数？</b><br>答：边界条件 \(X(0)=0,\ X'(l)=0\) 下 \(X''+\lambda X=0\) 的非零解只在一列离散 λ 上存在：\(\lambda_k=\beta_k^2,\ \beta_k=\frac{(2k-1)\pi}{2l}\)，对应 \(X_k=\sin\beta_kx\) 叫本征函数（固有函数）；驻波模态 \(X_k\cos\omega_kt,\ X_k\sin\omega_kt\) 可笼统叫本征解，\(\omega_k=a\beta_k\)。</p>
+<p><b>问：\(v\) 的标准形式怎么来？</b><br>答：令 \(v=X(x)T(t)\) 代入齐次波动方程，\(\frac{X''}{X}=\frac{T''}{a^2T}=-\lambda\)。空间方程加边界给出 \(X_k\)；时间方程 \(T_k''+\omega_k^2T_k=0\) 给 \(T_k=A_k\cos\omega_kt+B_k\sin\omega_kt\)；叠加全部模态：\(v=\sum_k T_k(t)X_k(x)\)。</p>
+<p><b>问：\(A_k,B_k\) 怎么定？和两个初值什么关系？</b><br>答：用正交性 \(\int_0^lX_kX_j\,dx=\frac l2\delta_{kj}\) 逐项投影。位移初值 \(v(x,0)=-W\) 只出现在 \(\cos\) 项 ⇒ \(A_j=-\frac2l\int_0^lW\sin\beta_jx\,dx\)；速度初值 \(v_t(x,0)=\sin\beta_1x=X_1\) 只出现在 \(\sin\) 项 ⇒ \(\omega_jB_j=\delta_{j1}\)，\(B_j=\delta_{j1}/\omega_1\)。一句话：位移定 \(A_k\)，速度定 \(B_k\)；时间二阶所以两个初值，热方程时间一阶只要一个系数。</p>
+<p><b>问：这些在哪个知识点？</b><br>答：分离变量五步法、本征值问题 \(X''+\lambda X=0\)、本征函数正交展开（Fourier 正弦级数），链接见草稿末：<a href="./分离变量法-热传导方程.html#map">五步法</a>、<a href="./分离变量法-热传导方程.html#eig">固有值总表 §5.1</a>、<a href="./ODE方法专题-常数变易积分因子与特征根.html#s2">ODE 专题 §2</a>。</p>
+</details>
 </div>
 
 <div class="ex" id="c3">

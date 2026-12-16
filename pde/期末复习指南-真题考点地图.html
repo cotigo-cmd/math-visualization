@@ -72,6 +72,11 @@ summary::-webkit-details-marker{display:none}
 summary:before{content:"▸";color:var(--red);margin-right:8px;font-size:11px}
 details[open] summary:before{content:"▾"}
 details p,details ol{font-size:14px;color:#2f343a}
+details.qa{border-color:#E1D2C0;background:#FFFDF6;padding:0 11px;margin:9px 0 2px}
+details.qa>summary{padding:7px 0;font-size:13px;font-weight:650;color:#8C2A22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary:before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary:before{content:"▾"}
+details.qa p{font-size:13.4px}
 footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font-size:12.8px;color:var(--muted)}
 code{font-family:var(--mono);font-size:12.8px;background:#F0ECE1;padding:0 4px;border-radius:3px}
 mjx-container[jax="SVG"]{max-width:100%}

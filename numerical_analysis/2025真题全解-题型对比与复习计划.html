@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2025 期末 A 卷：八题全解、题型对比与修订版复习计划 · 数值分析 NA-R2</title>
+<!--
+  维护说明：
+  1. 复习件（NA-R2），不引入新教学概念；题面按 2025 年 A 卷转录并去掉校本标识。
+  2. 2025 卷 8 题 = 4×10 + 4×15；每题结论与三套模拟卷由 verify_na2025.js 数值核对（110 项）。
+  3. 公式一律 $$ 或 \(...\)；公式内 < 写 &lt;。改完跑 node verify_formulas.js <本页>，要求 0 failed。
+  4. 站点内不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#faf7f1; --sheet:#fffdf8; --ink:#23201a; --muted:#6d665a;
+  --line:#e3dccd; --orange:#c2531f; --orange-soft:#fbeee5;
+  --teal:#0d6b5d; --teal-soft:#e7f3ef; --indigo:#39417e;
+  --red:#a32b1e; --red-soft:#fbeae7;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/28px 100%,
+    var(--paper);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(13,107,93,.3)}
+a:hover{border-bottom-color:var(--teal)}
+h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:21px;margin:60px 0 14px;font-weight:650;display:flex;align-items:baseline;gap:12px;
+   border-top:1px solid var(--line);padding-top:22px}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--indigo);
+  border:1px solid rgba(57,65,126,.32);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:16.5px;margin:26px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:22px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.5px;color:#4a4438;max-width:78ch}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(250,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:920px;margin:0 auto;padding:9px 22px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav a{border:0;color:var(--muted);font-family:var(--mono);font-size:12px}
+nav a:hover{color:var(--orange)}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+.cards div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.cards .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--indigo);margin:0}
+.cards .n{font-size:21px;font-weight:650;line-height:1.25;margin:4px 0 2px}
+.cards .q{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:620px;border-collapse:collapse;font-size:13.4px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);
+  padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f4efe4;font-size:12.4px;color:#5c5548;font-weight:600;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:600;color:#2c2418}
+table.grid tr.foot th,table.grid tr.foot td{background:#f4efe4;font-weight:600;border-bottom:0}
+table.grid td.num,table.grid th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+table.grid td.mono{font-family:var(--mono);font-size:12.4px;color:#4a4438}
+.up{color:var(--orange);font-weight:600}
+.down{color:var(--teal);font-weight:600}
+.note{background:var(--teal-soft);border:1px solid #c9e0d8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn{background:var(--red-soft);border:1px solid #e8c4bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn b{color:var(--red)}
+.sol{border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:10px;
+  background:var(--sheet);padding:14px 18px;margin:18px 0}
+.sol h3{margin:0 0 6px;font-size:16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.sol h3 .pt{font-family:var(--mono);font-size:11.5px;color:var(--indigo);
+  background:#eef0f8;border-radius:99px;padding:2px 8px;font-weight:500}
+.sol h3 .ck{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.sol .qbox{font-size:14px;background:#f7f2e8;border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin:8px 0 12px}
+.sol .qbox b{font-family:var(--mono);font-size:11.5px;color:var(--orange);letter-spacing:.05em;margin-right:6px}
+.sol .key{background:#f2f8f5;border:1px solid #cfe3da;border-radius:8px;padding:9px 13px;margin:12px 0;font-size:14px}
+.sol .var{font-size:13.4px;color:#4a4438;border-top:1px dashed var(--line);padding-top:9px;margin-top:12px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.tagrow span{font-family:var(--mono);font-size:11.3px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
+ol.qs{padding-left:26px}
+ol.qs li{margin:12px 0}
+.mjx{font-size:1em}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-R2 · 2025 真题全解 · 复习件（非教学页）</p>
+<h1>2025 期末 A 卷：八题全解、题型对比与修订版复习计划</h1>
+<p class="lead">最新一份 A 卷只有 <b>8 道题</b>：<b>4 道 10 分 + 4 道 15 分</b>，题型高度固定。把它和 2016–2021 六套旧卷对照后，结论很干净：<b>只围绕 2025 的 8 类题型复习</b>——插值 35 分、最佳逼近 25 分、数值积分 25 分、线性方程组迭代法 15 分；旧卷里的条件数/范数证明、非线性方程迭代、Richardson 外推失效等不再投入时间。</p>
+<p class="meta">2025 秋 A 卷（闭卷）· 8 题 / 100 分 · 统计与逐题验算：<code>verify_na2025.js</code>（110 项全过）</p>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字、表格与结论不受影响。</div>
+
+<nav><div class="inner">
+<a href="#s0">00 结论</a>
+<a href="#s1">01 原卷</a>
+<a href="#s2">02 八题全解</a>
+<a href="#s3">03 题型模板</a>
+<a href="#s4">04 与旧卷对比</a>
+<a href="#s5">05 修订版计划</a>
+<a href="#s6">06 变式雷达</a>
+<a href="#s7">07 红线</a>
+<a href="#s8">08 模拟卷</a>
+</div></nav>
+
+<h2 id="s0"><span class="no">00</span>先看结论：2025 卷把范围压成了 8 类</h2>
+
+<div class="cards">
+<div><p class="k">STRUCTURE</p><p class="n">8 题</p><p class="q">4 × 10 分 + 4 × 15 分；每类一题，题号即题型。</p></div>
+<div><p class="k">TOP BLOCK</p><p class="n">插值 35 分</p><p class="q">稳定性 10 + Hermite 10 + 样条极小性质 15，占全卷三分之一。</p></div>
+<div><p class="k">SECOND</p><p class="n">逼近 25 · 积分 25</p><p class="q">最佳一致 10 + 最佳平方 15；待定参数求积 10 + 复合梯形→Simpson 15。</p></div>
+<div><p class="k">REMOVED</p><p class="n">0 分</p><p class="q">条件数 / 范数证明、非线性方程迭代、Richardson 外推失效：旧卷常见，2025 全无。</p></div>
+</div>
+
+<p>2025 卷的八个位置与分值：</p>
+<ul>
+<li><b>1（10）</b>等距节点 Lagrange 插值的稳定性（概念说理）</li>
+<li><b>2（10）</b>待定参数求积公式 + 是否 Gauss 型</li>
+<li><b>3（10）</b>Hermite 型二次插值构造 + 误差估计</li>
+<li><b>4（10）</b>三次多项式在 \(P_2\) 中的最佳一致逼近</li>
+<li><b>5（15）</b>复合梯形公式、证明 \(S=(4T_{2n}-T_n)/3\)、误差估计</li>
+<li><b>6（15）</b>连续型最小二乘（最佳平方逼近）的法方程</li>
+<li><b>7（15）</b>自然三次样条极小性质：\(\int_0^2(f'')^2\ge 6\) 与等号条件</li>
+<li><b>8（15）</b>三对角方程组 Jacobi / Gauss–Seidel 格式与收敛性</li>
+</ul>
+
+<div class="note"><b>一句话复习策略：</b>把 2025 八题独立默写一遍，再按 §06 的变式雷达各练 2–3 道（见 <a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷</a>）。旧卷里被 2025 排除的题型，不再排时间。</div>
+
+<h2 id="s1"><span class="no">01</span>2025 原卷（8 题，100 分）</h2>
+
+<div class="sol">
+<div class="tagrow"><span>闭卷</span><span>4×10 + 4×15</span><span>150 分钟建议</span></div>
+<ol class="qs">
+<li><b>（10 分）</b>问在等距节点上的 Lagrange 插值是否稳定？请给出理由。</li>
+<li><b>（10 分）</b>确定 \(x_0,x_1\in[0,1]\)，\(a\in\mathbb R\)，使
+$$
+\int_0^1 f(x)\,\mathrm dx \approx \frac12 f(x_0)+a f(x_1)
+$$
+具有尽可能高的代数精度，此时是否是 Gauss 型求积公式？</li>
+<li><b>（10 分）</b>设 \(f(x)\in C^3[0,1]\)，以 \(f(0)=0,\ f'(0)=0,\ f(1)=1\) 为插值条件构造二次多项式 \(p_2(x)\)，并估计误差 \(\|f(x)-p_2(x)\|_\infty\)。</li>
+<li><b>（10 分）</b>求 \(p_2(x)\in P_2\) 使得
+$$
+p_2(x)=\arg\min_{p\in P_2}\ \max_{x\in[-1,1]}\left|3x^3+x-p(x)\right|.
+$$</li>
+<li><b>（15 分）</b>设 \(f(x)\in C^5[a,b]\)，\(h=\dfrac{b-a}{n}\)，\(x_k=a+kh\)，\(k=0,1,\dots,n\)。
+(1) 写出 \(I(f)=\int_a^b f(x)\,\mathrm dx\) 的复合化梯形公式 \(T_n(f)\)。
+(2) 证明：复合化 Simpson 公式 \(S(f)=\dfrac{4T_{2n}(f)-T_n(f)}{3}\)。
+(3) 利用 \(\left|I(f)-T_n(f)\right|\) 估计 \(\left|I(f)-S(f)\right|\)。</li>
+<li><b>（15 分）</b>求解极小化问题：
+$$
+\min_{a,b\in\mathbb R}\int_0^1\left(x-a-be^x\right)^2\mathrm dx.
+$$</li>
+<li><b>（15 分）</b>设 \(f(x)\in C^2[0,2]\)，且 \(f(0)=0,\ f(1)=1,\ f(2)=0\)。求证：
+$$
+\int_0^2\left[f''(x)\right]^2\mathrm dx\ge 6,
+$$
+并给出等号成立的条件。</li>
+<li><b>（15 分）</b>已知
+$$
+\begin{pmatrix}-2&1&0\\1&-2&1\\0&1&-2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+=\begin{pmatrix}0\\1\\0\end{pmatrix}.
+$$
+(1) 构造 Jacobi 迭代格式和 Gauss–Seidel 迭代格式。
+(2) 判断 (1) 中迭代格式的收敛性。</li>
+</ol>
+</div>
+
+<h2 id="s2"><span class="no">02</span>八题全解：每题一条固定骨架</h2>
+
+<div class="sol" id="q1">
+<h3>第 1 题 · 等距 Lagrange 插值的稳定性 <span class="pt">10 分</span><span class="ck">课件 第 2.1–2.2 讲</span></h3>
+<div class="qbox"><b>原题</b>问在等距节点上的 Lagrange 插值是否稳定？请给出理由。</div>
+<p><b>结论：不稳定。</b>这里说的是插值问题本身病态（插值算子范数随 \(n\) 指数增长），不是指某个具体浮点算法。</p>
+<p>记节点上的 Lagrange 基为 \(l_0,\dots,l_n\)，插值算子 \(L_nf=\sum_{k=0}^n f(x_k)l_k(x)\)。它的范数（Lebesgue 常数）为</p>
+$$
+\Lambda_n=\max_{x\in[a,b]}\sum_{k=0}^n|l_k(x)|,\qquad \|L_n\|_{C\to C}=\Lambda_n.
+$$
+<p>若节点函数值带误差 \(\tilde f(x_k)=f(x_k)+\varepsilon_k,\ |\varepsilon_k|\le\varepsilon\)，则节点外误差被放大为</p>
+$$
+\|L_n\tilde f-L_nf\|_\infty\le \varepsilon\max_x\sum_{k=0}^n|l_k(x)|=\Lambda_n\varepsilon.
+$$
+<p>对等距节点 \(x_k=a+k\dfrac{b-a}{n}\)，Lebesgue 常数按指数速度增长：</p>
+$$
+\Lambda_n\sim \frac{2^{\,n+1}}{e\,n\ln n}\to\infty
+$$
+<p>（只需记住“指数增长、无界”这一量级；作为对照，Chebyshev 节点只有 \(\Lambda_n=O(\ln n)\)）。因此：① 数据的小扰动可被放大 \(O(2^n)\) 倍；② 插值算子不一致有界，存在连续函数使其等距节点插值多项式发散——Runge 现象 \(f(x)=\dfrac{1}{1+25x^2}\) 在 \([-1,1]\) 上、\(n\to\infty\) 时端点附近震荡发散就是标准例。</p>
+<p><b>一句话卷面：</b>等距节点上 \(\Lambda_n\) 指数增长，所以不稳定；改 Chebyshev 节点（\(\Lambda_n=O(\ln n)\)）或改用分段低次插值（分段线性 \(\Lambda=1\)）。</p>
+<div class="var"><b>变式：</b>可能让你写 \(\|L_n\tilde f-L_nf\|_\infty\le\Lambda_n\varepsilon\) 的推导；或比较等距/Chebyshev/分段线性的 Lebesgue 常数。见模拟卷一 Q1、卷二 Q1、卷三 Q1。</div>
+</div>
+
+<div class="sol" id="q2">
+<h3>第 2 题 · 待定参数求积：代数精度拉满再判 Gauss <span class="pt">10 分</span><span class="ck">课件 第 4.1、4.3 讲</span></h3>
+<div class="qbox"><b>原题</b>确定 \(x_0,x_1\in[0,1]\)，\(a\in\mathbb R\)，使 \(\displaystyle\int_0^1 f\,\mathrm dx\approx \frac12 f(x_0)+a f(x_1)\) 具有尽可能高的代数精度，此时是否是 Gauss 型求积公式？</div>
+<p><b>第一步：按 \(f=1,x,x^2,\dots\) 列矩方程。</b></p>
+$$
+\begin{aligned}
+f=1:&\quad \tfrac12+a=1 &&\Rightarrow a=\tfrac12,\\
+f=x:&\quad \tfrac12x_0+\tfrac12x_1=\tfrac12 &&\Rightarrow x_0+x_1=1,\\
+f=x^2:&\quad \tfrac12x_0^2+\tfrac12x_1^2=\tfrac13 &&\Rightarrow x_0^2+x_1^2=\tfrac23.
+\end{aligned}
+$$
+<p>解出 \(x_0+x_1=1,\ x_0^2+x_1^2=\frac23\)，即 \(2x_0^2-2x_0+\frac13=0\)，所以</p>
+$$
+a=\frac12,\qquad \{x_0,x_1\}=\left\{\frac{1-\frac{1}{\sqrt3}}{2},\ \frac{1+\frac{1}{\sqrt3}}{2}\right\}
+$$
+<p>（两节点可交换，均落在 \((0,1)\) 内）。</p>
+<p><b>第二步：验下一阶，确认“最高”。</b>由 \(x_0x_1=\dfrac{1-\frac23}{2}=\frac16\)，</p>
+$$
+x_0^3+x_1^3=(x_0+x_1)^3-3x_0x_1(x_0+x_1)=1-\frac12=\frac12,
+$$
+<p>公式给 \(\frac12\cdot\frac12=\frac14=\int_0^1x^3dx\)，<b>三次也精确</b>。再看 \(x^4\)：</p>
+$$
+x_0^4+x_1^4=\left(\frac23\right)^2-2\left(\frac16\right)^2=\frac{7}{18},\qquad
+\frac12(x_0^4+x_1^4)=\frac{7}{36}\ne\frac15=\int_0^1x^4dx.
+$$
+<p>所以最高代数精度为 <b>3 次</b>；不能再高。</p>
+<p><b>第三步：是否 Gauss 型。</b><b>是。</b>该公式就是两点 Gauss–Legendre 公式：节点是区间 \([0,1]\) 上二次正交多项式（移位 Legendre 多项式）\(P_2(2x-1)=\tfrac12[3(2x-1)^2-1]\) 的两个零点，权重均为 \(\frac12\)；2 个节点达到 \(2n-1=3\) 次代数精度，且权重为正。</p>
+<div class="key"><b>答案：</b>\(a=\frac12\)，\(x_0,x_1=\frac{1\mp 1/\sqrt3}{2}\)；最高代数精度 3；<b>是 Gauss 型</b>（两点 Gauss–Legendre）。</div>
+<div class="var"><b>易混：</b>只验证到 \(x^2\) 就停笔会漏掉“最高”的论证——本题 \(x^3\) 仍精确，必须验到 \(x^4\) 不成立。若固定一个节点或一个权重（模拟卷一 Q2），自由度少一个，通常不到 Gauss 阶。</div>
+</div>
+
+<div class="sol" id="q3">
+<h3>第 3 题 · Hermite 型插值：先解系数，再用重节点余项 <span class="pt">10 分</span><span class="ck">课件 第 2.4 讲</span></h3>
+<div class="qbox"><b>原题</b>设 \(f(x)\in C^3[0,1]\)，以 \(f(0)=0,\ f'(0)=0,\ f(1)=1\) 为插值条件构造二次多项式 \(p_2(x)\)，并估计误差 \(\|f-p_2\|_\infty\)。</div>
+<p>设 \(p_2(x)=ax^2+bx+c\)。三个条件：</p>
+$$
+p_2(0)=c=0,\qquad p_2'(0)=b=0,\qquad p_2(1)=a=1.
+$$
+<p>故</p>
+$$
+p_2(x)=x^2.
+$$
+<p><b>余项的来历（重节点因子）。</b>把 \(x=0\) 看作二重节点、\(x=1\) 看作一重节点，共 \(2+1=3\) 个条件，余项含因子 \(x^2(x-1)\)，分母 \(3!\)：</p>
+$$
+f(x)-p_2(x)=\frac{f'''(\xi_x)}{3!}\,x^2(x-1),\qquad \xi_x\in(0,1).
+$$
+<p>严格写法：对固定 \(x\notin\{0,1\}\)，令 \(K=\dfrac{f(x)-x^2}{x^2(x-1)}\)，构造 \(F(t)=f(t)-t^2-Kt^2(t-1)\)。则 \(F(0)=F'(0)=0,\ F(x)=0,\ F(1)=0\)，共 4 个零点（计重数）；由 Rolle 定理，存在 \(\xi_x\) 使 \(F'''(\xi_x)=0\)。因 \(F'''(t)=f'''(t)-6K\)，得 \(K=\frac16f'''(\xi_x)\)。</p>
+<p><b>取上界。</b></p>
+$$
+\max_{x\in[0,1]}|x^2(x-1)|=\max_{x\in[0,1]}x^2(1-x)=\frac{4}{27}\quad\left(x=\frac23\right),
+$$
+<p>所以</p>
+$$
+\|f-p_2\|_\infty\le \frac16\cdot\frac{4}{27}\,\|f'''\|_\infty=\frac{2}{81}\|f'''\|_\infty.
+$$
+<div class="key"><b>答案：</b>\(p_2(x)=x^2\)，\(\|f-p_2\|_\infty\le \frac{2}{81}\|f'''\|_\infty\)。取 \(f(x)=x^3\)（满足全部条件，\(f'''\equiv6\)）时误差为 \(x^2(x-1)\)，最大值恰为 \(\frac{4}{27}=\frac{2}{81}\cdot6\)，界是紧的。</div>
+<div class="var"><b>变式：</b>结点改到右端点（\(f(1),f'(1)\)，模拟卷一 Q3）→ 因子变成 \(x(x-1)^2\)，最大值仍是 \(\frac{4}{27}\)；四个条件（两个端点各给函数值+导数）→ 三次 Hermite，因子 \(x^2(x-1)^2\)，最大值 \(\frac1{16}\)，界 \(\frac{1}{384}\|f^{(4)}\|_\infty\)（模拟卷二 Q3）。</div>
+</div>
+
+<div class="sol" id="q4">
+<h3>第 4 题 · 最佳一致逼近：Chebyshev 首项系数法 <span class="pt">10 分</span><span class="ck">课件 第 3.1 讲</span></h3>
+<div class="qbox"><b>原题</b>求 \(p_2\in P_2\) 使 \(p_2=\arg\min_{p\in P_2}\|3x^3+x-p(x)\|_\infty\)（\(x\in[-1,1]\)）。</div>
+<p>\(f(x)=3x^3+x\) 是三次多项式，首项系数 \(a_3=3\)。对 \(n\) 次首一 Chebyshev 多项式 \(\tilde T_{n+1}=2^{-n}T_{n+1}\)，最佳一致逼近多项式是</p>
+$$
+p^*(x)=f(x)-\frac{a_3}{2^2}T_3(x),\qquad \|f-p^*\|_\infty=\frac{|a_3|}{2^2}.
+$$
+<p>代入 \(T_3(x)=4x^3-3x\)：</p>
+$$
+p^*(x)=3x^3+x-\frac34(4x^3-3x)=\frac{13}{4}x,\qquad
+f(x)-p^*(x)=\frac34(4x^3-3x)=\frac34T_3(x).
+$$
+<p>所以误差最大值为 \(\frac34\)。交错点就是 \(T_3\) 取 \(\pm1\) 的四个点</p>
+$$
+x_k=\cos\frac{k\pi}{3},\quad k=0,1,2,3:\qquad 1,\ \frac12,\ -\frac12,\ -1,
+$$
+<p>相应的 \(f-p^*=\frac34,- \frac34,\frac34,-\frac34\) 等幅交替。由交错定理（\(n+2=4\) 个交错点）知 \(p^*\) 就是唯一最佳逼近。</p>
+<div class="key"><b>答案：</b>\(p_2(x)=\frac{13}{4}x\)，\(\min\|f-p\|_\infty=\frac34\)，交错点 \(1,\frac12,-\frac12,-1\)。</div>
+<div class="var"><b>变式：</b>换三次多项式系数只需换 \(a_3\)；若区间是 \([0,2]\) 或 \([a,b]\)，先作 \(x=\frac{a+b}{2}+\frac{b-a}{2}t\) 化到 \([-1,1]\)，误差再乘 \(\left(\frac{b-a}{2}\right)^3\)（模拟卷三 Q4）。</div>
+</div>
+
+<div class="sol" id="q5">
+<h3>第 5 题 · 复合梯形 → 复合 Simpson：证明恒等式并估误差 <span class="pt">15 分</span><span class="ck">课件 第 4.1 讲</span></h3>
+<div class="qbox"><b>原题</b>设 \(f\in C^5[a,b]\)，\(h=\frac{b-a}{n}\)，\(x_k=a+kh\)。
+(1) 写出复合梯形公式 \(T_n(f)\)；(2) 证明 \(S(f)=\frac{4T_{2n}(f)-T_n(f)}{3}\)；(3) 利用 \(|I-T_n|\) 估计 \(|I-S|\)。</div>
+<p><b>(1)</b></p>
+$$
+T_n(f)=h\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\frac12f(b)\right].
+$$
+<p><b>(2)</b>记半网点 \(m_k=a+\left(k-\frac12\right)h\)。步长为 \(\frac h2\) 的复合梯形公式（\(2n\) 等分）为</p>
+$$
+T_{2n}=\frac h2\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\sum_{k=1}^{n}f(m_k)+\frac12f(b)\right]
+=\frac12T_n+\frac h2\sum_{k=1}^{n}f(m_k).
+$$
+<p>于是</p>
+$$
+4T_{2n}-T_n=T_n+2h\sum_{k=1}^{n}f(m_k),
+$$
+<p>两边除以 3：</p>
+$$
+\frac{4T_{2n}-T_n}{3}
+=\frac h6\left[f(a)+f(b)+2\sum_{k=1}^{n-1}f(x_k)+4\sum_{k=1}^{n}f(m_k)\right],
+$$
+<p>这正是把 \([a,b]\) 作 \(2n\) 等分（步长 \(\frac h2\)）的复合 Simpson 公式。\(\square\)</p>
+<p><b>(3)</b>由 (2)，</p>
+$$
+I-S=I-\frac{4T_{2n}-T_n}{3}=\frac43(I-T_{2n})-\frac13(I-T_n),
+$$
+<p>所以</p>
+$$
+|I-S|\le \frac43|I-T_{2n}|+\frac13|I-T_n|.
+$$
+<p>若已知梯形误差界 \(\varepsilon_n=\dfrac{(b-a)h^2}{12}\|f''\|_\infty\)（即 \(|I-T_n|\le\varepsilon_n\)），则步长减半后</p>
+$$
+|I-T_{2n}|\le \frac{(b-a)(h/2)^2}{12}\|f''\|_\infty=\frac{\varepsilon_n}{4},
+$$
+<p>故</p>
+$$
+|I-S|\le \frac43\cdot\frac{\varepsilon_n}{4}+\frac13\varepsilon_n=\frac23\varepsilon_n.
+$$
+<div class="key"><b>答案：</b>\(|I-S|\le\frac23\varepsilon_n\)，其中 \(\varepsilon_n=\frac{(b-a)h^2}{12}\|f''\|_\infty\)；若题目直接给实际误差 \(\delta_n=|I-T_n|\) 并默认 \(O(h^2)\) 的 \(1/4\) 衰减，则写 \(|I-S|\le\frac23\delta_n\)。更细地，\(f\in C^5\) 时梯形误差主项是 \(h^2\)，组合 \(4T_{2n}-T_n\) 恰好消去 \(h^2\) 项，且可给标准界 \(|I-S|\le\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)（\(S\) 的步长是 \(h/2\)，分母 \(180\cdot16=2880\)）。</div>
+<div class="var"><b>注意：</b>\(T_{2n}\) 的步长是 \(h/2\)，不是 \(h\)；写 \(T_{2n}=\frac12T_n+\dots\) 时别丢 \(\frac12\)。这是本题最常见扣分点。</div>
+</div>
+
+<div class="sol" id="q6">
+<h3>第 6 题 · 连续型最小二乘：法方程 + 精确解 <span class="pt">15 分</span><span class="ck">课件 第 3.2 讲</span></h3>
+<div class="qbox"><b>原题</b>求解 \(\displaystyle\min_{a,b\in\mathbb R}\int_0^1(x-a-be^x)^2\mathrm dx\)。</div>
+<p>令 \(\Phi(a,b)=\int_0^1(x-a-be^x)^2dx\)，这是 \(a,b\) 的正定二次函数。偏导数为零：</p>
+$$
+\begin{cases}
+\dfrac{\partial\Phi}{\partial a}=-2\displaystyle\int_0^1(x-a-be^x)dx=0,\\[8pt]
+\dfrac{\partial\Phi}{\partial b}=-2\displaystyle\int_0^1(x-a-be^x)e^xdx=0.
+\end{cases}
+$$
+<p>即法方程（以 \(\{1,e^x\}\) 为基的 Gram 方程组）</p>
+$$
+\begin{pmatrix}
+1 & e-1\\[2pt]
+e-1 & \dfrac{e^2-1}{2}
+\end{pmatrix}
+\begin{pmatrix}a\\ b\end{pmatrix}
+=
+\begin{pmatrix}\frac12\\[2pt] 1\end{pmatrix},
+$$
+<p>其中用到 \(\int_0^1e^xdx=e-1\)，\(\int_0^1e^{2x}dx=\frac{e^2-1}{2}\)，\(\int_0^1xe^xdx=1\)。Gram 行列式</p>
+$$
+\det G=\frac{e^2-1}{2}-(e-1)^2=\frac{(e-1)(3-e)}{2}>0,
+$$
+<p>故解唯一。由第一式 \(a=\frac12-(e-1)b\)，代入第二式：</p>
+$$
+(e-1)\left(\frac12-(e-1)b\right)+\frac{e^2-1}{2}b=1
+\Rightarrow (e-1)(3-e)b=3-e
+\Rightarrow b=\frac{1}{e-1},
+$$
+<p>于是 \(a=\frac12-(e-1)\cdot\frac{1}{e-1}=-\frac12\)。</p>
+<p><b>验算（残差正交）：</b>\(r=x+\frac12-\frac{e^x}{e-1}\)，则</p>
+$$
+\int_0^1r\,dx=\frac12+\frac12-1=0,\qquad
+\int_0^1r e^xdx=1+\frac{e-1}{2}-\frac{e^2-1}{2(e-1)}=1+\frac{e-1}{2}-\frac{e+1}{2}=0.
+$$
+<p>残差与两个基函数都正交，故确为最小二乘解。最小值为</p>
+$$
+\Phi_{\min}=\int_0^1x^2dx-\left(a\int_0^1xdx+b\int_0^1xe^xdx\right)
+=\frac13-\left(-\frac14+\frac{1}{e-1}\right)=\frac{7}{12}-\frac{1}{e-1}.
+$$
+<div class="key"><b>答案：</b>\(a=-\frac12,\ b=\frac{1}{e-1}\)；最小值 \(\frac{7}{12}-\frac{1}{e-1}\)。</div>
+<div class="var"><b>变式：</b>换基 \(\{1,x\}\) 或换目标函数（模拟卷一 Q6、卷二 Q6、卷三 Q6）方法完全一样：列 Gram 矩阵 \(\left(\int\varphi_i\varphi_j\right)\) 与右端 \(\left(\int f\varphi_j\right)\)，解法方程，再用残差与各基函数正交验算。</div>
+</div>
+
+<div class="sol" id="q7">
+<h3>第 7 题 · 自然样条极小性质：能量下界与等号条件 <span class="pt">15 分</span><span class="ck">课件 第 2.6 讲</span></h3>
+<div class="qbox"><b>原题</b>设 \(f\in C^2[0,2]\)，\(f(0)=0,\ f(1)=1,\ f(2)=0\)。求证 \(\int_0^2[f''(x)]^2dx\ge6\)，并给出等号成立条件。</div>
+<p><b>第一步：写出过三点的自然三次样条 \(S\)。</b>节点 \(0,1,2\)，\(h=1\)；自然边界 \(M_0=M_2=0\)，中间三弯矩方程</p>
+$$
+M_0+4M_1+M_2=\frac{6}{h^2}(y_0-2y_1+y_2)=6(0-2+0)=-12
+\quad\Rightarrow\quad M_1=-3.
+$$
+<p>代回分段表达式：</p>
+$$
+S(x)=\begin{cases}
+-\dfrac12x^3+\dfrac32x, & 0\le x\le1,\\[6pt]
+-\dfrac12(2-x)^3+\dfrac32(2-x), & 1\le x\le2.
+\end{cases}
+$$
+<p>可直接验证 \(S(0)=0,S(1)=1,S(2)=0\)，\(S''(0)=S''(2)=0\)，且 \(S''\) 在 \(x=1\) 连续：</p>
+$$
+S''(x)=\begin{cases}-3x,&0&lt;x&lt;1,\\ 3(x-2),&1&lt;x&lt;2,\end{cases}
+\qquad S''(1^-)=S''(1^+)=-3.
+$$
+<p>其弯曲能量为</p>
+$$
+\int_0^2[S''(x)]^2dx=\int_0^1 9x^2dx+\int_1^2 9(x-2)^2dx=3+3=6.
+$$
+<p><b>第二步：对任意 \(f\) 作正交分解。</b>令 \(g=f-S\)，则 \(g\in C^2[0,2]\) 且 \(g(0)=g(1)=g(2)=0\)。逐段分部积分：</p>
+$$
+\int_0^2S''g''dx
+=\Big[S''g'\Big]_0^1+\Big[S''g'\Big]_1^2-\int_0^2S'''g'\,dx.
+$$
+<p>因 \(S''(0)=S''(2)=0\)，且 \(S''\) 在 \(x=1\) 连续、\(g'\) 在 \(x=1\) 连续，两个边界项在 \(x=1\) 处相消，只剩 \(0\)。又 \(S'''\) 在每段为常数，而</p>
+$$
+\int_{x_i}^{x_{i+1}}g'(x)dx=g(x_{i+1})-g(x_i)=0,
+$$
+<p>所以 \(\int_0^2S''g''dx=0\)。于是</p>
+$$
+\int_0^2[f''(x)]^2dx=\int_0^2[S''(x)]^2dx+2\int_0^2S''g''dx+\int_0^2[g''(x)]^2dx
+=6+\int_0^2[g''(x)]^2dx\ge6.
+$$
+<p><b>等号条件：</b>\(\int_0^2(g'')^2dx=0\) 当且仅当 \(g''\equiv0\)（连续），即 \(g\) 在 \([0,1]\) 和 \([1,2]\) 上各为一次函数；再由 \(g(0)=g(1)=g(2)=0\) 得 \(g\equiv0\)，即 \(f=S\)。</p>
+<div class="key"><b>答案：</b>不等式成立，最小值 \(6\)；等号当且仅当 \(f\) 是过 \((0,0),(1,1),(2,0)\) 的自然三次样条：
+$$S(x)=-\frac12x^3+\frac32x\quad(0\le x\le1),$$
+$$S(x)=-\frac12(2-x)^3+\frac32(2-x)\quad(1\le x\le2).$$
+</div>
+<div class="var"><b>变式：</b>换三个节点值、换区间长度（\(h\ne1\)）或换到 4 个节点（模拟卷一 Q7、卷二 Q7、卷三 Q7）：步骤不变——先由三弯矩方程求 \(M_i\)、算 \(E(S)=\int(S'')^2\)，再对 \(g=f-S\) 分部积分。注意此处的等式情形就是“自然三次样条是弯曲能量最小的插值曲线”。</div>
+</div>
+
+<div class="sol" id="q8">
+<h3>第 8 题 · Jacobi 与 Gauss–Seidel：谱半径定收敛 <span class="pt">15 分</span><span class="ck">课件 第 5.4 讲</span></h3>
+<div class="qbox"><b>原题</b>已知
+$$\begin{pmatrix}-2&1&0\\1&-2&1\\0&1&-2\end{pmatrix}\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}=\begin{pmatrix}0\\1\\0\end{pmatrix}.$$
+(1) 构造 Jacobi 迭代格式和 GS 迭代格式；(2) 判断收敛性。</div>
+<p><b>(1) 先把每个方程解出对角元对应的未知量。</b></p>
+$$
+\begin{cases}
+-2x_1+x_2=0 &\Rightarrow x_1=\frac12x_2,\\
+x_1-2x_2+x_3=1 &\Rightarrow x_2=\frac12(x_1+x_3-1),\\
+x_2-2x_3=0 &\Rightarrow x_3=\frac12x_2.
+\end{cases}
+$$
+<p><b>Jacobi 格式</b>（右边全用旧值 \(x^{(k)}\)）：</p>
+$$
+x_1^{(k+1)}=\frac12x_2^{(k)},\qquad
+x_2^{(k+1)}=\frac12\left(x_1^{(k)}+x_3^{(k)}-1\right),\qquad
+x_3^{(k+1)}=\frac12x_2^{(k)}.
+$$
+<p>写成 \(x^{(k+1)}=B_Jx^{(k)}+f_J\)：</p>
+$$
+B_J=\begin{pmatrix}0&\frac12&0\\[2pt]\frac12&0&\frac12\\[2pt]0&\frac12&0\end{pmatrix},
+\qquad f_J=\begin{pmatrix}0\\[2pt]-\frac12\\[2pt]0\end{pmatrix}.
+$$
+<p><b>GS 格式</b>（同一行内用刚算出的新值）：</p>
+$$
+x_1^{(k+1)}=\frac12x_2^{(k)},\qquad
+x_2^{(k+1)}=\frac12\left(x_1^{(k+1)}+x_3^{(k)}-1\right),\qquad
+x_3^{(k+1)}=\frac12x_2^{(k+1)}.
+$$
+<p>消去中间的新值：</p>
+$$
+x_2^{(k+1)}=\frac14x_2^{(k)}+\frac12x_3^{(k)}-\frac12,\qquad
+x_3^{(k+1)}=\frac18x_2^{(k)}+\frac14x_3^{(k)}-\frac14,
+$$
+<p>所以</p>
+$$
+B_{GS}=\begin{pmatrix}
+0&\frac12&0\\[2pt]
+0&\frac14&\frac12\\[2pt]
+0&\frac18&\frac14
+\end{pmatrix},
+\qquad f_{GS}=\begin{pmatrix}0\\[2pt]-\frac12\\[2pt]-\frac14\end{pmatrix}.
+$$
+<p><b>(2) 求谱半径。</b>Jacobi 矩阵的特征多项式：</p>
+$$
+\det(\lambda I-B_J)=\lambda\left(\lambda^2-\frac12\right),
+$$
+<p>故 \(\lambda=0,\ \pm\frac{1}{\sqrt2}\)，\(\rho(B_J)=\frac{1}{\sqrt2}\approx0.7071&lt;1\)，<b>Jacobi 收敛</b>。</p>
+<p>GS 矩阵：第一列全零，右下 \(2\times2\) 块为 \(\begin{pmatrix}\frac14&\frac12\\\frac18&\frac14\end{pmatrix}\)，其特征值为 \(0,\frac12\)。故 \(B_{GS}\) 的特征值为 \(0,0,\frac12\)，</p>
+$$
+\rho(B_{GS})=\frac12&lt;1,
+$$
+<p><b>GS 收敛</b>。且 \(\rho(B_{GS})=\frac12=\rho(B_J)^2\)，所以 GS 渐近收敛更快（误差每步缩为一半；达到同样精度，迭代次数约是 Jacobi 的一半）。</p>
+<p>（可选验算：方程组精确解为 \(x^*=(-\frac12,-1,-\frac12)^T\)。）</p>
+<div class="key"><b>答案：</b>两格式如上；\(\rho(B_J)=\frac{1}{\sqrt2}&lt;1\)、\(\rho(B_{GS})=\frac12&lt;1\)，<b>两者都收敛，GS 更快</b>。</div>
+<div class="var"><b>变式：</b>换矩阵后可能一个收敛一个发散（模拟卷二 Q8：Jacobi 的 \(\rho=\frac{1+\sqrt{17}}{4}>1\) 而 GS 的 \(\rho=\frac12&lt;1\)）。判据永远是算 \(\det(\lambda I-B)=0\) 得谱半径，不要只看对角占优。</div>
+</div>
+
+<h2 id="s3"><span class="no">03</span>八类题型的识别标志与固定骨架</h2>
+<div class="tw">
+<table class="grid">
+<caption>2025 八题 → 识别 → 骨架 → 可能改动</caption>
+<thead><tr><th>题</th><th>题型 / 分值</th><th>看到什么就套</th><th>骨架（卷面动作）</th><th>可能改动（课件依据）</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>插值稳定性<br>10 分</td><td>“等距节点 Lagrange 是否稳定 / 给理由”</td><td>Lebesgue 常数 Λ<sub>n</sub> = max Σ|l<sub>k</sub>| → 扰动放大 ≤ Λ<sub>n</sub>ε → 等距 Λ<sub>n</sub> 指数增长 → 不稳定；可举 Runge</td><td>证扰动不等式、比较 Chebyshev / 分段线性（2.1–2.2）</td></tr>
+<tr><th scope="row">2</th><td>待定参数求积<br>10 分</td><td>“确定节点/权重使代数精度最高；是否 Gauss”</td><td>逐阶令 1, x, x², … 精确 → 解参数 → 验下一阶失败 → 判节点是否正交多项式零点</td><td>固定一个权或节点、换区间到 [−1,1]、问余项（4.1、4.3）</td></tr>
+<tr><th scope="row">3</th><td>Hermite 构造<br>10 分</td><td>给函数值 + 导数值，“构造多项式并估误差”</td><td>待定系数解条件 → 数重节点得因子 ∏(x−x<sub>i</sub>)<sup>m<sub>i</sub>+1</sup> → 取结点因子最大绝对值</td><td>导数条件换端点、4 条件三次 Hermite（2.4）</td></tr>
+<tr><th scope="row">4</th><td>最佳一致逼近<br>10 分</td><td>min<sub>p∈P<sub>n</sub></sub>‖f−p‖<sub>∞</sub>，f 是 n+1 次多项式</td><td>p* = f − (a<sub>n+1</sub>/2<sup>n</sup>)T<sub>n+1</sub>，误差 = |a<sub>n+1</sub>|/2<sup>n</sup>；写全 n+2 个交错点</td><td>换系数、换区间 [a,b] 先仿射换元（3.1）</td></tr>
+<tr><th scope="row">5</th><td>复合梯形→Simpson<br>15 分</td><td>“写 T<sub>n</sub>、证明 S=(4T<sub>2n</sub>−T<sub>n</sub>)/3、估误差”</td><td>T<sub>2n</sub> = ½T<sub>n</sub> + (h/2)Σf(m<sub>k</sub>) → 组合得 Simpson → 三角不等式 + 误差阶 h²/4</td><td>证代数精度 3、误差 O(h⁴)、给数值问量级（4.1）</td></tr>
+<tr><th scope="row">6</th><td>连续型最小二乘<br>15 分</td><td>min<sub>a,b</sub>∫₀¹(f−aφ<sub>1</sub>−bφ<sub>2</sub>)²dx</td><td>算 Gram 矩阵 ∫φ<sub>i</sub>φ<sub>j</sub> 与右端 ∫fφ<sub>j</sub> → 解法方程 → 残差与基正交验算</td><td>换基 {1,x}、{1,x,x²}、换目标 e<sup>x</sup>/cos x（3.2）</td></tr>
+<tr><th scope="row">7</th><td>样条极小性质<br>15 分</td><td>给三点值，证 ∫(f″)² ≥ 常数并给等号条件</td><td>三弯矩求自然样条 S → 算 E(S) → 对 g=f−S 分部积分证交叉项 0 → g″=0 定等号</td><td>换节点值/区间长度 h、4 节点、求等号样条（2.6）</td></tr>
+<tr><th scope="row">8</th><td>Jacobi / GS<br>15 分</td><td>给 3×3 方程组，“构造格式，判断收敛”</td><td>逐方程解出对角元 → 写分量格式 → 整理 B<sub>J</sub>, B<sub>GS</sub> → 算特征值/谱半径 → ρ &lt; 1 判收敛</td><td>换矩阵（可能 J 发散 GS 收敛）、问谁快（5.4）</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s4"><span class="no">04</span>与 2016–2021 六套旧卷对比：保留什么、剔除什么</h2>
+<p>下表把 2025 卷按知识块归并，和旧六卷（600 分）的分值占比并排。旧六卷的权重来自 <a href="./期末复习-六套卷考点地图.html">NA-R1</a>；2025 卷按本页题号逐题归类。</p>
+<div class="tw">
+<table class="grid">
+<caption>分值地图：2025 单卷 vs 2016–2021 六卷合计</caption>
+<thead><tr><th>知识块</th><th>2025 题号</th><th class="num">2025 分</th><th class="num">2025 占比</th><th class="num">旧六卷占比</th><th class="num">变化</th></tr></thead>
+<tbody>
+<tr><th scope="row">插值（含稳定性、Hermite、样条极小性质）</th><td class="mono">1, 3, 7</td><td class="num">35</td><td class="num">35%</td><td class="num">20.5%</td><td class="num up">+14.5</td></tr>
+<tr><th scope="row">最佳逼近（一致 + 平方/最小二乘）</th><td class="mono">4, 6</td><td class="num">25</td><td class="num">25%</td><td class="num">27.2%</td><td class="num down">−2.2</td></tr>
+<tr><th scope="row">数值积分（待定参数 + 复合 Simpson）</th><td class="mono">2, 5</td><td class="num">25</td><td class="num">25%</td><td class="num">13.8%</td><td class="num up">+11.2</td></tr>
+<tr><th scope="row">线性方程组迭代法（Jacobi / GS）</th><td class="mono">8</td><td class="num">15</td><td class="num">15%</td><td class="num">16.5%</td><td class="num down">−1.5</td></tr>
+<tr><th scope="row">范数与条件数</th><td class="mono">—</td><td class="num">0</td><td class="num">0%</td><td class="num">12.3%</td><td class="num down">−12.3</td></tr>
+<tr><th scope="row">非线性方程（迭代法 / 收敛阶）</th><td class="mono">—</td><td class="num">0</td><td class="num">0%</td><td class="num">9.0%</td><td class="num down">−9.0</td></tr>
+<tr><th scope="row">数值微分</th><td class="mono">—</td><td class="num">0</td><td class="num">0%</td><td class="num">0.7%</td><td class="num down">−0.7</td></tr>
+<tr class="foot"><th scope="row">合计</th><td class="mono">8 题</td><td class="num">100</td><td class="num">100%</td><td class="num">100%</td><td class="num">—</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>三个判读：</b></p>
+<ul>
+<li><b>插值升到第一（35 分），但考法变了：</b>旧卷爱考“求三弯矩/M 值、给分段式反解系数”，2025 改为“说清稳定性 + Hermite 构造余项 + 样条极小性质证明”。纯计算题减少，概念/证明题增加。</li>
+<li><b>数值积分翻倍（13.8% → 25%）：</b>不再只是待定参数，新增 15 分的“复合梯形 → Simpson 恒等式 + 误差估计”，属于必须会推的证明题。</li>
+<li><b>逼近与迭代法分值基本不变：</b>但 2025 的逼近只考“三次多项式一致逼近 + 连续最小二乘”，不考正交多项式展开的复杂题；迭代法只考给定数值矩阵，不考参数收敛域。</li>
+</ul>
+
+<h3>明确剔除：旧卷里“太难/2025 已不考”的题型</h3>
+<div class="warn"><b>依据：</b>2025 卷 8 题中完全没有下列内容；结合“今年题型 95% 与 2025 一致”的说法，这些不再作为复习重点，<b>从修订版计划中删除</b>。除非你已把 §02 八题和模拟卷全部吃透、还有大量时间，否则不回头补。</div>
+<div class="tw">
+<table class="grid">
+<caption>旧六卷出现但 2025 不考的题型 → 处理</caption>
+<thead><tr><th>旧卷题型</th><th>旧卷出现</th><th>2025 卷</th><th>处理</th></tr></thead>
+<tbody>
+<tr><td>条件数/范数证明题：cond(A) ≥ 1、cond(AB) ≤ cond(A)cond(B)、扰动不等式、特征值定界、λ 使 cond<sub>∞</sub> 最小</td><td class="mono">2017 / 2018 / 2019 / 2020</td><td>0 分</td><td><b>剔除</b>：不背证明、不排时间</td></tr>
+<tr><td>非线性方程迭代：Newton 求立方根、不动点收敛证明、收敛阶、Aitken/Steffensen 加速</td><td class="mono">2017 / 2018 / 2019</td><td>0 分</td><td><b>剔除</b></td></tr>
+<tr><td>Richardson 外推失效：Euler–Maclaurin、Bernoulli 数、奇性换元、Sidi 变换、周期梯形公式</td><td class="mono">2017（20 分）等</td><td>0 分</td><td><b>剔除</b>（只保留 S=(4T<sub>2n</sub>−T<sub>n</sub>)/3 这一条恒等式）</td></tr>
+<tr><td>Chebyshev 展开估计截断项数（如 |x| 展开到误差 10<sup>−4</sup> 要多少项）</td><td class="mono">2018（15 分）</td><td>0 分</td><td><b>剔除</b></td></tr>
+<tr><td>参数化迭代矩阵收敛域、有限步精确终止、2D−A 与 GS 关系</td><td class="mono">2017 / 2018 / 2020</td><td>0 分</td><td><b>剔除</b>（2025 只考给定数值矩阵算谱半径）</td></tr>
+<tr><td>离散矛盾方程组最小二乘、加权最小二乘 x⁴</td><td class="mono">2018 / 2020</td><td>0 分</td><td><b>降频</b>：只练与连续最小二乘共用的法方程骨架</td></tr>
+<tr><td>样条：给分段式反解系数、只求节点处 M<sub>i</sub></td><td class="mono">2016 / 2020</td><td>0 分</td><td><b>降频</b>；2025 要的是极小性质证明 + 等号样条</td></tr>
+<tr><td>非多项式最佳一致逼近（|x|、√(1+x²)、3x³+x+1）、奇偶函数逼近</td><td class="mono">2020 等</td><td>0 分</td><td><b>降频</b>：2025 是三次多项式的 Chebyshev 一步解</td></tr>
+<tr><td>数值微分、二维插值/RBF/B 样条实验</td><td class="mono">2017 填空 / 实验</td><td>0 分</td><td><b>剔除</b></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s5"><span class="no">05</span>修订版复习计划：只围绕 2025 的 8 类</h2>
+<p>按 2025 分值分配精力：插值 35 : 逼近 25 : 积分 25 : 迭代 15 ≈ <b>7 : 5 : 5 : 3</b>。下面给 7 天版（每天 3–4 小时有效学习）；只剩 3 天时直接按表后压缩版执行。</p>
+<div class="tw">
+<table class="grid">
+<caption>7 天计划：每天只练 2025 题型及其变式</caption>
+<thead><tr><th>天</th><th>题型（NO.）</th><th>课件</th><th>任务 / 过关判据</th></tr></thead>
+<tbody>
+<tr><td class="mono">D1</td><td>Q1 稳定性 + Q3 Hermite</td><td>2.1–2.2、2.4</td><td>默写 2025 Q1、Q3；能独立推 ‖f−p<sub>2</sub>‖<sub>∞</sub> ≤ (2/81)‖f‴‖<sub>∞</sub>；做模拟卷一 Q1/Q3、卷三 Q1/Q3。判据：不看书能写出重节点余项因子与最大值。</td></tr>
+<tr><td class="mono">D2</td><td>Q4 最佳一致逼近</td><td>3.1</td><td>记住 p* = f − (a<sub>n+1</sub>/2<sup>n</sup>)T<sub>n+1</sub>；做 2025 Q4 + 三套模拟卷 Q4（含区间 [0,2] 换元）。判据：交错点全列、误差符号交替写对。</td></tr>
+<tr><td class="mono">D3</td><td>Q6 连续最小二乘/最佳平方</td><td>3.2</td><td>练 2025 Q6 + 模拟卷一/二/三 Q6；每道都写“法方程 → 解 → 残差正交验算”。判据：Gram 矩阵与右端积分一次算对，能用正交性自查。</td></tr>
+<tr><td class="mono">D4</td><td>Q2 待定参数求积 + Q5 复合梯形/Simpson</td><td>4.1、4.3</td><td>默写 2025 Q5 证明；做三套模拟卷 Q2/Q5。判据：T<sub>2n</sub> 的关系式与 (2/3)ε<sub>n</sub> 估计能默推；待定参数题解完必验下一阶。</td></tr>
+<tr><td class="mono">D5</td><td>Q7 样条极小性质</td><td>2.6</td><td>做 2025 Q7 + 三套模拟卷 Q7。判据：会由三弯矩求自然样条、会证交叉项为 0、能写出等号函数。</td></tr>
+<tr><td class="mono">D6</td><td>Q8 Jacobi / Gauss–Seidel</td><td>5.4</td><td>做 2025 Q8 + 三套模拟卷 Q8。判据：分量格式→矩阵→特征多项式→谱半径，四步无误；能处理“一个收敛一个发散”。</td></tr>
+<tr><td class="mono">D7</td><td>整卷模拟 + 错题回炉</td><td>全部</td><td>限时 150 分钟做模拟卷一、卷二（卷三留作考前热身）；对答案统计错因，重做错题 + §07 红线逐条自查。</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><b>只剩 3 天的压缩版：</b>
+<b>D1</b> Q1+Q3+Q4（背骨架，各做 2 题）；
+<b>D2</b> Q2+Q5+Q6（重点推 2025 Q5 恒等式，练 3 道法方程）；
+<b>D3</b> Q7+Q8 + 2025 原卷限时重做一遍（目标 85+）。<br>
+<b>不排进计划：</b>条件数/范数证明、非线性方程迭代与收敛阶、Richardson 外推失效、Chebyshev 展开截断估计、参数迭代矩阵收敛域、数值微分/二维插值。</div>
+
+<h2 id="s6"><span class="no">06</span>变式雷达：结合课件，2025 题可能怎么改</h2>
+<p>“95% 题型一致”不等于原题照搬。对照课件各讲的知识点，最可能的改动都落在“同骨架、换数据/换问法”的范围内。下表左列是 2025 原题，中间是可改动方向，右列是三套模拟卷的对应题。</p>
+<div class="tw">
+<table class="grid">
+<caption>2025 八题 → 变式方向 → 模拟卷对应</caption>
+<thead><tr><th>2025 题</th><th>可能改动（课件依据）</th><th>模拟卷对应</th></tr></thead>
+<tbody>
+<tr><td class="mono">1（稳定性）</td><td>改为证明 ‖L<sub>n</sub>f̃−L<sub>n</sub>f‖<sub>∞</sub> ≤ Λ<sub>n</sub>ε；问 Chebyshev 节点为何稳定；比较分段线性（课件 2.2）</td><td class="mono">M1Q1 / M2Q1 / M3Q1</td></tr>
+<tr><td class="mono">2（待定参数）</td><td>固定一个节点或一个权重；区间换到 [−1,1]；三节点固定权（Simpson）；仍问“是否 Gauss”与最高代数精度（4.1、4.3）</td><td class="mono">M1Q2 / M2Q2 / M3Q2</td></tr>
+<tr><td class="mono">3（Hermite）</td><td>导数条件换到右端点（因子 x(x−1)²）；4 条件三次 Hermite（因子 x²(x−1)²，界 1/384）（2.4）</td><td class="mono">M1Q3 / M2Q3 / M3Q3</td></tr>
+<tr><td class="mono">4（一致逼近）</td><td>换 3x³+x 的系数；区间改 [0,2] 需换元，误差乘 ((b−a)/2)³；仍要写全部交错点（3.1）</td><td class="mono">M1Q4 / M2Q4 / M3Q4</td></tr>
+<tr><td class="mono">5（梯→Simpson）</td><td>证恒等式 + 证代数精度 3 + 误差 O(h⁴)；给定 |I−T<sub>n</sub>| 数值问 |I−S| 量级（4.1）</td><td class="mono">M1Q5 / M2Q5 / M3Q5</td></tr>
+<tr><td class="mono">6（连续最小二乘）</td><td>换基 {1,x}、{1,x,x²}；换目标 e<sup>x</sup>、cos x、x²；可加问最小值（3.2）</td><td class="mono">M1Q6 / M2Q6 / M3Q6</td></tr>
+<tr><td class="mono">7（样条极小）</td><td>换节点值、区间长度 h ≠ 1（如 [0,1] 中间点 1/2）、4 节点；仍要写等号样条（2.6）</td><td class="mono">M1Q7 / M2Q7 / M3Q7</td></tr>
+<tr><td class="mono">8（Jacobi/GS）</td><td>换 3×3 矩阵（对称正定/非对称）；可能 J 发散而 GS 收敛；问谱半径与谁更快（5.4）</td><td class="mono">M1Q8 / M2Q8 / M3Q8</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s7"><span class="no">07</span>十条红线：这些地方丢分最冤</h2>
+<ol>
+<li><b>稳定性题只写“Runge 现象”不够。</b>要给出 Lebesgue 常数 \(\Lambda_n\) 与扰动放大 \(\le\Lambda_n\varepsilon\)，并说明等距节点 \(\Lambda_n\) 指数增长。顺带分清：重心 Lagrange 公式求值可稳定，但插值问题本身病态。</li>
+<li><b>“最高代数精度”必须验证下一阶不成立。</b>2025 Q2 验到 \(x^3\) 仍精确，要验 \(x^4\) 失败才能写“最高 3 次”。</li>
+<li><b>判断 Gauss 型看节点，不是看“误差小”。</b>节点应是相应正交多项式的零点（本题移位 Legendre 的零点），权重为正且达 \(2n-1\) 阶。</li>
+<li><b>Hermite 余项的因子次数 = 条件总数。</b>三个条件（含一个导数）因子是二次×一次；四个条件（两端各一阶导）因子是二次×二次。最后要把结点因子在区间上的最大绝对值算出来。</li>
+<li><b>最佳一致逼近别忘了除以 \(2^n\)。</b>\(p^*=f-\frac{a_{n+1}}{2^n}T_{n+1}\)；区间不是 \([-1,1]\) 先换元；交错点 \(n+2\) 个一个不少。</li>
+<li><b>最小二乘的法方程矩阵是 Gram 矩阵。</b>\(\left(\int\varphi_i\varphi_j\right)c=\left(\int f\varphi_j\right)\)；解完用残差与每个基函数正交验算，精确答案保留 \(e,\pi,\sqrt{\cdot}\) 形式。</li>
+<li><b>\(T_{2n}\) 的步长是 \(h/2\)。</b>写 \(T_{2n}=\frac12T_n+\frac h2\sum f(m_k)\) 时系数别丢；\(4T_{2n}-T_n\) 除以 3 才是 Simpson。</li>
+<li><b>样条极小性质先构造自然样条。</b>自然边界给出 \(M_0=M_n=0\)；分部积分时 \(S''(0)=S''(2)=0\)、\(S''\) 在中间节点连续、\(S'''\) 逐段常数，三个条件缺一不可。</li>
+<li><b>迭代法判据是谱半径 \(\rho(B)&lt;1\)，不是对角占优。</b>对角占优只是充分条件；GS 比 Jacobi 快也只看 \(\rho\)（三对角时 \(\rho_{GS}=\rho_J^2\)）。</li>
+<li><b>矩阵整理完用一行数值代回。</b>\(B_Jx+f_J\) 应与“逐方程解出未知量”的格式逐项一致；写错一列整题皆错。</li>
+</ol>
+
+<h2 id="s8"><span class="no">08</span>下一步：三套同型模拟卷</h2>
+<p>按 2025 的八题型原顺序配了三套模拟卷（每套 4×10+4×15，附答案与评分点）：</p>
+<div class="sol" style="border-left-color:var(--orange)">
+<h3>模拟卷一 / 卷二 / 卷三 <span class="ck">NA-R3</span></h3>
+<p>→ <a href="./模拟卷三套-按2025题型.html"><b>打开《三套模拟卷：按 2025 A 卷八题型配题》</b></a></p>
+<p class="var" style="border:0;padding:0;margin:8px 0 0">建议顺序：D7 限时做卷一、卷二；考前 1–2 天用卷三热身。每套做完先对答案，再把错题按 §03 的“识别 → 骨架”归类。</p>
+</div>
+
+<footer>
+<p>校验：八题与三套模拟卷的数值结论均由 <code>verify_na2025.js</code> 核对（法方程残差、插值余项最大值、Chebyshev 交错点、复合梯形恒等式、自然样条能量、Jacobi/GS 特征值等 110 项全过）；公式由 <code>verify_formulas.js</code> 编译检查。</p>
+<p>本页是复习件，不替代教学页；概念本身见 <a href="./index.html">数值分析系列</a>。离线时公式不渲染，文字与表格结论完整。</p>
+</footer>
+
+</div>
+</body>
+</html>

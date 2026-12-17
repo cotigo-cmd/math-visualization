@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三套模拟卷：按 2025 A 卷八题型配题 · 数值分析 NA-R3</title>
+<!--
+  维护说明：
+  1. 复习件（NA-R3）：三套模拟卷，每套 8 题 = 4×10 + 4×15，顺序严格对应 2025 A 卷八题型。
+  2. 答案在 <details> 内，点击展开；所有结论与 verify_na2025.js（110 项）一致。
+  3. 公式一律 $$ 或 \(...\)；公式内 < 写 &lt;。改完跑 node verify_formulas.js <本页>，要求 0 failed。
+  4. 站点内不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#faf7f1; --sheet:#fffdf8; --ink:#23201a; --muted:#6d665a;
+  --line:#e3dccd; --orange:#c2531f; --orange-soft:#fbeee5;
+  --teal:#0d6b5d; --teal-soft:#e7f3ef; --indigo:#39417e;
+  --red:#a32b1e; --red-soft:#fbeae7;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/28px 100%,
+    var(--paper);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(13,107,93,.3)}
+a:hover{border-bottom-color:var(--teal)}
+h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:21px;margin:52px 0 12px;font-weight:650;display:flex;align-items:baseline;gap:12px;
+   border-top:1px solid var(--line);padding-top:22px}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--indigo);
+  border:1px solid rgba(57,65,126,.32);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:16px;margin:22px 0 6px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:24px;max-width:78ch}
+li{margin:8px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.5px;color:#4a4438;max-width:78ch}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(250,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:920px;margin:0 auto;padding:9px 22px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav a{border:0;color:var(--muted);font-family:var(--mono);font-size:12px}
+nav a:hover{color:var(--orange)}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+.tw{overflow-x:auto;margin:14px 0 8px}
+table.grid{width:100%;min-width:620px;border-collapse:collapse;font-size:13.2px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);
+  padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f4efe4;font-size:12.3px;color:#5c5548;font-weight:600;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:600;color:#2c2418}
+table.grid td.mono{font-family:var(--mono);font-size:12.2px;color:#4a4438}
+.note{background:var(--teal-soft);border:1px solid #c9e0d8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.paper{border:1px solid var(--line);border-left:3px solid var(--orange);border-radius:12px;
+  background:var(--sheet);padding:16px 20px 8px;margin:22px 0}
+.paper h2{border-top:0;padding-top:0;margin:4px 0 4px;font-size:22px}
+.paper .ph{font-family:var(--mono);font-size:11.8px;color:var(--orange);letter-spacing:.06em}
+.paper ol.qs{padding-left:26px;max-width:none}
+.paper ol.qs li{margin:14px 0;font-size:15px}
+.pt{display:inline-block;font-family:var(--mono);font-size:11.3px;color:var(--indigo);
+  background:#eef0f8;border-radius:99px;padding:0 8px;margin-right:6px;vertical-align:1px}
+details.ans{margin:18px 0 16px;border:1px solid #cfe3da;border-radius:10px;background:#f5faf7;padding:0 14px}
+details.ans summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--teal);font-size:14px}
+details.ans .body{padding:2px 0 12px;border-top:1px dashed #cfe3da}
+details.ans .a{margin:11px 0;font-size:14px}
+details.ans .a b{font-family:var(--mono);font-size:11.6px;color:var(--orange);margin-right:6px}
+details.ans .res{background:#fff;border:1px solid #cfe3da;border-radius:7px;padding:7px 12px;margin:5px 0 0}
+@media(max-width:620px){
+ .wrap{padding-left:14px;padding-right:14px}
+ .paper{padding:12px 12px 6px}
+ .paper ol.qs{padding-left:20px}
+ details.ans{padding:0 10px}
+}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./2025真题全解-题型对比与复习计划.html">2025 真题全解与计划</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-R3 · 模拟卷三套 · 复习件（非教学页）</p>
+<h1>三套模拟卷：按 2025 A 卷八题型配题</h1>
+<p class="lead">每套 <b>8 题 = 4×10 分 + 4×15 分</b>，顺序与 2025 A 卷一一对应：插值稳定 → 待定参数求积 → Hermite 构造 → 最佳一致逼近 → 复合梯形/Simpson → 连续最小二乘 → 样条极小性质 → Jacobi/GS。闭卷限时 150 分钟；做完再展开每题下方的「答案与评分点」。<b>模拟卷二第 8 题是“Jacobi 发散、GS 收敛”的反例</b>，专门用来破“只看对角占优/以为两者同进同退”的习惯。</p>
+<p class="meta">命题依据：2025 A 卷 8 题型 + 课件第 2.1–2.4、2.6、3.1–3.2、4.1、4.3、5.4 讲 · 全部答案经 <code>verify_na2025.js</code> 数值核对</p>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字与答案结论不受影响。</div>
+
+<nav><div class="inner">
+<a href="#map">命题对照</a>
+<a href="#m1">模拟卷一</a>
+<a href="#m2">模拟卷二</a>
+<a href="#m3">模拟卷三</a>
+<a href="./2025真题全解-题型对比与复习计划.html">← 真题全解</a>
+</div></nav>
+
+<h2 id="map"><span class="no">00</span>命题对照：每套题号 ↔ 2025 题型 ↔ 课件</h2>
+<div class="tw">
+<table class="grid">
+<caption>三套模拟卷的题号与 2025 A 卷逐一对应</caption>
+<thead><tr><th>题号</th><th>2025 题型 / 分值</th><th>模拟卷一</th><th>模拟卷二</th><th>模拟卷三</th><th>课件</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>插值稳定性（10）</td><td>等距 Lagrange 是否稳定</td><td>扰动数据误差 ≤ Λₙε 的证明</td><td>与分段线性稳定性对比</td><td class="mono">2.1–2.2</td></tr>
+<tr><th scope="row">2</th><td>待定参数求积（10）</td><td>a f(0)+b f(x₁)，[0,1]</td><td>f(x₀)+a f(x₁)，[−1,1]</td><td>三点固定节点 Simpson 权</td><td class="mono">4.1 / 4.3</td></tr>
+<tr><th scope="row">3</th><td>Hermite 构造（10）</td><td>导数条件在右端点</td><td>四点三次 Hermite</td><td>导数条件在左端点</td><td class="mono">2.4</td></tr>
+<tr><th scope="row">4</th><td>最佳一致逼近（10）</td><td>4x³−2x²+x+5 于 P₂</td><td>2x³−x²+3 于 P₂</td><td>x³ 在 [0,2] 上（需换元）</td><td class="mono">3.1</td></tr>
+<tr><th scope="row">5</th><td>梯形→Simpson + 误差（15）</td><td>证恒等式 + 估 |I−S|</td><td>加证 3 次代数精度与 O(h⁴)</td><td>给 |I−Tₙ|≤10⁻⁴ 估量级</td><td class="mono">4.1</td></tr>
+<tr><th scope="row">6</th><td>连续最小二乘（15）</td><td>目标 eˣ，基 {1,x}</td><td>目标 cos x，区间 [0,π]</td><td>目标 x²，基 {1,x} + 最小值</td><td class="mono">3.2</td></tr>
+<tr><th scope="row">7</th><td>样条极小性质（15）</td><td>(0,0),(1,1),(2,3) → ≥3/2</td><td>(0,1),(1,3),(2,4) → ≥3/2</td><td>(0,0),(1/2,1),(1,0) → ≥48</td><td class="mono">2.6</td></tr>
+<tr><th scope="row">8</th><td>Jacobi / GS（15）</td><td>三对角 a=3，两者收敛</td><td>Jacobi 发散、GS 收敛</td><td>a=4，两者收敛比快慢</td><td class="mono">5.4</td></tr>
+</tbody>
+</table>
+</div>
+
+<section class="paper" id="m1">
+<p class="ph">MOCK I · 150 分钟 · 100 分 · 闭卷</p>
+<h2><span class="no">卷 I</span>模拟卷一</h2>
+<ol class="qs">
+<li><span class="pt">10 分</span>设节点 \(x_k=a+kh\) 等距。问等距节点上的 Lagrange 插值是否稳定？请给出理由（写出 Lebesgue 常数的作用，并说明等距节点下 \(\Lambda_n\) 的增长量级）。</li>
+<li><span class="pt">10 分</span>确定 \(a,b\in\mathbb R\) 与 \(x_1\in(0,1]\)，使
+$$
+\int_0^1 f(x)\,\mathrm dx \approx a f(0)+b f(x_1)
+$$
+具有尽可能高的代数精度，并判断此时是否为 Gauss 型求积公式。</li>
+<li><span class="pt">10 分</span>设 \(f(x)\in C^3[0,1]\)，以 \(f(0)=0,\ f(1)=1,\ f'(1)=0\) 为插值条件构造二次多项式 \(p_2(x)\)，并估计误差 \(\|f-p_2\|_\infty\)。</li>
+<li><span class="pt">10 分</span>求 \(p_2(x)\in P_2\)，使
+$$
+p_2(x)=\arg\min_{p\in P_2}\max_{x\in[-1,1]}\left|4x^3-2x^2+x+5-p(x)\right|,
+$$
+并写出全部交错点。</li>
+<li><span class="pt">15 分</span>设 \(f(x)\in C^5[a,b]\)，\(h=\dfrac{b-a}{n}\)，\(x_k=a+kh\)。
+(1) 写出复合梯形公式 \(T_n(f)\) 与 \(T_{2n}(f)\) 的关系；
+(2) 证明 \(S(f)=\dfrac{4T_{2n}(f)-T_n(f)}{3}\) 是步长为 \(\frac h2\) 的复合 Simpson 公式；
+(3) 利用 \(|I(f)-T_n(f)|\) 估计 \(|I(f)-S(f)|\)。</li>
+<li><span class="pt">15 分</span>求解极小化问题：
+$$
+\min_{a,b\in\mathbb R}\int_0^1\left(e^x-a-bx\right)^2\mathrm dx.
+$$</li>
+<li><span class="pt">15 分</span>设 \(f(x)\in C^2[0,2]\)，且 \(f(0)=0,\ f(1)=1,\ f(2)=3\)。求证：
+$$
+\int_0^2\left[f''(x)\right]^2\mathrm dx\ge\frac32,
+$$
+并给出等号成立的条件。</li>
+<li><span class="pt">15 分</span>设
+$$
+A=\begin{pmatrix}3&-1&0\\-1&3&-1\\0&-1&3\end{pmatrix},\qquad b=\begin{pmatrix}1\\1\\1\end{pmatrix}.
+$$
+(1) 构造 Jacobi 迭代格式与 Gauss–Seidel 迭代格式；(2) 判断两种格式的收敛性（写出谱半径）。</li>
+</ol>
+
+<details class="ans"><summary>模拟卷一 · 答案与评分点（点击展开）</summary>
+<div class="body">
+
+<p class="a"><b>1</b>不稳定。插值算子 \(L_nf=\sum_{k=0}^n f(x_k)l_k(x)\) 的范数是 Lebesgue 常数 \(\Lambda_n=\max_x\sum_{k=0}^n|l_k(x)|\)。节点值带误差 \(\varepsilon_k\)（\(|\varepsilon_k|\le\varepsilon\)）时
+$$
+\|L_n\tilde f-L_nf\|_\infty\le\varepsilon\Lambda_n .
+$$
+等距节点上 \(\Lambda_n\sim\dfrac{2^{n+1}}{e\,n\ln n}\to\infty\)（指数增长），所以误差可被指数放大、插值过程不一致有界（Runge 现象即其表现）；故不稳定。对照：Chebyshev 节点 \(\Lambda_n=O(\ln n)\)，分段线性 \(\Lambda=1\)。</p>
+
+<p class="a"><b>2</b>按 \(1,x,x^2\) 精确：
+$$
+a+b=1,\qquad bx_1=\frac12,\qquad bx_1^2=\frac13 .
+$$
+后两式相除得 \(x_1=\dfrac{1/3}{1/2}=\dfrac23\)，\(b=\dfrac{1/2}{2/3}=\dfrac34\)，\(a=\dfrac14\)。验 \(x^3\)：
+$$
+b x_1^3=\frac34\cdot\frac{8}{27}=\frac29\ne\frac14,
+$$
+故最高代数精度为 2，不能再高。不是 Gauss 型：两点 Gauss 公式的节点必须是 \([0,1]\) 上二次正交多项式（移位 Legendre）的零点 \(\frac{1\pm1/\sqrt3}{2}\)，权重均为 \(\frac12\)；这里节点含端点 0、权重不等。</p>
+<div class="res">\(a=\frac14,\ b=\frac34,\ x_1=\frac23\)；最高 2 次；<b>不是 Gauss 型</b>。</div>
+
+<p class="a"><b>3</b>设 \(p_2=ax^2+bx+c\)。由 \(p_2(0)=0\Rightarrow c=0\)；\(p_2(1)=1\Rightarrow a+b=1\)；\(p_2'(1)=2a+b=0\)。解得 \(a=-1,\ b=2\)，故
+$$
+p_2(x)=-x^2+2x.
+$$
+重节点在 \(x=1\)（一阶导条件），余项因子为 \((x-0)(x-1)^2\)：
+$$
+f(x)-p_2(x)=\frac{f'''(\xi_x)}{6}\,x(x-1)^2 .
+$$
+\(\max_{[0,1]}|x(x-1)^2|=\dfrac{4}{27}\)（在 \(x=\frac13\) 取到），所以
+$$
+\|f-p_2\|_\infty\le\frac{2}{81}\|f'''\|_\infty .
+$$</p>
+<div class="res">\(p_2(x)=-x^2+2x\)；\(\ \|f-p_2\|_\infty\le\frac{2}{81}\|f'''\|_\infty\)。</div>
+
+<p class="a"><b>4</b>首项系数 \(a_3=4\)，\(n=2\)：
+$$
+p^*(x)=f(x)-\frac{a_3}{2^2}T_3(x)
+=4x^3-2x^2+x+5-(4x^3-3x)=-2x^2+4x+5 .
+$$
+误差 \(f-p^*=4x^3-3x=T_3(x)\)，故 \(\|f-p^*\|_\infty=1\)。交错点为 \(T_3(\cos\frac{k\pi}{3})=\pm1\)：
+$$
+x=1,\ \frac12,\ -\frac12,\ -1,
+$$
+误差依次 \(+1,-1,+1,-1\)。由交错定理（4 个交错点）知 \(p^*\) 唯一最佳。</p>
+<div class="res">\(p_2(x)=-2x^2+4x+5\)；最小误差 \(1\)；交错点 \(1,\frac12,-\frac12,-1\)。</div>
+
+<p class="a"><b>5</b>(1)
+$$
+T_n=h\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\frac12f(b)\right],\qquad
+T_{2n}=\frac12T_n+\frac h2\sum_{k=1}^n f(m_k),
+$$
+其中 \(m_k=a+(k-\frac12)h\)。(2) 由上式
+$$
+4T_{2n}-T_n=T_n+2h\sum_{k=1}^n f(m_k)
+=h\left[f(a)+f(b)+2\sum_{k=1}^{n-1}f(x_k)+4\sum_{k=1}^n f(m_k)\right],
+$$
+除以 3 正是 \(2n\) 等分（步长 \(h/2\)）的复合 Simpson 公式。 (3) 由 \(I-S=\frac43(I-T_{2n})-\frac13(I-T_n)\)，
+$$
+|I-S|\le\frac43|I-T_{2n}|+\frac13|I-T_n|.
+$$
+记 \(\varepsilon_n=\frac{(b-a)h^2}{12}\|f''\|_\infty\)，则 \(|I-T_n|\le\varepsilon_n\)、\(|I-T_{2n}|\le\varepsilon_n/4\)，故
+$$
+|I-S|\le\frac43\cdot\frac{\varepsilon_n}{4}+\frac13\varepsilon_n=\frac23\varepsilon_n .
+$$
+（若给实际误差 \(\delta_n=|I-T_n|\) 且按 \(h^2\) 的 \(1/4\) 比，写 \(|I-S|\le\frac23\delta_n\)；\(f\in C^5\) 还可给 \(\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)。）</p>
+<div class="res">恒等式成立；\(\ |I-S|\le\frac23\varepsilon_n\)（或 \(\frac23\delta_n\)）。</div>
+
+<p class="a"><b>6</b>设 \(\Phi(a,b)=\int_0^1(e^x-a-bx)^2dx\)。法方程：
+$$
+\begin{pmatrix}1&\frac12\\[2pt]\frac12&\frac13\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}
+=\begin{pmatrix}e-1\\[2pt]1\end{pmatrix},
+$$
+其中 \(\int_0^1e^xdx=e-1,\ \int_0^1xe^xdx=1\)。行列式 \(=\frac13-\frac14=\frac1{12}\)，解得
+$$
+a=\frac{(e-1)\cdot\frac13-\frac12}{\frac1{12}}=4e-10,\qquad
+b=\frac{1\cdot1-\frac12(e-1)}{\frac1{12}}=18-6e.
+$$
+验算：残差 \(r=e^x-a-bx\) 满足 \(\int_0^1r\,dx=0\)、\(\int_0^1rx\,dx=0\)。</p>
+<div class="res">\(a=4e-10,\quad b=18-6e\)。</div>
+
+<p class="a"><b>7</b>自然三次样条：\(M_0=M_2=0\)，中间三弯矩方程
+$$
+4M_1=6(y_0-2y_1+y_2)=6(0-2+3)=6\Rightarrow M_1=\frac32 .
+$$
+样条为
+$$
+S(x)=\begin{cases}
+\dfrac{x^3}{4}+\dfrac{3x}{4},&0\le x\le1,\\[2pt]
+\dfrac{(2-x)^3}{4}+\dfrac34(2-x)+3(x-1),&1\le x\le2.
+\end{cases}
+$$
+且 \(S''(x)=\frac32x\)（\(0\le x\le1\)），\(S''(x)=\frac32(2-x)\)（\(1\le x\le2\)），于是
+$$
+\int_0^2(S'')^2dx=\int_0^1\frac94x^2dx+\int_1^2\frac94(2-x)^2dx=\frac34+\frac34=\frac32 .
+$$
+对任意满足条件的 \(f\)，令 \(g=f-S\)，则 \(g(0)=g(1)=g(2)=0\)，\(\int_0^2S''g''dx=0\)（分部积分，\(S''(0)=S''(2)=0\)、\(S''\) 在 1 连续、\(S'''\) 逐段常数）。故
+$$
+\int_0^2(f'')^2dx=\int_0^2(S'')^2dx+\int_0^2(g'')^2dx\ge\frac32 .
+$$
+等号当且仅当 \(g''\equiv0\)，结合三个零点得 \(g\equiv0\)，即 \(f=S\)。</p>
+<div class="res">下界 \(\frac32\)；等号当且仅当 \(f\) 为上述自然三次样条。</div>
+
+<p class="a"><b>8</b>(1) 由方程
+$$3x_1-x_2=1,\qquad -x_1+3x_2-x_3=1,\qquad -x_2+3x_3=1,$$
+得
+$$
+\text{Jacobi:}\quad
+\begin{cases}
+x_1^{(k+1)}=\frac13(1+x_2^{(k)}),\\
+x_2^{(k+1)}=\frac13(1+x_1^{(k)}+x_3^{(k)}),\\
+x_3^{(k+1)}=\frac13(1+x_2^{(k)}),
+\end{cases}
+\qquad
+B_J=\begin{pmatrix}0&\frac13&0\\[2pt]\frac13&0&\frac13\\[2pt]0&\frac13&0\end{pmatrix},
+\quad f_J=\begin{pmatrix}\frac13\\\frac13\\\frac13\end{pmatrix}.
+$$
+Gauss–Seidel（每行用最新值）：
+$$
+\begin{cases}
+x_1^{(k+1)}=\frac13(1+x_2^{(k)}),\\
+x_2^{(k+1)}=\frac13(1+x_1^{(k+1)}+x_3^{(k)}),\\
+x_3^{(k+1)}=\frac13(1+x_2^{(k+1)}),
+\end{cases}
+\qquad
+B_{GS}=\begin{pmatrix}0&\frac13&0\\[2pt]0&\frac19&\frac13\\[2pt]0&\frac1{27}&\frac19\end{pmatrix},
+\quad f_{GS}=\begin{pmatrix}\frac13\\[2pt]\frac49\\[2pt]\frac{13}{27}\end{pmatrix}.
+$$
+(2) \(B_J\) 的特征值为 \(0,\pm\frac{\sqrt2}{3}\)，\(\rho(B_J)=\frac{\sqrt2}{3}&lt;1\)，Jacobi 收敛；\(B_{GS}\) 的特征值为 \(0,0,\frac29\)，\(\rho(B_{GS})=\frac29&lt;1\)，GS 收敛。且 \(\rho(B_{GS})=\rho(B_J)^2\)，GS 更快。（精确解 \(x^*=(\frac47,\frac57,\frac47)^T\)。）</p>
+<div class="res">两者均收敛：\(\rho(B_J)=\frac{\sqrt2}{3}\)，\(\rho(B_{GS})=\frac29\)；GS 更快。</div>
+
+</div>
+</details>
+</section>
+
+<section class="paper" id="m2">
+<p class="ph">MOCK II · 150 分钟 · 100 分 · 闭卷</p>
+<h2><span class="no">卷 II</span>模拟卷二</h2>
+<ol class="qs">
+<li><span class="pt">10 分</span>设 \(p_n\) 是以等距节点 \(x_k=\dfrac{k}{n}\) 对 \(f\in C[0,1]\) 的 Lagrange 插值多项式，\(\tilde p_n\) 是对扰动数据 \(\tilde f(x_k)=f(x_k)+\varepsilon_k\)（\(|\varepsilon_k|\le\varepsilon\)）作出的插值多项式。证明
+$$
+\|p_n-\tilde p_n\|_\infty\le\Lambda_n\varepsilon,
+$$
+并由此说明等距节点 Lagrange 插值的稳定性。</li>
+<li><span class="pt">10 分</span>确定 \(x_0,x_1\in[-1,1]\) 与 \(a\in\mathbb R\)，使
+$$
+\int_{-1}^1 f(x)\,\mathrm dx\approx f(x_0)+a f(x_1)
+$$
+具有尽可能高的代数精度，并判断是否为 Gauss 型求积公式。</li>
+<li><span class="pt">10 分</span>设 \(f(x)\in C^4[0,1]\)，以 \(f(0)=0,\ f'(0)=1,\ f(1)=2,\ f'(1)=0\) 为插值条件构造三次 Hermite 插值多项式 \(p_3(x)\)，并估计误差 \(\|f-p_3\|_\infty\)。</li>
+<li><span class="pt">10 分</span>求 \(p_2(x)\in P_2\)，使
+$$
+p_2(x)=\arg\min_{p\in P_2}\max_{x\in[-1,1]}\left|2x^3-x^2+3-p(x)\right|,
+$$
+并写出全部交错点。</li>
+<li><span class="pt">15 分</span>设 \(f(x)\in C^4[a,b]\)，\(h=\dfrac{b-a}{n}\)，\(T_n\) 为复合梯形公式。
+(1) 写出 \(T_n(f)\)；
+(2) 证明 \(S_{2n}(f)=\dfrac{4T_{2n}(f)-T_n(f)}{3}\) 是复合 Simpson 公式；
+(3) 证明该公式至少具有 3 次代数精度，并说明其误差阶为 \(O(h^4)\)。</li>
+<li><span class="pt">15 分</span>求 \(a,b\in\mathbb R\)，使
+$$
+\min_{a,b\in\mathbb R}\int_0^\pi\left(\cos x-a-bx\right)^2\mathrm dx
+$$
+达到最小，并求出 \(a,b\)。</li>
+<li><span class="pt">15 分</span>设 \(f(x)\in C^2[0,2]\)，且 \(f(0)=1,\ f(1)=3,\ f(2)=4\)。求证：
+$$
+\int_0^2\left[f''(x)\right]^2\mathrm dx\ge\frac32,
+$$
+并给出等号成立的条件。</li>
+<li><span class="pt">15 分</span>设
+$$
+A=\begin{pmatrix}1&1&1\\1&2&1\\1&1&2\end{pmatrix},\qquad b=\begin{pmatrix}1\\1\\1\end{pmatrix}.
+$$
+(1) 构造 Jacobi 迭代格式和 Gauss–Seidel 迭代格式；(2) 判断两种格式的收敛性（求谱半径）。</li>
+</ol>
+
+<details class="ans"><summary>模拟卷二 · 答案与评分点（点击展开）</summary>
+<div class="body">
+
+<p class="a"><b>1</b>记 \(l_k\) 为等距节点上的 Lagrange 基函数。两插值多项式之差为
+$$
+p_n(x)-\tilde p_n(x)=-\sum_{k=0}^n\varepsilon_k l_k(x),
+$$
+故
+$$
+|p_n(x)-\tilde p_n(x)|\le\sum_{k=0}^n|\varepsilon_k|\,|l_k(x)|
+\le\varepsilon\sum_{k=0}^n|l_k(x)|\le\varepsilon\Lambda_n,
+$$
+其中
+$$\Lambda_n=\max_{x\in[0,1]}\sum_{k=0}^n|l_k(x)|=\|L_n\|_{C\to C}.$$
+取上确界得 \(\|p_n-\tilde p_n\|_\infty\le\Lambda_n\varepsilon\)。等距节点上 \(\Lambda_n\sim\dfrac{2^{n+1}}{e\,n\ln n}\to\infty\)，放大倍数无界，所以等距 Lagrange 插值<b>不稳定</b>；最坏情况下数据误差可被指数放大，并出现 Runge 现象。</p>
+<div class="res">不等式由三角不等式与 \(\Lambda_n\) 定义直接得；等距 \(\Lambda_n\) 指数增长 ⇒ 不稳定。</div>
+
+<p class="a"><b>2</b>令公式对 \(1,x,x^2\) 精确：
+$$
+1+a=2\Rightarrow a=1;\qquad x_0+x_1=0;\qquad x_0^2+x_1^2=\frac23 .
+$$
+由 \(x_1=-x_0\) 得 \(2x_0^2=\frac23\Rightarrow x_0=\pm\frac1{\sqrt3},\ x_1=\mp\frac1{\sqrt3}\)。验 \(x^3\)：\(x_0^3+x_1^3=0=\int_{-1}^1x^3dx\)，仍精确；验 \(x^4\)：
+$$
+x_0^4+x_1^4=\frac29\ne\frac25=\int_{-1}^1x^4dx,
+$$
+故最高代数精度为 3。此时是 Gauss 型：节点 \(\pm\frac1{\sqrt3}\) 正是二次 Legendre 多项式 \(P_2(x)=\frac12(3x^2-1)\) 的两个零点，权重均为 1（正），即两点 Gauss–Legendre 公式。</p>
+<div class="res">\(a=1,\ \{x_0,x_1\}=\{\frac1{\sqrt3},-\frac1{\sqrt3}\}\)；最高 3 次；<b>是 Gauss 型</b>。</div>
+
+<p class="a"><b>3</b>设 \(p_3=ax^3+bx^2+cx+d\)。由 \(p_3(0)=0\Rightarrow d=0\)；\(p_3'(0)=1\Rightarrow c=1\)；\(p_3(1)=2\Rightarrow a+b+1=2\Rightarrow a+b=1\)；\(p_3'(1)=0\Rightarrow 3a+2b+1=0\)。解得 \(a=-3,\ b=4\)，所以
+$$
+p_3(x)=-3x^3+4x^2+x.
+$$
+四个条件对应重节点因子 \(x^2(x-1)^2\)，余项
+$$
+f(x)-p_3(x)=\frac{f^{(4)}(\xi_x)}{4!}\,x^2(x-1)^2 .
+$$
+\(\max_{[0,1]}x^2(x-1)^2=\dfrac1{16}\)（在 \(x=\frac12\) 取到），故
+$$
+\|f-p_3\|_\infty\le\frac{1}{24\cdot16}\|f^{(4)}\|_\infty=\frac{1}{384}\|f^{(4)}\|_\infty .
+$$</p>
+<div class="res">\(p_3(x)=-3x^3+4x^2+x\)；\(\ \|f-p_3\|_\infty\le\frac{1}{384}\|f^{(4)}\|_\infty\)。</div>
+
+<p class="a"><b>4</b>首项系数 \(a_3=2\)：
+$$
+p^*(x)=2x^3-x^2+3-\frac24(4x^3-3x)=-x^2+\frac32x+3.
+$$
+误差
+$$
+f-p^*=2x^3-\frac32x=\frac12(4x^3-3x)=\frac12T_3(x),
+$$
+故 \(\|f-p^*\|_\infty=\dfrac12\)。交错点 \(x=1,\frac12,-\frac12,-1\)，误差依次 \(+\frac12,-\frac12,+\frac12,-\frac12\)。</p>
+<div class="res">\(p_2(x)=-x^2+\frac32x+3\)；最小误差 \(\frac12\)；交错点 \(1,\frac12,-\frac12,-1\)。</div>
+
+<p class="a"><b>5</b>(1) \(T_n(f)=h\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\frac12f(b)\right]\)。 (2) 与 2025 Q5 同一恒等式：记 \(m_k=a+(k-\frac12)h\)，则 \(T_{2n}=\frac12T_n+\frac h2\sum_{k=1}^nf(m_k)\)，整理得 \(4T_{2n}-T_n=3S_{2n}\)。 (3) 单个面板 \([x_{2j-2},x_{2j}]\)（宽 \(h\)，中点 \(x_{2j-1}\)）上 Simpson 公式为
+$$
+\frac h6\left[f(x_{2j-2})+4f(x_{2j-1})+f(x_{2j})\right].
+$$
+平移到中点 0、半宽 \(\frac h2\)：对 \(1,x,x^2,x^3\) 直接验证均精确（奇函数项积分为 0，二次项两边都为 \(\frac{h^3}{12}\)），故对三次多项式精确；求和后 \(S_{2n}\) 至少 3 次代数精度。对 \(x^4\) 不精确：在 \([0,1]\) 上取 \(2n=2\)（节点 \(0,\frac12,1\)），公式给 \(\frac16\left[0+4\left(\frac12\right)^4+1\right]=\frac5{24}\ne\frac15=\int_0^1x^4\,\mathrm dx\)。故代数精度恰为 3。误差阶由复合 Simpson 余项：\(I-S_{2n}=-\frac{b-a}{180}\left(\frac h2\right)^4f^{(4)}(\eta)=O(h^4)\)。</p>
+<div class="res">(2) 恒等式同上；(3) 单面板对 \(x^0\)–\(x^3\) 精确、对 \(x^4\) 不精确 ⇒ 代数精度 3；误差 \(O(h^4)\)（标准常数 \(\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)）。</div>
+
+<p class="a"><b>6</b>法方程（基 \(\{1,x\}\)，区间 \([0,\pi]\)）：
+$$
+\begin{pmatrix}\pi&\frac{\pi^2}{2}\\[2pt]\frac{\pi^2}{2}&\frac{\pi^3}{3}\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}
+=\begin{pmatrix}\int_0^\pi\cos x\,dx\\[2pt]\int_0^\pi x\cos x\,dx\end{pmatrix}
+=\begin{pmatrix}0\\-2\end{pmatrix},
+$$
+其中
+$$\int_0^\pi x\cos x\,dx=[x\sin x+\cos x]_0^\pi=-1-1=-2.$$
+行列式 \(\frac{\pi^4}{3}-\frac{\pi^4}{4}=\frac{\pi^4}{12}\)，故
+$$
+a=\frac{0\cdot\frac{\pi^3}{3}-\frac{\pi^2}{2}(-2)}{\pi^4/12}=\frac{12}{\pi^2},\qquad
+b=\frac{\pi\cdot(-2)-0}{\pi^4/12}=-\frac{24}{\pi^3}.
+$$</p>
+<div class="res">\(a=\dfrac{12}{\pi^2},\quad b=-\dfrac{24}{\pi^3}\)。</div>
+
+<p class="a"><b>7</b>自然样条：\(h=1,\ M_0=M_2=0\)，中间方程
+$$
+4M_1=\frac{6}{h^2}(y_0-2y_1+y_2)=6(1-6+4)=-6\Rightarrow M_1=-\frac32 .
+$$
+样条与二阶导：
+$$
+S(x)=\begin{cases}
+-\dfrac{x^3}{4}+1+\dfrac94x,&0\le x\le1,\\[2pt]
+-\dfrac{(2-x)^3}{4}+\dfrac{13}{4}(2-x)+4(x-1),&1\le x\le2,
+\end{cases}
+$$
+$$
+S''(x)=-\frac32x\ (0\le x\le1),\qquad S''(x)=-\frac32(2-x)\ (1\le x\le2).
+$$
+能量
+$$
+\int_0^2(S'')^2dx=2\int_0^1\frac94x^2dx=\frac32 .
+$$
+对 \(g=f-S\)（\(g(0)=g(1)=g(2)=0\)），同上分部积分得 \(\int_0^2S''g''dx=0\)，故
+$$
+\int_0^2(f'')^2dx=\frac32+\int_0^2(g'')^2dx\ge\frac32,
+$$
+等号当且仅当 \(g''\equiv0\Rightarrow g\) 分段线性且三点为零 \(\Rightarrow g\equiv0\Rightarrow f=S\)。</p>
+<div class="res">下界 \(\frac32\)；等号当且仅当 \(f\) 为上述自然三次样条。</div>
+
+<p class="a"><b>8</b>(1) 由
+$$x_1+x_2+x_3=1,\qquad x_1+2x_2+x_3=1,\qquad x_1+x_2+2x_3=1,$$
+得
+$$
+\text{Jacobi:}\quad
+x_1^{k+1}=1-x_2^k-x_3^k,\quad
+x_2^{k+1}=\frac{1-x_1^k-x_3^k}{2},\quad
+x_3^{k+1}=\frac{1-x_1^k-x_2^k}{2},
+$$
+$$
+B_J=\begin{pmatrix}0&-1&-1\\-\frac12&0&-\frac12\\-\frac12&-\frac12&0\end{pmatrix},\qquad
+f_J=\begin{pmatrix}1\\\frac12\\\frac12\end{pmatrix}.
+$$
+其特征多项式
+$$\det(\lambda I-B_J)=\lambda^3-\frac54\lambda-\frac12=(\lambda-\frac12)(\lambda^2+\frac12\lambda-1),$$
+特征值
+$$
+\frac12,\quad \frac{-1+\sqrt{17}}4,\quad \frac{-1-\sqrt{17}}4,
+$$
+故
+$$
+\rho(B_J)=\frac{1+\sqrt{17}}4\approx1.2808&gt;1,
+$$
+Jacobi <b>发散</b>。Gauss–Seidel：
+$$
+x_1^{k+1}=1-x_2^k-x_3^k,\quad
+x_2^{k+1}=\frac{1-x_1^{k+1}-x_3^k}{2},\quad
+x_3^{k+1}=\frac{1-x_1^{k+1}-x_2^{k+1}}{2},
+$$
+化简得
+$$
+B_{GS}=\begin{pmatrix}0&-1&-1\\0&\frac12&0\\0&\frac14&\frac12\end{pmatrix},\qquad
+f_{GS}=\begin{pmatrix}1\\0\\0\end{pmatrix}.
+$$
+\(B_{GS}\) 的特征值为 \(0,\frac12,\frac12\)，故 \(\rho(B_{GS})=\frac12&lt;1\)，GS <b>收敛</b>（精确解 \(x^*=(1,0,0)^T\)）。</p>
+<div class="res">Jacobi \(\rho=\frac{1+\sqrt{17}}4&gt;1\) 发散；GS \(\rho=\frac12&lt;1\) 收敛。</div>
+
+</div>
+</details>
+</section>
+
+<section class="paper" id="m3">
+<p class="ph">MOCK III · 150 分钟 · 100 分 · 闭卷</p>
+<h2><span class="no">卷 III</span>模拟卷三</h2>
+<ol class="qs">
+<li><span class="pt">10 分</span>比较等距节点 Lagrange 插值与分段线性插值的稳定性，说明为什么分段低次插值在数值上更稳定。</li>
+<li><span class="pt">10 分</span>确定 \(a,b,c\in\mathbb R\)，使
+$$
+\int_0^1 f(x)\,\mathrm dx\approx a f(0)+b f\!\left(\tfrac12\right)+c f(1)
+$$
+具有尽可能高的代数精度，求出最高代数精度，并判断是否为 Gauss 型求积公式。</li>
+<li><span class="pt">10 分</span>设 \(f(x)\in C^3[0,1]\)，以 \(f(0)=0,\ f'(0)=1,\ f(1)=0\) 为插值条件构造二次多项式 \(p_2(x)\)，并估计误差 \(\|f-p_2\|_\infty\)。</li>
+<li><span class="pt">10 分</span>求 \(p_2(x)\in P_2\)，使
+$$
+p_2(x)=\arg\min_{p\in P_2}\max_{x\in[0,2]}\left|x^3-p(x)\right|,
+$$
+并写出全部交错点。</li>
+<li><span class="pt">15 分</span>设 \(T_n\) 为 \(n\) 等分复合梯形公式，\(S_{2n}\) 为 \(2n\) 等分（步长 \(\frac h2\)）的复合 Simpson 公式，其中 \(h=\dfrac{b-a}{n}\)。
+(1) 写出 \(T_n\) 与 \(S_{2n}\)；
+(2) 证明 \(4T_{2n}-T_n=3S_{2n}\)；
+(3) 若 \(|I(f)-T_n(f)|\le10^{-4}\)，且梯形公式误差按 \(h^2\) 衰减（步长减半误差约缩为 \(\frac14\)），估计 \(|I(f)-S_{2n}(f)|\)；并解释为什么 \(S_{2n}\) 的误差阶是 \(O(h^4)\)。</li>
+<li><span class="pt">15 分</span>求 \(a,b\in\mathbb R\)，使
+$$
+\min_{a,b\in\mathbb R}\int_0^1\left(x^2-a-bx\right)^2\mathrm dx
+$$
+达到最小，并求最小值。</li>
+<li><span class="pt">15 分</span>设 \(f(x)\in C^2[0,1]\)，且 \(f(0)=0,\ f\!\left(\tfrac12\right)=1,\ f(1)=0\)。求证：
+$$
+\int_0^1\left[f''(x)\right]^2\mathrm dx\ge48,
+$$
+并给出等号成立的条件。</li>
+<li><span class="pt">15 分</span>设
+$$
+A=\begin{pmatrix}4&1&0\\1&4&1\\0&1&4\end{pmatrix},\qquad b=\begin{pmatrix}1\\2\\3\end{pmatrix}.
+$$
+(1) 构造 Jacobi 迭代格式与 Gauss–Seidel 迭代格式；(2) 判断两种格式的收敛性，并比较快慢。</li>
+</ol>
+
+<details class="ans"><summary>模拟卷三 · 答案与评分点（点击展开）</summary>
+<div class="body">
+
+<p class="a"><b>1</b>全局等距 Lagrange：Lebesgue 常数 \(\Lambda_n\sim\dfrac{2^{n+1}}{e\,n\ln n}\to\infty\)，扰动误差被指数放大，且存在连续函数使插值多项式发散（Runge）。分段线性插值：设 \(I_hf\) 为以节点 \(x_k\) 构造的分段一次插值，其基函数 \(\varphi_k\) 是支集在 \([x_{k-1},x_{k+1}]\) 的“帽函数”。在任一子区间 \([x_k,x_{k+1}]\) 上只有 \(\varphi_k,\varphi_{k+1}\) 非零且均为非负、和为 1，因此
+$$
+\Lambda=\max_x\sum_k|\varphi_k(x)|=\max_x\left(\frac{x_{k+1}-x}{h}+\frac{x-x_k}{h}\right)=1.
+$$
+所以数据扰动不被放大（\(\|I_h\tilde f-I_hf\|_\infty\le\varepsilon\)）；误差由局部逼近控制：\(f\in C^2\) 时 \(\|f-I_hf\|_\infty\le\frac{h^2}{8}\|f''\|_\infty\to0\)。局部支集限制误差传播，故数值上稳定。</p>
+<div class="res">等距 Lagrange：\(\Lambda_n\) 指数增长不稳定；分段线性：\(\Lambda=1\)，且 \(O(h^2)\) 收敛 ⇒ 稳定。</div>
+
+<p class="a"><b>2</b>令公式对 \(1,x,x^2\) 精确：
+$$
+a+b+c=1,\qquad \frac12b+c=\frac12,\qquad \frac14b+c=\frac13 .
+$$
+后两式相减得 \(\frac14b=\frac16\Rightarrow b=\frac23\)，\(c=\frac12-\frac13=\frac16\)，\(a=1-\frac23-\frac16=\frac16\)。验 \(x^3\)：
+$$
+\frac16\cdot0^3+\frac23\cdot\left(\frac12\right)^3+\frac16\cdot1^3=\frac1{12}+\frac16=\frac14=\int_0^1x^3dx,
+$$
+仍精确；验 \(x^4\)：
+$$
+\frac23\cdot\frac1{16}+\frac16=\frac1{24}+\frac4{24}=\frac5{24}\ne\frac15,
+$$
+故最高代数精度为 3，即复合 Simpson（单区间）公式。它<b>不是 Gauss 型</b>：3 点 Gauss 公式可达到 \(2\cdot3-1=5\) 次代数精度，节点应为三次 Legendre 多项式的零点，而不是固定等距节点 \(0,\frac12,1\)。</p>
+<div class="res">\(a=\frac16,\ b=\frac23,\ c=\frac16\)；最高 3 次；<b>不是 Gauss 型</b>。</div>
+
+<p class="a"><b>3</b>设 \(p_2=ax^2+bx+c\)。由 \(p_2(0)=0\Rightarrow c=0\)；\(p_2'(0)=1\Rightarrow b=1\)；\(p_2(1)=0\Rightarrow a+1=0\Rightarrow a=-1\)。故
+$$
+p_2(x)=x-x^2.
+$$
+重节点在 \(x=0\)，余项因子 \(x^2(x-1)\)：
+$$
+f(x)-p_2(x)=\frac{f'''(\xi_x)}{6}\,x^2(x-1),\qquad
+\max_{[0,1]}|x^2(x-1)|=\frac{4}{27},
+$$
+所以
+$$
+\|f-p_2\|_\infty\le\frac16\cdot\frac{4}{27}\|f'''\|_\infty=\frac{2}{81}\|f'''\|_\infty .
+$$</p>
+<div class="res">\(p_2(x)=x-x^2\)；\(\ \|f-p_2\|_\infty\le\frac{2}{81}\|f'''\|_\infty\)。</div>
+
+<p class="a"><b>4</b>先换元 \(t=x-1\in[-1,1]\)，则 \(x=t+1\)，
+$$
+x^3=t^3+3t^2+3t+1.
+$$
+在 \(t\) 变量下首项系数为 1，最佳二次逼近为
+$$
+x^3-\frac14T_3(t)=t^3+3t^2+3t+1-\left(t^3-\frac34t\right)=3t^2+\frac{15}{4}t+1.
+$$
+换回 \(x\)：
+$$p^*(x)=3(x-1)^2+\frac{15}{4}(x-1)+1=3x^2-\frac94x+\frac14.$$
+误差
+$$
+x^3-p^*(x)=\frac14T_3(x-1)=\frac14\left[4(x-1)^3-3(x-1)\right],
+$$
+故 \(\max_{[0,2]}|x^3-p^*|=\frac14\)。交错点由 \(x-1=\cos\frac{k\pi}{3}\) 得
+$$
+x=2,\ \frac32,\ \frac12,\ 0,
+$$
+误差依次 \(+\frac14,-\frac14,+\frac14,-\frac14\)。</p>
+<div class="res">\(p_2(x)=3x^2-\frac94x+\frac14\)；最小误差 \(\frac14\)；交错点 \(2,\frac32,\frac12,0\)。</div>
+
+<p class="a"><b>5</b>(1) 记 \(x_k=a+kh\)，\(m_k=a+(k-\frac12)h\)：
+$$
+T_n=h\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\frac12f(b)\right],
+$$
+$$
+S_{2n}=\frac h6\left[f(a)+f(b)+2\sum_{k=1}^{n-1}f(x_k)+4\sum_{k=1}^nf(m_k)\right].
+$$
+(2) 由 \(T_{2n}=\frac12T_n+\frac h2\sum_{k=1}^nf(m_k)\)，得 \(4T_{2n}-T_n=T_n+2h\sum f(m_k)=3S_{2n}\)。 (3) 由恒等式
+$$
+I-S_{2n}=\frac43(I-T_{2n})-\frac13(I-T_n),
+$$
+$$
+|I-S_{2n}|\le\frac43|I-T_{2n}|+\frac13|I-T_n|\le\frac43\cdot\frac14\cdot10^{-4}+\frac13\cdot10^{-4}=\frac23\times10^{-4}.
+$$
+（若记 \(|I-T_{2n}|\le\frac14|I-T_n|\) 为一般情形。误差阶：梯形误差展开为 \(I-T_n=c_2h^2+c_4h^4+\cdots\)，则 \(I-T_{2n}=c_2\frac{h^2}{4}+c_4\frac{h^4}{16}+\cdots\)，组合 \(\frac43(I-T_{2n})-\frac13(I-T_n)\) 把 \(c_2h^2\) 项精确消掉，主项变成 \(-c_4h^4/4\)，故 \(O(h^4)\)；标准常数为 \(\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)。）</p>
+<div class="res">(2) 恒等式成立；(3) \(|I-S_{2n}|\le\frac23\times10^{-4}\)；\(h^2\) 项在组合中相消，余项 \(O(h^4)\)。</div>
+
+<p class="a"><b>6</b>设 \(\Phi(a,b)=\int_0^1(x^2-a-bx)^2dx\)。法方程（基 \(\{1,x\}\)）：
+$$
+\begin{pmatrix}1&\frac12\\[2pt]\frac12&\frac13\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}
+=\begin{pmatrix}\int_0^1x^2dx\\[2pt]\int_0^1x^3dx\end{pmatrix}
+=\begin{pmatrix}\frac13\\[2pt]\frac14\end{pmatrix}.
+$$
+行列式 \(\frac1{12}\)，解得
+$$
+a=\frac{\frac13\cdot\frac13-\frac12\cdot\frac14}{1/12}=\frac{1/9-1/8}{1/12}=-\frac16,\qquad
+b=\frac{1\cdot\frac14-\frac12\cdot\frac13}{1/12}=\frac{1/12}{1/12}=1.
+$$
+所以 \(p^*(x)=x-\dfrac16\)。最小值为
+$$
+\Phi_{\min}=\int_0^1x^4dx-\left(a\int_0^1x^2dx+b\int_0^1x^3dx\right)
+=\frac15-\left(-\frac1{18}+\frac14\right)=\frac15-\frac7{36}=\frac1{180}.
+$$
+（验算：残差 \(x^2-x+\frac16\) 与 \(1,x\) 都正交。）</p>
+<div class="res">\(a=-\frac16,\quad b=1\)；最小值 \(\frac1{180}\)。</div>
+
+<p class="a"><b>7</b>节点 \(0,\frac12,1\)，\(h=\frac12\)，\(y_0=0,y_1=1,y_2=0\)；自然边界 \(M_0=M_2=0\)。中间方程
+$$
+4M_1=\frac{6}{h^2}(y_0-2y_1+y_2)=\frac{6}{\frac14}(-2)=-48\Rightarrow M_1=-12.
+$$
+样条为
+$$
+S(x)=\begin{cases}
+-4x^3+3x,&0\le x\le\frac12,\\[2pt]
+-4(1-x)^3+3(1-x),&\frac12\le x\le1,
+\end{cases}
+$$
+其
+$$
+S''(x)=\begin{cases}-24x,&0\le x\le\frac12,\\ -24(1-x),&\frac12\le x\le1,\end{cases}
+$$
+且 \(S''(0)=S''(1)=0\)，\(S''(\frac12^-)=S''(\frac12^+)=-12\)。能量
+$$
+\int_0^1(S'')^2dx=2\int_0^{1/2}576x^2dx
+=2\cdot576\cdot\frac{1}{24}=48.
+$$
+对任意 \(f\)，令 \(g=f-S\)，则 \(g(0)=g(\frac12)=g(1)=0\)；分段分部积分（\(S''\) 在 \(\frac12\) 连续、两端为 0，\(S'''\) 逐段常数）得 \(\int_0^1S''g''dx=0\)，于是
+$$
+\int_0^1(f'')^2dx=48+\int_0^1(g'')^2dx\ge48.
+$$
+等号当且仅当 \(g''\equiv0\)，即 \(g\) 在两段上各为一次函数；由 \(g(0)=g(\frac12)=g(1)=0\) 得 \(g\equiv0\)，即 \(f=S\)。</p>
+<div class="res">下界 \(48\)；等号当且仅当 \(f\) 为上述自然三次样条。</div>
+
+<p class="a"><b>8</b>(1) 由
+$$4x_1+x_2=1,\qquad x_1+4x_2+x_3=2,\qquad x_2+4x_3=3,$$
+得
+$$
+\text{Jacobi:}\quad
+x_1^{k+1}=\frac{1-x_2^k}{4},\quad
+x_2^{k+1}=\frac{2-x_1^k-x_3^k}{4},\quad
+x_3^{k+1}=\frac{3-x_2^k}{4},
+$$
+$$
+B_J=\begin{pmatrix}0&-\frac14&0\\[2pt]-\frac14&0&-\frac14\\[2pt]0&-\frac14&0\end{pmatrix},\qquad
+f_J=\begin{pmatrix}\frac14\\[2pt]\frac12\\[2pt]\frac34\end{pmatrix}.
+$$
+\(\det(\lambda I-B_J)=\lambda(\lambda^2-\frac18)\)，特征值 \(0,\pm\frac{\sqrt2}{4}\)，故
+$$
+\rho(B_J)=\frac{\sqrt2}{4}&lt;1,
+$$
+Jacobi 收敛。Gauss–Seidel：
+$$
+x_1^{k+1}=\frac{1-x_2^k}{4},\quad
+x_2^{k+1}=\frac{2-x_1^{k+1}-x_3^k}{4},\quad
+x_3^{k+1}=\frac{3-x_2^{k+1}}{4},
+$$
+化简得
+$$
+B_{GS}=\begin{pmatrix}0&-\frac14&0\\[2pt]0&\frac1{16}&-\frac14\\[2pt]0&-\frac1{64}&\frac1{16}\end{pmatrix},\qquad
+f_{GS}=\begin{pmatrix}\frac14\\[2pt]\frac7{16}\\[2pt]\frac{41}{64}\end{pmatrix}.
+$$
+\(B_{GS}\) 的特征值为 \(0,0,\frac18\)，故 \(\rho(B_{GS})=\frac18&lt;1\)，GS 也收敛；且 \(\rho(B_{GS})=\rho(B_J)^2\)，GS 更快。（精确解 \(x^*=(\frac5{28},\frac27,\frac{19}{28})^T\)。）</p>
+<div class="res">两者均收敛：\(\rho(B_J)=\frac{\sqrt2}{4}\)，\(\rho(B_{GS})=\frac18\)；GS 更快。</div>
+
+</div>
+</details>
+</section>
+
+<h2><span class="no">END</span>使用与核对</h2>
+<div class="note"><b>怎么用这三套：</b>① 每套限时 150 分钟、闭卷，按 10 分题约 10–12 分钟、15 分题约 15–18 分钟控制；② 改完先只对“结果框”，错题回到 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2 §03 模板表</a> 找是哪一步没套上；③ 三套全过一遍后，回做 2025 原卷，目标 8 题全对、证明题步骤不缺。</div>
+
+<footer>
+<p>三套模拟卷与 2025 原卷的数值结论均由 <code>verify_na2025.js</code> 核对（插值条件、法方程残差、Chebyshev 交错点、复合梯形恒等式、自然样条能量与等号函数、Jacobi/GS 特征值与迭代格式等 110 项全过）；公式由 <code>verify_formulas.js</code> 编译检查。</p>
+<p>本页是复习件，不替代教学页；概念回 <a href="./index.html">数值分析系列</a>。离线时公式不渲染，文字与答案结论完整。</p>
+</footer>
+
+</div>
+</body>
+</html>

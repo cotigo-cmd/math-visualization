@@ -68,11 +68,21 @@ footer code{font-family:var(--mono);background:var(--sheet);border:1px solid var
 <p class="lead">数值分析课程讲义（2026）的配套交互页。每页一个可拖动的实验台，页内所有数字都由工作区脚本实测得出，不做「看起来合理」的填充。 不必是本校学生——页面按概念命名，任何数值分析教材都能对应上。</p>
 <p class="meta">课件 5 章 20 讲 · 2026-10-25 起由课本目录切换为课件目录 · 页面零依赖、可离线打开（公式渲染需联网）</p>
 
-<h2>期末复习 · 复习件 <span>R1</span></h2>
+<h2>期末复习 · 复习件 <span>R1–R3</span></h2>
+
+<a class="card" href="./2025真题全解-题型对比与复习计划.html">
+<p class="t"><span class="tag live">已上线</span><span class="tag ch">NA-R2</span>2025 真题全解：八题 + 题型对比 + 修订版复习计划</p>
+<p class="d">最新 A 卷 8 题（4×10+4×15）逐题全解 · 与 2016–2021 六卷的分值/题型对比 · 明确剔除条件数/非线性迭代/外推失效等旧难题 · 7 天与 3 天修订版排期 · 八类变式雷达</p>
+</a>
+
+<a class="card" href="./模拟卷三套-按2025题型.html">
+<p class="t"><span class="tag live">已上线</span><span class="tag ch">NA-R3</span>三套模拟卷：按 2025 八题型配题</p>
+<p class="d">每套 4×10+4×15，题号顺序与 2025 一一对应；含 Jacobi 发散 / GS 收敛反例与区间换元；每题答案折叠展开，全部数值经闸门核对</p>
+</a>
 
 <a class="card" href="./期末复习-六套卷考点地图.html">
-<p class="t"><span class="tag live">已上线</span><span class="tag ch">NA-R1</span>期末复习：六套 A 卷的考点地图</p>
-<p class="d">课件 19 讲 / 作业 8 份 / 历年 6 套卷三源交叉：分值地图、五大必考骨架、38.5% 无作业区、三周排期、八条红线</p>
+<p class="t"><span class="tag live">已上线</span><span class="tag ch">NA-R1</span>期末复习：六套 A 卷的考点地图（旧卷，作对比参照）</p>
+<p class="d">课件 19 讲 / 作业 8 份 / 历年 6 套卷三源交叉：分值地图、五大必考骨架、38.5% 无作业区、三周排期、八条红线。2025 新卷已把其中条件数/非线性等难题剔除，主计划以 NA-R2 为准</p>
 </a>
 
 <h2>第 1 讲 · 绪论与误差分析 <span>ch01</span></h2>
@@ -139,7 +149,7 @@ footer code{font-family:var(--mono);background:var(--sheet);border:1px solid var
 </div>
 
 <footer>
-<p>另有一份复习件 NA-R1（<a href="./期末复习-六套卷考点地图.html">期末考点地图</a>）：按历年 A 卷分值排序的权重判断，不是教学页。</p>
+<p>另有三份复习件：<a href="./2025真题全解-题型对比与复习计划.html">NA-R2 · 2025 真题全解与修订版计划</a>（主计划）、<a href="./模拟卷三套-按2025题型.html">NA-R3 · 三套模拟卷</a>、<a href="./期末复习-六套卷考点地图.html">NA-R1 · 旧六卷考点地图</a>（作对比参照）。均不是教学页。</p>
 <p>已上线九页的讲次归属：「绪论」= 第 1 讲，「Lagrange 插值」= 第 2.1–2.2 讲，「Newton 插值」= 第 2.3 讲，「Hermite 插值」= 第 2.4 讲，「分段插值」= 第 2.5 讲，「三次样条」= 第 2.6 讲，「最佳一致逼近」= 第 3.1 讲，「数值积分」= 第 4.1–4.2 讲，「非线性方程迭代法」= 第 5.5 讲前半；九页内容均可用对应讲次复核。</p>
 <p>校验：数值脚本在工作区根 <code>math_visualization/</code>（相对路径 <code>../../verify_runge.js</code> 等）；公式用 <code>../../verify_formulas.js</code> 本地编译，要求 0 failed。</p>
 </footer>

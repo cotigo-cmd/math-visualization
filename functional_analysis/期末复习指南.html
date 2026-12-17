@@ -8,8 +8,9 @@
   维护说明（给未来的自己）：
   1. 本页 = 泛函分析复习件第 1 页（图号 FA-R1），素材是 2024 卷 A 与 2025 卷 A 两份期末卷，
      各 7 题 100 分，共 14 题。页内只写「章节 + 题号」，不写学校、院系、任课教师（脱敏硬规则）。
-  2. 组织逻辑：§00 逐题对照 → §01 题量分布 → §02 十二类证明骨架 → §03 真题与解析（两卷 14 题完整解答）
-     → §04 定理依赖链 → §05 反例清单 → §06 时间表 → §07 判定红线。五层：考什么 / 怎么证 / 原题怎么写 / 背什么 / 哪里会错。
+  2. 组织逻辑：§00 逐题对照 → §01 题量分布 → §02 十二类证明骨架 → §03 真题与解析（两卷 14 题三块式：严谨解答 / 草稿纸·这样想 / 问题卡）
+     → §04 定理依赖链 → §05 反例清单 → §06 时间表 → §07 判定红线。五层：考什么 / 怎么证 / 原题怎么写（+ 怎么想 + 问题卡）/ 背什么 / 哪里会错。
+  2b. 问题卡（长期规则）：每张 .q 卡末尾有 <details class="qa">，用户提问后在此追加「问 + 精简答」；卡内已放好可提问方向与相关链接。
   3. 数值结论全部由工作区根 verify_fa_guide.js 实测（20 项），改数字前先跑它：
        · ‖T‖=1 对 p=1,2,∞ 三种诱导范数分别核对（截断 400 的 σ_max 幂迭代 = 1.000000000000000）
        · ‖Tⁿ‖=1/n! 由矩阵直接相乘核对 n=1..4；表里 (1/n!)^(1/n) 是闭式，不是拟合
@@ -155,12 +156,37 @@ table.tb.sm{font-size:12.8px}
 .qt{font-size:12px;color:var(--ink2);font-family:var(--mono)}
 .qb{padding:12px 20px 6px}
 .qb .stem{font-size:14.2px;margin:6px 0;color:#262c4a;line-height:1.85}
-.sol{padding:2px 20px 16px;border-top:1px dashed var(--line-2);margin-top:6px}
-.sol .slab{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--indigo);
- font-weight:700;margin:12px 0 2px}
+.lab3{font-family:var(--mono);font-size:10.8px;letter-spacing:.12em;color:var(--indigo);
+ font-weight:700;margin:14px 20px 3px;display:block}
+.lab3.v{color:var(--violet)}
+.sol{background:#f4f7fd;border-left:3px solid var(--indigo);padding:4px 14px 8px;
+ border-radius:0 8px 8px 0;margin:0 20px}
 .sol ol{margin:6px 0;padding-left:22px}
 .sol ol li{margin:7px 0}
 .sol .pit{margin-top:12px}
+.draft{background:#faf7fd;border-left:3px solid var(--violet);padding:4px 14px 8px;
+ border-radius:0 8px 8px 0;margin:0 20px}
+.draft p{margin:5px 0;font-size:13.5px;line-height:1.78}
+.draft b{color:#5b3a86}
+.draft ul{margin:4px 0;padding-left:20px}
+.draft li{margin:3px 0;font-size:13.5px;line-height:1.75}
+.kp{font-size:12.4px;margin:10px 20px 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 20px 0;padding:6px 10px;border-radius:7px;
+ background:#f7f8fd;border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:10px 20px 6px;
+ background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);
+ list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.1px;margin:5px 0;line-height:1.75}
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
  font-size:13px;color:var(--ink2)}
 .pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
@@ -174,6 +200,11 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
 @media(max-width:640px){
  .crow{grid-template-columns:104px 1fr 30px}
  .crow .nm{font-size:12px}
+ .qb{padding:10px 12px 4px}
+ .lab3{margin:14px 12px 3px}
+ .sol,.draft{margin:0 12px;padding:4px 10px 8px}
+ .kp,.rel{margin-left:12px;margin-right:12px}
+ details.qa{margin:10px 12px 6px}
  .cv .row{grid-template-columns:96px 1fr}
  .cv .k{font-size:11.2px;padding:6px 7px}
  .cv .v{font-size:12.6px;padding:6px 9px}
@@ -195,14 +226,14 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
 </div>
 
 <h1>从两份卷子倒推复习顺序</h1>
-<p class="lead">两卷各 7 题、各 100 分，合起来 14 题。按考点归并之后只剩 <strong>12 类</strong>，而且分布极不均匀：<strong>11 题是「算子」题</strong>（有界性、对偶、谱、紧、Hilbert 结构），<strong>3 题是「空间」题</strong>（可分、包含、弱收敛）。这一页按五层组织——考什么（逐题对照）、怎么证（12 个骨架）、原题怎么写（§03 逐题完整解答）、背什么（定理依赖链）、哪里会错（判定红线）。骨架只给关键一步，完整解答在 §03，两处对照着看。</p>
+<p class="lead">两卷各 7 题、各 100 分，合起来 14 题。按考点归并之后只剩 <strong>12 类</strong>，而且分布极不均匀：<strong>11 题是「算子」题</strong>（有界性、对偶、谱、紧、Hilbert 结构），<strong>3 题是「空间」题</strong>（可分、包含、弱收敛）。这一页按五层组织——考什么（逐题对照）、怎么证（12 个骨架）、原题怎么写（§03 逐题三块：严谨解答 / 草稿纸 / 问题卡）、背什么（定理依赖链）、哪里会错（判定红线）。骨架只给关键一步，完整解答在 §03，两处对照着看。</p>
 <p class="hint">页内所有数值由 <span class="mono">verify_fa_guide.js</span> 实测（20 项，含三种诱导范数、‖Tⁿ‖=1/n!、弱收敛例子的内积衰减）。</p>
 
 <div class="note b">
 <p style="margin:0"><strong>一句话判断：</strong>这两卷不考计算，考的是「你会不会用四个大定理」。Baire 纲（一致有界、开映射、闭图像）、Hahn–Banach、Riesz 表示、紧算子的 Riesz–Schauder——14 题里 11 题的证明都是这四件工具的直接调用。把四个定理的<em>用法</em>练熟，比背定义有用得多。</p>
 </div>
 
-<h2><span class="no">00</span>逐题对照：两卷到底考了什么</h2>
+<h2 id="s00"><span class="no">00</span>逐题对照：两卷到底考了什么</h2>
 
 <p>先看 2024 卷 A。它几乎是一份「算子论」卷：七题里六题在算子的性质上打转，只有第一题回到空间本身。</p>
 
@@ -236,7 +267,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
 <p style="margin:0"><strong>重合度最高的一条：</strong>紧算子。2024 卷一(2)(3) 与五、2025 卷四与七，两卷各占两题、合计约 40 分，而且两卷都要求「自己造一列」——这是唯一一个两卷都考到构造性内容的专题。若只剩一天，先把它练到能默写。</p>
 </div>
 
-<h2><span class="no">01</span>题量分布：哪几块是主战场</h2>
+<h2 id="s01"><span class="no">01</span>题量分布：哪几块是主战场</h2>
 
 <p>按「小问」计数（一大题里两小问算两个），两卷合计 25 个小问，落到 10 个专题上。蓝色是 2024 卷 A（12 小问），紫色是 2025 卷 A（13 小问），右列合计。</p>
 
@@ -286,12 +317,12 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
 
 <p class="hint">读法：条形长度是「该专题在两卷中占的小问数」（满格 4，对应最多的一格）。紧算子 7 个小问、占全部 25 个的 28%；它加上谱论（4 个）就接近一半。</p>
 
-<h2><span class="no">02</span>十二类证明骨架：条件怎么用，怎么转化</h2>
+<h2 id="s02"><span class="no">02</span>十二类证明骨架：条件怎么用，怎么转化</h2>
 
 <p>每张卡三块：<strong>命题</strong>（要证什么）、<strong>逐条件拆解</strong>（每个条件给什么、怎么变成下一步）、<strong>骨架</strong>（按顺序写出来的步骤）。条件拆解里特意标出「<em>不给什么</em>」——考场上卡住，多半是把条件当成了它不提供的东西。完整解答见 §03。</p>
 
 <h3>A. 有界 \(\Leftrightarrow\) 闭算子 \(\Leftrightarrow\) 图形闭</h3>
-<div class="tpl">
+<div class="tpl" id="sk-a">
 <div class="tpl-h"><span class="no">骨架 A</span><span class="t">三大等价</span><span class="src">2024 卷二</span></div>
 <p class="prop">设 \(X,Y\) 是 Banach 空间，\(T:X\to Y\) 线性。要证 (1) \(T\) 有界 \(\Leftrightarrow\) (2) \(T\) 是闭算子 \(\Leftrightarrow\) (3) 图形 \(G(T)\) 在 \(X\times Y\) 中闭。</p>
 <div class="cv">
@@ -314,7 +345,7 @@ $$\|(x,Tx)\|\le C\|x\|\ \Rightarrow\ \|Tx\|\le C\|x\|$$</li>
 </div>
 
 <h3>B. \(T\) 连续 \(\Leftrightarrow\) 每个 \(\varphi\circ T\) 连续</h3>
-<div class="tpl">
+<div class="tpl" id="sk-b">
 <div class="tpl-h"><span class="no">骨架 B</span><span class="t">用对偶测连续性</span><span class="src">2025 卷五</span></div>
 <p class="prop">设 \(X,Y\) 是 Banach 空间，\(T:X\to Y\) 线性。要证 \(T\) 连续 \(\Leftrightarrow\) \(\forall\varphi\in Y'\)，\(\varphi\circ T\) 连续。</p>
 <div class="cv">
@@ -335,7 +366,7 @@ $$\|(x,Tx)\|\le C\|x\|\ \Rightarrow\ \|Tx\|\le C\|x\|$$</li>
 </div>
 
 <h3>C. 加权移位的范数与谱</h3>
-<div class="tpl">
+<div class="tpl" id="sk-c">
 <div class="tpl-h"><span class="no">骨架 C</span><span class="t">\(\sigma_p\) 空、\(\sigma=\{0\}\)</span><span class="src">2024 卷三</span></div>
 <p class="prop">\(X=\ell^p\)（\(1\le p&lt;\infty\)），\(Tx=(0,x_1,x_2/2,\dots,x_n/n,\dots)\)。要证 \(\|T\|=1\)，并求 \(\sigma_p(T)\)、\(\sigma(T)\)。</p>
 <div class="cv">
@@ -349,7 +380,7 @@ $$\|(x,Tx)\|\le C\|x\|\ \Rightarrow\ \|Tx\|\le C\|x\|$$</li>
 <ol>
 <li><strong>\(\|T\|=1\)</strong>：\(\sum_{n\ge2}|x_{n-1}/(n-1)|^p\le\sum|x_k|^p\) 给 \(\|T\|\le1\)；取 \(x=e_2\) 得 \(Tx=e_1\)，等号成立。</li>
 <li><strong>\(\sigma_p=\varnothing\)</strong>：\(\lambda\ne0\) 时由 \(x_1=0\) 递推全部为 0；\(\lambda=0\) 时 \(Tx=0\) 直接给 \(x_{n-1}=0\)（\(n\ge2\)）。两种情形都只有零解。</li>
-<li><strong>\(\|T^n\|=1/n!\)</strong>：\(T^nx\) 的第 \(N\) 个分量（\(N\ge n+1\)）是 \(x_{N-n}/\bigl((N-n)\cdots(N-1)\bigr)\)，分母最小时 \(=n!\)；取 \(x=e_{n+1}\) 取等。</li>
+<li><strong>\(\|T^n\|=1/n!\)</strong>：\(T^nx\) 的第 \(N\) 个分量（\(N\ge n+1\)）是 \(x_{N-n}/\bigl((N-n)\cdots(N-1)\bigr)\)，分母最小时 \(=n!\)；取 \(x=e_1\) 取等（\(T^ne_1=\frac{1}{n!}e_{n+1}\)）。</li>
 <li><strong>谱半径</strong>：\(r(T)=\lim(1/n!)^{1/n}=0\)（由 \(n!\ge(n/e)^n\) 得 \((1/n!)^{1/n}\le e/n\)），故 \(\sigma(T)\subset\{0\}\)。</li>
 <li><strong>\(0\in\sigma\)</strong>：\(e_1\notin R(T)\)，不满射。合起来 \(\sigma(T)=\{0\}\)。</li>
 </ol>
@@ -358,7 +389,7 @@ $$\|(x,Tx)\|\le C\|x\|\ \Rightarrow\ \|Tx\|\le C\|x\|$$</li>
 </div>
 
 <h3>D. 下有界算子的对偶分解</h3>
-<div class="tpl">
+<div class="tpl" id="sk-d">
 <div class="tpl-h"><span class="no">骨架 D</span><span class="t">\(F=f\circ T\)</span><span class="src">2024 卷四</span></div>
 <p class="prop">\(X\) 是 Banach 空间，\(T\in L(X)\) 下有界（\(\|Tx\|\ge c\|x\|\)）。要证 \(\forall F\in X'\)，\(\exists f\in X'\)：\(F(x)=f(Tx)\)。</p>
 <div class="cv">
@@ -383,7 +414,7 @@ $$\begin{aligned}|g(Tx)|&=|F(x)|\le\|F\|\,\|x\|\\&\le\frac{\|F\|}{c}\|Tx\|\end{a
 </div>
 
 <h3>E. 自反空间上紧算子的范数可达</h3>
-<div class="tpl">
+<div class="tpl" id="sk-e">
 <div class="tpl-h"><span class="no">骨架 E</span><span class="t">弱紧 + 紧性升强收敛</span><span class="src">2024 卷五</span></div>
 <p class="prop">\(X\) 自反，\(T\in L(X)\) 紧。要证存在 \(\|x\|\le1\) 使 \(\|Tx\|=\|T\|\)。</p>
 <div class="cv">
@@ -406,7 +437,7 @@ $$\begin{aligned}|g(Tx)|&=|F(x)|\le\|F\|\,\|x\|\\&\le\frac{\|F\|}{c}\|Tx\|\end{a
 </div>
 
 <h3>F. 正规算子的三个结论</h3>
-<div class="tpl">
+<div class="tpl" id="sk-f">
 <div class="tpl-h"><span class="no">骨架 F</span><span class="t">\(\|Tx\|=\|T^*x\|\) 的后果</span><span class="src">2024 卷六</span></div>
 <p class="prop">\(H\) 是 Hilbert 空间，\(T\in L(H)\)，\(\|Tx\|=\|T^*x\|\) 对一切 \(x\)。要证 (1) \(T^*T=TT^*\)；(2) 不同特征值的特征向量正交；(3) \(\exists\) 酉 \(U\)，\(T^*=UT\)。</p>
 <div class="cv">
@@ -430,7 +461,7 @@ $$\begin{aligned}\lambda(x,y)&=(Tx,y)=(x,T^*y)\\&=(x,\bar\mu y)=\mu(x,y)\end{ali
 </div>
 
 <h3>G. \(\ker f\) 与余维 1</h3>
-<div class="tpl">
+<div class="tpl" id="sk-g">
 <div class="tpl-h"><span class="no">骨架 G</span><span class="t">非零泛函的核</span><span class="src">2025 卷一</span></div>
 <p class="prop">\(X\) 是赋范线性空间，\(f\in X'\)，\(M=\ker f\)。要证 (1) \(M\) 是闭线性子空间；(2) \(\exists x_0\) 使 \(\{x_0\}\cup M\) 张成 \(X\)。</p>
 <div class="cv">
@@ -452,7 +483,7 @@ $$\begin{aligned}x&=\frac{f(x)}{f(x_0)}x_0+\Bigl(x-\frac{f(x)}{f(x_0)}x_0\Bigr)\
 </div>
 
 <h3>H. \(\ell^p\subset\ell^q\) 与第一纲</h3>
-<div class="tpl">
+<div class="tpl" id="sk-h">
 <div class="tpl-h"><span class="no">骨架 H</span><span class="t">包含关系 + Baire</span><span class="src">2025 卷二</span></div>
 <p class="prop">\(1\le p&lt;q\le\infty\)。要证 (1) \(\ell^p\subset\ell^q\)；(2) \(\ell^p\) 是 \(\ell^q\) 中的第一纲集。</p>
 <div class="cv">
@@ -475,7 +506,7 @@ $$\begin{aligned}\sum_k|x_k|^q&\le\|x\|_p^p+\sum_{|x_k|&gt;1}|x_k|^q\\&\le\|x\|_
 </div>
 
 <h3>I. 弱收敛：例子与判据</h3>
-<div class="tpl">
+<div class="tpl" id="sk-i">
 <div class="tpl-h"><span class="no">骨架 I</span><span class="t">\(L^p\) 中的弱拓扑</span><span class="src">2025 卷三</span></div>
 <p class="prop">\(X=L^p[a,b]\)，\(1&lt;p&lt;\infty\)。要 (1) 造弱收敛非强收敛的列；(2) 证 \(x_n\rightharpoonup x\) \(\Leftrightarrow\) (a) 有界 + (b) 区间积分收敛。</p>
 <div class="cv">
@@ -498,7 +529,7 @@ $$\begin{aligned}\Bigl|\int(x_n-x)g\Bigr|&\le\sum_i|c_i|\Bigl|\int_{I_i}(x_n-x)\
 </div>
 
 <h3>J. 紧算子的三条硬事实</h3>
-<div class="tpl">
+<div class="tpl" id="sk-j">
 <div class="tpl-h"><span class="no">骨架 J</span><span class="t">弱收敛 \(\mapsto\) 强收敛</span><span class="src">2024 卷一(2)(3)、五；2025 卷四、七</span></div>
 <p class="prop">(i) 紧算子把弱收敛列映成强收敛列；(ii) Hilbert 中 \(e_n\rightharpoonup0\) 且 \(Te_n\to0\)；(iii) 无穷维 Banach 上紧算子不下有界 \(\Rightarrow\) 存在 \(\|x_n\|=1\) 使 \(Tx_n\to0\)。</p>
 <div class="cv">
@@ -520,7 +551,7 @@ $$\begin{aligned}\Bigl|\int(x_n-x)g\Bigr|&\le\sum_i|c_i|\Bigl|\int_{I_i}(x_n-x)\
 </div>
 
 <h3>K. 正算子与双射判据</h3>
-<div class="tpl">
+<div class="tpl" id="sk-k">
 <div class="tpl-h"><span class="no">骨架 K</span><span class="t">正 \(\Leftrightarrow\) 自伴 + 谱非负</span><span class="src">2025 卷六</span></div>
 <p class="prop">\(H\) 是 Hilbert 空间，\(T\in L(H)\)。要证 (1) \(T\) 正 \(\Leftrightarrow\) \(T\) 自伴且 \(\sigma(T)\subset[0,\infty)\)；(2) \(T\) 双射 \(\Leftrightarrow\) \(\exists\varepsilon&gt;0\) 使 \(TT^*-\varepsilon I\)、\(T^*T-\varepsilon I\) 均严格正。</p>
 <div class="cv">
@@ -544,7 +575,7 @@ $$\|T^*x\|^2=(TT^*x,x)\ge\varepsilon\|x\|^2$$
 </div>
 
 <h3>L. Fredholm 型刻画</h3>
-<div class="tpl">
+<div class="tpl" id="sk-l">
 <div class="tpl-h"><span class="no">骨架 L</span><span class="t">核有限维 + 值域闭</span><span class="src">2025 卷七</span></div>
 <p class="prop">\(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\)。要证 (1) \(N(T)\) 有限维且 \(R(T)\) 闭 \(\Leftrightarrow\) (2) 存在 Banach 空间 \(Z\)、紧算子 \(S:X\to Z\)、\(C&gt;0\) 使 \(\|x\|\le C(\|Tx\|+\|Sx\|)\)。</p>
 <div class="cv">
@@ -567,344 +598,654 @@ $$\begin{aligned}\|x\|&\le\|Px\|+\|Qx\|\\&\le\|Sx\|+c\|Tx\|\end{aligned}$$
 <b>坑：</b>值域闭要分两支写；只做有界那支会被扣。</div>
 </div>
 
-<h2><span class="no">03</span>真题与解析：14 题逐题写</h2>
+<h2 id="s03"><span class="no">03</span>真题与解析：14 题三块式</h2>
 
-<p>题面按原卷顺序抄录，解答给<strong>完整步骤</strong>（只给思路的在 §02，两处可对照看）。每题标出分值、考点，以及这一题最容易丢分的那一步。</p>
+<p>每道题分三块：<strong>严谨解答</strong>（答题纸上的写法：步骤齐全、不多写废话）、<strong>草稿纸 · 这样想</strong>（关键词、为什么用这条定理、关键想法怎么冒出来）、<strong>问题卡</strong>（折叠着，提问后在此追加；卡里先放好可提问的方向与相关链接）。每卡另附考点标签与相关链接（骨架 / 专题 / 教学页 / 同一工具的其他真题）。</p>
+<p class="hint">读法：先自己动笔 → 卡住了看「草稿纸」找入口 → 写完对「严谨解答」核步骤 → 有疑问记进问题卡。</p>
 
 <h3>2024 卷 A（7 题 / 100 分）</h3>
 
-<div class="q">
+<!-- ===================== 2024 一 ===================== -->
+<div class="q" id="q24-1">
 <p class="qh"><span class="qn">一</span><span class="qp">25 分</span><span class="qt">可分 · 列紧 · Arzelà–Ascoli</span></p>
 <div class="qb">
 <p class="stem">(1) 证明赋范空间 \(C[0,1]\)（\(\|f\|=\sup_{x\in[0,1]}|f(x)|\)）是可分的。</p>
 <p class="stem">(2) 证明 \(C^1[0,1]\) 中的有界集在 \(C[0,1]\) 中是列紧的，其中 \(\|f\|_1=\max(\sup|f'|,\sup|f|)\)。</p>
 <p class="stem">(3) 举例说明 \(\ell^2\) 中存在不列紧的有界集。</p>
 </div>
+
+<p class="lab3">严谨解答</p>
 <div class="sol">
-<p class="slab">解</p>
 <ol>
-<li><strong>(1)</strong> 取 \(\mathcal P_{\mathbb Q}\) 为有理系数多项式全体。它是 \(\bigcup_{n\ge0}\mathbb Q^{n+1}\)，可数个可数集之并，故可数。</li>
-<li>稠密：任取 \(f\in C[0,1]\) 与 \(\varepsilon>0\)。Weierstrass 定理给多项式 \(p\) 使 \(\|f-p\|&lt;\varepsilon/2\)；\(p\) 只有有限个系数，逐个换成有理数得 \(q\in\mathcal P_{\mathbb Q}\)，使系数差之和 \(&lt;\varepsilon/2\)，于是 \(\|p-q\|\le\sum|a_k-b_k|&lt;\varepsilon/2\)。故 \(\|f-q\|&lt;\varepsilon\)。</li>
-<li>可数 + 稠密 \(\Rightarrow\) \(C[0,1]\) 可分。</li>
-<li><strong>(2)</strong> 设 \(A\subset C^1[0,1]\) 按 \(\|\cdot\|_1\) 有界：\(\sup_{f\in A}\|f\|_1\le M\)。则 \(\sup_{f\in A}\|f\|_\infty\le M\)（一致有界）。</li>
-<li>等度连续：对 \(s&lt;t\)，由 \(|f(s)-f(t)|=\bigl|\int_t^s f'(u)\,du\bigr|\) 得
-$$\bigl|f(s)-f(t)\bigr|\le M\,|s-t|$$
-右端与 \(f\) 无关，故 \(A\) 等度连续。</li>
-<li>由 Arzelà–Ascoli，\(A\) 在 \(C[0,1]\) 中相对列紧，即 \(\overline A\) 紧、\(A\) 的任一序列有在 \(C[0,1]\) 中收敛的子列。严格说结论是「相对列紧」；极限一般只是连续函数，不再属于 \(C^1\)。</li>
-<li><strong>(3)</strong> 取 \(A=\{e_n:n\ge1\}\subset\ell^2\)。\(\|e_n\|_2=1\) 有界；\(n\ne m\) 时 \(\|e_n-e_m\|_2=\sqrt2\)，故任一子列都不 Cauchy，没有收敛子列。</li>
+<li><strong>(1)</strong> 令 \(\mathcal P_{\mathbb Q}=\{\sum_{k=0}^n a_kx^k:\ n\ge0,\ a_k\in\mathbb Q\}\) 为有理系数多项式全体。它是 \(\bigcup_{n\ge0}\mathbb Q^{n+1}\)，可数个可数集之并，故可数。</li>
+<li>稠密：任取 \(f\in C[0,1]\) 与 \(\varepsilon&gt;0\)。由 Weierstrass 逼近定理，存在多项式 \(p=\sum_{k=0}^n a_kx^k\) 使 \(\|f-p\|&lt;\varepsilon/2\)。对每个 \(k\) 取 \(b_k\in\mathbb Q\) 使 \(|a_k-b_k|&lt;\varepsilon/(2(n+1))\)，令 \(q=\sum_{k=0}^nb_kx^k\in\mathcal P_{\mathbb Q}\)。对 \(x\in[0,1]\)：
+$$\begin{aligned}|p(x)-q(x)|&\le\sum_{k=0}^n|a_k-b_k|\,|x|^k\\&\le\sum_{k=0}^n|a_k-b_k|&lt;\frac{\varepsilon}{2}\end{aligned}$$</li>
+<li>故 \(\|f-q\|\le\|f-p\|+\|p-q\|&lt;\varepsilon\)。于是 \(\mathcal P_{\mathbb Q}\) 是 \(C[0,1]\) 的可数稠密子集，\(C[0,1]\) 可分。</li>
+<li><strong>(2)</strong> 设 \(A\subset C^1[0,1]\) 按 \(\|\cdot\|_1\) 有界：存在 \(M&gt;0\) 使 \(\sup_{f\in A}\|f\|_1\le M\)。则 \(\sup_{f\in A}\|f\|_\infty\le M\)（一致有界），且 \(\sup_{f\in A}\|f'\|_\infty\le M\)。</li>
+<li>等度连续：任取 \(f\in A\) 与 \(s&lt;t\)。由微积分基本定理 \(f(t)-f(s)=\int_s^tf'(u)\,du\)，故
+$$\begin{aligned}|f(t)-f(s)|&\le\int_s^t|f'(u)|\,du\\&\le M(t-s)\end{aligned}$$
+右端与 \(f\) 无关，即 \(A\) 等度连续（取 \(\delta=\varepsilon/M\) 即可）。</li>
+<li>区间 \([0,1]\) 紧、\(A\) 一致有界且等度连续，由 Arzelà–Ascoli 定理 \(A\) 在 \(C[0,1]\) 中相对列紧：\(A\) 中任一序列都有在 \(\|\cdot\|_\infty\) 下收敛的子列。故 \(A\) 在 \(C[0,1]\) 中列紧（严格说：其闭包列紧）。注意极限函数只连续，不一定属于 \(C^1\)。</li>
+<li><strong>(3)</strong> 取 \(A=\{e_n:n\ge1\}\subset\ell^2\)，其中 \(e_n\) 为第 \(n\) 个标准基向量。\(\|e_n\|_2=1\)，故 \(A\) 有界。</li>
+<li>\(n\ne m\) 时 \(\|e_n-e_m\|_2=\sqrt2\)。若某子列 \(\{e_{n_k}\}\) 收敛，则它是 Cauchy 列；但 \(k\ne l\) 时 \(\|e_{n_k}-e_{n_l}\|_2=\sqrt2\)，不 Cauchy，矛盾。故 \(A\) 不列紧。</li>
 </ol>
-<div class="pit"><b>坑：</b>第 (2) 问的「有界」是 \(\|\cdot\|_1\) 有界的意义下，不是 \(\|\cdot\|_\infty\) 有界；只按连续范数有界得不出等度连续。<br>
-<b>坑：</b>第 (1) 问只说「多项式稠密」不够，多项式全体不可数；必须换成<em>有理系数</em>或说明「可数"e-网"」。</div>
-</div>
 </div>
 
-<div class="q">
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「可分」\(\to\) 找<em>可数</em>稠密子集；「列紧」\(\to\) 任何序列有收敛子列；「\(\|\cdot\|_1\) 有界」\(\to\) 函数与导数同时有界；「不列紧的有界集」\(\to\) 两两距离有正下界的列。</p>
+<p><b>为什么是这三件工具</b>：① \(C[0,1]\) 上能用的逼近定理只有 Weierstrass，可数化只能靠"有理系数"；② \(C[0,1]\) 上的紧性定理只有 Arzelà–Ascoli，它的两个条件（一致有界、等度连续）恰好就是 \(\|\cdot\|_1\) 有界直接给的；③ "不列紧"最省事的构造是正交基。</p>
+<p><b>关键想法（按顺序）</b></p>
+<ul>
+<li>可分题不要试图直接造 \(\varepsilon\)-网（造不出来），而是「先找一个大的稠密集（多项式），再把它缩成可数的（有理系数）」。要检查两件事：<em>可数</em>与<em>稠密</em>，各占一半分。</li>
+<li>列紧题先问"用哪条紧性定理"。Arzelà–Ascoli 的条件里"等度连续"最容易漏：\(\|\cdot\|_\infty\) 有界本身<em>不</em>给等度连续，是<em>导数有界</em>给 Lipschitz，Lipschitz 才给等度连续。</li>
+<li>「不列紧」= 存在序列没有收敛子列。造它的标准手段是"两两距离 \(\ge c&gt;0\)"，正交基是最便宜的来源。</li>
+</ul>
+<p><b>容易走错</b>：说"多项式全体稠密"就收工（多项式全体不可数）；把 \(\|\cdot\|_1\) 有界当成 \(\|\cdot\|_\infty\) 有界来用（少了等度连续）；写"闭单位球紧"（无穷维不成立）。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>可分性</span><span>Weierstrass 逼近</span><span>有理系数可数</span><span>Arzelà–Ascoli</span><span>等度连续</span><span>正交基反例</span></p>
+<div class="rel"><b>相关</b> <a href="单位球-开闭集与完备性.html">FA-02 单位球与完备性</a>（可分、列紧、完备）· <a href="#s05">§05 反例清单</a>（\(\ell^2\) 中不列紧的有界集）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。问过之后把「问 + 精简答」追加在这里。</p>
+<p><b>可先问</b>：为什么用有理系数而不是整系数？· 等度连续到底是哪个条件给的？· 如果范数换成 \(\|f\|_\infty\)，(2) 还成立吗？（不成立，反例 \(\sin nx/\sqrt n\) 型）</p>
+</details>
+</div>
+
+<!-- ===================== 2024 二 ===================== -->
+<div class="q" id="q24-2">
 <p class="qh"><span class="qn">二</span><span class="qp">15 分</span><span class="qt">有界 · 闭算子 · 图形闭</span></p>
 <div class="qb">
-<p class="stem">设 \((X,\|\cdot\|_X)\)、\((Y,\|\cdot\|_Y)\) 是 Banach 空间，\(T:X\to Y\) 线性。证明等价：(1) \(T\) 有界；(2) \(T\) 是闭算子；(3) 图形 \(G(T)=\{(x,Tx):x\in X\}\) 在乘积空间 \(X\times Y\) 中闭，其中 \(\|(x,y)\|=\|x\|_X+\|y\|_Y\)。</p>
-</div>
-<div class="sol">
-<p class="slab">解</p>
-<ol>
-<li><strong>(1)⇒(3)</strong>：设 \((x_n,Tx_n)\to(x,y)\) 于 \(X\times Y\)，即 \(x_n\to x\)、\(Tx_n\to y\)。由 \(T\) 连续得 \(Tx_n\to Tx\)；\(Y\) 中极限唯一，故 \(y=Tx\)，\((x,y)\in G(T)\)。所以 \(G(T)\) 闭。</li>
-<li><strong>(3)⇔(2)</strong>：这是同一条件的两种说法——「闭算子」就定义成图形闭。</li>
-<li><strong>(3)⇒(1)</strong>：\(G(T)\) 是 \(X\times Y\) 的闭子空间，从而是 Banach 空间。令 \(p:G(T)\to X\)，\(p(x,Tx)=x\)。则 \(p\) 线性；\(\|x\|\le\|(x,Tx)\|\) 给出 \(\|p\|\le1\)；且 \(p\) 双射（满：每个 \(x\) 配 \((x,Tx)\)；单：\(p(x,u)=p(x,v)=x\) 且 \(u=v\)）。</li>
-<li>对 Banach 空间之间的连续线性满射用开映射定理：\(p\) 是开映射，故 \(p^{-1}\) 连续且有界：存在 \(C\) 使 \(\|(x,Tx)\|\le C\|x\|\)，即 \(\|Tx\|\le C\|x\|\)。于是 \(T\) 有界。</li>
-<li>这条路线正是闭图像定理的证明本身；考场上直接写「由闭图像定理」也得分，但要报出名字。三种叙述的差别只在于：闭算子＝图形闭（定义），有界＝闭图像定理（Baire → 开映射）。</li>
-</ol>
-</div>
+<p class="stem">设 \((X,\|\cdot\|_X)\)、\((Y,\|\cdot\|_Y)\) 是 Banach 空间，\(T:X\to Y\) 是线性算子。证明下述条件等价：(1) \(T\) 有界；(2) \(T\) 是闭算子；(3) \(T\) 的图形 \(G(T)=\{(x,Tx):x\in X\}\) 在乘积空间 \(X\times Y\) 中是闭的，其中 \(\|(x,y)\|=\|x\|_X+\|y\|_Y\)。</p>
 </div>
 
-<div class="q">
+<p class="lab3">严谨解答</p>
+<div class="sol">
+<ol>
+<li><strong>(1)⇒(3)</strong>：设 \((x_n,Tx_n)\to(x,y)\) 于 \(X\times Y\)，即 \(\|x_n-x\|\to0\) 且 \(\|Tx_n-y\|\to0\)。由 \(T\) 有界（连续）得 \(Tx_n\to Tx\)；又 \(Tx_n\to y\)，\(Y\) 中极限唯一，故 \(y=Tx\)，即 \((x,y)\in G(T)\)。所以 \(G(T)\) 闭。</li>
+<li><strong>(3)⇔(2)</strong>：这是同一条件的两种说法——闭算子的定义就是图形闭。</li>
+<li><strong>(3)⇒(1)</strong>：先说明 \(G(T)\) 是 \(X\times Y\) 的闭线性子空间，因而按 \(\|\cdot\|\) 是 Banach 空间（闭子空间完备）。</li>
+<li>令 \(p:G(T)\to X\)，\(p(x,Tx)=x\)。\(p\) 线性；\(\|p(x,Tx)\|=\|x\|\le\|(x,Tx)\|\)，故 \(\|p\|\le1\)；\(p\) 满（每个 \(x\in X\) 有 \((x,Tx)\in G(T)\)）；\(p\) 单（\(p(x,u)=p(x,v)=x\) 且 \(G(T)\) 是图形，故 \(u=Tx=v\)）。所以 \(p\) 是 Banach 空间之间的连续线性双射。</li>
+<li>由开映射定理，\(p^{-1}\) 连续，即存在 \(C&gt;0\) 使 \(\|p^{-1}x\|\le C\|x\|\)，也就是
+$$\|(x,Tx)\|\le C\|x\|\qquad(x\in X)$$
+于是 \(\|Tx\|\le\|x\|+\|Tx\|\le C\|x\|\)，\(T\) 有界。</li>
+<li>（也可用逆算子定理：\(p\) 是连续双射 Banach→Banach，故逆有界，与上面同一步。）证毕。</li>
+</ol>
+</div>
+
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「证明 \(T\) 有界」「图形闭」「Banach」\(\to\) 闭图像定理三连。看到"要证有界但不好直接估 \(\|Tx\|\)"，就改去验证图形闭。</p>
+<p><b>为什么用开映射（而不是 Baire 硬拼）</b>：闭图像定理的标准证明就是「图形闭 \(\Rightarrow\) \(G(T)\) 是 Banach \(\Rightarrow\) 投影 \(p\) 是连续双射 \(\Rightarrow\) 逆有界」。把这三步记住，比记"某个 \(F_k\) 有内点"可靠。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>(1)⇒(3) 是白送的：连续 + 极限唯一。真难的是 (3)⇒(1)。</li>
+<li>难点在于图形闭<em>只</em>给「若 \(Tx_n\) 收敛则极限必是 \(Tx\)」，它不保证 \(Tx_n\) 收敛。所以不能从它直接估 \(\|Tx\|\)，只能<em>换一个 Banach 空间</em>去用现成定理——\(G(T)\) 自己就是那个空间。</li>
+<li>投影 \(p\) 的范数 \(\le1\) 是显然的；唯一要验的是双射。双射一成立，逆有界立刻给 \(\|(x,Tx)\|\le C\|x\|\)，于是 \(\|Tx\|\le C\|x\|\)。</li>
+<li>另一条等价路：给 \(X\) 换范数 \(\|x\|'=\|x\|+\|Tx\|\)，\((X,\|\cdot\|')\) 完备，恒等映射 \((X,\|\cdot\|')\to(X,\|\cdot\|)\) 是 Banach 双射，逆有界给同一结论。</li>
+</ul>
+<p><b>容易走错</b>：想用 \(F_k=\{x:\|Tx\|\le k\}\) 闭 + Baire 证——\(F_k\) 的闭性需要 \(Tx_j\) 有收敛子列，一般 Banach 空间不自动（见 §02 骨架 A 的坑）；忘写"\(G(T)\) 完备"这一句。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>闭算子</span><span>图形闭</span><span>闭图像定理</span><span>开映射定理</span><span>Banach 闭子空间</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-a">§02 骨架 A</a>（逐条件拆解）· <a href="五大定理-内容用法与真题.html#t4">FA-T1 闭图像定理</a> · <a href="五大定理-内容用法与真题.html#t2">FA-T1 开映射定理</a> · <a href="#q25-5">2025 五</a>（同一工具的另一种问法）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么不能直接用 Baire 对 \(F_k\) 做？· 开映射定理的条件「满射」在这里用在哪？· 如果 \(X\) 不完备，等价还成立吗？（不成立）</p>
+</details>
+</div>
+
+<!-- ===================== 2024 三 ===================== -->
+<div class="q" id="q24-3">
 <p class="qh"><span class="qn">三</span><span class="qp">20 分</span><span class="qt">加权移位 · 点谱 · 谱半径</span></p>
 <div class="qb">
-<p class="stem">设 \(X=\ell^p\)（\(1\le p&lt;\infty\)），\(Tx=(0,x_1,x_2/2,\dots,x_n/n,\dots)\)，\(x=(x_1,x_2,\dots)\in X\)。<br>(1) 证明 \(T\) 是 \(X\) 上有界线性算子且 \(\|T\|=1\)。<br>(2) 确定 \(T\) 的点谱 \(\sigma_p(T)\) 和谱 \(\sigma(T)\)。</p>
+<p class="stem">设 \(X=\ell^p\)（\(1\le p&lt;\infty\)），定义算子 \(T\) 如下：\(Tx=(0,x_1,x_2/2,\dots,x_n/n,\dots)\)，其中 \(x=(x_1,x_2,\dots,x_n,\dots)\in X\)。<br>(1) 证明 \(T\) 是 \(X\) 上有界线性算子且 \(\|T\|=1\)；<br>(2) 确定 \(T\) 的点谱 \(\sigma_p(T)\) 和谱 \(\sigma(T)\)。</p>
 </div>
+
+<p class="lab3">严谨解答</p>
 <div class="sol">
-<p class="slab">解</p>
 <ol>
-<li><strong>(1)</strong> 线性显然。对 \(x\in\ell^p\)：
+<li><strong>(1) 线性</strong>：第一坐标恒为 0；对 \(n\ge2\)，第 \(n\) 坐标为 \((ax_{n-1}+by_{n-1})/(n-1)\)，这正是 \(a(Tx)_n+b(Ty)_n\)。故 \(T\) 线性。</li>
+<li><strong>(1) 有界与范数</strong>：对 \(x\in\ell^p\)，因 \(n-1\ge1\)，
 $$\begin{aligned}\|Tx\|_p^p&=\sum_{n\ge2}\Bigl|\frac{x_{n-1}}{n-1}\Bigr|^p\\&\le\sum_{k\ge1}|x_k|^p=\|x\|_p^p\end{aligned}$$
-故 \(\|Tx\|_p\le\|x\|_p\)，\(\|T\|\le1\)。取 \(x=e_2=(0,1,0,\dots)\)，则 \(Tx=(1,0,0,\dots)=e_1\)，\(\|Tx\|_p=\|x\|_p=1\)。故 \(\|T\|=1\)。</li>
-<li><strong>(2) 点谱。</strong>设 \(Tx=\lambda x\)。逐坐标：
-$$\lambda x_1=0,\qquad \lambda x_n=\frac{x_{n-1}}{n-1}\ (n\ge2)$$
-\(\lambda\ne0\) 时由第一式 \(x_1=0\)，逐式递推 \(x_2=x_3=\cdots=0\)；\(\lambda=0\) 时 \(Tx=0\) 给 \(x_{n-1}=0\)（\(n\ge2\)），同样 \(x=0\)。两种情形都只有零解，故
-$$\sigma_p(T)=\varnothing$$</li>
-<li><strong>(2) 谱。</strong>先算 \(\|T^n\|\)。逐次展开得：\(T^nx\) 的前 \(n\) 个分量为 0，第 \(N\) 个分量（\(N\ge n+1\)）为
+故 \(\|Tx\|_p\le\|x\|_p\)，\(\|T\|\le1\)。取 \(e_2=(0,1,0,\dots)\)：\(\|e_2\|_p=1\)，\(Te_2=e_1\)，\(\|Te_2\|_p=1\)，故 \(\|T\|\ge1\)。合起来 \(\|T\|=1\)。</li>
+<li><strong>(2) 点谱</strong>：设 \(Tx=\lambda x\)。逐坐标比较：第一坐标给 \(\lambda x_1=0\)；第 \(n\) 坐标（\(n\ge2\)）给 \(\lambda x_n=x_{n-1}/(n-1)\)。</li>
+<li>若 \(\lambda\ne0\)：由 \(\lambda x_1=0\) 得 \(x_1=0\)；代入 \(n=2\) 得 \(\lambda x_2=0\) 即 \(x_2=0\)；归纳得一切 \(x_n=0\)，故 \(x=0\)。</li>
+<li>若 \(\lambda=0\)：\(Tx=0\) 给 \(x_{n-1}/(n-1)=0\)（\(n\ge2\)），即 \(x_{n-1}=0\) 对一切 \(n\ge2\)，仍 \(x=0\)。</li>
+<li>两种情形都只有零解，故 \(\sigma_p(T)=\varnothing\)。</li>
+<li><strong>(2) \(\|T^n\|\)</strong>：断言对 \(n\ge1\)：\((T^nx)_N=0\)（\(N\le n\)），且
 $$(T^nx)_N=\frac{x_{N-n}}{(N-n)\cdots(N-1)}$$
-分母在 \(N-n=1\) 时最小，等于 \(n!\)。故 \(\|T^nx\|_p\le\frac{1}{n!}\|x\|_p\)；取 \(x=e_{n+1}\) 取等，于是 \(\|T^n\|=1/n!\)。</li>
-<li>谱半径公式：
-$$\begin{aligned}r(T)&=\lim_{n\to\infty}\|T^n\|^{1/n}\\&=\lim_{n\to\infty}\Bigl(\frac1{n!}\Bigr)^{1/n}=0\end{aligned}$$
-（由 \(n!\ge(n/e)^n\) 得 \((1/n!)^{1/n}\le e/n\to0\)。）故 \(\sigma(T)\subset\{0\}\)。</li>
-<li>又 \(T\) 的像第一个坐标恒为 0，\(e_1\notin R(T)\)，\(T\) 不满射因而不可能可逆，故 \(0\in\sigma(T)\)。合起来
-$$\sigma(T)=\{0\}$$</li>
-<li>也可以绕过谱半径公式：\(\lambda\ne0\) 时解 \(\lambda x-Tx=y\) 得递推 \(x_n=\frac{1}{\lambda}\bigl(y_n+\frac{x_{n-1}}{n-1}\bigr)\)，系数按 \(1/|\lambda|^n n!\) 衰减，可直接验证逆有界。考场上谱半径那条更短，但前提是先写出 \(\|T^n\|=1/n!\)。</li>
+（\(N\ge n+1\)）
+对 \(n=1\) 即定义；若对 \(n\) 成立，则 \(N\ge2\) 时 \((T^{n+1}x)_N=(T^nx)_{N-1}/(N-1)\)，代 \(N-1\ge n+1\) 即得 \(n+1\) 的公式。归纳完成。</li>
+<li>分母是 \(n\) 个连续整数之积，最小值为 \(1\cdot2\cdots n=n!\)（取 \(N-n=1\)）。故 \(\|T^nx\|_p\le\frac{1}{n!}\|x\|_p\)；取 \(x=e_1\) 得 \(T^ne_1=\frac{1}{n!}e_{n+1}\)，等号成立。于是 \(\|T^n\|=1/n!\)。</li>
+<li><strong>(2) 谱半径</strong>：谱半径公式给 \(r(T)=\lim_n\|T^n\|^{1/n}\)，代入得 \(\lim_n(1/n!)^{1/n}\)。由 \(n!=1\cdot2\cdots n\ge(\frac n2)^{n/2}\)（从 \(\lceil n/2\rceil\) 到 \(n\) 的 \(\ge n/2\) 项各 \(\ge n/2\)）得
+$$0\le\Bigl(\frac1{n!}\Bigr)^{1/n}\le\sqrt{\frac2n}\to0$$
+故 \(r(T)=0\)，\(\sigma(T)\subset\{0\}\)。</li>
+<li><strong>(2) \(0\in\sigma(T)\)</strong>：\(T\) 的像第一坐标恒为 0，\(e_1\notin R(T)\)，\(T\) 不满射，因而不可能可逆（双射），故 \(0\in\sigma(T)\)。合起来 \(\sigma(T)=\{0\}\)。</li>
 </ol>
-<div class="pit"><b>坑：</b>\(\sigma_p=\varnothing\) 不能推出 \(\sigma=\varnothing\)。本题的 0 属于谱，理由是<em>不满射</em>。<br>
-<b>坑：</b>\(\|T^n\|\) 是 \(1/n!\)，不是 \(1/n^n\)：分母是 \(n\) 个相邻整数之积，最小那一段从 1 起。</div>
-</div>
 </div>
 
-<div class="q">
-<p class="qh"><span class="qn">四</span><span class="qp">10 分</span><span class="qt">下有界 · Hahn–Banach</span></p>
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「\(Tx=(0,x_1,x_2/2,\dots)\)」\(\to\) 带权移位；「\(\|T\|\)」\(\to\) 逐项估计 + 取等向量；「\(\sigma_p\)」\(\to\) 逐坐标特征方程；「\(\sigma\)」\(\to\) 先算 \(\|T^n\|\) 再用谱半径公式；「\(0\in\sigma\)」\(\to\) 找最省事的"不可逆"理由（不满射）。</p>
+<p><b>为什么走谱半径而不是逐 \(\lambda\) 解方程</b>：要证 \(\sigma\subset\{0\}\)，等价于证每个 \(\lambda\ne0\) 时 \(\lambda I-T\) 可逆。直接解递推 \(x_n=\frac1\lambda(y_n+\frac{x_{n-1}}{n-1})\) 再估 \(\|x\|_p\le C\|y\|_p\) 也能做，但系数是连乘，估计要写半页。谱半径公式只要求一个数 \(\|T^n\|\)，而 \(T^n\) 的系数是显式的连乘——三行结束。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>带权移位的 \(T^n\) 一定要手写出来：系数 \(=\frac{1}{(N-n)\cdots(N-1)}\)，是"沿链的乘积"。</li>
+<li>最大值在哪？分母最小 ⇒ 从 \(m=N-n=1\) 起步那条链 ⇒ 值 \(1/n!\)。取等向量是 \(e_1\)（不是 \(e_{n+1}\)）。</li>
+<li>\(0\in\sigma\) 用「不满射」：\(e_1\notin R(T)\)，一行。不要试图去证"\(0I-T\) 不可逆"的别的理由。</li>
+<li>\(\sigma_p=\varnothing\) 与 \(0\in\sigma\) 不冲突：点谱只问"有没有特征向量"，谱问"可不可逆"。</li>
+</ul>
+<p><b>容易走错</b>：\(\|T^n\|\) 写成 \(1/n^n\)；取等向量写成 \(e_{n+1}\)；把 \(\sigma_p=\varnothing\) 当成 \(\sigma=\varnothing\)。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>算子范数</span><span>带权移位</span><span>点谱为空</span><span>谱半径公式</span><span>\(0\in\sigma\) 靠不满射</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-c">§02 骨架 C</a> · <a href="谱与预解式.html">FA-04 谱与预解式</a>（预解式、单侧移位、紧算子谱）· <a href="算子范数与共轭空间.html">FA-03 算子范数与共轭空间</a>（Neumann 级数、谱半径）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么 \(\|T\|=1\) 而不是 \(&lt;1\)？· 谱半径公式为什么成立？· 取等向量为什么是 \(e_1\)？· 如果权重是 \(1/n^2\)，\(\|T^n\|\) 变成什么？</p>
+</details>
+</div>
+
+<!-- ===================== 2024 四 ===================== -->
+<div class="q" id="q24-4">
+<p class="qh"><span class="qn">四</span><span class="qp">10 分</span><span class="qt">下有界 · Hahn–Banach 延拓</span></p>
 <div class="qb">
-<p class="stem">设 \(X\) 是 Banach 空间，\(T\in L(X)\) 下有界：存在 \(c>0\) 使 \(\|Tx\|\ge c\|x\|\)，\(\forall x\in X\)。证明对任意 \(F\in X'\)，均存在 \(f\in X'\) 使 \(F(x)=f(Tx)\)，\(\forall x\in X\)。</p>
-</div>
-<div class="sol">
-<p class="slab">解</p>
-<ol>
-<li>\(T\) 下有界 \(\Rightarrow\) \(T\) 单射：\(Tx=0\) 给 \(c\|x\|\le\|Tx\|=0\)，故 \(x=0\)。</li>
-<li>在 \(R(T)\) 上定义 \(g(Tx)=F(x)\)。良定义由单射：\(Tx=Tx'\) \(\Rightarrow\) \(x=x'\)。线性性由 \(T,F\) 线性。</li>
-<li>连续：由 \(\|x\|\le\|Tx\|/c\)，
-$$\begin{aligned}|g(Tx)|&=|F(x)|\le\|F\|\,\|x\|\\&\le\frac{\|F\|}{c}\|Tx\|\end{aligned}$$
-故 \(\|g\|\le\|F\|/c\)，\(g\in (R(T))'\)。</li>
-<li>Hahn–Banach 延拓定理：\(R(T)\) 是 \(X\) 的线性子空间，\(g\) 是其上有界线性泛函，故存在 \(f\in X'\) 使 \(f|_{R(T)}=g\)，且 \(\|f\|=\|g\|\)。</li>
-<li>于是对任意 \(x\in X\)：\(f(Tx)=g(Tx)=F(x)\)。证毕。</li>
-<li>备注：这就是「\(R(T^*)=X'\)」的初等说法——下有界等价于共轭算子 \(T^*\) 满射。</li>
-</ol>
-</div>
+<p class="stem">设 \(X\) 是 Banach 空间，\(T\in L(X)\) 是下有界的：存在常数 \(c&gt;0\) 使得 \(\|Tx\|\ge c\|x\|\)，\(\forall x\in X\)。证明对任意的 \(F\in X'\)，均存在 \(f\in X'\) 使得 \(F(x)=f(Tx)\)，\(\forall x\in X\)。</p>
 </div>
 
-<div class="q">
+<p class="lab3">严谨解答</p>
+<div class="sol">
+<ol>
+<li>由下有界得 \(T\) 单射：若 \(Tx=0\)，则 \(c\|x\|\le\|Tx\|=0\)，故 \(x=0\)。</li>
+<li>在 \(R(T)\) 上定义 \(g(Tx)=F(x)\)。良定义：若 \(Tx=Tx'\)，则 \(T(x-x')=0\)，由单射 \(x=x'\)，故 \(F(x)=F(x')\)。线性：\(g(aTx+bTy)=g(T(ax+by))\)，而 \(g(Tu)=F(u)\) 给 \(=F(ax+by)=aF(x)+bF(y)\)。</li>
+<li>有界：对 \(x\in X\)，由 \(\|Tx\|\ge c\|x\|\) 得 \(\|x\|\le\|Tx\|/c\)，于是
+$$\begin{aligned}|g(Tx)|&=|F(x)|\le\|F\|\,\|x\|\\&\le\frac{\|F\|}{c}\|Tx\|\end{aligned}$$
+故 \(\|g\|\le\|F\|/c\)，\(g\in(R(T))'\)。</li>
+<li>由 Hahn–Banach 延拓定理（\(R(T)\) 是 \(X\) 的线性子空间），存在 \(f\in X'\) 使 \(f|_{R(T)}=g\)，且 \(\|f\|=\|g\|\)。</li>
+<li>于是对任意 \(x\in X\)：\(f(Tx)=g(Tx)=F(x)\)。证毕。</li>
+</ol>
+</div>
+
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「下有界」「要证 \(F=f\circ T\)」\(\to\) 想「先在 \(R(T)\) 上定义，再延拓」。</p>
+<p><b>为什么这样想</b>：目标 \(F=f\circ T\) 的意思是「\(F\) 的值只依赖 \(Tx\)」——\(F\) 要<em>穿过 \(T\)</em> 分解。所以第一步不是碰 \(F\)，而是问：在 \(R(T)\) 上能不能定义 \(g(Tx)=F(x)\)？能定义的前提是 \(Tx\) 唯一决定 \(x\)，即 \(T\) 单射——正好是下有界给的第一样东西。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>下有界 \(\Rightarrow\) 单射 \(\Rightarrow\) \(g\) 良定义。</li>
+<li>要让 \(g\) 连续，需要 \(|F(x)|\le C\|Tx\|\)；把 \(\|x\|\le\|Tx\|/c\) 代进 \(|F(x)|\le\|F\|\|x\|\) 就有了，常数 \(\|F\|/c\)。</li>
+<li>剩下就是 Hahn–Banach 一锤子——注意延拓是<em>保范</em>的。</li>
+<li>不这么做行不行？比如在 \(R(T)\) 上定义 \(g\) 之后"0 延拓"到全空间——不连续，不行。必须用 HB。</li>
+</ul>
+<p><b>一句话模板</b>：下有界 \(\to\) 单射（良定义）· 逆有界（连续）· HB（延拓）。</p>
+<p><b>容易走错</b>：直接对 \(F\) 用 HB（\(F\) 本来就在 \(X'\) 里，没什么可延拓的）；忘了验良定义/线性。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>下有界</span><span>单射</span><span>子空间上的泛函</span><span>Hahn–Banach 保范延拓</span><span>\(R(T^*)=X'\)</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-d">§02 骨架 D</a> · <a href="五大定理-内容用法与真题.html#t5">FA-T1 有界延拓（Hahn–Banach）</a> · <a href="算子范数与共轭空间.html">FA-03 算子范数与共轭空间</a>（共轭算子）· <a href="#q25-1">2025 一</a>（同一个定理的初等版）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么不能把 \(F\) 直接 0 延拓到 \(R(T)\) 外？· 常数 \(c\) 最后去哪儿了？· 「\(R(T^*)=X'\)」是什么意思？</p>
+</details>
+</div>
+
+<!-- ===================== 2024 五 ===================== -->
+<div class="q" id="q24-5">
 <p class="qh"><span class="qn">五</span><span class="qp">10 分</span><span class="qt">自反 · 紧算子 · 范数可达</span></p>
 <div class="qb">
 <p class="stem">证明自反空间 \(X\) 上紧算子的范数均可达：若 \(X\) 自反，\(T\) 为 \(X\) 上紧算子，则存在 \(X\) 中向量 \(x\) 满足 \(\|x\|\le1\)，使得 \(\|T\|=\|Tx\|\)。</p>
 </div>
+
+<p class="lab3">严谨解答</p>
 <div class="sol">
-<p class="slab">解</p>
 <ol>
 <li>由范数的定义取 \(x_n\in X\)，\(\|x_n\|\le1\)，使 \(\|Tx_n\|\to\|T\|\)。</li>
-<li>\(X\) 自反 \(\Rightarrow\) 闭单位球 \(B_X\) 弱紧（Banach–Alaoglu + Goldstine）\(\Rightarrow\) 存在子列 \(x_{n_k}\rightharpoonup x\)，且由弱下半连续 \(\|x\|\le\liminf\|x_{n_k}\|\le1\)。</li>
-<li>紧算子把弱收敛列映成强收敛列（证明见 §02 骨架 J）：\(Tx_{n_k}\to Tx\)。</li>
-<li>于是 \(\|Tx\|=\lim_k\|Tx_{n_k}\|=\|T\|\)，且 \(\|x\|\le1\)，即为所求。</li>
-<li>若 \(T=0\)，任取单位向量都满足（此时 \(\|Tx\|=0=\|T\|\)）；若 \(T\ne0\)，上面取到的 \(x\) 必有 \(\|x\|=1\)。</li>
+<li>\(X\) 自反 \(\Rightarrow\) 闭单位球 \(B_X\) 弱紧（Banach–Alaoglu + Goldstine），从而弱序列紧（Eberlein–Šmulian）。故存在子列 \(x_{n_k}\rightharpoonup x\)。</li>
+<li>由弱下半连续性（\(x_{n_k}\rightharpoonup x\) \(\Rightarrow\) \(\|x\|\le\liminf\|x_{n_k}\|\)）得 \(\|x\|\le1\)。</li>
+<li>紧算子把弱收敛列映成强收敛列（证明见下一题）：\(Tx_{n_k}\to Tx\)。</li>
+<li>于是 \(\|Tx\|=\lim_k\|Tx_{n_k}\|=\|T\|\)，且 \(\|x\|\le1\)。证毕。</li>
+<li>若 \(T=0\)，任取单位向量即满足；若 \(T\ne0\)，上面取到的 \(x\) 必有 \(\|x\|=1\)。</li>
 </ol>
-<div class="pit"><b>坑：</b>题面把「单位向量」与 \(\|x\|\le1\) 并列，两者并不等价；按 \(\|x\|\le1\) 的字面写最稳（\(T=0\) 时也不会与结论冲突）。<br>
-<b>坑：</b>自反只提供<em>弱</em>收敛子列；强收敛完全来自 \(T\) 的紧性，这两句不能并成一句。</div>
-</div>
 </div>
 
-<div class="q">
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「自反」「范数可达」「紧算子」\(\to\) 弱紧 + 紧性升强。</p>
+<p><b>为什么这么分工</b>：「范数可达」的意思是 \(\sup_{\|x\|\le1}\|Tx\|\) 被某个 \(x\) 取到，也就是<em>可行域</em>要"够紧"。无穷维的单位球不强紧，但自反空间里它<em>弱</em>紧；弱紧只给弱收敛子列，而 \(\|Tx_{n_k}\|\) 的极限要落到 \(x\) 上，必须 \(Tx_{n_k}\to Tx\) 是<em>强</em>收敛——这只有紧算子能提供。两个条件各管一段。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>极大化列：由 \(\sup\) 的定义直接取 \(\|x_n\|\le1\)、\(\|Tx_n\|\to\|T\|\)。</li>
+<li>自反 \(\to\) 弱紧 \(\to\) 子列 \(x_{n_k}\rightharpoonup x\)；用弱下半连续保住 \(\|x\|\le1\)（不然取到的点可能跑出球外）。</li>
+<li>紧性 \(\to\) \(Tx_{n_k}\to Tx\)；两边取极限即得 \(\|Tx\|=\|T\|\)。</li>
+<li>一句话：<em>自反给子列，紧性给强收敛，范数取极限</em>。</li>
+</ul>
+<p><b>容易走错</b>：写"自反故有强收敛子列"（错，只弱收敛）；忘证 \(\|x\|\le1\)；把题面「单位向量」和「\(\|x\|\le1\)」混着用（\(T=0\) 时只有 \(\le1\) 成立）。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>自反空间</span><span>Banach–Alaoglu</span><span>弱下半连续</span><span>紧算子升强收敛</span><span>范数可达</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-e">§02 骨架 E</a> · <a href="算子范数与共轭空间.html">FA-03 算子范数与共轭空间</a>（自反、二次对偶）· <a href="#q25-4">2025 四</a>（紧算子的另一面）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么自反就弱紧？· 弱下半连续是什么、为什么 \(\|x\|\le1\) 保得住？· 不自反时反例是什么？</p>
+</details>
+</div>
+
+<!-- ===================== 2024 六 ===================== -->
+<div class="q" id="q24-6">
 <p class="qh"><span class="qn">六</span><span class="qp">12 分</span><span class="qt">正规算子 · 正交特征向量 · 酉实现</span></p>
 <div class="qb">
-<p class="stem">设 \(H\) 是 Hilbert 空间，\(T\in L(H)\) 且满足 \(\|Tx\|=\|T^*x\|\)，\(\forall x\in H\)。证明：<br>(1) \(T\) 是正规算子，即 \(T^*T=TT^*\)；<br>(2) \(T\) 的相应于不同特征值的特征向量相互正交；<br>(3) 存在酉算子 \(U\)，使得 \(T^*=UT\)。</p>
-</div>
-<div class="sol">
-<p class="slab">解</p>
-<ol>
-<li><strong>(1)</strong> 对任意 \(x\)：\(\|Tx\|^2=(T^*Tx,x)\)，\(\|T^*x\|^2=(TT^*x,x)\)。题设说这两个左端相等，故
-$$(T^*Tx,x)=(TT^*x,x)\qquad\forall x\in H$$
-令 \(S=T^*T-TT^*\)，它是自伴算子且 \((Sx,x)=0\) 对一切 \(x\)。由极化恒等式 \(S=0\)，即 \(T^*T=TT^*\)。</li>
-<li><strong>(2)</strong> 先证引理：\(T\) 正规且 \(Tx=\lambda x\) \(\Rightarrow\) \(T^*x=\bar\lambda x\)。令 \(S=T-\lambda I\)，正规性在平移下保持；\(\|Sx\|=0\) 给 \((S^*Sx,x)=0\)，而正规性给 \((SS^*x,x)=(S^*Sx,x)\)，于是
-$$\|S^*x\|^2=(SS^*x,x)=0$$
-即 \(S^*x=0\)，也就是 \(T^*x=\bar\lambda x\)。</li>
-<li>设 \(Tx=\lambda x\)、\(Ty=\mu y\)，\(\lambda\ne\mu\)。由引理 \(T^*y=\bar\mu y\)，于是
-$$\begin{aligned}\lambda(x,y)&=(Tx,y)=(x,T^*y)\\&=(x,\bar\mu y)=\mu(x,y)\end{aligned}$$
-（最后一个等号用 \((x,cy)=\bar c(x,y)\)。）故 \((\lambda-\mu)(x,y)=0\)，\(\lambda\ne\mu\) 给 \((x,y)=0\)。</li>
-<li><strong>(3)</strong> 在 \(R(T)\) 上定义 \(U(Tx)=T^*x\)。良定义：\(Tx=Tx'\) \(\Rightarrow\) \(\|T^*(x-x')\|=\|T(x-x')\|=0\)。等距：\(\|U(Tx)\|=\|T^*x\|=\|Tx\|\)，线性明显。故 \(U:R(T)\to R(T^*)\) 是等距满射。</li>
-<li>延拓到闭包得 \(\tilde U:\overline{R(T)}\to\overline{R(T^*)}\) 等距满射。又
-$$\overline{R(T)}^\perp=N(T^*),\qquad\overline{R(T^*)}^\perp=N(T)$$
-且由 \(\|Tx\|=\|T^*x\|\) 有 \(N(T)=N(T^*)\)，两侧核相同。</li>
-<li>按正交分解 \(H=\overline{R(T)}\oplus N(T^*)\) 以及 \(H=\overline{R(T^*)}\oplus N(T)\)，在 \(N(T^*)\) 上取恒等映射，令
-$$U=\tilde U\oplus \mathrm{id}_{N(T^*)}$$
-则 \(U\) 是 \(H\) 到 \(H\) 的等距满射，即酉算子，且对任意 \(x\)：\(UTx=\tilde U(Tx)=T^*x\)，故 \(UT=T^*\)。</li>
-</ol>
-<div class="pit"><b>坑：</b>第 (3) 问里 \(U\) 只在 \(R(T)\) 上被 \(T\) 唯一确定；核上必须<em>补</em>一个酉（两核相同是最关键的一句），不补则 \(U\) 不满射、不是酉。<br>
-<b>坑：</b>第 (2) 问算 \((x,T^*y)\) 时共轭出现在第二个变量上：\((x,\bar\mu y)=\mu(x,y)\)，不要写成 \(\bar\mu(x,y)\)。</div>
-</div>
+<p class="stem">设 \(H\) 是 Hilbert 空间，\(T\in L(H)\) 且满足 \(\|Tx\|=\|T^*x\|\)，\(\forall x\in H\)。证明：(1) \(T\) 是正规算子，即 \(T^*T=TT^*\)；(2) \(T\) 的相应于不同特征值的特征向量相互正交；(3) 存在酉算子 \(U\)，使得 \(T^*=UT\)。</p>
 </div>
 
-<div class="q">
+<p class="lab3">严谨解答</p>
+<div class="sol">
+<ol>
+<li><strong>(1)</strong> 对任意 \(x\in H\)，\(\|Tx\|^2=(T^*Tx,x)\)，\(\|T^*x\|^2=(TT^*x,x)\)。题设给两个左端相等，故
+$$(T^*Tx,x)=(TT^*x,x)\qquad\forall x\in H$$</li>
+<li>令 \(S=T^*T-TT^*\)，则 \(S^*=T^*T-TT^*=S\)（自伴），且 \((Sx,x)=0\) 对一切 \(x\)。由极化恒等式 \(S=0\)，即 \(T^*T=TT^*\)。</li>
+<li><strong>(2) 引理</strong>：\(T\) 正规且 \(Tx=\lambda x\) \(\Rightarrow\) \(T^*x=\bar\lambda x\)。令 \(A=T-\lambda I\)，则 \(A^*A=AA^*\)（展开 \(T^*T-\lambda T-\bar\lambda T^*+|\lambda|^2I\) 即见），即 \(A\) 正规。\(\|Ax\|=0\) 给 \((A^*Ax,x)=0\)，正规性给 \((AA^*x,x)=(A^*Ax,x)\)，故 \(\|A^*x\|^2=(AA^*x,x)=0\)，即 \(A^*x=0\)，也就是 \(T^*x=\bar\lambda x\)。</li>
+<li>设 \(Tx=\lambda x\)、\(Ty=\mu y\)，\(\lambda\ne\mu\)。由引理 \(T^*y=\bar\mu y\)，于是
+$$\begin{aligned}\lambda(x,y)&=(Tx,y)=(x,T^*y)\\&=(x,\bar\mu y)=\mu(x,y)\end{aligned}$$
+（末步用 \((x,cy)=\bar c(x,y)\)。）故 \((\lambda-\mu)(x,y)=0\)，\(\lambda\ne\mu\) 给 \((x,y)=0\)。</li>
+<li><strong>(3)</strong> 在 \(R(T)\) 上定义 \(U_0(Tx)=T^*x\)。良定义：\(Tx=Tx'\) \(\Rightarrow\) \(\|T^*(x-x')\|=\|T(x-x')\|=0\)。线性：\(U_0(T(ax+by))=T^*(ax+by)\)，由 \(T^*\) 线性 \(=aT^*x+bT^*y\)。等距：\(\|U_0(Tx)\|=\|T^*x\|=\|Tx\|\)。由定义 \(U_0\) 满射到 \(R(T^*)\)。</li>
+<li>由等距性，\(U_0\) 唯一延拓为等距映射 \(\tilde U:\overline{R(T)}\to\overline{R(T^*)}\)，且 \(\tilde U(\overline{R(T)})=\overline{R(T^*)}\)。</li>
+<li>又 \(N(T)=N(T^*)\)（由 \(\|Tx\|=\|T^*x\|\)），于是 \(\overline{R(T)}^\perp=N(T^*)=N(T)\)，同理 \(\overline{R(T^*)}^\perp=N(T)\)。</li>
+<li>按正交分解 \(H=\overline{R(T)}\oplus N(T^*)\) 与 \(H=\overline{R(T^*)}\oplus N(T)\)，在 \(N(T^*)\) 上取恒等映射，令 \(U=\tilde U\oplus\mathrm{id}_{N(T^*)}\)。</li>
+<li>\(U\) 等距且满（两块各自等距满射），故为酉算子；对任意 \(x\in H\)，\(Tx\in R(T)\)，故 \(U(Tx)=\tilde U(Tx)=T^*x\)，即 \(UT=T^*\)。证毕。</li>
+</ol>
+</div>
+
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「\(\|Tx\|=\|T^*x\|\)」\(\to\) 范数等式要平方才能变内积，平方后是二次型等式 \(\to\) 极化 \(\to\) 算子等式；「不同特征值特征向量正交」\(\to\) 算 \(\lambda(x,y)=(Tx,y)=(x,T^*y)\)；「\(T^*=UT\)」\(\to\) 在 \(R(T)\) 上定义 \(U\)，等距延拓，核上补酉。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>(1) 的桥是极化恒等式：\((Sx,x)=0\ \forall x\) 且 \(S\) 自伴 \(\Rightarrow\) \(S=0\)。这是"二次型决定算子"的标准套路。</li>
+<li>(2) 要先有引理「\(Tx=\lambda x\Rightarrow T^*x=\bar\lambda x\)」——正规性的用处就在这里（让 \(T-\lambda I\) 仍正规，从而范数为 0 推出共轭范数为 0）。有了引理，正交性就是一行内积运算。</li>
+<li>(3) 的 \(U\) 只在 \(R(T)\) 上被 \(T\) 唯一确定；等距只能延拓到闭包，缺的那块恰好是两个核，而两核相等（同一个条件给的）——所以在核上取恒等就补齐成酉。</li>
+</ul>
+<p><b>容易走错</b>：\(U\) 在核上不补（不满射、不是酉）；\((x,\bar\mu y)=\mu(x,y)\) 的共轭位置写反；忘记 \(T-\lambda I\) 仍正规。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>极化恒等式</span><span>正规算子</span><span>特征向量正交</span><span>等距延拓</span><span>核相等补酉</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-f">§02 骨架 F</a> · <a href="正交投影与最佳逼近.html">FA-01 正交投影与最佳逼近</a>（正交分解、Bessel）· <a href="#q25-6">2025 六</a>（自伴 / 正算子）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：极化恒等式长什么样、复空间怎么用？· 为什么 \(N(T)=N(T^*)\)？· 为什么 \(U\) 不唯一？</p>
+</details>
+</div>
+
+<!-- ===================== 2024 七 ===================== -->
+<div class="q" id="q24-7">
 <p class="qh"><span class="qn">七</span><span class="qp">8 分</span><span class="qt">Baire 纲 · 一致有界原理</span></p>
 <div class="qb">
 <p class="stem">设 \(X\) 为 Banach 空间，\(Y_n\) 是一列赋范线性空间，\(T_n\in L(X,Y_n)\) 是一列有界线性算子。证明 \(X\) 中的子集 \(B=\{x\in X:\limsup_{n\to\infty}\|T_nx\|&lt;\infty\}\) 或者是 \(X\) 中第一纲集，或者等于 \(X\)。</p>
 </div>
+
+<p class="lab3">严谨解答</p>
 <div class="sol">
-<p class="slab">解</p>
 <ol>
-<li>令 \(F_m=\{x\in X:\|T_nx\|\le m\ \forall n\ge1\}\)，即
-$$F_m=\bigcap_{n\ge1}T_n^{-1}(\bar B(0,m))$$
+<li>对 \(m\ge1\) 令 \(F_m=\{x\in X:\|T_nx\|\le m\ \forall n\ge1\}\)，即
+$$F_m=\bigcap_{n\ge1}T_n^{-1}(\bar B_{Y_n}(0,m))$$
 每个 \(T_n\) 连续、闭球闭，故 \(F_m\) 是闭集。</li>
-<li>\(B=\bigcup_m F_m\)：若 \(x\in B\)，则存在 \(M\)、\(N\) 使 \(\|T_nx\|\le M\) 对一切 \(n\ge N\)；取 \(m=\max\{M,\|T_1x\|,\dots,\|T_{N-1}x\|\}\)，则 \(x\in F_m\)。反向包含显然。</li>
-<li>若某个 \(F_m\) 有内点：存在 \(x_0\) 与 \(r>0\) 使 \(B(x_0,r)\subset F_m\)。则对任意 \(\|h\|&lt;r\) 与一切 \(n\)，
+<li>\(B=\bigcup_{m\ge1}F_m\)：若 \(x\in B\)，则 \(\limsup_n\|T_nx\|&lt;\infty\)，故存在 \(M\) 与 \(N\) 使 \(\|T_nx\|\le M\) 对一切 \(n\ge N\)；取 \(m=\max\{M,\|T_1x\|,\dots,\|T_{N-1}x\|\}\)，则 \(x\in F_m\)。反向包含显然。</li>
+<li><strong>情形一：某个 \(F_m\) 有内点。</strong>设 \(B(x_0,r)\subset F_m\)。则对任意 \(\|h\|&lt;r\) 与一切 \(n\ge1\)：
 $$\|T_nh\|\le\|T_n(x_0+h)\|+\|T_nx_0\|\le2m$$
-故 \(\|T_n\|\le2m/r\) 对一切 \(n\) 成立（一致有界）。</li>
-<li>于是对任意 \(x\in X\)：\(\|T_nx\|\le\frac{2m}{r}\|x\|\) 对一切 \(n\)，\(\sup_n\|T_nx\|&lt;\infty\)，即 \(x\in B\)。所以 \(B=X\)。</li>
-<li>否则每个 \(F_m\) 都是闭集且无内点（无处稠密），而 \(B=\bigcup_m F_m\) 是可数个无处稠密集之并，故 \(B\) 是第一纲集。</li>
-<li>备注：这题本质就是一致有界原理的证明，只是把结论改写成了「第一纲 / 全空间」二择一；最后一步用到 \(X\) 完备（Baire 纲定理）。</li>
+对 \(h\ne0\) 用齐性（以 \(rh/(2\|h\|)\) 代替 \(h\)）得 \(\|T_n\|\le4m/r\) 对一切 \(n\) 成立。</li>
+<li>于是对任意 \(x\in X\)：\(\|T_nx\|\le\frac{4m}{r}\|x\|\) 对一切 \(n\)，故 \(\sup_n\|T_nx\|&lt;\infty\)，\(x\in B\)。即 \(B=X\)。</li>
+<li><strong>情形二：每个 \(F_m\) 都无内点。</strong>每个 \(F_m\) 闭且无内点，即无处稠密；\(B=\bigcup_mF_m\) 是可数个无处稠密集之并，故 \(B\) 是第一纲集。</li>
+<li>两种情形穷尽，证毕。</li>
 </ol>
 </div>
+
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「\(\limsup\|T_nx\|&lt;\infty\)」「第一纲或全空间」\(\to\) 这是 Baire 的二分结论：把集合写成一列<em>闭集</em>之并，要么某块有内点（被放大成全部），要么全无内点（第一纲）。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>唯一的技术动作：把「limsup 有限」改写成「存在 \(m\) 使 \(\|T_nx\|\le m\) 对<em>一切</em> \(n\)」——前有限项用同一个 \(m\) 吸收掉，就得到 \(F_m\)。</li>
+<li>「有内点」之后必须用<em>线性</em>放大：球 \(B(x_0,r)\subset F_m\) 先给半径 \(r\) 的局部界 \(2m\)，再缩放成单位球的界，于是得到一致有界 \(\sup_n\|T_n\|&lt;\infty\)。</li>
+<li>结论「或等于 \(X\)」就是「某块 \(F_m\) 有内点」的翻译——不是额外要证的东西。</li>
+<li>注意：这里只用到 \(X\) 的完备（Baire），\(Y_n\) 不需要完备。</li>
+</ul>
+<p><b>容易走错</b>：\(F_m\) 里忘写「\(\forall n\)」；有内点后忘记放大到全空间；把结论写成"\(B\) 是第一纲或 \(B\) 稠密"。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>Baire 纲定理</span><span>一致有界原理（本体）</span><span>闭集列之并</span><span>局部界放大</span></p>
+<div class="rel"><b>相关</b> <a href="五大定理-内容用法与真题.html#t1">FA-T1 一致有界原理</a>（陈述 / 证明要点 / 用法）· <a href="#s04">§04 定理依赖链</a> · <a href="#q25-3">2025 三(2)</a>（用一致有界原理证弱收敛列有界）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么 \(Y_n\) 不需要完备？· 「第一纲」是相对谁说的？· 这题和一致有界原理是什么关系？</p>
+</details>
 </div>
 
 <h3>2025 卷 A（7 题 / 100 分）</h3>
 
-<div class="q">
+<!-- ===================== 2025 一 ===================== -->
+<div class="q" id="q25-1">
 <p class="qh"><span class="qn">一</span><span class="qp">15 分</span><span class="qt">核 · 余维 1</span></p>
 <div class="qb">
 <p class="stem">设 \(X\) 为赋范线性空间，\(f\in X'\)，记 \(M=\{x\in X\mid f(x)=0\}\)。证明：(1) \(M\) 是 \(X\) 的闭线性子空间；(2) 存在 \(x_0\in X\) 使得 \(\{x_0\}\cup M\) 张成的线性子空间就是全空间 \(X\)。</p>
 </div>
+
+<p class="lab3">严谨解答</p>
 <div class="sol">
-<p class="slab">解</p>
 <ol>
-<li><strong>(1)</strong> 线性：\(x,y\in M\)、\(a,b\in\mathbb C\)，则 \(f(ax+by)=af(x)+bf(y)=0\)，故 \(ax+by\in M\)。</li>
-<li>闭：\(f\) 连续、\(\{0\}\) 是闭集，\(M=f^{-1}(\{0\})\) 是闭集的逆像，故闭。</li>
-<li><strong>(2)</strong> 若 \(f=0\)，则 \(M=X\)，任取 \(x_0\) 即可。</li>
-<li>若 \(f\ne0\)，取 \(x_0\) 使 \(f(x_0)\ne0\)（非零泛函必存在这样的点）。对任意 \(x\in X\)，令 \(c=f(x)/f(x_0)\)，则
+<li><strong>(1) 线性</strong>：若 \(x,y\in M\)、\(a,b\in\mathbb C\)，则 \(f(ax+by)=af(x)+bf(y)=0\)，故 \(ax+by\in M\)。又 \(f(0)=0\) 故 \(0\in M\)。所以 \(M\) 是线性子空间。</li>
+<li><strong>(1) 闭</strong>：\(f\) 连续、\(\{0\}\) 是 \(\mathbb C\) 中的闭集，故 \(M=f^{-1}(\{0\})\) 是闭集。</li>
+<li><strong>(2)</strong> 若 \(f=0\)，则 \(M=X\)，任取 \(x_0\in X\) 即可（此时 \(\{x_0\}\cup M=X\)）。</li>
+<li>若 \(f\ne0\)，则存在 \(x_0\in X\) 使 \(f(x_0)\ne0\)。对任意 \(x\in X\)，令 \(c=f(x)/f(x_0)\)，则
 $$f(x-cx_0)=f(x)-c\,f(x_0)=0$$
-故 \(x-cx_0\in M\)，于是 \(x=cx_0+(x-cx_0)\) 落在 \(\{x_0\}\cup M\) 的张成里。即 \(\operatorname{span}(\{x_0\}\cup M)=X\)。</li>
-<li>备注：这就是「非零连续线性泛函的核是余维 1 的闭子空间」，也就是 \(X/M\cong\mathbb C\) 的初等版本。</li>
+故 \(x-cx_0\in M\)，于是
+$$\begin{aligned}x&=\frac{f(x)}{f(x_0)}x_0+\Bigl(x-\frac{f(x)}{f(x_0)}x_0\Bigr)\\&\in\operatorname{span}(\{x_0\}\cup M)\end{aligned}$$</li>
+<li>所以 \(X\subset\operatorname{span}(\{x_0\}\cup M)\subset X\)，即 \(\operatorname{span}(\{x_0\}\cup M)=X\)。</li>
 </ol>
-<div class="pit"><b>坑：</b>必须先讨论 \(f=0\) 的情形；直接写「取 \(x_0\notin M\)」在 \(f=0\) 时不成立。</div>
-</div>
 </div>
 
-<div class="q">
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「\(f\in X'\)」「\(M=\{f=0\}\)」\(\to\) 核：连续给闭、线性给子空间；「加一个向量就张成全空间」\(\to\) 余维 1，把任意 \(x\) 写成 \(cx_0+m\)。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>闭性不用算：\(M=f^{-1}(\{0\})\)，连续映射的逆像保闭。</li>
+<li>「张成全空间」=「任意 \(x\) 能写成 \(cx_0+m\)」。要 \(m=x-cx_0\in M\)，只需 \(f(x)-cf(x_0)=0\)，即 \(c=f(x)/f(x_0)\)——所以只需要 \(f(x_0)\ne0\)。</li>
+<li>非零泛函才存在 \(f(x_0)\ne0\)，所以先分 \(f=0\) 与 \(f\ne0\)。</li>
+<li>本质：\(X/\ker f\cong\mathbb C\)，非零泛函的核余维 1。这是 Hahn–Banach 那一族结论的初等版。</li>
+</ul>
+<p><b>容易走错</b>：忘掉 \(f=0\) 的情形；把「张成」写成并集 \(X=M\cup\{x_0\}\)。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>连续泛函的核</span><span>闭子空间</span><span>余维 1</span><span>\(X/\ker f\cong\mathbb C\)</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-g">§02 骨架 G</a> · <a href="五大定理-内容用法与真题.html#t5">FA-T1 有界延拓</a>（推论：核余维 1）· <a href="#q24-4">2024 四</a>（同一个延拓定理的另一处用法）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么说这是「余维 1」？· 如果 \(f\) 不连续，\(M\) 还闭吗？· \(\{x_0\}\cup M\) 张成与直和有什么区别？</p>
+</details>
+</div>
+
+<!-- ===================== 2025 二 ===================== -->
+<div class="q" id="q25-2">
 <p class="qh"><span class="qn">二</span><span class="qp">15 分</span><span class="qt">\(\ell^p\subset\ell^q\) · 第一纲</span></p>
 <div class="qb">
 <p class="stem">设 \(1\le p&lt;q\le\infty\)。证明：(1) \(\ell^p\subset\ell^q\)；(2) \(\ell^p\) 是 \(\ell^q\) 中的第一纲集。</p>
 </div>
+
+<p class="lab3">严谨解答</p>
 <div class="sol">
-<p class="slab">解</p>
 <ol>
-<li><strong>(1)</strong> 设 \(x\in\ell^p\)。先看 \(q=\infty\)：\(\sum|x_k|^p&lt;\infty\) \(\Rightarrow\) \(x_k\to0\) \(\Rightarrow\) \(x\) 有界，故 \(x\in\ell^\infty\)。</li>
-<li>设 \(q&lt;\infty\)。按 \(|x_k|\le1\) 与 \(|x_k|&gt;1\) 分段：小坐标上 \(|x_k|^q\le|x_k|^p\)；大坐标上 \(|x_k|^q\le\|x\|_\infty^{q-p}|x_k|^p\)，而 \(\|x\|_\infty\le\|x\|_p\)。于是
+<li><strong>(1) \(q=\infty\)</strong>：\(x\in\ell^p\) \(\Rightarrow\) \(\sum|x_k|^p&lt;\infty\) \(\Rightarrow\) \(x_k\to0\) \(\Rightarrow\) \(\sup_k|x_k|&lt;\infty\)，即 \(x\in\ell^\infty\)。</li>
+<li><strong>(1) \(q&lt;\infty\)</strong>：记 \(S_1=\{k:|x_k|\le1\}\)、\(S_2=\{k:|x_k|&gt;1\}\)。在 \(S_1\) 上 \(|x_k|^q\le|x_k|^p\)，故 \(\sum_{S_1}|x_k|^q\le\|x\|_p^p\)。</li>
+<li>在 \(S_2\) 上 \(|x_k|^q=|x_k|^p|x_k|^{q-p}\le\|x\|_\infty^{q-p}|x_k|^p\)，而 \(\|x\|_\infty\le\|x\|_p\)，故 \(\sum_{S_2}|x_k|^q\le\|x\|_p^{q-p}\|x\|_p^p=\|x\|_p^q\)。合起来
 $$\begin{aligned}\sum_k|x_k|^q&\le\|x\|_p^p+\sum_{|x_k|&gt;1}|x_k|^q\\&\le\|x\|_p^p+\|x\|_p^q&lt;\infty\end{aligned}$$
-故 \(x\in\ell^q\)，即 \(\ell^p\subset\ell^q\)。</li>
-<li><strong>(2)</strong> 令 \(F_n=\{x\in\ell^q:\sum_k|x_k|^p\le n\}\)（左端允许取 \(+\infty\)）。显然 \(\ell^p=\bigcup_n F_n\)。</li>
-<li>\(F_n\) 闭：若 \(x^{(j)}\in F_n\)、\(x^{(j)}\to x\) 于 \(\ell^q\)，取子列使逐点收敛 \(x^{(j)}_k\to x_k\)。由 Fatou 引理
-$$\sum_k|x_k|^p\le\liminf_j\sum_k|x^{(j)}_k|^p\le n$$
-即 \(x\in F_n\)。</li>
-<li>\(F_N\) 有内点会矛盾：设 \(B(y,r)\subset F_N\)。\(F_N\) 凸且平衡（\(x\in F_N\)、\(|a|\le1\) \(\Rightarrow\) \(ax\in F_N\)）。对 \(\|h\|&lt;r\)，有 \(y+h\in F_N\) 且 \(-(y-h)\in F_N\)，两者中点为 \(h\)，故 \(h\in F_N\)。即 \(B(0,r)\subset F_N\)。</li>
-<li>于是对任意 \(z\in\ell^q\setminus\{0\}\)，取 \(t=r/(2\|z\|_q)\)，则 \(tz\in F_N\subset\ell^p\)，由线性得 \(z\in\ell^p\)。这给 \(\ell^q\subset\ell^p\)，与 (1) 及 \(\ell^p\subsetneq\ell^q\) 矛盾（取 \(z_k=k^{-\alpha}\)，\(\frac1q&lt;\alpha\le\frac1p\)，则 \(\sum|z_k|^p\) 发散而 \(\sum|z_k|^q\) 收敛）。</li>
-<li>所以每个 \(F_n\) 闭且无内点（无处稠密），\(\ell^p=\bigcup_n F_n\) 是可数个无处稠密集之并，即 \(\ell^p\) 是 \(\ell^q\) 中第一纲集。</li>
+即 \(x\in\ell^q\)，\(\ell^p\subset\ell^q\)。</li>
+<li><strong>(2) 造闭集列</strong>：令 \(F_n=\{x\in\ell^q:\sum_k|x_k|^p\le n\}\)（左端允许取 \(+\infty\)）。显然 \(\ell^p=\bigcup_nF_n\)。</li>
+<li>\(F_n\) 闭：设 \(x^{(j)}\in F_n\)、\(x^{(j)}\to x\) 于 \(\ell^q\)。取子列使逐点收敛 \(x^{(j_l)}_k\to x_k\)（\(\ell^q\) 收敛列必有逐点收敛子列）。由 Fatou 引理
+$$\sum_k|x_k|^p\le\liminf_l\sum_k|x^{(j_l)}_k|^p\le n$$
+故 \(x\in F_n\)。</li>
+<li><strong>(2) 无内点</strong>：设 \(B(y,r)\subset F_N\)。\(F_N\) 凸（\(\sum|x_k|^p\) 是凸函数，下水平集凸）且平衡（\(x\in F_N\)、\(|a|\le1\) \(\Rightarrow\) \(ax\in F_N\)）。对 \(\|h\|&lt;r\)：\(y+h\in F_N\) 且 \(y-h\in F_N\)，故 \(-(y-h)\in F_N\)；由凸性，中点
+$$h=\tfrac12(y+h)+\tfrac12\bigl(-(y-h)\bigr)\in F_N$$
+即 \(B(0,r)\subset F_N\)。</li>
+<li>于是对任意 \(z\in\ell^q\setminus\{0\}\)，取 \(t=r/(2\|z\|_q)\)，则 \(tz\in F_N\subset\ell^p\)，由线性得 \(z\in\ell^p\)。这给 \(\ell^q\subset\ell^p\)，与 (1) 及 \(\ell^p\subsetneq\ell^q\) 矛盾（取 \(z_k=k^{-\alpha}\)，\(\frac1q&lt;\alpha\le\frac1p\)：\(\sum|z_k|^p=\sum k^{-p\alpha}\) 发散而 \(\sum|z_k|^q\) 收敛）。</li>
+<li>所以每个 \(F_n\) 闭且无内点，即无处稠密；\(\ell^p=\bigcup_nF_n\) 是可数个无处稠密集之并，故 \(\ell^p\) 是 \(\ell^q\) 中第一纲集。</li>
 </ol>
-<div class="pit"><b>坑：</b>\(F_n\) 的闭性只能靠 Fatou；\(\|\cdot\|_p\) 在 \(\ell^q\) 拓扑下只是下半连续。<br>
-<b>坑：</b>第 5 步「中点给 \(h\)」用了平衡性；只写「\(F_N\) 凸」推不出 \(h\) 落在里面。</div>
-</div>
 </div>
 
-<div class="q">
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「\(\ell^p\subset\ell^q\)」\(\to\) 按 \(|x_k|\le1\) / \(&gt;1\) 分段；「第一纲」\(\to\) 写成一列<em>闭</em>集之并，再证每个无内点；「有内点」\(\to\) 缩放导出矛盾。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>两个空间嵌套，最自然的分解是「小坐标 / 大坐标」：指数大的幂在 \(|x|&lt;1\) 处更小、在 \(|x|&gt;1\) 处更大，正好两段各管一边。</li>
+<li>第一纲的证明模板固定：① 闭集列 \(F_n\)；② 并起来等于全集；③ 每个无内点。这里最麻烦的是 ① 的闭性：\(\|\cdot\|_p\) 在 \(\ell^q\) 拓扑下只是<em>下半连续</em>，不能写"由连续性知闭"，只能用 Fatou。</li>
+<li>③ 的「有内点 \(\Rightarrow\) 全空间」是 Baire 反证的标准动作：凸 + 平衡把"球 \(B(y,r)\)"挪成"球 \(B(0,r)\)"，再缩放让任意 \(z\) 落进 \(\ell^p\)。</li>
+</ul>
+<p><b>容易走错</b>：用"\(\|\cdot\|_p\) 连续"证 \(F_n\) 闭；忘掉 \(q=\infty\) 的情形；「第一纲」没说明是相对 \(\ell^q\)。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>\(\ell^p\) 包含关系</span><span>分段估计</span><span>Fatou 引理</span><span>Baire 纲</span><span>凸 + 平衡</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-h">§02 骨架 H</a> · <a href="单位球-开闭集与完备性.html">FA-02 单位球与完备性</a>（\(\ell^p\) 单位球、可分）· <a href="#s05">§05 反例清单</a>（\(\ell^p\subsetneq\ell^q\) 的显式元）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么 \(F_n\) 闭要用 Fatou、不能用连续性？· 「平衡」是什么意思、为什么需要它？· 为什么 \(\ell^p\neq\ell^q\) 要举 \(k^{-\alpha}\)？</p>
+</details>
+</div>
+
+<!-- ===================== 2025 三 ===================== -->
+<div class="q" id="q25-3">
 <p class="qh"><span class="qn">三</span><span class="qp">20 分</span><span class="qt">弱收敛 · 积分判据</span></p>
 <div class="qb">
-<p class="stem">设 \(X=L^p[a,b]\)（\(1&lt;p&lt;\infty\)）。<br>(1) 在 \(X\) 中作一个弱收敛、但非强收敛的点列；<br>(2) 证明：\(X\) 中点列 \(\{x_n\}\) 弱收敛于 \(x\in X\)，当且仅当 (a) \(\{x_n\}\) 有界；(b) 对每一 \(t\in[a,b]\)，\(\int_a^t x_n(s)\,ds\to\int_a^t x(s)\,ds\)（\(n\to\infty\)）。</p>
-</div>
-<div class="sol">
-<p class="slab">解</p>
-<ol>
-<li><strong>(1)</strong> 取 \([a,b]=[0,1]\)（一般区间把 \(s\) 换成 \((s-a)/(b-a)\)）。令
-$$x_n(s)=e^{2\pi ins},\qquad n=1,2,\dots$$
-则 \(\|x_n\|_p=\bigl(\int_0^1|e^{2\pi ins}|^p ds\bigr)^{1/p}=1\)，故不强收敛到 0。</li>
-<li>对任意 \(g\in L^q\)（\(1/p+1/q=1\)），由 Riemann–Lebesgue 引理 \(\int_0^1x_n(s)g(s)\,ds\to0\)。故 \(x_n\rightharpoonup0\)。</li>
-<li>可手算的核对：取 \(g(s)=s^2\)，分部积分两次得
-$$\int_0^1s^2e^{2\pi ins}ds=\frac{1}{2\pi in}+\frac{1}{2\pi^2n^2}$$
-模为 \(\frac{1}{2\pi n}\sqrt{1+1/(\pi^2n^2)}\to0\)。</li>
-<li><strong>(2) 必要性。</strong>(a) 若 \(x_n\rightharpoonup x\)，则对每个 \(\varphi\in X'\)，\(\varphi(x_n)\) 收敛从而有界；由一致有界原理（把 \(x_n\) 看作 \(X''\) 的元素）\(\sup_n\|x_n\|_p&lt;\infty\)。</li>
-<li>(b) 取 \(g=\mathbf{1}_{[a,t]}\in L^q\)（\(q&lt;\infty\) 因 \(p&gt;1\)），则 \(\int_a^t x_n=\int x_n g\to\int xg=\int_a^t x\)。</li>
-<li><strong>(2) 充分性。</strong>设 (a)(b)，记 \(M=\sup_n\|x_n\|_p&lt;\infty\)。给定 \(g\in L^q\) 与 \(\varepsilon&gt;0\)，因阶梯函数在 \(L^q\) 中稠密（\(q&lt;\infty\)），取 \(h=\sum_{i=1}^m c_i\mathbf{1}_{[t_{i-1},t_i]}\) 使 \(\|g-h\|_q&lt;\varepsilon\)。记 \(I_i=[t_{i-1},t_i]\)，则
-$$\begin{aligned}\Bigl|\int(x_n-x)g\Bigr|&\le\sum_i|c_i|\Bigl|\int_{I_i}(x_n-x)\Bigr|\\&\quad+(M+\|x\|_p)\,\varepsilon\end{aligned}$$
-右端第一项由 (b) 当 \(n\to\infty\) 趋于 0（只有有限项），第二项与 \(n\) 无关。</li>
-<li>故 \(\limsup_n\bigl|\int(x_n-x)g\bigr|\le(M+\|x\|_p)\varepsilon\)，令 \(\varepsilon\downarrow0\) 得 \(\int x_n g\to\int xg\) 对一切 \(g\in L^q\)，即 \(x_n\rightharpoonup x\)。</li>
-</ol>
-<div class="pit"><b>坑：</b>(1) 不能取 \(n^{1/p}\mathbf{1}_{[0,1/n]}\)：它只在 \(p&lt;q\) 时弱收敛，\(p=q=2\) 时指数为 0，不是弱零列。用振荡相位 \(e^{2\pi ins}\) 最稳。<br>
-<b>坑：</b>(2) 的充分性必须点出「阶梯函数在 \(L^q\) 稠密」，这一步用到了 \(q&lt;\infty\)，也就是题设 \(1&lt;p&lt;\infty\)。</div>
-</div>
+<p class="stem">设 \(X=L^p[a,b]\)（\(1&lt;p&lt;\infty\)）。(1) 在 \(X\) 中作一个弱收敛、但非强收敛的点列；(2) 证明：\(X\) 中点列 \(\{x_n\}\) 弱收敛于 \(x\in X\)，当且仅当 (a) \(\{\|x_n\|\}\) 有界；(b) 对每一 \(t\in[a,b]\)，\(\int_a^t x_n(s)\,ds\to\int_a^t x(s)\,ds\)，\(n\to\infty\)。</p>
 </div>
 
-<div class="q">
+<p class="lab3">严谨解答</p>
+<div class="sol">
+<ol>
+<li><strong>(1)</strong> 先取 \([a,b]=[0,1]\)（一般区间把 \(s\) 换成 \((s-a)/(b-a)\)）。令 \(x_n(s)=e^{2\pi ins}\)。则 \(\|x_n\|_p^p=\int_0^1|e^{2\pi ins}|^pds=1\)，故 \(\|x_n\|_p=1\)。</li>
+<li>对任意 \(g\in L^q\)（\(\frac1p+\frac1q=1\)），由 Riemann–Lebesgue 引理 \(\int_0^1x_n(s)g(s)\,ds\to0\)。故 \(x_n\rightharpoonup0\)。但 \(\|x_n-0\|_p=1\not\to0\)，所以不强收敛。</li>
+<li>可手算核对：取 \(g(s)=s^2\)，分部积分两次得
+$$\int_0^1s^2e^{2\pi ins}ds=\frac{1}{2\pi in}+\frac{1}{2\pi^2n^2}$$
+其模为 \(\frac{1}{2\pi n}\sqrt{1+1/(\pi^2n^2)}\to0\)。</li>
+<li><strong>(2) 必要性 (a)</strong>：若 \(x_n\rightharpoonup x\)，则对每个 \(g\in L^q\)，数列 \(\langle x_n,g\rangle=\int x_ng\) 收敛从而有界。把 \(x_n\) 视为 \((L^p)^{**}=L^p\) 中的元素（\(1&lt;p&lt;\infty\) 时 \(L^p\) 自反），由一致有界原理 \(\sup_n\|x_n\|_p&lt;\infty\)。</li>
+<li><strong>(2) 必要性 (b)</strong>：取 \(g=\mathbf{1}_{[a,t]}\in L^q\)（\(q&lt;\infty\)，故指示函数属于 \(L^q\)），则 \(\int_a^tx_n=\langle x_n,g\rangle\to\langle x,g\rangle=\int_a^tx\)。</li>
+<li><strong>(2) 充分性</strong>：设 (a)(b) 成立，记 \(M=\sup_n\|x_n\|_p&lt;\infty\)。给定 \(g\in L^q\) 与 \(\varepsilon&gt;0\)。因 \(q&lt;\infty\)，阶梯函数在 \(L^q\) 中稠密，取阶梯函数 \(h=\sum_{i=1}^m c_i\mathbf{1}_{I_i}\)（\(I_i=[t_{i-1},t_i]\)）使 \(\|g-h\|_q&lt;\varepsilon\)。则
+$$\begin{aligned}\Bigl|\int(x_n-x)g\Bigr|&\le\sum_i|c_i|\Bigl|\int_{I_i}(x_n-x)\Bigr|\\&\quad+\|x_n-x\|_p\|g-h\|_q\end{aligned}$$</li>
+<li>第二项 \(\le(M+\|x\|_p)\varepsilon\)；第一项是有限项之和，每项由 (b) 当 \(n\to\infty\) 趋于 0。故
+$$\limsup_n\Bigl|\int(x_n-x)g\Bigr|\le(M+\|x\|_p)\varepsilon$$
+令 \(\varepsilon\downarrow0\) 得 \(\int x_ng\to\int xg\) 对一切 \(g\in L^q\)，即 \(x_n\rightharpoonup x\)。证毕。</li>
+</ol>
+</div>
+
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「弱收敛不强收敛」\(\to\) 振荡（范数不变、相位转）；「充要条件」\(\to\) 必要性拆两条（有界 + 对稠密集收敛），充分性用逼近。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>在 \(L^p\) 里造弱零列，最省事的是 \(e^{2\pi ins}\)：对每个 \(g\in L^q\)，积分被振荡平均掉（Riemann–Lebesgue），而范数恒为 1。为什么不用 \(n^{1/p}\mathbf{1}_{[0,1/n]}\)？因为它的积分量级是 \(n^{1/p-1/q}\)，\(p=q=2\) 时指数为 0，不是弱零列。</li>
+<li>判据 (b) 只给了"区间指示函数"这一族测试函数，要升到所有 \(g\in L^q\)，只能靠「阶梯函数稠密 + 有界性控误差」。</li>
+<li>条件 (a) 的作用不是给收敛，而是让误差项 \(\|x_n-x\|_p\|g-h\|_q\le(M+\|x\|_p)\varepsilon\) 与 \(n\) 无关——这样 \(n\to\infty\) 之后它还留得住，最后才能让 \(\varepsilon\to0\)。</li>
+<li>顺序别乱：先把 \(g\) 换成 \(h\)（误差 \(\varepsilon\)），再令 \(n\to\infty\)（\(h\) 那部分由 (b) 归零），最后 \(\varepsilon\downarrow0\)。</li>
+</ul>
+<p><b>容易走错</b>：例子用 \(n^{1/p}\mathbf{1}_{[0,1/n]}\)；充分性忘记用 (a)；忘记题设 \(1&lt;p&lt;\infty\) 保证 \(q&lt;\infty\)（\(p=1\) 时阶梯不在 \(L^\infty\) 稠密，判据要改写）。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>弱收敛的定义</span><span>Riemann–Lebesgue</span><span>一致有界原理</span><span>阶梯函数稠密</span><span>自反 \(L^p\)</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-i">§02 骨架 I</a> · <a href="算子范数与共轭空间.html">FA-03 算子范数与共轭空间</a>（共轭空间、自反）· <a href="#q24-7">2024 七</a>（一致有界原理本体）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：Riemann–Lebesgue 引理怎么证？· 为什么条件 (a) 不能省？· 为什么 (b) 只对区间积分就够？· \(p=1\) 时哪里断了？</p>
+</details>
+</div>
+
+<!-- ===================== 2025 四 ===================== -->
+<div class="q" id="q25-4">
 <p class="qh"><span class="qn">四</span><span class="qp">15 分</span><span class="qt">紧算子 · 正交集 · Riesz 引理</span></p>
 <div class="qb">
-<p class="stem">(1) 设 \(H\) 为 Hilbert 空间，\(\{e_n\}\) 是 \(H\) 的一个正规正交集，\(T\) 为 \(H\) 上的紧线性算子。证明 \(\lim_{n\to\infty}Te_n=0\)。<br>(2) 设 \(X\) 为无穷维 Banach 空间，\(T\) 为 \(X\) 上的紧线性算子。证明存在 \(\{x_n\}\subset X\)，\(\|x_n\|=1\)，使得 \(\lim_{n\to\infty}Tx_n=0\)。</p>
-</div>
-<div class="sol">
-<p class="slab">解</p>
-<ol>
-<li><strong>(1)</strong> 对任意 \(y\in H\)，Bessel 不等式给 \(\sum_n|(y,e_n)|^2\le\|y\|^2\)，级数收敛故 \((y,e_n)\to0\)。也就是说 \(e_n\rightharpoonup0\)。</li>
-<li>紧算子把弱收敛列映成强收敛列（证明见 §02 骨架 J）：\(e_n\rightharpoonup0\) \(\Rightarrow\) \(Te_n\to T0=0\)。这就完了。</li>
-<li>若不想引这个引理，直接证：假如 \(\|Te_n\|\not\to0\)，存在 \(\varepsilon>0\) 与子列使 \(\|Te_{n_k}\|\ge\varepsilon\)。\(\{e_{n_k}\}\) 有界，\(T\) 紧给子列 \(Te_{n_{k_j}}\to y\)。对任意 \(h\in H\)：
-$$\begin{aligned}(h,y)&=\lim_j(h,Te_{n_{k_j}})\\&=\lim_j(T^*h,e_{n_{k_j}})=0\end{aligned}$$
-故 \(y=0\)，与 \(\|y\|\ge\varepsilon\) 矛盾。</li>
-<li><strong>(2)</strong> 反证。若不存在这样的列，则 \(\inf_{\|x\|=1}\|Tx\|=:c&gt;0\)：否则可取 \(\|x_n\|=1\)、\(\|Tx_n\|&lt;1/n\)，得到所需列。由齐性，\(\|Tx\|\ge c\|x\|\) 对一切 \(x\)，即 \(T\) 下有界。</li>
-<li>由 Riesz 引理取 \(x_n\in X\)，\(\|x_n\|=1\)，且
-$$\operatorname{dist}\bigl(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\}\bigr)&gt;\tfrac12$$
-于是 \(n&gt;m\) 时 \(\|x_n-x_m\|&gt;1/2\)。</li>
-<li>但 \(\|T(x_n-x_m)\|\ge c\|x_n-x_m\|&gt;c/2\)，故 \(\{Tx_n\}\) 没有 Cauchy 子列；另一方面 \(\{x_n\}\) 有界、\(T\) 紧，\(\{Tx_n\}\) 应有收敛子列。矛盾。</li>
-<li>故存在 \(\|x_n\|=1\) 使 \(Tx_n\to0\)。</li>
-</ol>
-<div class="pit"><b>坑：</b>(2) 的逻辑是反证：「不存在 \(\to0\) 的列」才推出「下有界」，再由 Riesz 引理与紧性冲突。不能直接说「紧性给收敛子列」——那只是有子列收敛，不是收敛到 0。</div>
-</div>
+<p class="stem">(1) 设 \(H\) 为 Hilbert 空间，\(\{e_n\}_{n=1}^\infty\) 是 \(H\) 的一个正规正交集，\(T\) 为 \(H\) 上的紧线性算子。证明：\(\lim_{n\to\infty}Te_n=0\)。<br>(2) 设 \(X\) 为无穷维 Banach 空间，\(T\) 为 \(X\) 上的紧线性算子。证明：存在 \(\{x_n\}_{n=1}^\infty\subset X\)，\(\|x_n\|=1\)（\(\forall n\)），使得 \(\lim_{n\to\infty}Tx_n=0\)。</p>
 </div>
 
-<div class="q">
+<p class="lab3">严谨解答</p>
+<div class="sol">
+<ol>
+<li><strong>(1)</strong> 对任意 \(y\in H\)，由 Bessel 不等式 \(\sum_n|(y,e_n)|^2\le\|y\|^2\)，级数收敛故 \((y,e_n)\to0\)。由 Riesz 表示定理这等价于 \(e_n\rightharpoonup0\)。</li>
+<li>紧算子把弱收敛列映成强收敛列（下面第 3 步给出证明），故 \(Te_n\to T0=0\)。</li>
+<li>（引理的证明）设 \(x_n\rightharpoonup x\)。先有 \(\{x_n\}\) 有界（一致有界原理）。若 \(Tx_n\not\to Tx\)，存在 \(\varepsilon&gt;0\) 与子列使 \(\|Tx_{n_k}-Tx\|\ge\varepsilon\)。由紧性取更细的子列 \(Tx_{n_{k_j}}\to y\)。对任意 \(\varphi\in X'\)，\(\varphi(Tx_n)=(T'\varphi)(x_n)\)，而 \((T'\varphi)(x_n)\to(T'\varphi)(x)=\varphi(Tx)\)，故全列弱收敛到 \(Tx\)；而强收敛子列的极限必是 \(Tx\)，即 \(y=Tx\)，与 \(\|y-Tx\|\ge\varepsilon\) 矛盾。</li>
+<li><strong>(2)</strong> 反证。若不存在这样的列，则 \(c:=\inf_{\|x\|=1}\|Tx\|&gt;0\)：否则可取 \(\|x_n\|=1\)、\(\|Tx_n\|&lt;1/n\)，得到所需列。由齐性得 \(\|Tx\|\ge c\|x\|\) 对一切 \(x\in X\)。</li>
+<li>由 Riesz 引理：\(x_1\) 任取 \(\|x_1\|=1\)；已有 \(x_1,\dots,x_{n-1}\) 时取 \(x_n\) 使 \(\|x_n\|=1\) 且
+$$\operatorname{dist}\bigl(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\}\bigr)&gt;\tfrac12$$
+于是 \(n&gt;m\) 时 \(x_m\in\operatorname{span}\{x_1,\dots,x_{n-1}\}\)，故 \(\|x_n-x_m\|&gt;1/2\)。</li>
+<li>于是 \(\|T(x_n-x_m)\|\ge c\|x_n-x_m\|&gt;c/2\)，\(\{Tx_n\}\) 没有 Cauchy 子列。但 \(\{x_n\}\) 有界、\(T\) 紧，\(\{Tx_n\}\) 相对紧，应有收敛（从而 Cauchy）子列，矛盾。</li>
+<li>故存在 \(\|x_n\|=1\) 使 \(Tx_n\to0\)。证毕。</li>
+</ol>
+</div>
+
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「紧算子」「正交集」「\(Te_n\to0\)」\(\to\) 弱收敛 + 紧性升强；「\(\|x_n\|=1\) 使 \(Tx_n\to0\)」\(\to\) 反证 + Riesz 引理。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>(1) 就是"紧算子把弱收敛变成强收敛"的实例：用 Bessel 说明 \(e_n\rightharpoonup0\)，剩下交给紧性。不用背引理也能写：反设 \(\|Te_{n_k}\|\ge\varepsilon\)，紧性给子列 \(Te_{n_{k_j}}\to y\)，用 \((h,y)=\lim(T^*h,e_{n_{k_j}})=0\) 得 \(y=0\)，矛盾。</li>
+<li>(2) 的结论是"趋于 0"而不是"有收敛子列"——所以要反证。假设没有这样的列 \(\Rightarrow\) 存在一致下界 \(\|Tx\|\ge c\|x\|\)。</li>
+<li>下有界 + Riesz 引理造出的列两两距离 \(&gt;1/2\)，于是像列两两距离 \(&gt;c/2\)，不可能有 Cauchy 子列，与紧性冲突。</li>
+<li>一句话：<em>下有界 \(\Rightarrow\) 不紧（除非有限维）</em>；逆否就是本题。</li>
+</ul>
+<p><b>容易走错</b>：(2) 写成"紧性给收敛子列，所以 \(Tx_n\to0\)"（有子列收敛 ≠ 收敛到 0）；Riesz 引理的距离条件没转成两两距离。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>Bessel 不等式</span><span>弱收敛</span><span>紧算子升强收敛</span><span>Riesz 引理</span><span>下有界 vs 紧</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-j">§02 骨架 J</a> · <a href="谱与预解式.html">FA-04 谱与预解式</a>（紧算子实验台：diag(1/n)）· <a href="#q24-5">2024 五</a>（紧算子的另一面：范数可达）· <a href="#q25-7">2025 七</a>（紧算子 + 下有界）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：Bessel 不等式怎么来的？· 为什么 \(e_n\rightharpoonup0\)？· (2) 为什么要反证、直接造不行吗？· Riesz 引理是什么？</p>
+</details>
+</div>
+
+<!-- ===================== 2025 五 ===================== -->
+<div class="q" id="q25-5">
 <p class="qh"><span class="qn">五</span><span class="qp">10 分</span><span class="qt">对偶刻画连续性 · 闭图像</span></p>
 <div class="qb">
 <p class="stem">设 \(X,Y\) 是 Banach 空间，\(T\) 是从 \(X\) 到 \(Y\) 的线性算子。证明：\(T\) 连续当且仅当对所有的 \(\varphi\in Y'\)，\(\varphi\circ T\) 连续。</p>
 </div>
+
+<p class="lab3">严谨解答</p>
 <div class="sol">
-<p class="slab">解</p>
 <ol>
 <li><strong>⇒</strong>：\(T\) 连续、\(\varphi\) 连续，复合 \(\varphi\circ T\) 连续。</li>
-<li><strong>⇐</strong>：用闭图像定理。设 \(x_n\to x\)、\(Tx_n\to y\)。对任意 \(\varphi\in Y'\)，由假设 \(\varphi\circ T\) 连续：
-$$(\varphi\circ T)(x_n)\to(\varphi\circ T)(x)$$
-即 \(\varphi(Tx_n)\to\varphi(Tx)\)；又 \(\varphi\) 连续给 \(\varphi(Tx_n)\to\varphi(y)\)。故 \(\varphi(y-Tx)=0\) 对一切 \(\varphi\in Y'\)。</li>
-<li>由 Hahn–Banach 的推论（\(Y'\) 分离点：若 \(z\ne0\)，存在 \(\varphi\in Y'\) 使 \(\varphi(z)=\|z\|\ne0\)），得 \(y=Tx\)。于是 \(G(T)\) 闭。</li>
-<li>由闭图像定理，\(T\) 连续（有界）。</li>
+<li><strong>⇐</strong>：用闭图像定理。设 \(x_n\to x\) 且 \(Tx_n\to y\)。任取 \(\varphi\in Y'\)。</li>
+<li>由 \(\varphi\circ T\) 连续：\((\varphi\circ T)(x_n)\to(\varphi\circ T)(x)\)，即 \(\varphi(Tx_n)\to\varphi(Tx)\)。由 \(\varphi\) 连续：\(\varphi(Tx_n)\to\varphi(y)\)。由极限唯一 \(\varphi(y)=\varphi(Tx)\)，即 \(\varphi(y-Tx)=0\) 对一切 \(\varphi\in Y'\)。</li>
+<li>由 Hahn–Banach 的推论（分离点：若 \(z\ne0\)，存在 \(\varphi\in Y'\) 使 \(\varphi(z)=\|z\|\ne0\)）得 \(y-Tx=0\)，即 \(y=Tx\)。</li>
+<li>所以 \(G(T)\) 闭。\(X,Y\) Banach、\(T\) 线性，由闭图像定理 \(T\) 有界、连续。证毕。</li>
 </ol>
-<div class="pit"><b>坑：</b>最后一步要报出「\(Y'\) 分离点」这个名字（Hahn–Banach 推论），只写「故 \(y=Tx\)」会丢步骤分。</div>
-</div>
 </div>
 
-<div class="q">
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「\(\forall\varphi\in Y'\)，\(\varphi\circ T\) 连续」\(\to\) 用 \(Y'\) 里的泛函"测"差向量；「要证 \(T\) 连续」\(\to\) 闭图像。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>要证 \(T\) 连续，最省事的是闭图像定理：只需证「\(x_n\to x\)，\(Tx_n\to y\) \(\Rightarrow\) \(y=Tx\)」。</li>
+<li>已知条件只给"标量泛函复合后连续"，于是对每个 \(\varphi\) 得到 \(\varphi(Tx_n)\to\varphi(Tx)\)；另一方面 \(Tx_n\to y\) 给 \(\varphi(Tx_n)\to\varphi(y)\)。两条极限一比，\(\varphi(y-Tx)=0\)。</li>
+<li>一个向量被所有 \(\varphi\in Y'\) 都看成 0，它只能是 0（Hahn–Banach 分离点）。</li>
+<li>一句话模板：<em>标量测试 \(\to\) 分离点 \(\to\) 图形闭 \(\to\) 闭图像</em>。</li>
+</ul>
+<p><b>容易走错</b>：把 \(\varphi\circ T\) 连续误当成"\(T\) 弱连续"（条件说的是强拓扑下的连续）；最后一步不报 HB 推论。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>闭图像定理</span><span>Hahn–Banach 分离点</span><span>复合泛函</span><span>图形闭的验证</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-b">§02 骨架 B</a> · <a href="五大定理-内容用法与真题.html#t4">FA-T1 闭图像定理</a> · <a href="五大定理-内容用法与真题.html#t5">FA-T1 有界延拓（分离点）</a> · <a href="#q24-2">2024 二</a>（闭图像的等价形式）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么必须用闭图像、不能直接估 \(\|Tx\|\)？· 「\(Y'\) 分离点」为什么成立？· 如果 \(Y\) 只是赋范空间、不完备，结论还对吗？</p>
+</details>
+</div>
+
+<!-- ===================== 2025 六 ===================== -->
+<div class="q" id="q25-6">
 <p class="qh"><span class="qn">六</span><span class="qp">15 分</span><span class="qt">正算子 · 谱非负 · 双射判据</span></p>
 <div class="qb">
-<p class="stem">设 \(H\) 是 Hilbert 空间，称算子 \(A\in L(H)\) 是正算子，若 \((Ax,x)\ge0\) 对一切 \(x\in H\)；称 \(A\) 是严格正算子，若 \((Ax,x)&gt;0\) 对一切 \(0\ne x\in H\)。假设 \(T\in L(H)\)，证明：<br>(1) \(T\) 是正算子当且仅当 \(T\) 自伴且 \(\sigma(T)\subset[0,+\infty)\)；<br>(2) \(T\) 为双射当且仅当存在 \(\varepsilon>0\)，使得 \(TT^*-\varepsilon I\) 和 \(T^*T-\varepsilon I\) 均是严格正算子。</p>
-</div>
-<div class="sol">
-<p class="slab">解</p>
-<ol>
-<li><strong>(1) ⇒。</strong>正性给 \((Tx,x)\in\mathbb R\) 对一切 \(x\)，由极化恒等式得 \((Tx,y)=(x,Ty)\)，即 \(T\) 自伴。自伴算子的谱是实的（\(\sigma(T)\subset\mathbb R\)）。</li>
-<li>若 \(\lambda&lt;0\) 属于 \(\sigma(T)\)：自伴算子的谱点都是近似特征值，存在 \(\|x_n\|=1\) 使 \(\|(T-\lambda I)x_n\|\to0\)。于是
-$$|(Tx_n,x_n)-\lambda|\le\|(T-\lambda I)x_n\|\to0$$
-故 \((Tx_n,x_n)\to\lambda&lt;0\)，与正性 \((Tx_n,x_n)\ge0\) 矛盾。所以 \(\sigma(T)\subset[0,\infty)\)。</li>
-<li><strong>(1) ⇐。</strong>\(T\) 自伴且 \(\sigma(T)\subset[0,\infty)\)。由自伴算子的谱定理取 \(S=\sqrt T\ge0\) 自伴，使 \(T=S^2\)（连续函数演算：\(\sqrt\cdot\) 在 \(\sigma(T)\) 上连续）。则
-$$(Tx,x)=\|Sx\|^2\ge0$$</li>
-<li><strong>(2) ⇒。</strong>\(T\) 双射 \(\Rightarrow\) \(T^*\) 双射（逆为 \((T^{-1})^*\)）\(\Rightarrow\) \(TT^*\) 有界可逆、自伴且正。\(\sigma(TT^*)\subset[\delta,\infty)\)，其中 \(\delta=\|(TT^*)^{-1}\|^{-1}&gt;0\)。取 \(\varepsilon=\delta/2\)，则 \(TT^*-\varepsilon I\ge(\delta-\varepsilon)I\) 严格正；\(T^*T-\varepsilon I\) 同理。</li>
-<li><strong>(2) ⇐。</strong>设所述 \(\varepsilon&gt;0\) 存在。由 \(TT^*-\varepsilon I\) 严格正，对一切 \(x\in H\)：
-$$\|T^*x\|^2=(TT^*x,x)\ge\varepsilon\|x\|^2$$
-故 \(T^*\) 下有界（常数 \(\sqrt\varepsilon\)），特别地 \(T^*\) 单射、\(R(T^*)\) 闭。</li>
-<li>由 \(T^*T-\varepsilon I\) 严格正同理得 \(\|Tx\|^2\ge\varepsilon\|x\|^2\)，故 \(T\) 下有界，特别地 \(T\) 单射、\(R(T)\) 闭。</li>
-<li>又 \(R(T)^\perp=N(T^*)=\{0\}\)（\(T^*\) 单射），故 \(R(T)\) 在 \(H\) 中稠密；结合 \(R(T)\) 闭得 \(R(T)=H\)，\(T\) 满射。连同单射，\(T\) 是双射。</li>
-</ol>
-<div class="pit"><b>坑：</b>「严格正」本身不蕴含可逆；必须走「下有界 \(\Rightarrow\) 单射 + 值域闭」再补满射。<br>
-<b>坑：</b>(1) 的 ⇒ 里「自伴算子的谱点都是近似特征值」要报出来（自伴算子没有剩余谱）。</div>
-</div>
+<p class="stem">设 \(H\) 是 Hilbert 空间，称算子 \(A\in L(H)\) 是正算子，若 \((Ax,x)\ge0\)，\(\forall x\in H\)；称 \(A\) 是严格正算子，若 \((Ax,x)&gt;0\)，\(\forall0\ne x\in H\)。假设 \(T\in L(H)\)，证明：(1) \(T\) 是正算子当且仅当 \(T\) 自伴且 \(\sigma(T)\subset[0,+\infty)\)；(2) \(T\) 为双射当且仅当存在 \(\varepsilon&gt;0\)，使得 \(TT^*-\varepsilon I\) 和 \(T^*T-\varepsilon I\) 均是严格正算子。</p>
 </div>
 
-<div class="q">
+<p class="lab3">严谨解答</p>
+<div class="sol">
+<ol>
+<li><strong>(1) ⇒</strong>：正性给 \((Tx,x)\in\mathbb R\) 对一切 \(x\)。由极化恒等式（复空间）得 \((Tx,y)=(x,Ty)\) 对一切 \(x,y\)，即 \(T\) 自伴。</li>
+<li>自伴算子谱实：\(\sigma(T)\subset\mathbb R\)。若 \(\lambda&lt;0\) 属于 \(\sigma(T)\)：自伴算子的谱点都是近似特征值，故存在 \(\|x_n\|=1\) 使 \(\|(T-\lambda I)x_n\|\to0\)。于是
+$$|(Tx_n,x_n)-\lambda|\le\|(T-\lambda I)x_n\|\to0$$
+故 \((Tx_n,x_n)\to\lambda&lt;0\)，与正性 \((Tx_n,x_n)\ge0\) 矛盾。所以 \(\sigma(T)\subset[0,\infty)\)。</li>
+<li><strong>(1) ⇐</strong>：\(T\) 自伴且 \(\sigma(T)\subset[0,\infty)\)。由自伴算子的连续函数演算（谱定理），取 \(S=\sqrt T\) 自伴且 \(T=S^2\)。则
+$$(Tx,x)=(S^2x,x)=\|Sx\|^2\ge0$$</li>
+<li><strong>(2) ⇒</strong>：\(T\) 双射 \(\Rightarrow\) \(T^*\) 双射（\((T^{-1})^*\) 是其逆）\(\Rightarrow\) \(TT^*\) 有界可逆、自伴且正。令 \(\delta=\|(TT^*)^{-1}\|^{-1}&gt;0\)，则 \(\sigma(TT^*)\subset[\delta,\infty)\)，由 (1) 得 \(TT^*-\delta I\ge0\)，即 \((TT^*x,x)\ge\delta\|x\|^2\)。取 \(\varepsilon=\delta/2\)，则对 \(x\ne0\)，\(((TT^*-\varepsilon I)x,x)\ge(\delta-\varepsilon)\|x\|^2&gt;0\)。同理 \(T^*T-\varepsilon I\) 严格正。</li>
+<li><strong>(2) ⇐</strong>：设 \(\varepsilon&gt;0\) 使二者严格正。由 \(TT^*-\varepsilon I\) 严格正，对一切 \(x\ne0\) 有 \((TT^*x,x)>\varepsilon\|x\|^2\)，即
+$$\|T^*x\|^2=(TT^*x,x)\ge\varepsilon\|x\|^2$$
+对一切 \(x\in H\)（\(x=0\) 时两边为 0）。故 \(T^*\) 下有界（常数 \(\sqrt\varepsilon\)）\(\Rightarrow\) \(T^*\) 单射、\(R(T^*)\) 闭。</li>
+<li>同理由 \(T^*T-\varepsilon I\) 严格正得 \(\|Tx\|^2\ge\varepsilon\|x\|^2\)，故 \(T\) 下有界 \(\Rightarrow\) \(T\) 单射、\(R(T)\) 闭。</li>
+<li>又 \(R(T)^\perp=N(T^*)=\{0\}\)，故 \(R(T)\) 在 \(H\) 中稠密；结合 \(R(T)\) 闭得 \(R(T)=H\)，\(T\) 满射。连同单射，\(T\) 是双射。证毕。</li>
+</ol>
+</div>
+
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「\((Ax,x)\ge0\)」\(\to\) 正算子：自伴 + 谱非负；「严格正」\(\to\) 下有界；「双射」\(\to\) 单射、满射分头证。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>(1) 两个方向用两套工具：⇒ 用"自伴谱点都是近似特征值"反证（把 \((Tx_n,x_n)\) 逼到 \(\lambda&lt;0\)）；⇐ 用连续函数演算取平方根，把 \((Tx,x)\) 写成 \(\|Sx\|^2\)。</li>
+<li>(2) 的 ⇐ <em>不要</em>试图证"严格正 \(\Rightarrow\) 可逆"（这是假的：严格正只逐点严格，不给一致下界）。正确的用法是题里给了 \(\varepsilon I\) 的平移：严格正 \(\Rightarrow\) \(\|T^*x\|^2\ge\varepsilon\|x\|^2\) \(\Rightarrow\) 下有界 \(\Rightarrow\) 单射 + 值域闭。</li>
+<li>满射靠两件事：\(R(T)^\perp=N(T^*)=\{0\}\) 给稠密，闭性由下有界给——稠密 + 闭 = 全空间。</li>
+</ul>
+<p><b>容易走错</b>：把"严格正"直接当"可逆"；忘证"下有界 \(\Rightarrow\) 值域闭"的理由（\(T\) 是到 \(R(T)\) 的同构，\(R(T)\) 完备故闭）；(1) 里不报"自伴谱点皆近似特征值"。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>极化恒等式</span><span>正算子</span><span>自伴谱定理</span><span>近似特征值</span><span>下有界 \(\Rightarrow\) 值域闭</span><span>\(R(T)^\perp=N(T^*)\)</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-k">§02 骨架 K</a> · <a href="谱与预解式.html">FA-04 谱与预解式</a>（谱、紧算子）· <a href="正交投影与最佳逼近.html">FA-01 正交投影与最佳逼近</a>（正交分解）· <a href="#q24-6">2024 六</a>（正规算子）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么严格正不蕴含可逆？· 自伴算子为什么谱实、谱点为什么是近似特征值？· \(R(T)^\perp=N(T^*)\) 怎么来的？· 为什么取 \(\varepsilon=\delta/2\)？</p>
+</details>
+</div>
+
+<!-- ===================== 2025 七 ===================== -->
+<div class="q" id="q25-7">
 <p class="qh"><span class="qn">七</span><span class="qp">10 分</span><span class="qt">Fredholm 型刻画 · 紧扰动</span></p>
 <div class="qb">
 <p class="stem">设 \(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\)。证明下述条件等价：(1) \(N(T)\) 是有限维空间且 \(R(T)\) 是闭的；(2) 存在 Banach 空间 \(Z\)、从 \(X\) 到 \(Z\) 的紧算子 \(S\) 以及 \(C&gt;0\) 使得 \(\|x\|_X\le C(\|Tx\|_Y+\|Sx\|_Z)\)，\(\forall x\in X\)。</p>
 </div>
+
+<p class="lab3">严谨解答</p>
 <div class="sol">
-<p class="slab">解</p>
 <ol>
-<li><strong>(1) ⇒ (2)。</strong>\(N(T)\) 有限维且闭 \(\Rightarrow\) 存在投影 \(P:X\to N(T)\)（有限秩，故紧），\(X=N(T)\oplus\ker P\)。记 \(Q=I-P\)。</li>
-<li>\(T|_{\ker P}\) 单射（\(\ker P\cap N(T)=\{0\}\)），且满射到 \(R(T)\)（\(Tx=TQx\)）。\(R(T)\) 闭，故 \(T|_{\ker P}:\ker P\to R(T)\) 是 Banach 空间之间的有界双射，逆有界：存在 \(c&gt;0\) 使 \(\|Qx\|\le c\|TQx\|=c\|Tx\|\)。</li>
+<li><strong>(1) ⇒ (2)</strong>：\(N(T)\) 有限维且闭，故存在有界投影 \(P:X\to N(T)\)（在 \(N(T)\) 上取恒等、在某个补空间上取 0；有限秩 \(\Rightarrow\) 紧）。记 \(Q=I-P\)，则 \(X=N(T)\oplus\ker P\)。</li>
+<li>考察 \(T|_{\ker P}:\ker P\to R(T)\)。单射：\(\ker P\cap N(T)=\{0\}\)。满射：\(Tx=T(Px+Qx)=TQx\)（因 \(TP=0\)），即每个 \(Tx\) 都来自 \(Qx\in\ker P\)。</li>
+<li>\(\ker P\) 是 Banach 空间的闭子空间、\(R(T)\) 闭，故两端都是 Banach 空间；\(T|_{\ker P}\) 有界双射，由逆算子定理其逆有界：存在 \(c&gt;0\) 使 \(\|Qx\|\le c\|TQx\|=c\|Tx\|\)。</li>
 <li>于是
-$$\|x\|\le\|Px\|+\|Qx\|\le\|Sx\|+c\|Tx\|$$
-取 \(S=P\)（紧、有限秩）、\(Z=X\)、\(C=\max\{1,c\}\) 即得 (2)。</li>
-<li><strong>(2) ⇒ (1)，核有限维。</strong>在 \(N(T)\) 上 \(\|x\|\le C\|Sx\|\)，故 \(S|_{N(T)}\) 单射且逆有界。\(S\) 紧 \(\Rightarrow\) \(N(T)\) 的单位球在 \(S\) 下的像相对紧，由逆有界知该单位球自身相对紧，故 \(\dim N(T)&lt;\infty\)。</li>
-<li><strong>(2) ⇒ (1)，值域闭。</strong>设 \(Tx_n\to y\)，\(d_n=\operatorname{dist}(x_n,N(T))\)。在有界情形（\(\{d_n\}\) 有界）：因 \(N(T)\) 有限维，取 \(w_n\in N(T)\) 使 \(\|x_n-w_n\|\le2d_n\)，记 \(u_n=x_n-w_n\)。则 \(\{u_n\}\) 有界、\(Su_n\) 有紧收敛子列 \(Su_{n_k}\to z\)。</li>
-<li>对 \(u_n-u_m\) 用不等式：
-$$\begin{aligned}\|u_n-u_m\|&\le C\bigl(\|T(u_n-u_m)\|\\&\qquad+\|S(u_n-u_m)\|\bigr)\end{aligned}$$
-右边 \(T(u_n-u_m)=Tx_n-Tx_m\to0\)、\(S(u_n-u_m)\to0\)，故 \(u_{n_k}\) 是 Cauchy 列，收敛到某 \(u\)，且 \(y=Tu\in R(T)\)。</li>
-<li>若无界：取子列 \(d_{n_j}\to\infty\)，令 \(v_j=u_{n_j}/d_{n_j}\)。则 \(\|v_j\|\le2\)、\(\operatorname{dist}(v_j,N(T))=1\)、\(Tv_j=Tx_{n_j}/d_{n_j}\to0\)。\(S\) 紧给 \(Sv_j\) 收敛子列，再由同一不等式得 \(v_j\to v\)，且 \(Tv=0\) 即 \(v\in N(T)\)；但 \(\operatorname{dist}(v_j,N(T))=1\) 迫使 \(\operatorname{dist}(v,N(T))=1\)，矛盾。故有界情形必发生，\(R(T)\) 闭。</li>
+$$\begin{aligned}\|x\|&\le\|Px\|+\|Qx\|\\&\le\|Sx\|+c\|Tx\|\end{aligned}$$
+取 \(S=P\)（紧）、\(Z=X\)、\(C=\max\{1,c\}\) 即得 (2)。</li>
+<li><strong>(2) ⇒ (1)，核有限维</strong>：对 \(x\in N(T)\) 有 \(\|x\|\le C\|Sx\|\)。令 \(B=\{x\in N(T):\|x\|\le1\}\)。\(S\) 在 \(N(T)\) 上单射（\(Sx=0\Rightarrow\|x\|\le0\)）且 \(\|Sx\|\ge\|x\|/C\)，故 \(S\) 把 \(B\) 双射到相对紧集上且逆有界，于是 \(B\) 相对紧；\(N(T)\) 闭故 \(B\) 紧。赋范空间的单位球紧 \(\Rightarrow\dim N(T)&lt;\infty\)。</li>
+<li><strong>(2) ⇒ (1)，值域闭</strong>：设 \(Tx_n\to y\)。令 \(d_n=\operatorname{dist}(x_n,N(T))\)。因 \(N(T)\) 有限维，取 \(w_n\in N(T)\) 使 \(\|x_n-w_n\|\le2d_n\)，记 \(u_n=x_n-w_n\)。则 \(Tu_n=Tx_n\to y\)，\(\|u_n\|\le2d_n\)，且 \(\operatorname{dist}(u_n,N(T))=d_n\)。</li>
+<li>若 \(\{d_n\}\) 有界：\(\{u_n\}\) 有界，\(S\) 紧给子列 \(Su_{n_k}\to z\)。对 \(u_{n_k}-u_{n_l}\) 用不等式
+$$\begin{aligned}\|u_{n_k}-u_{n_l}\|\le C\bigl(&\|T(u_{n_k}-u_{n_l})\|\\&+\|S(u_{n_k}-u_{n_l})\|\bigr)\end{aligned}$$
+右端两项都 \(\to0\)，故 \(\{u_{n_k}\}\) 是 Cauchy 列，收敛到某 \(u\)，且 \(Tu=y\)，即 \(y\in R(T)\)。</li>
+<li>若 \(\{d_n\}\) 无界：取子列 \(d_{n_j}\to\infty\)，令 \(v_j=u_{n_j}/d_{n_j}\)。则 \(\|v_j\|\le2\)、\(\operatorname{dist}(v_j,N(T))=1\)、\(Tv_j=Tu_{n_j}/d_{n_j}\to0\)。\(\{v_j\}\) 有界、\(S\) 紧，给子列 \(Sv_j\) 收敛；再由同一不等式得该子列 Cauchy，故 \(v_j\to v\)。由 \(Tv=0\) 得 \(v\in N(T)\)，但 \(\operatorname{dist}(v_j,N(T))=1\) 且 \(\operatorname{dist}(\cdot,N(T))\) 是 1-Lipschitz 的，故 \(\operatorname{dist}(v,N(T))=1\)，矛盾。</li>
+<li>所以有界情形必发生，\(R(T)\) 闭。证毕。</li>
 </ol>
-<div class="pit"><b>坑：</b>(1)⇒(2) 里 \(P\) 必须是<em>有限秩</em>投影才紧；\(S=P\) 的范数不必小，只需紧。<br>
-<b>坑：</b>(2)⇒(1) 的值域闭不能直接读出来，要分「\(d_n\) 有界 / 无界」两支。</div>
-</div>
 </div>
 
-<h2><span class="no">04</span>定理依赖链：背书的顺序</h2>
+<p class="lab3 v">草稿纸 · 这样想</p>
+<div class="draft">
+<p><b>关键词</b>：「\(N(T)\) 有限维且 \(R(T)\) 闭」\(\to\) Fredholm 型；「存在紧 \(S\) 与 \(C\)」\(\to\) 紧性只能来自 \(S\)；「值域闭」\(\to\) 分 \(d_n\) 有界/无界两支。</p>
+<p><b>关键想法</b></p>
+<ul>
+<li>⇒ 方向：把核用投影 \(P\) 切掉，剩下的 \(T|_{\ker P}\) 是 Banach 空间之间的有界双射，逆有界给 \(\|Qx\|\le c\|Tx\|\)；于是 \(\|x\|\le\|Px\|+\|Qx\|\le\|Sx\|+c\|Tx\|\)，\(S=P\) 紧。</li>
+<li>⇐ 方向两件事分别用 \(S\) 的紧性：① 核有限维 \(\leftarrow\) 核的单位球在 \(S\) 下相对紧；② 值域闭 \(\leftarrow\) 像列有紧子列 + 不等式把"像收敛"抬成"原像 Cauchy"。</li>
+<li>② 的难点是 \(x_n\) 的范数可能爆掉：先模掉核取最近点 \(u_n\)（范数 \(\le2d_n\)）；若 \(d_n\) 有界走 ②；若 \(d_n\) 无界就缩放 \(v_j=u_j/d_j\) 逼出 \(\operatorname{dist}=1\) 的核向量，矛盾。</li>
+<li>模板：核 \(\to\) 有限秩投影（紧）；值域闭 \(\to\) 双射逆有界；反之 \(S\) 紧 \(\to\) 核单位球列紧。</li>
+</ul>
+<p><b>容易走错</b>：用无穷维投影（不紧）；值域闭只做有界一支；商/模核这一步没写，直接对 \(x_n\) 用不等式。</p>
+</div>
+
+<p class="kp"><b>考点</b><span>Fredholm 型刻画</span><span>有限秩投影</span><span>逆算子定理</span><span>紧算子</span><span>商掉核 / 最近点</span></p>
+<div class="rel"><b>相关</b> <a href="#sk-l">§02 骨架 L</a> · <a href="五大定理-内容用法与真题.html#t3">FA-T1 逆算子定理</a> · <a href="五大定理-内容用法与真题.html#t2">FA-T1 开映射定理</a> · <a href="谱与预解式.html">FA-04 谱与预解式</a>（紧算子）</div>
+<details class="qa">
+<summary>本题问题卡 · 暂无提问，点开看可问的方向与链接</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么投影 \(P\) 要有限秩？· 为什么要取最近点 \(w_n\)？· \(d_n\) 无界那一支在做什么？· 这题和 Fredholm 二择一什么关系？</p>
+</details>
+</div>
+
+<h2 id="s04"><span class="no">04</span>定理依赖链：背书的顺序</h2>
 
 <p>泛函分析的定理不是并列的，而是一条链。复习时按箭头方向背——上游没吃透，下游的证明必然写不顺。</p>
 
@@ -998,7 +1339,7 @@ $$\begin{aligned}\|u_n-u_m\|&\le C\bigl(\|T(u_n-u_m)\|\\&\qquad+\|S(u_n-u_m)\|\b
 <p style="margin:0">① Baire 纲定理（含「可数个稠密开集之交稠密」的表述）→ ② 三大基本定理各一条标准证明 → ③ Hahn–Banach（分析形式 + 分离形式）→ ④ \(X'\)、自反、弱收敛判据 → ⑤ 谱半径公式 → ⑥ 紧算子四条性质 → ⑦ 谱定理（会用即可，不必会证）。⑦ 之外的东西考前一周不用碰。</p>
 </div>
 
-<h2><span class="no">05</span>反例清单：被要求「举例说明」时拿什么</h2>
+<h2 id="s05"><span class="no">05</span>反例清单：被要求「举例说明」时拿什么</h2>
 
 <p>两份卷子里至少三处要你<em>造</em>东西（2024 卷一(3)、2025 卷二(1)、2025 卷三(1)），而构造题是最容易卡住的一类。下面这张表按「要什么 → 举什么 → 为什么有效」组织，背下来就能覆盖大部分问法。</p>
 
@@ -1072,7 +1413,7 @@ $$\begin{aligned}\|u_n-u_m\|&\le C\bigl(\|T(u_n-u_m)\|\\&\qquad+\|S(u_n-u_m)\|\b
 <p style="margin:0"><strong>构造题的通用套路：</strong>先想「最坏的那个对象」。要「不列紧」就用两两距离有下界的列；要「谱退化」就用拟幂零（\(\|T^n\|\) 衰减超快）；要「不可分」就找不可数分离集；要「弱收敛不强收敛」就用振荡（相位转、范数不变）。这四个套路覆盖了上面整张表。</p>
 </div>
 
-<h2><span class="no">06</span>时间表：按剩余天数倒排</h2>
+<h2 id="s06"><span class="no">06</span>时间表：按剩余天数倒排</h2>
 
 <table class="tb">
 <tr><th class="c" style="width:74px">剩余</th><th style="width:200px">做什么</th><th>为什么是这个顺序</th></tr>
@@ -1084,7 +1425,7 @@ $$\begin{aligned}\|u_n-u_m\|&\le C\bigl(\|T(u_n-u_m)\|\\&\qquad+\|S(u_n-u_m)\|\b
 <tr><td class="c">当天早上</td><td>默写三大基本定理的<em>完整陈述</em>（含条件）</td><td>证明写不出来时，写对定理陈述也能拿步骤分</td></tr>
 </table>
 
-<h2><span class="no">07</span>判定红线：这些错一定扣分</h2>
+<h2 id="s07"><span class="no">07</span>判定红线：这些错一定扣分</h2>
 
 <ol>
 <li><strong>「闭算子」≠「值域闭」。</strong>前者说图形闭，后者说 \(R(T)\) 是闭子空间。2025 卷七整题都在考后者。</li>

@@ -212,7 +212,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
 <h2><span class="no">02</span>五张卡：陈述 · 证明要点 · 用法 · 真题</h2>
 
 <!-- 01 -->
-<div class="thm">
+<div class="thm" id="t1">
 <div class="th-h"><span class="th-n">01</span><span class="th-t">一致有界原理（Banach–Steinhaus 共鸣定理）</span><span class="th-src">Baire</span></div>
 <p class="lab">陈述</p>
 <div class="st"><p>设 \(X\) 是 Banach 空间，\(Y\) 是赋范线性空间，\(\{T_\lambda\}_{\lambda\in\Lambda}\subset L(X,Y)\)。若对每个 \(x\in X\) 有 \(\sup_\lambda\|T_\lambda x\|&lt;\infty\)（逐点有界），则
@@ -238,7 +238,7 @@ $$\sup_\lambda\|T_\lambda\|&lt;\infty$$</p></div>
 </div>
 
 <!-- 02 -->
-<div class="thm">
+<div class="thm" id="t2">
 <div class="th-h"><span class="th-n">02</span><span class="th-t">开映射定理</span><span class="th-src">Baire</span></div>
 <p class="lab">陈述</p>
 <div class="st"><p>设 \(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\) 是<strong>满射</strong>。则 \(T\) 是开映射：开集的象是开集。等价地，存在 \(\delta&gt;0\) 使
@@ -264,7 +264,7 @@ $$T\bigl(B_X(0,1)\bigr)\supset B_Y(0,\delta)$$
 </div>
 
 <!-- 03 -->
-<div class="thm">
+<div class="thm" id="t3">
 <div class="th-h"><span class="th-n">03</span><span class="th-t">逆算子定理（有界逆定理）</span><span class="th-src">开映射</span></div>
 <p class="lab">陈述</p>
 <div class="st"><p>设 \(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\) 是<strong>双射</strong>。则 \(T^{-1}\in L(Y,X)\)，即存在 \(c&gt;0\) 使
@@ -291,7 +291,7 @@ $$\|Tx\|\ge c\|x\|\qquad(\forall x\in X)$$
 </div>
 
 <!-- 04 -->
-<div class="thm">
+<div class="thm" id="t4">
 <div class="th-h"><span class="th-n">04</span><span class="th-t">闭图像定理</span><span class="th-src">开映射 / 逆算子</span></div>
 <p class="lab">陈述</p>
 <div class="st"><p>设 \(X,Y\) 是 Banach 空间，\(T:X\to Y\) 是线性算子。若 \(T\) 的图形
@@ -317,7 +317,7 @@ $$G(T)=\{(x,Tx):x\in X\}$$
 </div>
 
 <!-- 05 -->
-<div class="thm">
+<div class="thm" id="t5">
 <div class="th-h"><span class="th-n">05</span><span class="th-t">有界延拓定理（Hahn–Banach）</span><span class="th-src">Zorn</span></div>
 <p class="lab">陈述（分析形式）</p>
 <div class="st"><p>设 \(X\) 是赋范线性空间（实或复），\(M\le X\) 是线性子空间，\(f\in M'\)。则存在 \(F\in X'\) 使
@@ -371,7 +371,7 @@ $$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p></div>
 
 <h2><span class="no">04</span>三条组合拳：考场上真正要写的是组合</h2>
 
-<div class="thm">
+<div class="thm" id="t6">
 <div class="th-h"><span class="th-n">A</span><span class="th-t">对偶测连续：闭图像 + 分离点</span><span class="th-src">2025 卷五</span></div>
 <ol>
 <li>假设 \(\varphi\circ T\) 对每个 \(\varphi\) 连续。取 \(x_n\to x\)、\(Tx_n\to y\)。</li>
@@ -381,7 +381,7 @@ $$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p></div>
 <div class="pit"><b>要点：</b>「\(\varphi\) 分离点」与「闭图像」是两步，缺哪一步都接不上。写的时候把「由 Hahn–Banach 推论」报出来。</div>
 </div>
 
-<div class="thm">
+<div class="thm" id="t7">
 <div class="th-h"><span class="th-n">B</span><span class="th-t">下有界 ⇒ 逆有界 + 延拓：延拓 + 单射</span><span class="th-src">2024 卷四、2025 六(2)</span></div>
 <ol>
 <li>下有界 \(\|Tx\|\ge c\|x\|\) ⇒ 单射，\(R(T)\) 上定义 \(g(Tx)=F(x)\) 良定义。</li>
@@ -390,7 +390,7 @@ $$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p></div>
 </ol>
 </div>
 
-<div class="thm">
+<div class="thm" id="t8">
 <div class="th-h"><span class="th-n">C</span><span class="th-t">Baire 一条龙：一致有界 + 开映射 + 闭图像</span><span class="th-src">2024 卷二、七；2025 卷三</span></div>
 <ol>
 <li>证明「图形闭 ⇒ 有界」：先得 \(G(T)\) 完备，再对投影用开映射。</li>

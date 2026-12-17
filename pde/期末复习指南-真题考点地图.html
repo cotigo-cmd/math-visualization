@@ -102,6 +102,12 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <p style="font-size:13.5px;margin:8px 0 0"><b>要逐题做题与看解答</b>：<a href="./期末真题全解-三套卷逐题解析.html">期末真题全解 · 三套卷逐题</a>（每题附考点与同类作业题）。本页只给"考点地图"，不做逐题解答。</p>
 </div>
 
+<div class="box">
+<h4>复习范围与考核（课程大纲）</h4>
+<p><b>五章对应核心方法</b>：① 波动方程——达朗贝尔法、分离变量法；② 热传导方程——分离变量法、傅里叶变换；③ 调和方程——格林公式、格林函数法；④ 二阶方程分类与总结——特征理论、先验估计；⑤ 一阶偏微分方程组——特征线法、柯西问题。</p>
+<p><b>成绩构成</b>：期末 60% + 平时作业与考勤 40%。作业题不是可选项：本页 §01 的真题—作业映射已说明同型率很高，复习顺序应是“先保作业同型题，再做真题变体”。</p>
+</div>
+
 <nav><div class="inner">
 <a href="#s1">01 卷面结构</a>
 <a href="#s2">02 频次</a>
@@ -232,6 +238,17 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <li><strong>定系数</strong>：用初值做 \(L^2\) 投影，\(b_k=\dfrac{2}{l}\int_0^l f(x)X_k(x)\,dx\)（归一化因子随 \(X_k\) 变）。</li>
 </ol>
 
+<div class="box tool">
+<h4>先选路：分离变量还是达朗贝尔？（复习课强调：先看边界条件）</h4>
+<ul>
+<li><strong>有界区间 \((0,l)\) + 两端边界条件</strong>（齐次，或可齐次化）→ <strong>分离变量</strong>：写 \(u=X(x)T(t)\) 后代边界，得本征问题；解是 \(\sum T_k(t)X_k(x)\)。非齐次边界先齐次化，常数源先稳态化。</li>
+<li><strong>整条直线 \(x\in\mathbb R\)、只有初值（波动方程）</strong> → <strong>达朗贝尔</strong>：特征线 \(x\pm at=\text{常数}\)，通解 \(u=F(x-at)+G(x+at)\)，初值定出 \(F,G\)。</li>
+<li><strong>半无界 \(x&gt;0\)（波动方程）</strong> → <strong>达朗贝尔 + 奇/偶延拓</strong>：Dirichlet 边界作奇延拓，Neumann 边界作偶延拓；延拓到全直线后用公式，再限制回 \(x&gt;0\)。</li>
+<li><strong>热方程无界 / 半无界</strong> → 用傅里叶变换（热核 \(u=E*\varphi\)）；半无界先奇/偶延拓。<strong>热方程没有达朗贝尔公式。</strong></li>
+</ul>
+<p>一句话：<strong>有界域看边界，全直线/半无界看延拓</strong>；方程是热方程时达朗贝尔不适用。</p>
+</div>
+
 <table>
 <thead><tr><th>边界条件（区间 \([0,l]\)）</th><th>本征函数 \(X_k\)</th><th>本征值 \(\lambda_k\)</th></tr></thead>
 <tbody>
@@ -258,6 +275,9 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <li>系数里的归一化因子：\(\cos\) 族在 \(k=0\) 时是常数，\(b_0\) 的公式里分母差一个 2。</li>
 <li>混合边界写成 \(u(0)=u_x(l)=0\) 时本征值是 \((2k+1)^2\pi^2/4l^2\)，不是 \(k^2\pi^2/l^2\)。</li>
 <li>方程带常数源（卷丙第 2 题）时不能直接展开初值：先把稳态 \(w\) 减掉，否则 \(T_k\) 的方程多出常数项、叠加不收敛。</li>
+<li>写步骤别跳：必须写出 \(u=X(x)T(t)\) 并代入边界条件，再套本征值表；直接默写最终级数容易漏边界或写错本征值。</li>
+<li>初值配对别混：位移初值 \(\varphi\) 只进 \(A_k\)（\(\cos\omega_kt\) 项），速度初值 \(\psi\) 只进 \(B_k\)（\(\sin\omega_kt\) 项），且投影的是 \(\omega_kB_k=\frac2l\int_0^l\psi X_k\,dx\)。</li>
+<li>看 \(a\) 还是 \(a^2\)：方程写成 \(u_t=4u_{xx}\) 时 \(a^2=4\Rightarrow a=2\)（不是 \(a=4\)）；\(\omega_k=a\beta_k\) 里用的是 \(a\)。</li>
 </ul>
 </div>
 
@@ -271,6 +291,15 @@ body:not(.mjx-ready) .eq{opacity:.35}
 
 <h4>用途二：唯一性</h4>
 <p>设 \(u_1,u_2\) 都是解，令 \(w=u_1-u_2\)。则 \(E_w(0)=0\)、\(E_w\ge0\)、\(E_w'\le0\)，三个条件夹出 \(E_w\equiv0\)，于是 \(w_t=w_x=0\)，\(w\) 为常数，再由零初值得 \(w\equiv0\)。</p>
+
+<div class="box tool">
+<h4>作差与边界的三个检查（手写总结）</h4>
+<ul>
+<li>唯一性令 \(w=u_1-u_2\) 后，能量/范数要对 \(w\) 造（记 \(E_w\)），边界条件也换成 \(w\) 的齐次条件；不要照抄 \(u\) 的能量。</li>
+<li>若 \(u|_{\partial\Omega}=0\) 对<strong>一切 \(t\)</strong> 成立，才对 \(t\) 求导得 \(u_t|_{\partial\Omega}=0\)（丙3(2) 用它给 \(v=u_t\) 齐次边界）；只给某一时刻的值不能这样求导。</li>
+<li>每做一次分部积分就把边界项单独写出来，并注明用哪条边界条件消掉；消不掉就换因子或把边界项并入修正能量（如 4·3-4）。</li>
+</ul>
+</div>
 
 <h4>用途三：先验估计（卷甲第 2 题）</h4>
 <p>题设 \(E(t)=\int_\Omega\left[\frac{\rho}{2}u_t^2+\frac{T}{2}|\nabla u|^2\right]dx+\int_{\partial\Omega}\frac{\sigma}{2}u^2ds\)，要证</p>
@@ -312,8 +341,18 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <div class="eq">$$u(x,y)=\cos x\cos y,\quad \Omega=\left(-\tfrac{\pi}{2},\tfrac{\pi}{2}\right)^2,\quad \Delta u=-2u$$</div>
 <p>于是 \(\Delta u+2u=0\)，即 \(c=2>0\)；而 \(u(0,0)=1>\max_{\partial\Omega}u=0\)。反例的构造逻辑是"让 \(u\) 的本征值恰好被 \(c\) 抵消"——考场上记住 \(\cos x\cos y\) 这一个就够。</p>
 
+<h4>热方程版本（板书重点：抛物边界）</h4>
+<p>二阶椭圆算子之外，热方程 \(u_t-a^2u_{xx}\) 也有极值原理。设 \(R_T=(0,l)\times(0,T)\)，<strong>抛物边界</strong>是侧边加底边：</p>
+<div class="eq">$$\Gamma_T=\bigl(\{0\}\times[0,T]\bigr)\cup\bigl(\{l\}\times[0,T]\bigr)\cup\bigl((0,l)\times\{0\}\bigr).$$</div>
+<p>则有两条（注意不等号方向）：</p>
+<ul>
+<li>\(u_t-a^2u_{xx}\le0\)（下解）：\(\displaystyle\max_{\overline{R_T}}u=\max_{\Gamma_T}u\)；</li>
+<li>\(u_t-a^2u_{xx}\ge0\)（上解）：\(\displaystyle\min_{\overline{R_T}}u=\min_{\Gamma_T}u\)；</li>
+</ul>
+<p>记忆：\(\max u=-\min(-u)\)。上界用最大原理、下界用最小原理；顶边 \(t=T\) 不属 \(\Gamma_T\)（可用 \(u=t\) 自检：\(Lu=1&gt;0\)，最大值在顶边，所以 \(\ge0\) 不能给最大值在 \(\Gamma_T\)）。应用时直接读 \(\Gamma_T\) 上的符号：初值线 \(t=0\) 也要算进去。带低阶项 \(u_t-u_{xx}=cu\) 先乘 \(e^{-ct}\) 化回标准热方程再用。</p>
+
 <h4>单调性套路（卷丙 3(2)）</h4>
-<p>题设 \(u_t-u_{xx}=f(x)\le0\)、零初值、零边界，证 \(u(x_0,t)\) 关于 \(t\) <strong>单调不增</strong>。令 \(v=u_t\)，对原方程关于 \(t\) 求导得 \(v_t-v_{xx}=0\)；边界 \(u|_{\partial\Omega}=0\) 对一切 \(t\) 成立，故 \(v|_{\partial\Omega}=0\)；初值 \(v(\cdot,0)=f\le0\)。极值原理给出 \(v\le0\)，即 \(u_t\le0\)。注意符号方向：\(f\le0\) 对应<strong>不增</strong>，若题目写"不减"则必然是 \(f\ge0\)。</p>
+<p>题设 \(u_t-u_{xx}=f(x)\le0\)、零初值、零边界，证 \(u(x_0,t)\) 关于 \(t\) <strong>单调不增</strong>。令 \(v=u_t\)，对原方程关于 \(t\) 求导得 \(v_t-v_{xx}=0\)；边界 \(u|_{\partial\Omega}=0\) 对一切 \(t\) 成立，故 \(v|_{\partial\Omega}=0\)；初值 \(v(\cdot,0)=f\le0\)。抛物边界 \(\Gamma_T\) 上两侧 \(v=0\)、底边 \(v=f\le0\)，故 \(\max_{\Gamma_T}v=0\)，最大原理给 \(v\le0\)，即 \(u_t\le0\)。注意符号方向：\(f\le0\) 对应<strong>不增</strong>，若题目写"不减"则必然是 \(f\ge0\)。</p>
 
 <div class="box trap">
 <h4>陷阱</h4>
@@ -352,6 +391,13 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <p><strong>落手</strong>：以球心为参照，\(R=1,\ r=\frac12\) 给</p>
 <div class="eq">$$\frac{R(R-r)}{(R+r)^2}\le\frac{u(P)}{u(M)}\le\frac{R(R+r)}{(R-r)^2}\ \Longrightarrow\ \frac29\le u(P)\le 6$$</div>
 <p>\(9>6\) 超界，故不存在。上下界都要验，只算一边会漏掉"太小"的反例（如 \(\frac15&lt;\frac29\) 也排除；\(\frac14\) 则允许）。<b>这是三维版</b>：分母是平方；二维才是 \(\frac{R-r}{R+r}\) 型（\([\frac13,3]\)），混用会把界算错。</p>
+<p><b>平方版从哪里来（板书用到 Poisson 核）：</b>以球心 \(Q\) 为参照，三维球内 Poisson 公式为</p>
+<div class="eq">$$u(P)=\frac{1}{4\pi R}\int_{\partial B_R(Q)}\frac{R^2-\rho^2}{|M-P|^3}u(M)\,dS_M,\qquad \rho=|P-Q|.$$</div>
+<p>当 \(\rho\le R/2\) 时，对球面上的 \(M\) 有 \(R-\rho\le|M-P|\le R+\rho\)，于是核在
+\(\frac{R-\rho}{4\pi R(R+\rho)^2}\) 与 \(\frac{R+\rho}{4\pi R(R-\rho)^2}\) 之间。再用球面平均
+\(\int_{\partial B_R}u\,dS=4\pi R^2u(Q)\)，乘出来就是
+\(\frac{R(R-\rho)}{(R+\rho)^2}\le\frac{u(P)}{u(Q)}\le\frac{R(R+\rho)}{(R-\rho)^2}\)。
+三维分母是 \(|M-P|^3\)，两端才会出现平方 \((R\pm\rho)^2\)；二维 Poisson 核分母是 \(|M-P|^2\)，所以是一次方。</p>
 </div>
 
 <div class="box key">
@@ -413,6 +459,18 @@ body:not(.mjx-ready) .eq{opacity:.35}
 </tbody>
 </table>
 <p>闸门对第二式做了数值复核：取 \(\varphi(s)=\sin s+\frac12s^2\)，在三个点用中心差分算 \(u_t+u_x-u\)，最大残差 \(1.1\times10^{-9}\)。</p>
+
+<div class="box tool">
+<h4>一阶方程组（第五章 §2 作业）：判类型、化对角型</h4>
+<p>写成 \(U_t=AU_x+F\) 或 \(U_t+AU_x=\cdots\)，特征根 \(\lambda\) 给特征方向 \(dx/dt=\lambda\)。按教材定义：</p>
+<ul>
+<li><strong>严格双曲</strong>：特征方程有 \(N\) 个互异实根；</li>
+<li><strong>双曲</strong>：有实根（可以重根），且能找到 \(N\) 个线性无关的特征向量；</li>
+<li><strong>椭圆</strong>：没有实特征根。一阶方程组<strong>没有“抛物型”</strong>，那是二阶方程的叫法。</li>
+</ul>
+<p><strong>对角化</strong>：解左特征向量 \(\ell_k A=\lambda_k\ell_k\)（行向量），令 \(V_k=\ell_kU\)。若系统是 \(U_t=AU_x\)，则 \(V_{k,t}-\lambda_kV_{k,x}=\cdots\)；若系统是 \(U_t+AU_x=\cdots\)，则 \(V_{k,t}+\lambda_kV_{k,x}=\cdots\)。最后检查由 \(\ell_k\) 拼成的矩阵可逆。</p>
+<p>两元例：\(A=\begin{pmatrix}a&-b\\b&a\end{pmatrix}\)，\(\lambda=a\pm ib\)。\(b\ne0\) 无实根 ⇒ 椭圆；\(b=0\) 时重根 \(a\) 但 \(A=aI\) 有 2 个无关特征向量 ⇒（非严格）双曲，两个方程解耦，不是抛物。练习见 <a href="./作业全解-课本习题与真题映射.html#s5-2">作业 5·2-3、5·2-4</a>。</p>
+</div>
 
 <h4>傅里叶变换那一问（卷乙 4(1)）</h4>
 <p>求 \(F(\lambda)=e^{-\lambda^2t}\ (t>0)\) 的逆变换，就是高斯积分：</p>
@@ -556,6 +614,19 @@ body:not(.mjx-ready) .eq{opacity:.35}
 <li>边界项<strong>怎么消</strong>？消不掉就说明齐次化没做够。</li>
 <li>结论的<strong>符号方向</strong>对不对？\(f\le0\) 对应不增、\(\Delta>0\) 对应双曲、\(-3\alpha\) 是负斜率。</li>
 </ol>
+
+<div class="box key">
+<h4>复习课板书 + 手写总结：考前最后检查单</h4>
+<ol>
+<li><strong>先看边界再选法</strong>：有界区间 + 边界条件用分离变量；整条直线/半无界用达朗贝尔（半无界先奇/偶延拓）；热方程无界改用傅里叶/热核。</li>
+<li><strong>步骤写全</strong>：先写 \(u=X(x)T(t)\) 并代边界，再查本征值表；不要直接背最终级数。</li>
+<li><strong>初值配对</strong>：位移 \(\varphi\) 进 \(A_k\)（\(\cos\) 项），速度 \(\psi\) 进 \(\omega_kB_k\)（\(\sin\) 项）；注意题给的是 \(a\) 还是 \(a^2\)（\(u_t=4u_{xx}\Rightarrow a=2\)）。</li>
+<li><strong>能量账</strong>：每做一次分部积分都写出边界项并注明哪条边界条件消掉；唯一性令 \(w=u_1-u_2\)，能量要对 \(w\) 造；\(u|_{\partial\Omega}=0\) 对一切 \(t\) 成立才可求导得 \(u_t|_{\partial\Omega}=0\)。</li>
+<li><strong>热方程极值原理</strong>：极值在抛物边界 \(\Gamma_T\)（两侧 + 底边 \(t=0\)，不含顶边）上取；上界用最大原理、下界用最小原理，\(\max u=-\min(-u)\)。</li>
+<li><strong>Harnack</strong>：三维是平方版 \(\frac{R(R-r)}{(R+r)^2}\le\frac{u(P)}{u(Q)}\le\frac{R(R+r)}{(R-r)^2}\)（三维 Poisson 核分母 \(|M-P|^3\)），\(R=1,r=\frac12\) 给 \([2/9,6]\)；二维才是一次方。</li>
+<li><strong>一阶方程组</strong>：只有严格双曲/双曲/椭圆，没有抛物型；重实根且特征向量满 ⇒ 非严格双曲型。</li>
+</ol>
+</div>
 
 <footer>
 <p>三套试卷均为同一课程连续两学年的期末 A/B 卷，各 100 分 / 5 题。本页所有数值（\(b_n\) 系数、本征值残差、特征斜率、\(\Delta\) 符号、圆盘积分）由工作区根目录的 <code>verify_pde_exam.js</code> 实测，8 项全部通过。</p>

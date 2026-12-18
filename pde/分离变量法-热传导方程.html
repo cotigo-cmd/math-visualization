@@ -80,6 +80,25 @@ ul.tight li{margin:6px 0}
 .step .b{flex:1}
 .step .b b{display:block}
 .th{font-size:12px;color:var(--muted)}
+/* —— 模块 01 改造：折叠答案、问答卡、训练卡 —— */
+details{border:1px solid var(--border);border-radius:8px;padding:0 14px;margin:10px 0;background:#fff}
+details[open]{padding-bottom:10px}
+summary{cursor:pointer;padding:9px 0;font-weight:600;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸";color:var(--accent);margin-right:8px;font-size:11px}
+details[open] summary:before{content:"▾"}
+details p,details ul,details ol{font-size:14px}
+details.qa{border-color:#E1D2C0;background:#FFFDF6;padding:0 11px;margin:9px 0 2px}
+details.qa>summary{padding:7px 0;font-size:13px;font-weight:650;color:#8C2A22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary:before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary:before{content:"▾"}
+details.qa p{font-size:13.4px}
+.drill{border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin:10px 0;background:#fff}
+.drill .q{margin:0;font-size:14.2px}
+.drill p{margin:6px 0}
+.lv{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;color:#fff;background:var(--accent);margin-right:6px}
+.lv.l0{background:#7A8791}.lv.l1{background:var(--accent)}.lv.l2{background:var(--teal)}
+.lv.l3{background:#8A5A25}.lv.l4{background:var(--coral)}
 </style>
 </head>
 <body>
@@ -88,6 +107,7 @@ ul.tight li{margin:6px 0}
 <div class="hero"><div class="wrap">
 <h1>分离变量法解热传导方程初边值问题</h1>
 <p class="lead">教材第 2 章 §2 的交互可视化。把「假设解是乘积形式 → 分离出固有值问题 → 逐模态衰减 → 叠加成解」这条主线做成可以拖动、播放的动画：看高阶模态如何飞快衰减、图解法如何求出第三类边界的固有值、以及为什么热方程总能把初始形状瞬间抹光滑。</p>
+<p style="margin:12px 0 0;font-size:14px;background:var(--accent-soft);border-left:3px solid var(--accent);padding:8px 14px;border-radius:0 8px 8px 0"><strong>本页已改造为模块 01 的交互训练场</strong>：原有推导与动画保留，顶部加验收入口，页末新增 <a href="#mastery">§08 掌握度验收（本页专用过关测 + 记录表）</a>。想要从零开始的完整版（知识卡→真题→训练集→测试集）见 <a href="./阶梯模块01-分离变量.html">阶梯模块 01 · 分离变量</a>。</p>
 </div></div>
 
 <nav><div class="wrap">
@@ -100,6 +120,7 @@ ul.tight li{margin:6px 0}
 <a href="#eig">固有值总表</a>
 <a href="#disk">圆板扩展</a>
 <a href="#summary">小结</a>
+<a href="#mastery">阶梯验收</a>
 </div></nav>
 
 <div class="wrap">
@@ -380,6 +401,100 @@ u(x,t)=\sum_{k=1}^{\infty}\frac{e^{-a^2\lambda_k t}}{M_k}\int_0^l \varphi(\xi)\s
 </table>
 
 <div class="note">练习建议：在「完整解的动画」里选平台初值，把 \(t\) 从 0 慢慢拖到 0.5，数一数活跃模态数从几十跌到个位——再回头看教材 p.84 用 \(e^{-a^2\lambda_k t}\) 做的一致收敛估计，就明白那个估计在说什么。</div>
+
+<!-- ============ 8 阶梯验收（改造版） ============ -->
+<h2 id="mastery"><span class="no">08</span>掌握度验收：模块 01 的交互训练场（改造版）</h2>
+<p>这一节是给本页加装的<strong>验收层</strong>：§00–§07 的推导与交互当作训练场，这里只放“怎样算过”和“本页专用过关测”。题目与新版 <a href="./阶梯模块01-分离变量.html">阶梯模块 01</a> 不同，但考的是本页讲过的同一批知识：四种边界固有值、Dirichlet 系数、Robin 超越方程、热方程衰减快慢与模态叠加。</p>
+
+<div class="key">
+<p><strong>同一把尺</strong>：L0 认题 5 题 ≥4 且能说理由；L1 补一步 5 空 ≥4；L2 标准整题四段验收点全有（①列式/边界 ②本征值 ③系数 ④收尾）；L3 改一个旋钮并说出改了什么；L4 20 分混考 ≥16/20 且套路四问能答。任何关有致命错＝不过；当天过不算稳，<strong>次日 5 分钟做 1 题</strong>仍过才记“稳”。</p>
+</div>
+
+<h3>8.1 交互怎么当训练（不是只看动画）</h3>
+<ul>
+<li><b>模态实验室（§1.2）</b>：选 <code>tri</code> 或 <code>plat</code>，先把 \(t\) 拖到 0.3，<strong>先猜</strong>“还剩几个模态活着”，再看图；能说出“高 \(k\) 先消失是因为 \(e^{-k^2\pi^2t}\) 衰减更快”才算会用。</li>
+<li><b>完整解动画（§2）</b>：在 \(t=0\) 与 \(t=0.3\) 各停一次，指出初始形状与首模态的差别，解释为什么平台初值会瞬间变光滑。</li>
+<li><b>Robin 图解法（§3.1）</b>：拖动 \(h\)，看交点如何移动；能口述 \(\tan v=-v/(hl)\) 与第 \(k\) 个根所在区间 \(v_k\in(k\pi-\pi/2,k\pi)\)。</li>
+<li><b>固有值总表（§5）</b>：合上屏幕默写四行；写不出 \(k\) 的起点与归一化因子 \(M_k\)，回看 §5。</li>
+</ul>
+
+<h3>8.2 本页专用过关测（闭卷，先做完再对答案）</h3>
+
+<h4><span class="lv l0">L0</span>认题 5 题（5 分钟）</h4>
+<div class="drill"><div class="q"><b>M0-1</b> 区间 \([0,\pi]\)、\(u(0,t)=u(\pi,t)=0\)。本征值与本征函数是什么？</div></div>
+<div class="drill"><div class="q"><b>M0-2</b> 热方程第 k 个模态随时间乘的因子是什么？\(t\) 增大时哪个 \(k\) 衰减最快？</div></div>
+<div class="drill"><div class="q"><b>M0-3</b> Robin 边界 \(u(0,t)=0,\ u_x(l,t)+hu(l,t)=0\) 的固有值方程是什么（令 \(v=\sqrt\lambda l\)）？</div></div>
+<div class="drill"><div class="q"><b>M0-4</b> Neumann 边界 \(u_x(0)=u_x(l)=0\) 的常数模态是哪个 \(k\)、\(\lambda\) 是多少？</div></div>
+<div class="drill"><div class="q"><b>M0-5</b> 页面总结里，为什么热方程的高模态“瞬间消失”而第一模态留得最久？</div></div>
+<details><summary>L0 答案与过关线</summary>
+<p>M0-1：\(\lambda_k=k^2\)，\(X_k=\sin kx\)，\(k=1,2,\dots\)。<br>
+M0-2：\(e^{-a^2k^2t}\)（通式 \(e^{-a^2\lambda_kt}\)）；\(k\) 越大（\(\lambda_k\) 越大）衰减越快，最先消失。<br>
+M0-3：\(\tan v=-\dfrac{v}{hl}\)（\(v=\sqrt\lambda l\)），根在 \((k\pi-\pi/2,k\pi)\) 内，无显式公式。<br>
+M0-4：\(k=0\)，\(X_0=1\)，\(\lambda_0=0\)。<br>
+M0-5：衰减因子 \(e^{-a^2\lambda_kt}\) 中 \(\lambda_k\propto k^2\)，高 \(k\) 的指数负得大；第一模态 \(k=1\) 衰减最慢，所以大 \(t\) 只剩它。</p>
+<p><b>过关线</b>：≥4/5 且每题能说一句理由；否则回读 §00 五步法与 §05 表。</p>
+</details>
+
+<h4><span class="lv l1">L1</span>补一步（5 空，5 分钟）</h4>
+<div class="drill"><div class="q"><b>M1-1</b> 区间 \([0,l]\) 的 Dirichlet 固有值 \(\lambda_k=\) ______。</div></div>
+<div class="drill"><div class="q"><b>M1-2</b> 同一族的归一化积分 \(M_k=\int_0^l\sin^2\frac{k\pi x}{l}dx=\) ______。</div></div>
+<div class="drill"><div class="q"><b>M1-3</b> Robin 边界下第 \(k\) 个根 \(v_k\) 落在区间 ______ 内。</div></div>
+<div class="drill"><div class="q"><b>M1-4</b> 热方程模态的时间因子 \(T_k(t)=\) ______。</div></div>
+<div class="drill"><div class="q"><b>M1-5</b> Dirichlet 边界的系数 \(A_k=\) ______ \(\int_0^l\varphi(x)X_k(x)dx\)（填系数因子）。</div></div>
+<details><summary>L1 答案与过关线</summary>
+<p>M1-1：\(\left(\frac{k\pi}{l}\right)^2\)；M1-2：\(\frac l2\)；M1-3：\((k\pi-\frac{\pi}{2},k\pi)\)；M1-4：\(e^{-a^2\lambda_kt}\)；M1-5：\(\frac{2}{l}\)。</p>
+<p><b>过关线</b>：≥4/5，错空现场订正并说理由。</p>
+</details>
+
+<h4><span class="lv l2">L2</span>标准整题（1 题，10 分钟）</h4>
+<div class="drill"><div class="q"><b>M2-1</b> 解 \(u_t=u_{xx}\ (0&lt;x&lt;\pi,\ t&gt;0)\)，\(u(0,t)=u(\pi,t)=0\)，\(u(x,0)=x(\pi-x)\)。写出完整级数并检查 \(t=0\) 与边界。</div></div>
+<details><summary>L2 答案与四段验收</summary>
+<p>\(\lambda_k=k^2\)、\(X_k=\sin kx\)、\(M_k=\frac{\pi}{2}\)。投影：</p>
+<div class="eq">$$b_k=\frac{2}{\pi}\int_0^\pi x(\pi-x)\sin kx\,dx
+=\begin{cases}\dfrac{8}{\pi k^3},&amp;\ k\ \text{奇},\\[1mm]0,&amp;\ k\ \text{偶}.\end{cases}$$</div>
+<p>（偶 \(k\) 为 0：\(x(\pi-x)\) 关于 \(x=\frac{\pi}{2}\) 对称，只含奇次正弦。）于是</p>
+<div class="eq">$$u(x,t)=\sum_{j\ge0}\frac{8}{\pi(2j+1)^3}e^{-(2j+1)^2t}\sin(2j+1)x .$$</div>
+<p><b>四段验收</b>：①本征值/本征函数/\(M_k\) 正确；②投影式写出并算对奇偶；③指数因子与级数正确；④检查 \(t=0\) 还原 \(x(\pi-x)\)、\(x=0,\pi\) 为零。缺一段＝不过。</p>
+</details>
+
+<h4><span class="lv l3">L3</span>改一个条件（1 题，12 分钟）</h4>
+<div class="drill"><div class="q"><b>M3-1</b> 把边界从两端零改成 \(u(0,t)=0,\ u_x(\pi,t)=0\)：解 \(u_t=u_{xx}\ (0&lt;x&lt;\pi)\)，\(u(x,0)=1\)。求级数并说出改了什么。</div></div>
+<details><summary>L3 答案与理由</summary>
+<p>边界变成混合族：\(\beta_k=k+\frac12=\frac{2k+1}{2}\)，\(X_k=\sin((k+\frac12)x)\)，\(M_k=\frac{\pi}{2}\)，\(k=0,1,2,\dots\)。投影：</p>
+<div class="eq">$$b_k=\frac{2}{\pi}\int_0^\pi\sin\Bigl(\Bigl(k+\frac12\Bigr)x\Bigr)dx
+=\frac{2}{\pi}\cdot\frac{1-\cos((k+\frac12)\pi)}{k+\frac12}
+=\frac{4}{\pi(2k+1)} .$$</div>
+<div class="eq">$$u(x,t)=\sum_{k\ge0}\frac{4}{\pi(2k+1)}e^{-(k+\frac12)^2t}\sin\Bigl(\Bigl(k+\frac12\Bigr)x\Bigr).$$</div>
+<p><b>过关要求</b>：能说出“只把边界从 Dirichlet 换成 \(u(0)=u_x(\pi)=0\)，本征值从 \(k^2\) 换成 \((k+\frac12)^2\)，\(k\) 从 0 起，余弦/正弦族换成正弦混合族”；检查 \(t=0\) 给 1、\(x=0\) 给 0、\(x=\pi\) 导数给 0。</p>
+</details>
+
+<h4><span class="lv l4">L4</span>混考（20 分，20 分钟）</h4>
+<div class="drill"><div class="q"><b>M4-1</b> 求解 \(u_{tt}=4u_{xx}\ (0&lt;x&lt;\pi,\ t&gt;0)\)，\(u(0,t)=u(\pi,t)=0\)，\(u(x,0)=x(\pi-x)\)，\(u_t(x,0)=\sin2x\)。</div></div>
+<details><summary>L4 答案与评分</summary>
+<p>这里 \(a=2\)（\(a^2=4\)）。本征 \(\lambda_n=n^2\)、\(X_n=\sin nx\)、\(\omega_n=2n\)、\(M_n=\frac{\pi}{2}\)。位移给</p>
+<div class="eq">$$A_n=\frac{2}{\pi}\int_0^\pi x(\pi-x)\sin nx\,dx
+=\begin{cases}\dfrac{8}{\pi n^3},&amp;\ n\ \text{奇},\\0,&amp;\ n\ \text{偶}.\end{cases}$$</div>
+<p>速度 \(\psi=\sin2x\)：只有 \(n=2\) 的投影非零，\(\frac{2}{\pi}\int_0^\pi\sin^2 2x\,dx=1\)，所以 \(B_2=\frac{1}{\omega_2}=\frac14\)（其余 \(B_n=0\)）。</p>
+<div class="eq">$$u(x,t)=\sum_{j\ge0}\frac{8}{\pi(2j+1)^3}\cos(2(2j+1)t)\sin((2j+1)x)+\frac14\sin(4t)\sin2x .$$</div>
+<p><b>评分（20 分）</b>：本征值+\(\omega_n=2n\) 4 分；\(A_n\) 积分及奇偶 5 分；\(B_2=\frac14\) 且其余为 0 5 分；合成级数 4 分；\(t=0\) 与速度/边界检查 2 分。≥16/20 过；算出 \(a=4\) 或 \(B_2=\frac12\) 均为重大错，直接不过。</p>
+</details>
+
+<div class="note"><b>次日复测卡（5 分钟）</b>：热方程 \(u_t=u_{xx}\) 在 \((0,\pi)\)，\(u(0,t)=u_x(\pi,t)=0\)，\(\varphi=1\)。只写：\(\beta_0\)、\(X_0\)、\(M_0\)、\(b_0\)。<br>
+<details><summary>复测答案</summary><p>\(\beta_0=\frac12\)，\(X_0=\sin\frac x2\)，\(M_0=\frac{\pi}{2}\)，\(b_0=\frac{2}{\pi}\int_0^\pi\sin\frac x2dx=\frac{4}{\pi}\)。</p></details></div>
+
+<h3>8.3 套路四问（本页版答案）</h3>
+<ol>
+<li><strong>触发</strong>：有界区间 + 齐次边界（或可齐次化）要显式解。</li>
+<li><strong>第一步</strong>：写 \(u=X(x)T(t)\) 并代边界，得 \(X''+\lambda X=0\) 的本征问题。</li>
+<li><strong>最大坑</strong>：边界族决定 \(k\) 起点与 \(\lambda\)；高模态衰减看 \(\lambda_k\)；Robin 是超越方程，不能用 \(\sin(k\pi x/l)\) 硬套。</li>
+<li><strong>改条件</strong>：Robin 边界换成超越方程 \(\tan v=-v/(hl)\)；非齐次边界先减辅助函数；无界换达朗贝尔/傅里叶。</li>
+</ol>
+
+<details class="qa">
+<summary>本页已问过：Robin 为什么没显式本征值？高模态为什么消失？（点开）</summary>
+<p><b>问：Robin 边界为什么不能写 \(\lambda_k=(k\pi/l)^2\)？</b><br>答：\(X(0)=0\) 给正弦，\(X'(l)+hX(l)=0\) 代入得 \(\sqrt\lambda\cos\sqrt\lambda l+h\sin\sqrt\lambda l=0\)，令 \(v=\sqrt\lambda l\)：\(v\cos v+hl\sin v=0\)，即 \(\tan v=-v/(hl)\)。这是超越方程，根只能图解法/数值求；\(v_k\in(k\pi-\pi/2,k\pi)\)，\(\lambda_k=v_k^2/l^2\)。只有 \(h\to\infty\)（Dirichlet）才退化出 \(v=k\pi\)。</p>
+<p><b>问：高模态为什么最先消失？</b><br>答：每个模态乘 \(e^{-a^2\lambda_k t}\)，\(\lambda_k\) 随 \(k^2\) 增长，高 \(k\) 的指数衰减快得多；\(t\) 稍大后只剩最低非零模态（若最低模态系数为零，则剩下一个非零模态）。</p>
+</details>
 
 <footer>
 <p>内容依据：教材第 2 章 §2「初边值问题的分离变量法」。整理稿中分式与部分符号（根号、负号）曾有遗漏，本页公式按编号 (2.1)–(2.30) 依推导重组，偏离处已在正文标注。</p>

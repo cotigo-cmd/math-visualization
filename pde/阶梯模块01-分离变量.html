@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阶梯模块 01 · 分离变量（认题→模板→变式→混考）— 数学物理方程</title>
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#FBF9F4; --ink:#22262B; --muted:#5F6670; --line:#D9D2C4;
+  --red:#A8232A; --red-soft:#F6E7E7; --steel:#2C5B7D; --steel-soft:#E7EEF4;
+  --olive:#5B6B3A; --olive-soft:#EDF0E4; --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--steel);text-decoration:none;border-bottom:1px solid rgba(44,91,125,.3)}
+a:hover{color:var(--red);border-bottom-color:var(--red)}
+h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:.01em}
+h2{font-size:21px;margin:58px 0 14px;font-weight:650;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2 .no{font-family:var(--mono);font-size:14px;color:var(--red);margin-right:10px;letter-spacing:.06em}
+h3{font-size:16.5px;margin:30px 0 8px;font-weight:650}
+h4{font-size:14.5px;margin:20px 0 6px;font-weight:650;color:var(--steel)}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:22px}
+li{margin:5px 0}
+.hero{padding:52px 0 6px}
+.hero .lead{font-size:16.5px;color:var(--muted);max-width:780px}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:none}
+nav{position:sticky;top:0;z-index:20;background:rgba(251,249,244,.95);backdrop-filter:blur(6px);
+  border-bottom:1px solid var(--line);margin-top:18px}
+nav .inner{max-width:900px;margin:0 auto;padding:9px 22px;display:flex;gap:16px;flex-wrap:wrap;font-size:13px;font-family:var(--mono)}
+nav a{color:var(--muted);border:none}
+nav a:hover{color:var(--red)}
+.stamp{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;
+  border:1px solid var(--red);color:var(--red);padding:1px 7px;border-radius:3px;vertical-align:3px;margin-right:9px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13.6px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:12.5px;color:var(--muted);font-weight:600;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+td.n{font-family:var(--mono);white-space:nowrap;color:var(--red)}
+tbody tr:hover{background:#F4F0E6}
+.box{border:1px solid var(--line);background:#fff;border-radius:8px;padding:14px 18px;margin:16px 0}
+.box.key{border-left:3px solid var(--red)}
+.box.tool{border-left:3px solid var(--steel)}
+.box.trap{border-left:3px solid var(--olive);background:var(--olive-soft)}
+.box h4{margin-top:0}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:0 6px;border-radius:3px;
+  background:var(--steel-soft);color:var(--steel);margin-right:6px;vertical-align:1px}
+.tag.p{background:var(--red-soft);color:var(--red)}
+.tag.o{background:var(--olive-soft);color:var(--olive)}
+.eq{overflow-x:auto;padding:2px 0}
+details{border:1px solid var(--line);border-radius:7px;padding:0 14px;margin:9px 0;background:#fff}
+details[open]{padding-bottom:10px}
+summary{cursor:pointer;padding:9px 0;font-weight:600;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"▸";color:var(--red);margin-right:8px;font-size:11px}
+details[open] summary:before{content:"▾"}
+details p,details ol,details ul{font-size:14px;color:#2f343a}
+details.qa{border-color:#E1D2C0;background:#FFFDF6;padding:0 11px;margin:9px 0 2px}
+details.qa>summary{padding:7px 0;font-size:13px;font-weight:650;color:#8C2A22;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary:before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary:before{content:"▾"}
+details.qa p{font-size:13.4px}
+.drill{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:#fff}
+.drill .q{margin:0 0 4px;font-size:14.2px}
+.drill p{margin:6px 0}
+.lv{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;padding:1px 7px;border-radius:4px;color:#fff;background:var(--steel);margin-right:6px}
+.lv.l0{background:#7A8791}.lv.l1{background:var(--steel)}.lv.l2{background:var(--olive)}
+.lv.l3{background:#8A5A25}.lv.l4{background:var(--red)}
+.rule{background:var(--red-soft);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0}
+.record td{height:29px}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font-size:12.8px;color:var(--muted)}
+code{font-family:var(--mono);font-size:12.8px;background:#F0ECE1;padding:0 4px;border-radius:3px}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+mjx-container[display="true"]{min-width:0!important}
+body:not(.mjx-ready) .eq{opacity:.35}
+@media (max-width:640px){
+  h1{font-size:24px}
+  table{font-size:12.8px}
+  th,td{padding:7px 6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数学物理方程 · 章节索引</a> · <a href="./期末复习指南-真题考点地图.html">期末复习指南</a> · <a href="./作业全解-课本习题与真题映射.html">作业全解</a></p>
+
+<div class="hero">
+<h1><span class="stamp">PDE-M01</span>阶梯模块 01：分离变量</h1>
+<p class="lead">这是一个“学完就能验收”的模块，不是讲义堆叠：左边是最小的知识卡，中间是三道真题，最后是带过关线的训练集与闭卷测试集。全程一次只做一关；每关都给出“怎样算过、怎样算没过”。</p>
+<p style="font-size:13.5px;color:var(--muted);margin:8px 0 0">配套改造版（交互训练场）：<a href="./分离变量法-热传导方程.html#mastery">分离变量法 · 热传导方程 §08 掌握度验收</a>。本页是“从零新编”的技术路线，那一页是“旧专题加装验收层”的技术路线。</p>
+</div>
+
+<nav><div class="inner">
+<a href="#s0">00 验收标准</a>
+<a href="#s1">01 知识卡</a>
+<a href="#s2">02 真题</a>
+<a href="#s3">03 训练集</a>
+<a href="#s4">04 测试集</a>
+<a href="#s5">05 记录表</a>
+<a href="#s6">06 已问过</a>
+</div></nav>
+
+<!-- ============ 00 ============ -->
+<h2 id="s0"><span class="no">00</span>模块地图与验收标准</h2>
+<p><strong>本模块只练一件事</strong>：在有界区间 \((0,l)\) 上，用分离变量（必要时先齐次化/稳态化）写出热方程或波动方程的显式级数解。覆盖：五步法、四种齐次边界的本征值表、初值投影、常数源稳态化、非齐次边界齐次化。无界区间（达朗贝尔/傅里叶变换）不属本模块，另有模块。</p>
+
+<table>
+<thead><tr><th>关卡</th><th>任务</th><th>题量 / 形式</th><th>过关线</th></tr></thead>
+<tbody>
+<tr><td class="n">L0 认得</td><td>看题或半成品步骤，指认“用哪条边界/哪个本征值/哪一项消掉”</td><td>5 题选择或一句话</td><td>对 ≥4/5；每题说一句理由；5 分钟</td></tr>
+<tr><td class="n">L1 补一步</td><td>给五步法的半成品，只填一个空</td><td>5 个空</td><td>对 ≥4/5；错题当场订正；5 分钟</td></tr>
+<tr><td class="n">L2 照模板写整题</td><td>标准题闭卷（只可看本页知识卡）</td><td>1 题完整解</td><td>四个验收点全有：①列式+边界 ②本征值 ③系数 ④收尾检验；≤10 分钟</td></tr>
+<tr><td class="n">L3 变一个条件</td><td>只改一个旋钮（边界/源/区间）的题，不提示用哪招</td><td>1 题</td><td>说出“改了什么、为什么还这么做”；≤12 分钟</td></tr>
+<tr><td class="n">L4 混考</td><td>20 分整题（混合边界+常数源+初值）</td><td>1 题</td><td>≥16/20；≤20 分钟；套路四问能全答</td></tr>
+</tbody>
+</table>
+
+<div class="box key">
+<h4>套路关四问（每道整题做完都问自己）</h4>
+<ol>
+<li><strong>触发信号</strong>：有界区间 \((0,l)\) + 边界条件（齐次或可齐次化），要求显式解或展开。</li>
+<li><strong>第一步</strong>：先把边界/源齐次化，再写 \(u=X(x)T(t)\) 并代入边界。</li>
+<li><strong>最大坑</strong>：边界族与 \(k\) 起点、系数分母 \(M_k\)、速度项多除一个 \(\omega_k\)、\(a\) 与 \(a^2\)、稳态解边界。</li>
+<li><strong>改什么会换招</strong>：整条直线/半无界（波动）换达朗贝尔/延拓；源含 \(t\) 换齐次化原理或本征展开；Robin 边界换超越方程 \(\tan v=-v/(hl)\)。</li>
+</ol>
+</div>
+
+<p class="rule"><strong>过关规则</strong>：任何关出现“选错方法/用错定理条件/逻辑不闭合”＝不过；L2 起还要求不出现“漏边界项/符号反/系数漏因子”。错题必须当场订正并说出理由。当天过不算“稳”：<strong>次日用 5 分钟做 1 道同关题</strong>，仍过才记“稳”；否则记“易碎”，回到这一关重练。错因只记：条件／选法／公式／系数／符号／边界／计算／结论。</p>
+
+<!-- ============ 01 ============ -->
+<h2 id="s1"><span class="no">01</span>知识卡：最小必要知识</h2>
+
+<h3>K1 什么时候用它（先看边界）</h3>
+<ul>
+<li><strong>用它</strong>：有界区间 \((0,l)\) + 边界条件不随时间变（齐次，或可齐次化）；源项不含 \(t\)（常数或只含 \(x\)）时先稳态化。</li>
+<li><strong>不用它</strong>：整条直线上的波动 → 达朗贝尔；半无界波动 → 奇/偶延拓 + 达朗贝尔；无界热方程 → 傅里叶变换/热核；源含 \(t\) → 本征展开或齐次化原理。</li>
+</ul>
+
+<h3>K2 五步法</h3>
+<ol>
+<li><strong>齐次化</strong>：非齐次边界找辅助函数 \(w\)（常取线性或稳态）使 \(v=u-w\) 零边界；常数源先求稳态 \(W\)。</li>
+<li><strong>分离</strong>：设 \(u=X(x)T(t)\)，代入方程并除以 \(a^2XT\)：
+  <div class="eq">$$\text{热：}\ \frac{T'}{a^2T}=\frac{X''}{X}=-\lambda;\qquad \text{波：}\ \frac{T''}{a^2T}=\frac{X''}{X}=-\lambda .$$</div>
+</li>
+<li><strong>解本征问题</strong>：\(X''+\lambda X=0\) 加齐次边界，查 K3 表得 \(\lambda_k,X_k\)。</li>
+<li><strong>叠加</strong>：热 \(u=\sum T_k(t)X_k(x)\)，\(T_k=e^{-a^2\lambda_kt}\)；波 \(T_k=A_k\cos\omega_kt+B_k\sin\omega_kt\)，\(\omega_k=a\sqrt{\lambda_k}\)。</li>
+<li><strong>定系数</strong>：用正交性逐项投影（K4），最后检查 \(t=0\) 初值与边界。</li>
+</ol>
+
+<h3>K3 四种齐次边界本征表（区间 \([0,l]\)）</h3>
+<ul>
+<li><strong>两端零（Dirichlet）</strong>：\(X(0)=X(l)=0\)，\(X_k=\sin\frac{k\pi x}{l}\)，\(\lambda_k=\left(\frac{k\pi}{l}\right)^2\)，\(k=1,2,\dots\)</li>
+<li><strong>两端导数零（Neumann）</strong>：\(X'(0)=X'(l)=0\)，\(X_k=\cos\frac{k\pi x}{l}\)，\(\lambda_k=\left(\frac{k\pi}{l}\right)^2\)，\(k=0,1,2,\dots\)；其中 \(k=0\) 为常数模态 \(X_0=1,\ \lambda_0=0\)。</li>
+<li><strong>左零右导数零</strong>：\(X(0)=0,\ X'(l)=0\)，\(X_k=\sin\frac{(2k+1)\pi x}{2l}\)，\(\lambda_k=\left(\frac{(2k+1)\pi}{2l}\right)^2\)，\(k=0,1,2,\dots\)</li>
+<li><strong>左导数零右零</strong>：\(X'(0)=0,\ X(l)=0\)，\(X_k=\cos\frac{(2k+1)\pi x}{2l}\)，\(\lambda_k=\left(\frac{(2k+1)\pi}{2l}\right)^2\)，\(k=0,1,2,\dots\)</li>
+<li><strong>Robin 第三类</strong>：\(X(0)=0,\ X'(l)+hX(l)=0\)，\(X_k=\sin\frac{v_kx}{l}\)，\(\lambda_k=\frac{v_k^2}{l^2}\)，其中 \(v_k\) 是 \(\tan v=-\frac{v}{hl}\) 的第 \(k\) 个根，\(k=1,2,\dots\)（无显式公式，只能图解法或数值求根）。</li>
+</ul>
+<p style="font-size:13px;color:var(--muted)">归一化积分 \(M_k=\int_0^lX_k^2dx\)：除 Neumann 的 \(k=0\) 常数模态 \(M_0=l\) 外，其余表内正弦/余弦模态全部 \(M_k=\frac l2\)。</p>
+
+<h3>K4 系数怎么投影</h3>
+<div class="eq">$$M_k=\int_0^lX_k(x)^2\,dx,\qquad b_k=\frac{1}{M_k}\int_0^l\varphi(x)X_k(x)\,dx\quad(\text{热})$$</div>
+<div class="eq">$$A_k=\frac{1}{M_k}\int_0^l\varphi(x)X_k(x)\,dx,\qquad B_k=\frac{1}{\omega_kM_k}\int_0^l\psi(x)X_k(x)\,dx\quad(\text{波})$$</div>
+<p>其中 \(\omega_k=a\sqrt{\lambda_k}\)。热方程只有一个初值，所以只有一个系数；波动方程有两个初值：<strong>位移 \(\varphi\) 只定 \(A_k\)，速度 \(\psi\) 只定 \(B_k\)（且 \(B_k\) 多除 \(\omega_k\)）</strong>。</p>
+
+<h3>K5 常数源稳态化与非齐次边界</h3>
+<ul>
+<li><strong>常数源</strong>：求不含 \(t\) 的 \(W(x)\)，使 \(u=W\) 是原方程特解。热方程与波动方程都解 \(-a^2W''=g\)，边界照抄原边界。令 \(u=W+v\)：热 \(v_t=a^2v_{xx}\)，\(v|_{t=0}=\varphi-W\)；波 \(v_{tt}=a^2v_{xx}\)，\(v|_{t=0}=-W,\ v_t|_{t=0}=\psi\)。</li>
+<li><strong>热方程的稳态</strong>是 \(W\)，长期 \(u\to W\)；<strong>无阻尼波动</strong>没有衰减，\(u\) 只绕 \(W\) 振荡，\(W\) 的作用是吸走源项，不是 \(t\to\infty\) 极限。</li>
+<li><strong>非齐次边界</strong>：先找 \(w(x,t)\) 满足同样的边界，令 \(v=u-w\) 得零边界；\(w\) 若含 \(t\)，波动方程会多出 \(w_{tt}\)，热方程会多出 \(w_t\)，一并移到右端。</li>
+</ul>
+
+<div class="box trap">
+<h4>先前已经踩过的坑（不要再踩）</h4>
+<ul>
+<li>区间是 \((0,1)\) 时特征函数是 \(\sin k\pi x\)，<strong>不是</strong> \(\sin\frac{k\pi x}{2}\)；只有区间 \((0,2)\) 才出现 \(\frac12\)。</li>
+<li>方程 \(u_t=4u_{xx}\) ⇒ \(a^2=4\) ⇒ \(a=2\)；\(\omega_k=a\beta_k\) 用 2 不用 4。</li>
+<li>混合边界 \(u(0)=0,\ u_x(l)=0\) 给 \(\beta_k=\frac{(2k+1)\pi}{2l}\)，\(k=0,1,2,\dots\)；不要写成 \(k\pi/l\)，也不要漏 \(k=0\)。</li>
+<li>稳态解 \(W\) 必须满足<strong>原边界条件</strong>；稳态化失效的判据：源含 \(t\) 或边界含 \(t\)。</li>
+<li>直接对常数源做本征展开，在 \(t=0\) 会给出稳态而不是零初值——先稳态化。</li>
+</ul>
+</div>
+
+<!-- ============ 02 ============ -->
+<h2 id="s2"><span class="no">02</span>真题：三道卷面题</h2>
+<p>每道先遮住答案自己写“第一步+本征值”，再点开核对。完整草稿/卷面见<a href="./期末真题全解-三套卷逐题解析.html">期末真题全解</a>。</p>
+
+<div class="box">
+<h4>卷甲 · 1（20 分）：热方程 Dirichlet + 三角初值</h4>
+<p>求解 \(u_t=u_{xx}\ (0&lt;x&lt;1,\ t&gt;0)\)，\(u(0,t)=u(1,t)=0\)，
+\(u(x,0)=x\ (0\le x\le\frac12)\)，\(u(x,0)=1-x\ (\frac12&lt;x\le1)\)。</p>
+<details><summary>答案与给分点（先自己写再点）</summary>
+<p>本征值 \(\lambda_k=k^2\pi^2\)、\(X_k=\sin k\pi x\)（\(k\ge1\)）；系数分段积分后只有奇数 \(k\) 非零：</p>
+<div class="eq">$$b_k=\frac{4(-1)^{(k-1)/2}}{k^2\pi^2}\ (k\text{ 奇}),\qquad b_k=0\ (k\text{ 偶}),$$</div>
+<div class="eq">$$u(x,t)=\frac{4}{\pi^2}\sum_{j\ge0}\frac{(-1)^j}{(2j+1)^2}e^{-(2j+1)^2\pi^2t}\sin(2j+1)\pi x .$$</div>
+<p>数值自检：\(b_1=4/\pi^2=0.405285\)，\(b_3=-4/(9\pi^2)=-0.0450316\)。给分点：列出本征值（4 分）→ 写出 \(b_k\) 积分并分段（8 分）→ 算对 \(b_k\)（4 分）→ 合成并检查 \(t=0\)（4 分）。</p>
+</details>
+<p style="font-size:13px"><a href="./期末真题全解-三套卷逐题解析.html#a1">查看完整解答 →甲1</a></p>
+</div>
+
+<div class="box">
+<h4>卷乙 · 2（20 分）：混合边界 \(u(0)=u_x(\pi)=0\)</h4>
+<p>求解 \(u_{tt}=a^2u_{xx}\ (0&lt;x&lt;\pi,\ t&gt;0)\)，\(u(0,t)=0,\ u_x(\pi,t)=0\)，\(u(x,0)=\varphi(x),\ u_t(x,0)=\psi(x)\)。</p>
+<details><summary>答案与给分点（先自己写再点）</summary>
+<p>本征值 \(\lambda_k=(k+\frac12)^2\)、\(X_k=\sin((k+\frac12)x)\)，\(k=0,1,2,\dots\)；\(\omega_k=a(k+\frac12)\)，\(M_k=\frac{\pi}{2}\)：</p>
+<div class="eq">$$A_k=\frac{2}{\pi}\int_0^\pi\varphi(x)\sin\!\Bigl(\Bigl(k+\frac12\Bigr)x\Bigr)dx,\quad
+B_k=\frac{2}{\pi a(k+\frac12)}\int_0^\pi\psi(x)\sin\!\Bigl(\Bigl(k+\frac12\Bigr)x\Bigr)dx,$$</div>
+<div class="eq">$$u=\sum_{k\ge0}\bigl(A_k\cos\omega_kt+B_k\sin\omega_kt\bigr)\sin\!\Bigl(\Bigl(k+\frac12\Bigr)x\Bigr).$$</div>
+<p>自检例：若 \(\varphi=\sin\frac{3x}{2},\ \psi=\sin\frac{5x}{2}\)，则 \(A_1=1\)，\(B_2=\frac{2}{5a}\)，其余为 0；代回 \(t=0\) 与 \(u_t|_{t=0}\) 均吻合。</p>
+</details>
+<p style="font-size:13px"><a href="./期末真题全解-三套卷逐题解析.html#b2">查看完整解答 →乙2</a></p>
+</div>
+
+<div class="box">
+<h4>卷丙 · 2（20 分）：波动 + 常数源 + 混合边界</h4>
+<p>求解 \(u_{tt}-a^2u_{xx}=g\ (0&lt;x&lt;l,\ t&gt;0)\)，\(u(0,t)=0,\ u_x(l,t)=0\)，\(u(x,0)=0,\ u_t(x,0)=\sin\frac{\pi x}{2l}\)，其中 \(g\) 为常数。</p>
+<details><summary>答案与给分点（先自己写再点）</summary>
+<p>先求稳态：\(W\) 满足</p>
+<div class="eq">$$-a^2W''=g,\quad W(0)=0,\ W'(l)=0\quad\Longrightarrow\quad W=-\frac{g}{2a^2}x^2+\frac{gl}{a^2}x .$$</div>
+<p>令 \(v=u-W\)，则 \(v\) 满足齐次波动方程、零边界，\(v|_{t=0}=-W\)，\(v_t|_{t=0}=\sin\frac{\pi x}{2l}\)。</p>
+<p>\(\beta_k=\frac{(2k+1)\pi}{2l}\)、\(\omega_k=a\beta_k\)、\(M_k=\frac l2\)：</p>
+<div class="eq">$$A_k=-\frac{2}{l}\int_0^lW(x)\sin\beta_kx\,dx,\qquad B_k=\frac{1}{\omega_0}\delta_{k0};$$</div>
+<div class="eq">$$u=W+\sum_{k\ge0}\bigl(A_k\cos\omega_kt+B_k\sin\omega_kt\bigr)\sin\beta_kx
+=\sum_{k\ge0}\Bigl[\frac{2g}{la^2\beta_k^3}(1-\cos\omega_kt)+\delta_{k0}\frac{\sin\omega_kt}{\omega_0}\Bigr]\sin\beta_kx .$$</div>
+<p>给分点：稳态 \(W\) 及边界（6 分）→ 齐次化与初值（4 分）→ 本征值/系数的 \(\omega_k\) 因子（6 分）→ 合成与检验（4 分）。</p>
+</details>
+<p style="font-size:13px"><a href="./期末真题全解-三套卷逐题解析.html#c2">查看完整解答 →丙2</a></p>
+</div>
+
+<!-- ============ 03 ============ -->
+<h2 id="s3"><span class="no">03</span>训练集（先练，不计分；答案折叠）</h2>
+<p>训练集按“一次只练一个动作”排列。每题做完再点开答案；错了只记错因，不许直接抄。</p>
+
+<h3>训练 A · 认边界、认本征值</h3>
+<div class="drill"><div class="q"><span class="lv l0">A1</span> \(X''+\lambda X=0\)，\(X(0)=0,\ X'(l)=0\)。写出第一个本征函数 \(X_0\)、本征值 \(\lambda_0\) 和 \(k\) 的取值范围。</div>
+<details><summary>对答案</summary><p>\(X_0=\sin\frac{\pi x}{2l}\)，\(\lambda_0=\frac{\pi^2}{4l^2}\)；\(k=0,1,2,\dots\)，\(\beta_k=\frac{(2k+1)\pi}{2l}\)、\(\lambda_k=\beta_k^2\)。先由 \(X(0)=0\) 得正弦，再由 \(X'(l)=0\) 得 \(\cos\beta l=0\)。</p></details></div>
+<div class="drill"><div class="q"><span class="lv l0">A2</span> 方程写成 \(u_t=4u_{xx}\)。在 \(e^{-a^2\lambda_k t}\) 与 \(\omega_k=a\beta_k\) 中，\(a\) 等于多少？</div>
+<details><summary>对答案</summary><p>\(a=2\)。因为标准形是 \(a^2=4\)；写成 \(a=4\) 会把衰减/频率算成 16 倍。</p></details></div>
+<div class="drill"><div class="q"><span class="lv l0">A3</span> 边界 \(X'(0)=0,\ X(l)=0\) 对应哪一族本征函数？\(k\) 从几开始？</div>
+<details><summary>对答案</summary><p>余弦混合族 \(X_k=\cos\frac{(2k+1)\pi x}{2l}\)，\(\lambda_k=\left(\frac{(2k+1)\pi}{2l}\right)^2\)，\(k=0,1,2,\dots\)。\(X'(0)=0\) 选余弦，\(X(l)=0\) 给 \(\cos\beta l=0\)。</p></details></div>
+
+<h3>训练 B · 系数投影</h3>
+<div class="drill"><div class="q"><span class="lv l1">B1</span> 区间 \((0,1)\)、两端零边界，初值 \(\varphi(x)=1\)。求热方程的系数 \(b_k\)。</div>
+<details><summary>对答案</summary><p>\(M_k=\frac12\)，故 \(b_k=2\int_0^1\sin k\pi x\,dx=\frac{2(1-(-1)^k)}{k\pi}\)：\(k\) 奇为 \(\frac{4}{k\pi}\)，\(k\) 偶为 0。</p></details></div>
+<div class="drill"><div class="q"><span class="lv l1">B2</span> 区间 \((0,l)\)、边界 \(u(0)=u_x(l)=0\)（\(X_k=\sin\beta_kx\)）。求 \(M_k=\int_0^lX_k^2dx\)；若初值 \(\varphi=X_1\)，求所有系数。</div>
+<details><summary>对答案</summary><p>\(M_k=\frac l2\)；由正交性 \(A_k=\frac{1}{M_k}\int_0^lX_1X_kdx=\delta_{k1}\)，即 \(A_1=1\)，其余 \(A_k=0\)。</p></details></div>
+<div class="drill"><div class="q"><span class="lv l1">B3</span> 同上混合边界，速度初值 \(\psi(x)=\sin\frac{\pi x}{2l}=X_0\)。哪个 \(B_k\) 非零？值是多少？</div>
+<details><summary>对答案</summary><p>只有 \(B_0=\frac{1}{\omega_0}=\frac{2l}{a\pi}\ne0\)，其余 \(B_k=0\)，因为 \(\omega_0=a\beta_0=\frac{a\pi}{2l}\)。</p></details></div>
+
+<h3>训练 C · 稳态化</h3>
+<div class="drill"><div class="q"><span class="lv l2">C1</span> 热方程 \(u_t=u_{xx}+2\ (0&lt;x&lt;1)\)，\(u(0,t)=u(1,t)=0\)，\(u(x,0)=0\)。求稳态 \(W\)，并写出 \(v=u-W\) 满足的方程、边界、初值。</div>
+<details><summary>对答案</summary><p>\(-W''=2\)、\(W(0)=W(1)=0\) ⇒ \(W=x(1-x)\)。\(v=u-W\)：\(v_t=v_{xx}\)，\(v(0,t)=v(1,t)=0\)，\(v(x,0)=-W=x^2-x\)。</p></details></div>
+<div class="drill"><div class="q"><span class="lv l2">C2</span> 判断：“波动方程 \(u_{tt}-a^2u_{xx}=g\) 求出稳态 \(W\) 后，总有 \(u(x,t)\to W(x)\)（\(t\to\infty\)）。”对还是错？为什么？</div>
+<details><summary>对答案</summary><p>错（无阻尼时）。\(v=u-W\) 是自由振荡，振幅不衰减；\(u\) 只绕 \(W\) 振荡，时间平均趋于 \(W\)。只有热方程或带阻尼波动才有 \(v\to0\)。稳态化的作用是“吸走源项”，不是保证极限。</p></details></div>
+
+<h3>训练 D · 完整模板（照五步写一遍）</h3>
+<div class="drill"><div class="q"><span class="lv l2">D1</span> 解 \(u_t=u_{xx}\ (0&lt;x&lt;1)\)，\(u(0,t)=u(1,t)=0\)，\(u(x,0)=1\)。</div>
+<details><summary>对答案（五步示范）</summary>
+<p>①齐次边界已满足；②设 \(u=X(x)T(t)\)：\(T'/T=X''/X=-\lambda\)；③\(X=\sin k\pi x\)、\(\lambda_k=k^2\pi^2\)，\(T_k=e^{-k^2\pi^2t}\)；④叠加 \(u=\sum b_k e^{-k^2\pi^2t}\sin k\pi x\)；⑤\(b_k=2\int_0^1\sin k\pi x\,dx=\frac{4}{k\pi}\)（\(k\) 奇），偶为 0：</p>
+<div class="eq">$$u(x,t)=\sum_{j\ge0}\frac{4}{(2j+1)\pi}e^{-(2j+1)^2\pi^2t}\sin(2j+1)\pi x .$$</div>
+<p>检查：\(t=0\) 时它是 1 的正弦级数；边界 \(x=0,1\) 每项为 0。</p>
+</details></div>
+<div class="drill"><div class="q"><span class="lv l2">D2</span> 解 \(u_{tt}=a^2u_{xx}\ (0&lt;x&lt;l)\)，\(u(0,t)=u_x(l,t)=0\)，\(u(x,0)=\sin\frac{\pi x}{2l}\)，\(u_t(x,0)=0\)。</div>
+<details><summary>对答案（五步示范）</summary>
+<p>混合边界给 \(\beta_k=\frac{(2k+1)\pi}{2l}\)、\(X_k=\sin\beta_kx\)；\(T_k=A_k\cos\omega_kt+B_k\sin\omega_kt\)，\(\omega_k=a\beta_k\)。由 \(\varphi=X_0\) 与正交性 \(A_0=1\)、其余 \(A_k=0\)；\(\psi=0\) ⇒ 全部 \(B_k=0\)。故</p>
+<div class="eq">$$u(x,t)=\cos\!\Bigl(\frac{a\pi t}{2l}\Bigr)\sin\frac{\pi x}{2l}.$$</div>
+<p>检查：\(t=0\) 给 \(\varphi\)；对 t 求导再令 t=0 为 0；\(x=0\) 与 \(x=l\) 的导数条件均满足。</p>
+</details></div>
+
+<h3>训练 E · 变式与找错</h3>
+<div class="drill"><div class="q"><span class="lv l3">E1</span> 热方程 \(u_t=u_{xx}\ (0&lt;x&lt;1)\)，边界 \(u(0,t)=0,\ u_x(1,t)=0\)，初值 \(\varphi=1\)。写出级数解。</div>
+<details><summary>对答案</summary><p>\(\beta_k=\frac{(2k+1)\pi}{2}\)，\(M_k=\frac12\)，因为 \(\cos\beta_k=0\)：</p>
+<div class="eq">$$b_k=2\int_0^1\sin\beta_kx\,dx=\frac{2(1-\cos\beta_k)}{\beta_k}=\frac{2}{\beta_k}=\frac{4}{(2k+1)\pi}.$$</div>
+<div class="eq">$$u=\sum_{k\ge0}\frac{4}{(2k+1)\pi}e^{-\left(\frac{(2k+1)\pi}{2}\right)^2t}\sin\frac{(2k+1)\pi x}{2}.$$</div></details></div>
+<div class="drill"><div class="q"><span class="lv l3">E2</span> 热方程 \(u_t=u_{xx}\ (0&lt;x&lt;1)\)，边界 \(u(0,t)=0,\ u(1,t)=1\)，初值 \(u(x,0)=0\)。先找辅助函数再求级数。</div>
+<details><summary>对答案</summary><p>取稳态型辅助 \(W=x\)（\(W''=0\)，\(W(0)=0,W(1)=1\)）。令 \(v=u-x\)：\(v_t=v_{xx}\)，\(v(0,t)=v(1,t)=0\)，\(v(x,0)=-x\)。故 \(b_k=2\int_0^1(-x)\sin k\pi x\,dx=\frac{2(-1)^k}{k\pi}\)，</p>
+<div class="eq">$$u(x,t)=x+\sum_{k\ge1}\frac{2(-1)^k}{k\pi}e^{-k^2\pi^2t}\sin k\pi x .$$</div>
+<p>检查 \(t=0\)：\(x+(-x)=0\)；\(x=1\)：\(1+0=1\)。</p>
+</details></div>
+
+<!-- ============ 04 ============ -->
+<h2 id="s4"><span class="no">04</span>测试集（闭卷过关测）</h2>
+<p class="rule"><strong>先做完整页再翻答案</strong>；按关卡逐级做，不要跳关。每关过了再进下一关；没过只回退到上一关的对应训练块。做题时只可看本页 K1–K5。</p>
+
+<h3><span class="lv l0">L0</span>认题测（5 题，5 分钟）</h3>
+<div class="drill"><div class="q"><b>0-1</b> 哪组边界给出 \(X_k=\cos\frac{(2k+1)\pi x}{2l},\ k=0,1,\dots\)？<br>
+A. \(X(0)=X(l)=0\)　B. \(X'(0)=X'(l)=0\)　C. \(X'(0)=0,\ X(l)=0\)　D. \(X(0)=0,\ X'(l)=0\)</div></div>
+<div class="drill"><div class="q"><b>0-2</b> 方程 \(u_t=9u_{xx}\) 的标准形是 \(u_t=a^2u_{xx}\)，其中 \(a=\) ？<br>
+A. 9　B. 3　C. 81　D. \(\frac13\)</div></div>
+<div class="drill"><div class="q"><b>0-3</b> Neumann 边界 \(X'(0)=X'(l)=0\) 中，常数模态对应哪个 \(k\)、什么 \(\lambda\)？</div></div>
+<div class="drill"><div class="q"><b>0-4</b> 热方程带常数源 \(g=3\)、零 Dirichlet 边界时，稳态 \(W\) 满足哪条方程/边界？<br>
+A. \(-W''=3,\ W(0)=W(1)=0\)　B. \(W''=3,\ W'(0)=W'(1)=0\)　C. \(-W''=0,\ W(0)=0,W(1)=3\)　D. \(W''=3,\ W(0)=W(1)=0\)</div></div>
+<div class="drill"><div class="q"><b>0-5</b> 波动方程的初速度 \(\psi\) 决定哪个系数？\(B_k\) 的分母比 \(A_k\) 多一个什么因子？</div></div>
+<details><summary>L0 答案（做完再点）</summary>
+<p>0-1：C。\(X'(0)=0\) 选余弦，\(X(l)=0\) 给 \(\cos(\sqrt\lambda l)=0\)。<br>
+0-2：B，\(a=3\)。<br>
+0-3：\(k=0\)，\(\lambda_0=0\)，\(X_0=1\)。<br>
+0-4：A，稳态把 \(u_t\) 置零：\(-W''=3\)，且取原边界。<br>
+0-5：\(\psi\) 只定 \(B_k\)；\(B_k=\frac{1}{\omega_kM_k}\int\psi X_k\)，比 \(A_k\) 多除 \(\omega_k=a\sqrt{\lambda_k}\)。</p>
+<p><b>过关线</b>：≥4/5 且每题能说一句理由；不到 4 题重读 K3/K4 后再测。</p>
+</details>
+
+<h3><span class="lv l1">L1</span>补一步测（5 空，5 分钟）</h3>
+<div class="drill"><div class="q"><b>1-1</b> \(X(0)=0,\ X'(l)=0\) 的最小本征值对应的 \(\beta_0=\) ______。</div></div>
+<div class="drill"><div class="q"><b>1-2</b> 区间 \([0,l]\) 的 Dirichlet 本征函数满足 \(\int_0^lX_k^2dx=\) ______（即 \(M_k\)）。</div></div>
+<div class="drill"><div class="q"><b>1-3</b> 波动方程中 \(B_k=\) ______ \(\times\int_0^l\psi(x)X_k(x)dx\)（只填分母因子）。</div></div>
+<div class="drill"><div class="q"><b>1-4</b> 热方程 \(u_t=u_{xx}+f(x)\)，\(f\) 与 \(t\) 无关、零边界；稳态 \(W\) 的方程是 ______ \(=f(x)\)。</div></div>
+<div class="drill"><div class="q"><b>1-5</b> \((0,1)\) 上热方程、零 Dirichlet、\(\varphi=1\)，首项系数 \(b_1=\) ______。</div></div>
+<details><summary>L1 答案（做完再点）</summary>
+<p>1-1：\(\frac{\pi}{2l}\)；1-2：\(\frac l2\)；1-3：\(M_k\omega_k\)（即 \(M_ka\sqrt{\lambda_k}\)）；1-4：\(-W''\)；1-5：\(\frac{4}{\pi}\)（\(2\int_0^1\sin\pi x\,dx\)）。</p>
+<p><b>过关线</b>：≥4/5；错空当场写下订正理由。</p>
+</details>
+
+<h3><span class="lv l2">L2</span>标准整题（1 题，10 分钟）</h3>
+<div class="drill"><div class="q"><b>2-1</b> 解 \(u_t=u_{xx}\ (0&lt;x&lt;2,\ t&gt;0)\)，\(u(0,t)=u(2,t)=0\)，\(u(x,0)=1\)。写出完整级数并检查初值/边界。</div></div>
+<details><summary>L2 答案与四段验收点</summary>
+<p>Dirichlet、\(l=2\)：\(\lambda_k=\left(\frac{k\pi}{2}\right)^2\)，\(X_k=\sin\frac{k\pi x}{2}\)，\(M_k=\frac l2=1\)。\(b_k=\frac{1}{M_k}\int_0^2\sin\frac{k\pi x}{2}dx=\frac{2(1-(-1)^k)}{k\pi}\)：\(k\) 奇为 \(\frac{4}{k\pi}\)，偶为 0。</p>
+<div class="eq">$$u(x,t)=\sum_{j\ge0}\frac{4}{(2j+1)\pi}e^{-\frac{(2j+1)^2\pi^2}{4}t}\sin\frac{(2j+1)\pi x}{2}.$$</div>
+<p><b>四段验收</b>：①写出本征值和 \(M_k\)（2.5 分）；②写出系数积分并算对（2.5 分）；③级数与指数因子正确（2.5 分）；④检查 \(t=0\) 为 1、\(x=0,2\) 为 0（2.5 分）。任何一段缺失＝不过，回去重做训练 D1。</p>
+</details>
+
+<h3><span class="lv l3">L3</span>单旋钮变式（1 题，12 分钟）</h3>
+<div class="drill"><div class="q"><b>3-1</b> 把 L2 的边界改成非齐次：热方程 \(u_t=u_{xx}\ (0&lt;x&lt;2)\)，\(u(0,t)=0,\ u(2,t)=2\)，\(u(x,0)=0\)。求显式解。</div></div>
+<details><summary>L3 答案与理由</summary>
+<p>先找稳态（与 \(t\) 无关）辅助：\(W''=0,\ W(0)=0,W(2)=2\Rightarrow W=x\)。令 \(v=u-x\)：\(v_t=v_{xx}\)，\(v(0,t)=v(2,t)=0\)，\(v(x,0)=-x\)；\(M_k=1\)，</p>
+<div class="eq">$$b_k=\int_0^2(-x)\sin\frac{k\pi x}{2}dx=\frac{4(-1)^k}{k\pi}.$$</div>
+<div class="eq">$$u(x,t)=x+\sum_{k\ge1}\frac{4(-1)^k}{k\pi}e^{-\frac{k^2\pi^2}{4}t}\sin\frac{k\pi x}{2}.$$</div>
+<p><b>过关要求</b>：能说出“只改了边界齐次性；先减 \(W=x\)，其余照 L2”。只写 \(u=\sum b_ke^{-k^2\pi^2t}\sin k\pi x\)（没齐次化）＝0 分；t=0 检查应得 0。</p>
+</details>
+
+<h3><span class="lv l4">L4</span>混考整题（20 分，20 分钟）</h3>
+<div class="drill"><div class="q"><b>4-1</b> 求解 \(u_{tt}-a^2u_{xx}=g\ (0&lt;x&lt;1,\ t&gt;0)\)，\(u(0,t)=0,\ u_x(1,t)=0\)，\(u(x,0)=0,\ u_t(x,0)=\sin\frac{\pi x}{2}\)，其中 \(g\) 为正常数。<br>
+并回答：这题的稳态 \(W\) 是什么？它在 \(t\to\infty\) 时是解极限吗？为什么？</div></div>
+<details><summary>L4 答案与评分点（先写完整再点）</summary>
+<p>稳态 \(W\) 满足</p>
+<div class="eq">$$-a^2W''=g,\quad W(0)=0,\ W'(1)=0\quad\Longrightarrow\quad W=\frac{g}{a^2}\Bigl(x-\frac{x^2}{2}\Bigr).$$</div>
+<p>令 \(v=u-W\)：\(v_{tt}=a^2v_{xx}\)，\(v(0,t)=v_x(1,t)=0\)，\(v(x,0)=-W\)，\(v_t(x,0)=\sin\frac{\pi x}{2}=X_0\)。</p>
+<p>本征：\(\beta_k=\frac{(2k+1)\pi}{2}\)，\(X_k=\sin\beta_kx\)，\(\omega_k=a\beta_k\)，\(M_k=\frac12\)。计算 \(A_k=-\frac{2g}{a^2}\int_0^1(x-\frac{x^2}{2})\sin\beta_kx\,dx=-\frac{2g}{a^2\beta_k^3}\)（因 \(\cos\beta_k=0\)）；\(B_k=\frac{\delta_{k0}}{\omega_0}\)。</p>
+<div class="eq">$$u=W+\sum_{k\ge0}\Bigl[-\frac{2g}{a^2\beta_k^3}\cos(a\beta_kt)+\delta_{k0}\frac{1}{a\beta_0}\sin(a\beta_0t)\Bigr]\sin\beta_kx,$$</div>
+<p>等价地</p>
+<div class="eq">$$u=\sum_{k\ge0}\Bigl[\frac{2g}{a^2\beta_k^3}(1-\cos\omega_kt)+\delta_{k0}\frac{\sin\omega_kt}{\omega_0}\Bigr]\sin\beta_kx .$$</div>
+<p><b>评分</b>：稳态 \(W\) 及边界 5 分；齐次化与两个初值 4 分；本征值与 \(\omega_k\) 4 分；\(A_k\) 计算 3 分；\(B_0\) 与合成 4 分。答“不是 \(t\to\infty\) 极限：无阻尼，\(v\) 自由振荡不衰减”另在问答里给分。</p>
+</details>
+
+<div class="box">
+<h4>次日复测卡（5 分钟，只做这一题）</h4>
+<p>“热方程 \(u_t=u_{xx}\) 在 \((0,1)\) 上，\(u(0,t)=u_x(1,t)=0\)，\(\varphi(x)=\sin\frac{\pi x}{2}\)。不解全题，只写出：\(\beta_0\)、\(\omega_0\)（若波方程）与解的形式。”</p>
+<details><summary>复测答案</summary><p>\(\beta_0=\frac{\pi}{2}\)，\(X_0=\sin\frac{\pi x}{2}\)，\(\lambda_0=\frac{\pi^2}{4}\)，热解 \(u=e^{-\pi^2t/4}\sin\frac{\pi x}{2}\)；若波动且 \(a\) 给定，\(\omega_0=\frac{a\pi}{2}\)，\(u=\cos(\omega_0t)\sin\frac{\pi x}{2}\)。</p></details>
+</div>
+
+<!-- ============ 05 ============ -->
+<h2 id="s5"><span class="no">05</span>过关记录表与 7 天复测</h2>
+<p>把结果写进这张表（纸质或手机截图）。只记事实，不记感觉；每次只填一行。</p>
+<table class="record">
+<thead><tr><th>日期</th><th>关卡</th><th>题量/正确</th><th>用时</th><th>致命/重大错</th><th>结果（过/不过）</th><th>次日复测（稳/易碎）</th></tr></thead>
+<tbody>
+<tr><td>&nbsp;</td><td>L0</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>L1</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>L2</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>L3</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>L4</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</tbody>
+</table>
+<p><strong>7 天安排（每次 15–25 分钟）</strong>：第 1 天 L0+L1 → 第 2 天 L2 → 第 3 天复测 L0 的 1 题 + L3 → 第 4 天 L4 → 第 5 天只订正错因里最高频的一项 → 第 7 天从 L2 抽 1 题复测。任何一天发现“易碎”，停新关，回上一关。</p>
+<p class="rule"><strong>本模块“掌握”的最终判定</strong>：L0–L4 全过，且 L2、L3、L4 的次日复测均“稳”，套路四问 4/4 能脱口而出。只过 L0/L1 只能算“认得”，不能算“会做整题”。</p>
+
+<!-- ============ 06 ============ -->
+<h2 id="s6"><span class="no">06</span>本模块已问过（问答卡）</h2>
+<details class="qa">
+<summary>本模块已问过：稳态解、本征解、系数配对、sin 里的系数（点开）</summary>
+<p><b>问：什么是稳态解？</b><br>答：不含 \(t\) 的 \(W(x)\)，使 \(u=W\) 是原方程的静态特解；常数源时解 \(-a^2W''=g\) 并满足原边界。作用是把源项吸走：\(v=u-W\) 满足齐次方程。无阻尼波动中 \(v\) 自由振荡，\(u\) 不趋于 \(W\)；热方程/带阻尼波动才有 \(v\to0\)。</p>
+<p><b>问：本征解/本征函数是什么？</b><br>答：满足齐次边界 \(X''+\lambda X=0\) 的非零解只在一列离散 \(\lambda_k\) 存在：\(X_k\) 叫本征函数（固有函数），\(\lambda_k\) 叫本征值；混合边界 \(u(0)=u_x(l)=0\) 给 \(X_k=\sin\frac{(2k+1)\pi x}{2l}\)，\(k=0,1,2,\dots\)。</p>
+<p><b>问：\(A_k,B_k\) 和两个初值怎么对应？</b><br>答：位移 \(\varphi\) 只进 \(A_k\)（\(\cos\) 项），速度 \(\psi\) 只进 \(B_k\)（\(\sin\) 项）且 \(B_k\) 除以 \(\omega_k=a\sqrt{\lambda_k}\)；都靠正交性 \(M_k=\int X_k^2\) 投影。</p>
+<p><b>问：甲1的 \(\sin\) 里为什么没有 \(\frac12\)？</b><br>答：区间是 \((0,1)\) 且两端为零，\(\sin k\pi x\)；只有区间 \((0,2)\) 才出现 \(\sin\frac{k\pi x}{2}\)。方程 \(u_t=4u_{xx}\) 时 \(a=2\)（\(a^2=4\)），不要把 4 当 \(a\)。</p>
+</details>
+
+<footer>
+<p>模块 01（PDE-M01）· 覆盖分离变量：五步法、本征值表、投影、稳态化、非齐次边界。验收标准与题目均按“L0–L4 + 套路四问”设计；训练集与测试集答案可在页内折叠自查。</p>
+<p>配套：<a href="./分离变量法-热传导方程.html#mastery">交互训练场（改造版）</a> · <a href="./期末真题全解-三套卷逐题解析.html">期末真题全解</a> · <a href="./作业全解-课本习题与真题映射.html">作业全解</a> · <a href="./期末复习指南-真题考点地图.html">复习指南</a>。</p>
+</footer>
+
+</div>
+</body>
+</html>

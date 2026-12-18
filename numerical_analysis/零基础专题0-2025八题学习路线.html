@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>从零开始：2025 八题拆成 5 个专题 · 数值分析 NA-Z0</title>
+<!--
+  维护说明：
+  1. 零基础预习讲义（NA-Z0）：只假设数学分析基础，数值分析概念从定义开始讲。
+  2. 公式一律 $$（行间）与 \(...\)（行内）；公式内 < 写 &lt;。改完跑 node verify_formulas.js <本页>。
+  3. 页面内数字由 verify_na_zero.js 核对；站点里不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#f8f6ee; --sheet:#fffdf7; --ink:#24211b; --muted:#6c6558;
+  --line:#e2dbcb; --accent:#1d665e; --accent-soft:#eaf3f0;
+  --warm:#b85b2d; --warm-soft:#fbeee3; --blue:#334b7d; --blue-soft:#eef2fa;
+  --red:#a33a2a; --red-soft:#fbeae5;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 30px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/30px 100%,
+    var(--paper);
+  font:15.5px/1.9 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 90px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(29,102,94,.3)}
+a:hover{border-bottom-color:var(--accent)}
+h1{font-size:30px;line-height:1.32;margin:0 0 10px;font-weight:680;letter-spacing:-.01em}
+h2{font-size:22px;margin:58px 0 14px;font-weight:660;display:flex;align-items:baseline;gap:12px;
+  border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);
+  border:1px solid rgba(29,102,94,.35);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:17px;margin:28px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:24px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.8px;color:#464036;max-width:78ch}
+.meta{font-size:12.8px;color:var(--muted);font-family:var(--mono);letter-spacing:.01em}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(248,246,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:900px;margin:0 auto;padding:9px 24px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+nav a{border:0;color:var(--muted);font-family:var(--mono)}
+nav a:hover{color:var(--warm)}
+.prereq{background:var(--blue-soft);border:1px solid #ccd8ee;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.prereq b{color:var(--blue)}
+.def{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.8px}
+.def .lab,.exam .lab,.keybox .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent);font-weight:600;display:block;margin-bottom:2px}
+.exam{background:var(--warm-soft);border:1px solid #eed2bf;border-left:3px solid var(--warm);
+  border-radius:10px;padding:13px 17px;margin:18px 0}
+.exam .lab{color:var(--warm)}
+.keybox{background:var(--accent-soft);border:1px solid #c8e0da;border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.6px}
+.keybox .lab{color:var(--accent)}
+.warn{background:var(--red-soft);border:1px solid #ecc6bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.warn b{color:var(--red)}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f2eddf;font-size:12.4px;color:#575043;font-weight:650;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:650;color:#2b251b}
+table.grid tr:last-child td,table.grid tr:last-child th{border-bottom:0}
+table.grid td.c{text-align:center}
+details.check{margin:16px 0;border:1px solid #cfe2dc;border-radius:10px;background:#f5faf7;padding:0 15px}
+details.check summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--accent);font-size:14px}
+details.check .ans{padding:2px 0 12px;border-top:1px dashed #cfe2dc;font-size:14.2px}
+details.check .ans p{margin:8px 0}
+.box{border:1px solid var(--line);background:var(--sheet);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box h3{margin:0 0 6px;font-size:15px}
+small.src{font-size:12.5px;color:var(--muted)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{font-family:var(--mono);font-size:12.7px;color:#4a4438}
+footer{margin-top:62px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+@media(max-width:620px){
+ .wrap{padding:0 14px 70px}
+ h1{font-size:24px}
+ h2{font-size:19px}
+ .hero{padding-top:34px}
+ .hero p.lead{font-size:15.4px}
+ body{font-size:15px}
+ .prereq,.def,.exam,.keybox,.warn{padding:11px 13px}
+ nav .inner{padding:8px 14px;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-Z0 · 零基础预习 · 学习路线</p>
+<h1>从零开始：2025 八题拆成 5 个专题</h1>
+<p class="lead">只假设你有数学分析基础、数值分析基本没学过。先把 8 道真题拆成 5 个专题，按顺序读完五篇从零讲义，再回真题全解做验收。</p>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字与例题答案不受影响。</div>
+
+<p class="lead">假设你只记得数学分析里的导数、积分和一点点线性代数，数值分析基本没学过——这组讲义就是按「预习」写的，不是复习。把 2025 年 A 卷的 8 道题拆成 <b>5 个专题</b>：每篇都从定义讲起，把 2025 真题当例题做完，再给两道自测。读完五篇，回 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2 八题全解</a> 和 <a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷</a> 验收。</p>
+<p class="meta">2026-12-18 新写 · 5 篇专题 + 本路线页 · 已有 5 篇交互教学页作为进阶实验</p>
+
+<nav><div class="inner">
+<a href="#s1">01 八题→五专题</a>
+<a href="#s2">02 已有/新写</a>
+<a href="#s3">03 预备知识</a>
+<a href="#s4">04 学习顺序</a>
+<a href="#s5">05 诊断自测</a>
+<a href="#s6">链接</a>
+</div></nav>
+
+<h2 id="s1"><span class="no">01</span>八道题分别是什么专题</h2>
+<div class="tw">
+<table class="grid">
+<caption>2025 A 卷 8 题 → 5 个专题（题号即顺序，分值见括号）</caption>
+<thead><tr><th>2025 题</th><th>专题</th><th>这一题要你学会的一件事</th><th>从零讲义</th></tr></thead>
+<tbody>
+<tr><th scope="row">1（10）等距 Lagrange 是否稳定</th><td>专题 1 · 插值</td><td>数据带误差时，插值多项式会被放大多少？等距节点的放大倍数为什么随 n 指数增长</td><td><a href="./零基础专题1-插值与Hermite.html">Z1 插值：Lagrange 与 Hermite</a></td></tr>
+<tr><th scope="row">2（10）待定参数求积 + Gauss 判定</th><td>专题 3 · 数值积分</td><td>把「对 1, x, x², … 精确」写成方程解参数；怎么判断一个公式是不是 Gauss 型</td><td><a href="./零基础专题3-待定系数求积与复合Simpson.html">Z3 待定系数求积与复合 Simpson</a></td></tr>
+<tr><th scope="row">3（10）Hermite 型二次插值 + 误差</th><td>专题 1 · 插值</td><td>有导数条件时，怎么数条件定次数、怎么写出余项因子</td><td><a href="./零基础专题1-插值与Hermite.html">Z1 插值：Lagrange 与 Hermite</a></td></tr>
+<tr><th scope="row">4（10）三次多项式在 P₂ 的最佳一致逼近</th><td>专题 2 · 逼近</td><td>用 Chebyshev 多项式一步写出最优多项式并读出最小误差</td><td><a href="./零基础专题2-最佳一致与最佳平方.html">Z2 逼近：最佳一致与最佳平方</a></td></tr>
+<tr><th scope="row">5（15）复合梯形→Simpson 与误差</th><td>专题 3 · 数值积分</td><td>证明 4T₂ₙ − Tₙ = 3S₂ₙ，并由梯形误差估 Simpson 误差</td><td><a href="./零基础专题3-待定系数求积与复合Simpson.html">Z3 待定系数求积与复合 Simpson</a></td></tr>
+<tr><th scope="row">6（15）连续型最小二乘</th><td>专题 2 · 逼近</td><td>把含未知系数的平方积分求极小 → 法方程（Gram 矩阵）→ 残差正交验算</td><td><a href="./零基础专题2-最佳一致与最佳平方.html">Z2 逼近：最佳一致与最佳平方</a></td></tr>
+<tr><th scope="row">7（15）样条极小性质：∫(f″)² ≥ 6</th><td>专题 4 · 样条</td><td>构造自然三次样条 + 分部积分证交叉项为 0；等号条件就是 f 等于样条</td><td><a href="./零基础专题4-样条弯曲能量最小.html">Z4 样条：弯曲能量最小</a></td></tr>
+<tr><th scope="row">8（15）Jacobi 与 Gauss–Seidel 收敛性</th><td>专题 5 · 迭代法</td><td>把方程组写成 x = Bx + f，算 B 的特征值/谱半径，用 ρ(B) &lt; 1 判收敛</td><td><a href="./零基础专题5-Jacobi与Gauss-Seidel迭代.html">Z5 Jacobi 与 Gauss–Seidel 迭代</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s2"><span class="no">02</span>已有还是没做？——已有 5 篇交互页，这次补齐 3 个缺口并全部重讲</h2>
+<p>站点里原本已有 5 篇和第 1、3、4、5、7 题相关的交互教学页，但它们默认你学过前两章，直接从「教材图 2.1」或「换一个范数」讲起，不适合零基础第一遍。真正完全没有页的是 <b>第 6 题（最佳平方 / 连续最小二乘）</b>、<b>第 8 题（Jacobi / GS 迭代）</b>，以及 <b>第 2 题（待定参数求积 / Gauss 判定）</b>没有单独从零讲。</p>
+<div class="tw">
+<table class="grid">
+<caption>专题与已有页的关系</caption>
+<thead><tr><th>题</th><th>之前状态</th><th>已有交互页（学完 Z 页后再看）</th><th>新写</th></tr></thead>
+<tbody>
+<tr><td>1、3</td><td>有 3 篇插值交互页（Lagrange / Hermite / 分段）</td><td><a href="./插值-Runge现象与切比雪夫节点.html">Lagrange 插值：Runge 现象与 Chebyshev 节点</a>；<a href="./Hermite插值-重结点差商与三次Hermite.html">Hermite 插值：重结点差商与三次 Hermite</a></td><td>Z1（从零重讲 Q1、Q3）</td></tr>
+<tr><td>4</td><td>有最佳一致逼近交互页</td><td><a href="./最佳一致逼近-交错定理与Remez.html">最佳一致逼近：交错定理与 Remez</a></td><td>Z2（从零重讲 Q4、Q6）</td></tr>
+<tr><td>6</td><td><b>没有</b>最佳平方逼近页</td><td>无</td><td>Z2 后半（新写）</td></tr>
+<tr><td>2、5</td><td>有数值积分页（面积、代数精度、Romberg、Gauss 节点）；第 5 题的恒等式没有从零推</td><td><a href="./数值积分-面积-代数精度-Romberg.html">数值积分：面积、代数精度与 Romberg</a></td><td>Z3（从零重讲 Q2、Q5）</td></tr>
+<tr><td>7</td><td>有样条交互页（三弯矩、弯曲能量、保形性）</td><td><a href="./样条插值-三弯矩方程与保形性.html">样条插值：三弯矩方程与保形性</a></td><td>Z4（从零重讲 Q7）</td></tr>
+<tr><td>8</td><td><b>没有</b>线性方程组迭代法页</td><td>无（现有「非线性方程」页讲的是求根，不是本题）</td><td>Z5（新写）</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><b>结论：</b>专题讲义按 5 篇写给零基础的你；已有交互页当第二遍的「实验台」，不要求先看。</div>
+
+<h2 id="s3"><span class="no">03</span>开始前只要会这些（数学分析 + 一点线性代数）</h2>
+<div class="prereq">
+<b>数学分析（必须）：</b>求导与常用导数；定积分与基本积分公式 \(\int x^k dx\)；Taylor 公式；Rolle 中值定理（用来证插值余项）；「连续函数在闭区间上取到最大值」。
+</div>
+<div class="prereq">
+<b>线性代数小补丁（会查即可，用到时 Z2 / Z5 会再讲）：</b>
+① 矩阵乘向量 \(Ax\)；② \(2\times2\)、\(3\times3\) 行列式；③ 方阵的特征值：解 \(\det(\lambda I-B)=0\)；④ 向量的内积 \(\langle u,v\rangle=\sum u_iv_i\)；⑤ 积分内积 \(\langle f,g\rangle=\int_a^b f(x)g(x)\,dx\)。
+</div>
+<div class="warn"><b>不会也别停：</b>每个补丁第一次出现时，对应专题里都有「5 分钟补丁」框，从具体数字讲起。你只需要愿意跟着算。</div>
+
+<h2 id="s4"><span class="no">04</span>学习顺序与时间（预习版）</h2>
+<div class="tw">
+<table class="grid">
+<caption>5 篇专题，建议 2 周内完成；每篇约 2–3 小时（读 + 手算例题 + 自测）</caption>
+<thead><tr><th>顺序</th><th>专题</th><th>先读什么</th><th>读完立刻做</th><th>大约用时</th></tr></thead>
+<tbody>
+<tr><td class="mono">1</td><td><a href="./零基础专题1-插值与Hermite.html">Z1 插值：Lagrange 与 Hermite</a></td><td>Z1 §01–§05；遇到极限/余项先看 §03 证明</td><td>2025 Q1、Q3 + Z1 自测</td><td>2.5 小时</td></tr>
+<tr><td class="mono">2</td><td><a href="./零基础专题2-最佳一致与最佳平方.html">Z2 逼近：最佳一致与最佳平方</a></td><td>Z2 §01–§05；线性代数补丁见 §04</td><td>2025 Q4、Q6 + Z2 自测</td><td>3 小时</td></tr>
+<tr><td class="mono">3</td><td><a href="./零基础专题3-待定系数求积与复合Simpson.html">Z3 待定系数求积与复合 Simpson</a></td><td>Z3 §01–§05</td><td>2025 Q2、Q5 + Z3 自测</td><td>3 小时</td></tr>
+<tr><td class="mono">4</td><td><a href="./零基础专题4-样条弯曲能量最小.html">Z4 样条：弯曲能量最小</a></td><td>Z4 §01–§04（先读 Z1 的插值多项式）</td><td>2025 Q7 + Z4 自测</td><td>2 小时</td></tr>
+<tr><td class="mono">5</td><td><a href="./零基础专题5-Jacobi与Gauss-Seidel迭代.html">Z5 Jacobi 与 Gauss–Seidel 迭代</a></td><td>Z5 §01–§05；矩阵补丁见 §01</td><td>2025 Q8 + Z5 自测</td><td>2 小时</td></tr>
+<tr><td class="mono">验收</td><td colspan="2"><a href="./2025真题全解-题型对比与复习计划.html">NA-R2 · 2025 八题全解与修订版计划</a></td><td>闭卷做 2025 八题（150 分钟）；再做 <a href="./模拟卷三套-按2025题型.html">NA-R3 模拟卷一</a></td><td>2.5 小时</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>顺序为什么这样排：</b>Z1 插值是所有逼近/积分的基础；Z2 需要积分内积；Z3 的待定系数法只需要解线性方程组、Gauss 部分需要正交多项式的零点（会直接给结论并验证）；Z4 的样条要用 Z1 的「过点多项式 + 分段」和 Z2 的「平方积分最小」思想；Z5 与前面独立，可以提前穿插，但放在最后作为收尾最省心。</p>
+
+<h2 id="s5"><span class="no">05</span>诊断自测：能不能开始？（答案折叠）</h2>
+<p>下面 6 题只用数学分析/简单线代。能做出 4 题就可以直接开始；做不出的翻到对应专题的补丁。</p>
+<ol>
+<li>求 \(\displaystyle\int_0^1 x^2\,dx\)。</li>
+<li>写出 \((x^3)''\) 与 \(e^x\) 的任意阶导数。</li>
+<li>求矩阵 \(\begin{pmatrix}2&1\\1&2\end{pmatrix}\) 的两个特征值。</li>
+<li>若 \(p(x)\) 在 \(x=0,1\) 处插值 \(f(x)\)，则 \(p\) 满足哪两个等式？</li>
+<li>\(\displaystyle\int_0^1(x-a)^2dx\) 作为 \(a\) 的函数，在哪个 \(a\) 取最小值？</li>
+<li>把 \(\dfrac{1}{0.1}-\dfrac{1}{0.1001}\) 算到小数点后 3 位，体会相近数相减会丢什么。</li>
+</ol>
+<details class="check"><summary>查看 6 题答案</summary><div class="ans">
+<p>1. \(\frac13\)。 2. \((x^3)''=6x\)；\((e^x)^{(k)}=e^x\)。</p>
+<p>3. 令行列式为 0：\((2-\lambda)^2-1=0\)，得 \(\lambda=1,3\)。</p>
+<p>4. \(p(0)=f(0),\ p(1)=f(1)\)（这就是「插值」的两个条件）。</p>
+<p>5. 展开积分得 \(\frac13-a+a^2=(a-\frac12)^2+\frac1{12}\)，故 \(a=\frac12\) 时最小——这就是「最小二乘/最佳平方」的雏形。</p>
+<p>6. \(\frac{1}{0.1}=10\)，\(\frac{1}{0.1001}=9.99000999\ldots\)，差约为 \(0.00999\)；两个相近数相减，原来 4 位有效信息只剩很少（数值分析第 1 课的主题，本题不单独考）。</p>
+</div></details>
+
+<h2 id="s6"><span class="no">06</span>配套入口</h2>
+<ul>
+<li><b>先学：</b>本页上方五篇 Z1–Z5（每篇末尾都有「下一站」）。</li>
+<li><b>验收：</b><a href="./2025真题全解-题型对比与复习计划.html">NA-R2 · 2025 真题全解、题型对比与修订版复习计划</a>；<a href="./模拟卷三套-按2025题型.html">NA-R3 · 三套同型模拟卷</a>。</li>
+<li><b>第二遍（交互实验）：</b><a href="./插值-Runge现象与切比雪夫节点.html">Lagrange 插值 / Runge / Chebyshev 节点</a> · <a href="./Hermite插值-重结点差商与三次Hermite.html">Hermite 插值</a> · <a href="./最佳一致逼近-交错定理与Remez.html">最佳一致逼近</a> · <a href="./数值积分-面积-代数精度-Romberg.html">数值积分</a> · <a href="./样条插值-三弯矩方程与保形性.html">样条插值</a>。</li>
+<li><b>不要求现在看：</b>误差/浮点数页（绪论）、非线性方程（Newton 求根）——2025 卷没有直接考，等五篇学完有兴趣再翻。</li>
+</ul>
+
+
+<footer>
+<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>导航：<a href="./index.html">数值分析索引</a> · <a href="./2025真题全解-题型对比与复习计划.html">NA-R2 真题全解与计划</a> · <a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷</a></p>
+</footer>
+
+</div>
+</body>
+</html>

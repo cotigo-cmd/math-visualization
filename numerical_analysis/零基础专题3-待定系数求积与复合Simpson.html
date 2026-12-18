@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>专题 3 · 数值积分：待定系数、Gauss 与复合 Simpson · 数值分析 NA-Z3</title>
+<!--
+  维护说明：
+  1. 零基础预习讲义（NA-Z3）：只假设数学分析基础，数值分析概念从定义开始讲。
+  2. 公式一律 $$（行间）与 \(...\)（行内）；公式内 < 写 &lt;。改完跑 node verify_formulas.js <本页>。
+  3. 页面内数字由 verify_na_zero.js 核对；站点里不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#f8f6ee; --sheet:#fffdf7; --ink:#24211b; --muted:#6c6558;
+  --line:#e2dbcb; --accent:#1d665e; --accent-soft:#eaf3f0;
+  --warm:#b85b2d; --warm-soft:#fbeee3; --blue:#334b7d; --blue-soft:#eef2fa;
+  --red:#a33a2a; --red-soft:#fbeae5;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 30px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/30px 100%,
+    var(--paper);
+  font:15.5px/1.9 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 90px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(29,102,94,.3)}
+a:hover{border-bottom-color:var(--accent)}
+h1{font-size:30px;line-height:1.32;margin:0 0 10px;font-weight:680;letter-spacing:-.01em}
+h2{font-size:22px;margin:58px 0 14px;font-weight:660;display:flex;align-items:baseline;gap:12px;
+  border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);
+  border:1px solid rgba(29,102,94,.35);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:17px;margin:28px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:24px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.8px;color:#464036;max-width:78ch}
+.meta{font-size:12.8px;color:var(--muted);font-family:var(--mono);letter-spacing:.01em}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(248,246,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:900px;margin:0 auto;padding:9px 24px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+nav a{border:0;color:var(--muted);font-family:var(--mono)}
+nav a:hover{color:var(--warm)}
+.prereq{background:var(--blue-soft);border:1px solid #ccd8ee;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.prereq b{color:var(--blue)}
+.def{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.8px}
+.def .lab,.exam .lab,.keybox .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent);font-weight:600;display:block;margin-bottom:2px}
+.exam{background:var(--warm-soft);border:1px solid #eed2bf;border-left:3px solid var(--warm);
+  border-radius:10px;padding:13px 17px;margin:18px 0}
+.exam .lab{color:var(--warm)}
+.keybox{background:var(--accent-soft);border:1px solid #c8e0da;border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.6px}
+.keybox .lab{color:var(--accent)}
+.warn{background:var(--red-soft);border:1px solid #ecc6bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.warn b{color:var(--red)}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f2eddf;font-size:12.4px;color:#575043;font-weight:650;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:650;color:#2b251b}
+table.grid tr:last-child td,table.grid tr:last-child th{border-bottom:0}
+table.grid td.c{text-align:center}
+details.check{margin:16px 0;border:1px solid #cfe2dc;border-radius:10px;background:#f5faf7;padding:0 15px}
+details.check summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--accent);font-size:14px}
+details.check .ans{padding:2px 0 12px;border-top:1px dashed #cfe2dc;font-size:14.2px}
+details.check .ans p{margin:8px 0}
+.box{border:1px solid var(--line);background:var(--sheet);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box h3{margin:0 0 6px;font-size:15px}
+small.src{font-size:12.5px;color:var(--muted)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{font-family:var(--mono);font-size:12.7px;color:#4a4438}
+footer{margin-top:62px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+@media(max-width:620px){
+ .wrap{padding:0 14px 70px}
+ h1{font-size:24px}
+ h2{font-size:19px}
+ .hero{padding-top:34px}
+ .hero p.lead{font-size:15.4px}
+ body{font-size:15px}
+ .prereq,.def,.exam,.keybox,.warn{padding:11px 13px}
+ nav .inner{padding:8px 14px;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-Z3 · 零基础专题 3 · 数值积分</p>
+<h1>专题 3 · 数值积分：待定系数求积、Gauss 判定与复合梯形→Simpson</h1>
+<p class="lead">2025 Q2 用待定系数法把代数精度拉满并判断 Gauss 型；Q5 要你证明复合梯形组合成复合 Simpson 的恒等式并估误差。本页把两题从定义推到答案。</p>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字与例题答案不受影响。</div>
+
+<p class="lead">数值积分只做一件事：用有限个函数值的加权和 \(\sum A_kf(x_k)\) 代替定积分 \(\int_a^b f(x)\,dx\)。2025 卷在这里出了两道题：第 2 题考「选节点和权重，让公式对尽可能高次的多项式精确」，第 5 题考「把复合梯形公式组合成复合 Simpson 公式，并用梯形误差估计 Simpson 误差」。本页从「代数精度」定义开始，把两题完整算完。</p>
+<p class="meta">对应 2025 Q2（10 分）· Q5（15 分）· 只需要定积分与解线性方程组</p>
+
+<nav><div class="inner">
+<a href="#s1">01 求积与代数精度</a>
+<a href="#s2">02 待定系数法</a>
+<a href="#s3">03 2025 Q2</a>
+<a href="#s4">04 复合梯形→Simpson</a>
+<a href="#s5">05 2025 Q5</a>
+<a href="#s6">06 自测</a>
+</div></nav>
+
+<div class="prereq"><b>前置：</b>\(\int_a^b x^kdx=\frac{b^{k+1}-a^{k+1}}{k+1}\)；解 \(2\times2\)、\(3\times3\) 线性方程组；Taylor 公式（§04 误差用，先看懂结论也可以）。</div>
+
+<h2 id="s1"><span class="no">01</span>求积公式与「代数精度」</h2>
+<div class="def"><span class="lab">定义 · 求积公式</span>
+取节点 \(x_0,\dots,x_n\in[a,b]\) 和权重 \(A_0,\dots,A_n\)，用
+$$Q(f)=\sum_{k=0}^{n}A_k f(x_k)$$
+近似积分 \(I(f)=\int_a^b f(x)\,dx\)。\(Q\) 叫求积公式；若节点与权重都不依赖 \(f\)，它就是固定的。</div>
+<p>怎么比较两个求积公式谁更「准」？最公平的考卷是多项式，尤其是 \(1,x,x^2,\dots\)，因为它们的积分最好算。</p>
+<div class="def"><span class="lab">定义 · 代数精度</span>
+若求积公式对所有次数 \(\le m\) 的多项式都精确成立（\(Q(x^j)=\int_a^b x^jdx\) 对 \(j=0,1,\dots,m\)），但对 \(x^{m+1}\) 不精确，则称它有 <b>\(m\) 次代数精度</b>。
+</div>
+<p>把 \(x^j\) 代入，得到一组「矩条件」：</p>
+$$\sum_{k=0}^{n}A_k x_k^j=\int_a^b x^jdx=\frac{b^{j+1}-a^{j+1}}{j+1},\qquad j=0,1,\dots,m.$$
+<p>在 \([0,1]\) 上右端特别简单：\(\frac1{j+1}\)。所以 </p>
+$$j=0:\ \sum A_k=1;\qquad j=1:\ \sum A_k x_k=\frac12;\qquad j=2:\ \sum A_k x_k^2=\frac13;\ \dots$$
+<p>注意：若公式有 \(n+1\) 个节点，就有 \(n+1\) 个权重 \(A_k\) 可调，通常至少能实现 \(n\) 次代数精度（\(n+1\) 个方程解 \(n+1\) 个权重）。如果节点位置也允许自由选择（也当未知数），自由度更多，精度还能更高——这正是 Gauss 公式的来源。</p>
+
+<h2 id="s2"><span class="no">02</span>待定系数法：把「精确到几次」变成解方程</h2>
+<p>「确定参数使代数精度尽可能高」的标准流程只有四步：</p>
+<ol>
+<li><b>数未知量：</b>公式里有几个可调参数（权重 + 自由节点）？记为 \(r\) 个。</li>
+<li><b>列 \(r\) 个矩方程：</b>让公式对 \(1,x,\dots,x^{r-1}\) 精确，得到 \(r\) 个方程。</li>
+<li><b>解出参数</b>（可能是非线性方程，因为节点出现在幂次里；通常对称性能化简）。</li>
+<li><b>验下一阶不成立：</b>把 \(x^r\) 代入看是否仍精确。只有「\(x^{r-1}\) 精确、\(x^r\) 不精确」，才能写最高代数精度为 \(r-1\)。如果 \(x^r\) 也精确，就继续往下验，直到第一次失败。</li>
+</ol>
+<div class="box"><h3>热身例：两个节点固定，求权重</h3>
+<p>求 \(\int_0^1f(x)dx\approx A f(0)+B f(1)\) 的最高代数精度。未知量 \(A,B\)（节点 0,1 已固定，只有 2 个未知量）。</p>
+<p>令对 \(1,x\) 精确：\(A+B=1,\ A\cdot0+B\cdot1=\frac12\)，得 \(B=\frac12,A=\frac12\)，即梯形公式。</p>
+<p>验 \(x^2\)：公式给 \(\frac12\cdot0^2+\frac12\cdot1^2=\frac12\ne\frac13\)，失败。所以最高代数精度为 1。</p></div>
+
+<h2 id="s3"><span class="no">03</span>2025 Q2：固定一个权重，待定三个参数</h2>
+<div class="exam"><span class="lab">2025 第 2 题（10 分）</span>
+确定 \(x_0,x_1\in[0,1]\)，\(a\in\mathbb R\)，使
+$$\int_0^1 f(x)\,dx\approx \frac12 f(x_0)+a f(x_1)$$
+具有尽可能高的代数精度，此时是否是 Gauss 型求积公式？</div>
+<p><b>① 数未知量：</b>\(x_0,x_1,a\) 三个未知量（第一个权重 \(\frac12\) 已固定）。所以先让公式对 \(1,x,x^2\) 精确，解 3 个方程；然后必须验 \(x^3\)（以及 \(x^4\)）。</p>
+<p><b>② 列方程</b>（在 \([0,1]\) 上 \(\int_0^1x^jdx=\frac1{j+1}\)）：</p>
+$$f=1:\quad \frac12+a=1 \quad\Rightarrow\quad a=\frac12.$$
+$$f=x:/quad \frac12x_0+\frac12x_1=\frac12 \quad\Rightarrow\quad x_0+x_1=1.$$
+$$f=x^2:\quad \frac12x_0^2+\frac12x_1^2=\frac13 \quad\Rightarrow\quad x_0^2+x_1^2=\frac23.$$
+<p><b>③ 解节点：</b>由 \(x_1=1-x_0\) 代入第三式：</p>
+$$x_0^2+(1-x_0)^2=\frac23
+\Rightarrow 2x_0^2-2x_0+\frac13=0
+\Rightarrow x_0=\frac{2\pm\sqrt{4-\frac83}}{4}=\frac{1\pm\frac1{\sqrt3}}{2}.$$
+<p>所以（两个节点可以交换）</p>
+$$x_0=\frac{1-\frac1{\sqrt3}}{2},\qquad x_1=\frac{1+\frac1{\sqrt3}}{2},\qquad a=\frac12.$$
+<p>两个节点都落在 \([0,1]\) 内，满足题目要求。</p>
+<p><b>④ 验下一阶：</b>先算 \(x^3\)。由 \(x_0+x_1=1\)、\(x_0x_1=\frac{(x_0+x_1)^2-(x_0^2+x_1^2)}2=\frac{1-\frac23}{2}=\frac16\)，</p>
+$$x_0^3+x_1^3=(x_0+x_1)^3-3x_0x_1(x_0+x_1)=1-3\cdot\frac16=\frac12.$$
+<p>公式给出 \(\frac12(x_0^3+x_1^3)=\frac14\)，而 \(\int_0^1x^3dx=\frac14\)——<b>\(x^3\) 仍精确</b>！所以不能停在「3 个方程解出 = 精度 2」，还要继续验 \(x^4\)：</p>
+$$x_0^4+x_1^4=(x_0^2+x_1^2)^2-2(x_0x_1)^2=\frac49-\frac2{36}=\frac79-\frac1{18}=\frac{14-1}{18}=\frac{7}{18}.$$
+<p>公式给 \(\frac12\cdot\frac7{18}=\frac7{36}\)，而 \(\int_0^1x^4dx=\frac15\)，因为 \(\frac7{36}\ne\frac15\)，<b>\(x^4\) 不精确</b>。所以最高代数精度为 <b>3</b>。</p>
+<p><b>⑤ 是否 Gauss 型：</b>是。两点 Gauss–Legendre 公式在 \([0,1]\) 上正是节点为二次正交多项式（移位 Legendre 多项式）</p>
+$$P_2(2x-1)=\frac12\left[3(2x-1)^2-1\right]$$
+<p>的两个零点、权重均为 \(\frac12\) 的公式。求零点：令 \(3(2x-1)^2=1\)，得 \(2x-1=\pm\frac1{\sqrt3}\)，即 \(x=\frac{1\pm1/\sqrt3}{2}\)——正好就是上面解出的 \(x_0,x_1\)。而 2 个节点的 Gauss 公式最高可到 \(2n-1=3\) 次，本题确实达到 3 次且权重为正，所以它是 Gauss 型求积公式。</p>
+<div class="keybox"><span class="lab">答案</span>
+\(a=\dfrac12\)，\(\{x_0,x_1\}=\left\{\dfrac{1-\frac1{\sqrt3}}2,\ \dfrac{1+\frac1{\sqrt3}}2\right\}\)；最高代数精度 3；<b>是 Gauss 型</b>（两点 Gauss–Legendre 公式）。</div>
+<div class="def"><span class="lab">怎么一眼判断「是否 Gauss 型」</span>
+\(n\) 个节点的求积公式最多有 \(2n-1\) 次代数精度；达到 \(2n-1\) 次且权重为正时，节点必是区间上带权正交多项式的零点，这样的公式就叫 Gauss 型。所以答题两件事：① 说明节点是哪一个正交多项式的零点（本题是移位 Legendre \(P_2(2x-1)\)）；② 代 \(x^{2n}\)（本题 \(x^4\)）不精确，确认「最高」就是 \(2n-1\)。如果像热身例或模拟卷一那样，节点含端点 0 而该点不是正交多项式零点，就不要盲写 Gauss 型。</div>
+
+<h2 id="s4"><span class="no">04</span>复合梯形与复合 Simpson：一个恒等式</h2>
+<p>把区间 \([a,b]\) 切成 \(n\) 等份，\(h=\frac{b-a}{n}\)，\(x_k=a+kh\)。在每个小区间 \([x_{k-1},x_k]\) 上用梯形面积近似，再求和，得到<b>复合梯形公式</b>：</p>
+$$T_n(f)=h\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\frac12f(b)\right].$$
+<p>要求更高的精度，可以像第 2 题那样让节点和权重一起变（Gauss），但还有一种更省事的方法：<b>不换节点位置，只换组合方式</b>，把两个梯形公式拼成 Simpson 公式。</p>
+<p>把步长减半，也就是用 \(2n\) 等分（步长 \(h/2\)），记半网点</p>
+$$m_k=a+\left(k-\frac12\right)h,\qquad k=1,2,\dots,n.$$
+<p>此时 \(2n\) 等分的节点包含两部分：原节点 \(x_k\) 和新中点 \(m_k\)。把 \(T_{2n}\) 按这两类点拆开：</p>
+$$T_{2n}=\frac h2\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\sum_{k=1}^{n}f(m_k)+\frac12f(b)\right]
+=\frac12 T_n+\frac h2\sum_{k=1}^{n}f(m_k).$$
+<p>移项：\(\frac h2\sum f(m_k)=T_{2n}-\frac12T_n\)。现在计算 \(4T_{2n}-T_n\)：</p>
+$$4T_{2n}-T_n=4\left(\frac12T_n+\frac h2\sum_{k=1}^nf(m_k)\right)-T_n
+=T_n+2h\sum_{k=1}^nf(m_k).$$
+<p>两边除以 3：</p>
+$$\frac{4T_{2n}-T_n}{3}
+=\frac h6\left[f(a)+f(b)+2\sum_{k=1}^{n-1}f(x_k)+4\sum_{k=1}^{n}f(m_k)\right].$$
+<p>右边正是把 \([x_{k-1},x_k]\) 等分两半后逐个用 Simpson 公式（每段中点权重 4、两端权重 1，步长 \(h/2\)，因子 \(\frac{h/2}{3}=\frac h6\)）求和的结果，即 \(2n\) 等分的复合 Simpson 公式 \(S(f)\)。于是对任意 \(f\)（连光滑性都不需要！）恒有</p>
+$$\boxed{\,S(f)=\frac{4T_{2n}(f)-T_n(f)}{3}\,}\qquad\text{或}\qquad 4T_{2n}-T_n=3S.$$
+<div class="def"><span class="lab">误差为什么能提高阶</span>
+复合梯形公式的误差展开形如
+$$I-T_n=c_2h^2+c_4h^4+\cdots$$
+（首项含 \(h^2\)）。把步长减半，\(I-T_{2n}=c_2\frac{h^2}{4}+c_4\frac{h^4}{16}+\cdots\)。组合 \(\frac{4T_{2n}-T_n}{3}\) 对误差做的是
+$$I-S=\frac43(I-T_{2n})-\frac13(I-T_n)
+=\frac43\left(\frac{c_2h^2}{4}+\frac{c_4h^4}{16}+\cdots\right)-\frac13(c_2h^2+c_4h^4+\cdots)
+=-\frac{c_4}{4}h^4+\cdots$$
+\(h^2\) 项精确抵消，所以 Simpson 的误差从 \(O(h^2)\) 升到 \(O(h^4)\)。这就是「外推」的最简单例子。</div>
+
+<h2 id="s5"><span class="no">05</span>2025 Q5：证明恒等式并估误差</h2>
+<div class="exam"><span class="lab">2025 第 5 题（15 分）</span>
+设 \(f(x)\in C^5[a,b]\)，\(h=\frac{b-a}{n}\)，\(x_k=a+kh\)，\(k=0,1,\dots,n\)。
+(1) 写出 \(I(f)=\int_a^b f(x)\,dx\) 的复合化梯形公式 \(T_n(f)\)。
+(2) 证明：复合化 Simpson 公式 \(S(f)=\frac{4T_{2n}(f)-T_n(f)}{3}\)。
+(3) 利用 \(|I(f)-T_n(f)|\) 估计 \(|I(f)-S(f)|\)。</div>
+<p><b>(1)</b></p>
+$$T_n(f)=h\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\frac12f(b)\right].$$
+<p><b>(2)</b> 按 §04 的推导写出 \(T_{2n}=\frac12T_n+\frac h2\sum_{k=1}^nf(m_k)\)，整理得 \(4T_{2n}-T_n=T_n+2h\sum f(m_k)\)，除以 3 得 \(S\) 的复合 Simpson 形式（完整步骤见 §04，考试时要把「\(m_k\) 是半网点」和求和范围写清楚）。\(\square\)</p>
+<p><b>(3)</b> 由 (2) 反解：</p>
+$$I-S=I-\frac{4T_{2n}-T_n}{3}=\frac43(I-T_{2n})-\frac13(I-T_n).$$
+<p>取绝对值用三角不等式：</p>
+$$|I-S|\le\frac43|I-T_{2n}|+\frac13|I-T_n|.$$
+<p>现在把 \(|I-T_n|\) 换成具体界。因为 \(f\in C^2[a,b]\)，复合梯形误差公式给出</p>
+$$|I-T_n|\le\frac{(b-a)h^2}{12}\|f''\|_\infty=:\varepsilon_n.$$
+<p>把 \(n\) 换成 \(2n\)，步长变成 \(h/2\)，所以</p>
+$$|I-T_{2n}|\le\frac{(b-a)(h/2)^2}{12}\|f''\|_\infty=\frac{\varepsilon_n}{4}.$$
+<p>代回：</p>
+$$|I-S|\le\frac43\cdot\frac{\varepsilon_n}{4}+\frac13\varepsilon_n
+=\frac{\varepsilon_n}{3}+\frac{\varepsilon_n}{3}=\frac23\varepsilon_n.$$
+<p>如果题目直接给你的是实际误差 \(\delta_n=|I-T_n|\)（并默认梯形误差按 \(h^2\) 衰减为原来的 \(1/4\)），把 \(\varepsilon_n\) 换成 \(\delta_n\) 即可，得到 \(|I-S|\le\frac23\delta_n\)。</p>
+<p><b>更细的误差界（利用 \(f\in C^5\)）：</b>由 §04 的展开，Simpson 误差是 \(h^4\) 阶，具体的标准界为</p>
+$$|I-S|\le\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty,$$
+<p>其中 \(S\) 的步长是 \(h/2\)，故 \((h/2)^4/180=h^4/(16\cdot180)=h^4/2880\)。题目只要求「利用 \(|I-T_n|\) 估计」，写到 \(\frac23\varepsilon_n\) 就够了；能补出 \(O(h^4)\) 的界更完整。</p>
+<div class="keybox"><span class="lab">答案</span>
+(1) \(T_n=h\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\frac12f(b)\right]\)。
+(2) 恒等式 \(S=(4T_{2n}-T_n)/3\)（推导见上）。
+(3) \(|I-S|\le\frac43|I-T_{2n}|+\frac13|I-T_n|\le\frac23\varepsilon_n\)，其中 \(\varepsilon_n=\frac{(b-a)h^2}{12}\|f''\|_\infty\)（或用实际误差 \(\delta_n\) 写成 \(\frac23\delta_n\)）；进一步由 \(f\in C^5\) 可得 \(\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)。</div>
+
+<h2 id="s6"><span class="no">06</span>自测（答案折叠）</h2>
+<ol>
+<li>确定 \(a,b,c\) 使 \(\int_0^1f(x)dx\approx a f(0)+b f(\frac12)+c f(1)\) 的代数精度尽可能高，求最高精度并判断是否 Gauss 型。</li>
+<li>若已知 \(|I-T_n|\le10^{-4}\) 且梯形误差按 \(h^2\) 衰减（步长减半误差约 \(1/4\)），估计 \(|I-S|\)（\(S\) 为 \(2n\) 等分 Simpson）。</li>
+<li>2025 Q2 中如果把第一个权重 \(\frac12\) 也改成未知 \(w_0\)（此时 \(w_0,a,x_0,x_1\) 四个未知量），会怎样？</li>
+<li>写出 2025 Q5 中 \(T_{2n}\) 与 \(T_n\) 的关系式，并说明为什么 \(S\) 的误差不是 \(h^2\) 阶。</li>
+</ol>
+<details class="check"><summary>查看答案</summary><div class="ans">
+<p><b>1.</b> 令对 \(1,x,x^2\) 精确：\(a+b+c=1\)，\(\frac12b+c=\frac12\)，\(\frac14b+c=\frac13\)。后两式相减 \(\frac14b=\frac16\Rightarrow b=\frac23\)，\(c=\frac12-\frac13=\frac16\)，\(a=1-\frac23-\frac16=\frac16\)。验 \(x^3\)：\(\frac16\cdot0+\frac23\cdot\frac18+\frac16\cdot1=\frac1{12}+\frac16=\frac14\) 精确；验 \(x^4\)：\(\frac23\cdot\frac1{16}+\frac16=\frac1{24}+\frac4{24}=\frac5{24}\ne\frac15\)，最高 3 次。不是 Gauss 型（3 点 Gauss 可到 5 次，节点为三次 Legendre 零点而非 \(0,\frac12,1\)）。</p>
+<p><b>2.</b> \(|I-S|\le\frac43\cdot\frac14\cdot10^{-4}+\frac13\cdot10^{-4}=\frac23\times10^{-4}\)。</p>
+<p><b>3.</b> 未知量变成 \(w_0,a,x_0,x_1\) 四个，可令对 \(1,x,x^2,x^3\) 精确（4 个方程），解出节点为 Gauss 节点 \((1\pm1/\sqrt3)/2\)，权重 \(w_0=a=\frac12\)。也就是说「自由权重多一个」就能把精度再提一阶到 3 次，仍然回到两点 Gauss 公式。</p>
+<p><b>4.</b> \(T_{2n}=\frac12T_n+\frac h2\sum_{k=1}^{n}f(m_k)\)（\(m_k=a+(k-\frac12)h\)）。因为梯形误差展开首项 \(c_2h^2\) 在组合 \(\frac{4T_{2n}-T_n}{3}\) 中被精确消去，所以 Simpson 误差主项是 \(h^4\) 阶（标准界 \(\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)）。</p>
+</div></details>
+
+<h2><span class="no">→</span>下一站</h2>
+<ul>
+<li>交互实验：<a href="./数值积分-面积-代数精度-Romberg.html">数值积分：面积、代数精度与 Romberg</a>（拖动看代数精度矩阵、Romberg 表与 Gauss 节点）。</li>
+<li>真题验收：<a href="./2025真题全解-题型对比与复习计划.html">NA-R2 Q2、Q5</a>；<a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷 Q2/Q5</a>。</li>
+<li>接下来：<a href="./零基础专题4-样条弯曲能量最小.html">Z4 样条：弯曲能量最小</a>。</li>
+</ul>
+
+
+<footer>
+<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>返回 <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · 下一站 <a href="./零基础专题4-样条弯曲能量最小.html">Z4 样条：弯曲能量最小</a> · <a href="./index.html">数值分析索引</a></p>
+</footer>
+
+</div>
+</body>
+</html>

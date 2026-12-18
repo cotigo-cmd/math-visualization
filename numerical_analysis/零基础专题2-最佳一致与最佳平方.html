@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>专题 2 · 逼近：最佳一致与最佳平方 · 数值分析 NA-Z2</title>
+<!--
+  维护说明：
+  1. 零基础预习讲义（NA-Z2）：只假设数学分析基础，数值分析概念从定义开始讲。
+  2. 公式一律 $$（行间）与 \(...\)（行内）；公式内 < 写 &lt;。改完跑 node verify_formulas.js <本页>。
+  3. 页面内数字由 verify_na_zero.js 核对；站点里不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#f8f6ee; --sheet:#fffdf7; --ink:#24211b; --muted:#6c6558;
+  --line:#e2dbcb; --accent:#1d665e; --accent-soft:#eaf3f0;
+  --warm:#b85b2d; --warm-soft:#fbeee3; --blue:#334b7d; --blue-soft:#eef2fa;
+  --red:#a33a2a; --red-soft:#fbeae5;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 30px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/30px 100%,
+    var(--paper);
+  font:15.5px/1.9 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 90px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(29,102,94,.3)}
+a:hover{border-bottom-color:var(--accent)}
+h1{font-size:30px;line-height:1.32;margin:0 0 10px;font-weight:680;letter-spacing:-.01em}
+h2{font-size:22px;margin:58px 0 14px;font-weight:660;display:flex;align-items:baseline;gap:12px;
+  border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);
+  border:1px solid rgba(29,102,94,.35);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:17px;margin:28px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:24px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.8px;color:#464036;max-width:78ch}
+.meta{font-size:12.8px;color:var(--muted);font-family:var(--mono);letter-spacing:.01em}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(248,246,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:900px;margin:0 auto;padding:9px 24px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+nav a{border:0;color:var(--muted);font-family:var(--mono)}
+nav a:hover{color:var(--warm)}
+.prereq{background:var(--blue-soft);border:1px solid #ccd8ee;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.prereq b{color:var(--blue)}
+.def{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.8px}
+.def .lab,.exam .lab,.keybox .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent);font-weight:600;display:block;margin-bottom:2px}
+.exam{background:var(--warm-soft);border:1px solid #eed2bf;border-left:3px solid var(--warm);
+  border-radius:10px;padding:13px 17px;margin:18px 0}
+.exam .lab{color:var(--warm)}
+.keybox{background:var(--accent-soft);border:1px solid #c8e0da;border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.6px}
+.keybox .lab{color:var(--accent)}
+.warn{background:var(--red-soft);border:1px solid #ecc6bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.warn b{color:var(--red)}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f2eddf;font-size:12.4px;color:#575043;font-weight:650;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:650;color:#2b251b}
+table.grid tr:last-child td,table.grid tr:last-child th{border-bottom:0}
+table.grid td.c{text-align:center}
+details.check{margin:16px 0;border:1px solid #cfe2dc;border-radius:10px;background:#f5faf7;padding:0 15px}
+details.check summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--accent);font-size:14px}
+details.check .ans{padding:2px 0 12px;border-top:1px dashed #cfe2dc;font-size:14.2px}
+details.check .ans p{margin:8px 0}
+.box{border:1px solid var(--line);background:var(--sheet);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box h3{margin:0 0 6px;font-size:15px}
+small.src{font-size:12.5px;color:var(--muted)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{font-family:var(--mono);font-size:12.7px;color:#4a4438}
+footer{margin-top:62px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+@media(max-width:620px){
+ .wrap{padding:0 14px 70px}
+ h1{font-size:24px}
+ h2{font-size:19px}
+ .hero{padding-top:34px}
+ .hero p.lead{font-size:15.4px}
+ body{font-size:15px}
+ .prereq,.def,.exam,.keybox,.warn{padding:11px 13px}
+ nav .inner{padding:8px 14px;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-Z2 · 零基础专题 2 · 逼近</p>
+<h1>专题 2 · 逼近：最佳一致（Chebyshev）与最佳平方（连续最小二乘）</h1>
+<p class="lead">不要求过点，只要求「离得近」。最大误差给出 Chebyshev 公式（2025 Q4）；平方积分给出法方程与 Gram 矩阵（2025 Q6）。两条线都从定义开始。</p>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字与例题答案不受影响。</div>
+
+<p class="lead">插值是「必须穿过每一个点」；逼近是「不要求穿过，只要求在某种距离下贴得最近」。2025 卷在这里考了两种完全不同的「最近」：第 4 题用<b>最大误差</b>（最佳一致逼近，答案由 Chebyshev 多项式一步给出），第 6 题用<b>平方误差的积分</b>（最佳平方逼近，也是连续型最小二乘，答案是解法方程）。本页两条线都从定义讲起。</p>
+<p class="meta">对应 2025 Q4（10 分）· Q6（15 分）· 需要定积分与求导；线性代数补丁在 §04</p>
+
+<nav><div class="inner">
+<a href="#s1">01 两种距离</a>
+<a href="#s2">02 最佳一致</a>
+<a href="#s3">03 2025 Q4</a>
+<a href="#s4">04 最佳平方</a>
+<a href="#s5">05 2025 Q6</a>
+<a href="#s6">06 自测</a>
+</div></nav>
+
+<div class="prereq"><b>前置：</b>定积分 \(\int x^k dx=\frac{x^{k+1}}{k+1}\)；求导找极值；Taylor/分部积分不要求。§04 会先补「矩阵、行列式、内积」三件小事。</div>
+
+<h2 id="s1"><span class="no">01</span>同一个函数，两种「离得近」</h2>
+<p>设 \(f\) 是区间 \([a,b]\) 上的函数，\(P_n\) 是所有次数不超过 \(n\) 的多项式。我们想找一个 \(p\in P_n\) 逼近 \(f\)。但「近」要先定义距离：</p>
+<div class="def"><span class="lab">定义 · 两种范数</span>
+<b>一致范数（最大误差）：</b>
+$$\|f-p\|_\infty=\max_{x\in[a,b]}|f(x)-p(x)|.$$
+找 \(p^*\) 使这个最大值最小，叫<b>最佳一致逼近</b>。
+<br><br>
+<b>平方范数（\(L^2\) 范数，带权 \(w(x)>0\)）：</b>
+$$\|f-p\|_2=\left(\int_a^b w(x)|f(x)-p(x)|^2\,dx\right)^{1/2}.$$
+找 \(p^*\) 使这个积分最小，叫<b>最佳平方逼近</b>（\(w\equiv1\) 时就是连续型最小二乘）。</div>
+<p>两个范数回答两个问题：「最坏的那一点能差多少」与「平均意义下的平方误差有多小」。最优多项式一般不一样：例如对 \(e^x\) 在 \([-1,1]\) 上一次逼近，插值误差约 \(0.5576\)，最小二乘逼近的偏差约 \(0.4393\)，最佳一致误差只有 \(0.2788\)——没有谁对谁错，只是目标不同。</p>
+
+<h2 id="s2"><span class="no">02</span>最佳一致逼近：Chebyshev 多项式与交错定理</h2>
+<h3>Chebyshev 多项式是什么</h3>
+<p>递推定义：</p>
+$$T_0(x)=1,\qquad T_1(x)=x,\qquad T_{k+1}(x)=2xT_k(x)-T_{k-1}(x)\quad(k\ge1).$$
+<p>前几个：</p>
+$$T_0=1,\quad T_1=x,\quad T_2=2x^2-1,\quad T_3=4x^3-3x,\quad T_4=8x^4-8x^2+1.$$
+<p>它有一个关键表示：若 \(x=\cos\theta\)，则</p>
+$$T_k(\cos\theta)=\cos(k\theta).$$
+<p>（可由 \(\cos((k+1)\theta)+\cos((k-1)\theta)=2\cos\theta\cos k\theta\) 与递推式对照得到。）因为 \(|\cos(k\theta)|\le1\)，所以</p>
+$$|T_k(x)|\le1\quad(x\in[-1,1]),\qquad T_k\!\left(\cos\frac{j\pi}{k}\right)=(-1)^j,\quad j=0,1,\dots,k.$$
+<p>也就是说 \(T_k\) 在 \([-1,1]\) 上在 \(k+1\) 个点轮流取到 \(\pm1\)，且最高次项系数是 \(2^{k-1}\)（\(k\ge1\)）。</p>
+<div class="def"><span class="lab">定理 · \(n+1\) 次多项式的首项剥离</span>
+设 \(f(x)=a_{n+1}x^{n+1}+\cdots\) 是 \(n+1\) 次多项式，首项系数 \(a_{n+1}\neq0\)。在 \(P_n\) 中，\(f\) 的最佳一致逼近是
+$$p^*(x)=f(x)-\frac{a_{n+1}}{2^{\,n}}T_{n+1}(x),$$
+最小一致误差为
+$$\|f-p^*\|_\infty=\frac{|a_{n+1}|}{2^{\,n}}.$$
+</div>
+<p><b>为什么？</b>\(\dfrac{a_{n+1}}{2^n}T_{n+1}\) 的首项系数正好是 \(a_{n+1}\)（因为 \(T_{n+1}\) 首项系数 \(2^n\)），所以 \(p^*=f-\frac{a_{n+1}}{2^n}T_{n+1}\) 的次数不超过 \(n\)，确实在 \(P_n\) 中。而误差</p>
+$$f(x)-p^*(x)=\frac{a_{n+1}}{2^n}T_{n+1}(x)$$
+<p>在 \(n+2\) 个点 \(x=\cos\frac{j\pi}{n+1}\ (j=0,\dots,n+1)\) 上依次取到 \(+\frac{|a_{n+1}|}{2^n}\) 与 \(-\frac{|a_{n+1}|}{2^n}\) 交替。</p>
+<div class="def"><span class="lab">交错定理（最佳一致逼近的判据）</span>
+若存在 \(p\in P_n\) 和 \(E&gt;0\)，使误差 \(f-p\) 在 \(n+2\) 个按顺序排列的点 \(t_0&lt;t_1&lt;\cdots&lt;t_{n+1}\) 上满足
+$$f(t_j)-p(t_j)=(-1)^j\sigma E\qquad(\sigma=1\ \text{或}\ -1),$$
+即绝对值都等于 \(E\) 且符号交替，则 \(p\) 就是 \(P_n\) 中 \(f\) 的唯一最佳一致逼近，最小误差为 \(E\)。</div>
+<p>上面的构造正好满足交错定理（\(n+2\) 个 Chebyshev 交错点），所以 \(p^*\) 就是最佳一致逼近。做题时通常不需要自己再证定理，只要：① 认出 \(f\) 是 \(n+1\) 次多项式；② 写出首项系数；③ 减去 \(\frac{a_{n+1}}{2^n}T_{n+1}\)；④ 核对交错点。</p>
+<div class="warn"><b>不是 \([-1,1]\) 的区间：</b>先用线性换元把 \(x\in[a,b]\) 变成 \(t\in[-1,1]\)：
+$$x=\frac{a+b}{2}+\frac{b-a}{2}t,\qquad t=\frac{2x-a-b}{b-a}.$$
+若 \(f(x)\) 在 \(x\) 变量下首项系数为 \(A_{n+1}\)，则变成 \(t\) 的 \(n+1\) 次多项式后首项系数是 \(A_{n+1}\left(\frac{b-a}{2}\right)^{n+1}\)，所以最小误差多乘一个 \(\left(\frac{b-a}{2}\right)^{n+1}\)。最后再把 \(t\) 换回 \(x\)。</div>
+
+<h2 id="s3"><span class="no">03</span>2025 Q4：一步步套公式</h2>
+<div class="exam"><span class="lab">2025 第 4 题（10 分）</span>
+求 \(p_2(x)\in P_2\)，使得
+$$p_2(x)=\arg\min_{p\in P_2}\ \max_{x\in[-1,1]}\left|3x^3+x-p(x)\right|.$$</div>
+<p><b>① 识别：</b>\(f(x)=3x^3+x\) 是 3 次多项式，\(n+1=3\Rightarrow n=2\)；首项系数 \(a_3=3\)。区间已经是 \([-1,1]\)。</p>
+<p><b>② 用公式：</b></p>
+$$p^*(x)=f(x)-\frac{a_3}{2^2}T_3(x)=3x^3+x-\frac34(4x^3-3x).$$
+<p>展开：</p>
+$$3x^3+x-3x^3+\frac94x=\frac{13}{4}x.$$
+<p>所以 \(p_2(x)=\dfrac{13}{4}x\)。它是 \(P_2\) 中的一次多项式，当然也在 \(P_2\) 中。</p>
+<p><b>③ 算误差：</b></p>
+$$f(x)-p^*(x)=3x^3+x-\frac{13}{4}x=3x^3-\frac94x=\frac34(4x^3-3x)=\frac34T_3(x).$$
+<p>因为 \(|T_3(x)|\le1\)，所以 \(\|f-p^*\|_\infty=\dfrac34\)。</p>
+<p><b>④ 写交错点：</b>\(T_3(\cos\frac{j\pi}{3})=(-1)^j\)，\(j=0,1,2,3\)，即</p>
+$$x=\cos0,\ \cos\frac\pi3,\ \cos\frac{2\pi}{3},\ \cos\pi
+=1,\ \frac12,\ -\frac12,\ -1.$$
+<p>误差 \(f-p^*\) 在这四点依次为 \(\frac34,-\frac34,\frac34,-\frac34\)。正好 \(n+2=4\) 个等幅交替点，由交错定理确认这是唯一最佳逼近。</p>
+<div class="keybox"><span class="lab">答案</span>
+\(p_2(x)=\dfrac{13}{4}x\)，最小一致误差 \(\dfrac34\)，交错点 \(1,\dfrac12,-\dfrac12,-1\)。</div>
+
+<h2 id="s4"><span class="no">04</span>最佳平方逼近：把平方积分对系数求导</h2>
+<div class="prereq"><b>5 分钟线性代数补丁：</b>
+一个 \(m\times m\) 矩阵 \(G\) 乘列向量 \(c\) 的规则是第 \(i\) 行与 \(c\) 做点积。行列式：\(2\times2\) 的 \(\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc\)。若 \(m\times m\) 对称矩阵的所有顺序主子式 \(&gt;0\)（特别地 \(\det G&gt;0\) 且对角元 \(&gt;0\)），则 \(Gc=d\) 有唯一解。内积 \(\langle u,v\rangle=u_1v_1+\cdots+u_mv_m\) 对函数版本是 \(\langle f,g\rangle=\int_a^b w(x)f(x)g(x)\,dx\)。</div>
+<p>取一组线性无关的基函数 \(\varphi_0,\varphi_1,\dots,\varphi_n\)（例如 \(1,x,x^2,\dots,x^n\)，或 \(1,e^x\)），令</p>
+$$p(x)=\sum_{j=0}^{n}c_j\varphi_j(x).$$
+<p>目标：选 \(c_0,\dots,c_n\) 使</p>
+$$\Phi(c_0,\dots,c_n)=\int_a^b w(x)\left(f(x)-\sum_{j=0}^{n}c_j\varphi_j(x)\right)^2dx$$
+<p>最小。\(\Phi\) 是 \(c\) 的二次函数，且因为基函数线性无关，它是严格凸的（只有唯一最低点）。在最低点，对每个 \(c_i\) 的偏导数都为 0：</p>
+$$\frac{\partial\Phi}{\partial c_i}=-2\int_a^b w(x)\left(f(x)-\sum_{j=0}^n c_j\varphi_j(x)\right)\varphi_i(x)\,dx=0.$$
+<p>整理即得 <b>法方程</b>（normal equations）：</p>
+$$\sum_{j=0}^{n}\underbrace{\left(\int_a^b w(x)\varphi_i(x)\varphi_j(x)\,dx\right)}_{G_{ij}}c_j
+=\underbrace{\int_a^b w(x)f(x)\varphi_i(x)\,dx}_{d_i},\qquad i=0,1,\dots,n.$$
+<p>写成矩阵形式：\(Gc=d\)，其中 \(G\) 叫 <b>Gram 矩阵</b>，\(G_{ij}=\langle\varphi_i,\varphi_j\rangle\)，\(d_i=\langle f,\varphi_i\rangle\)。由于基函数线性无关，可以证明 \(G\) 是正定的（从而可逆），所以解唯一。</p>
+<div class="def"><span class="lab">残差正交：最佳平方逼近的验算方式</span>
+设 \(p^*\) 是最小解，残差 \(r(x)=f(x)-p^*(x)\)。法方程等价于
+$$\langle r,\varphi_i\rangle=\int_a^b w(x)r(x)\varphi_i(x)\,dx=0,\qquad i=0,1,\dots,n.$$
+即残差与每一个基函数都正交。做完题用这一条检查，比重新解方程快得多。</div>
+<p><b>为什么它叫「最小二乘」：</b>把积分写成很多小段上的求和，\(\int w r^2dx\approx\sum_k w_k r(x_k)^2\)，就是「误差平方和最小」。连续型（积分）和离散型（求和）的差别只在 \(\int\) 换成 \(\sum\)，法方程的推导完全一样。下面 2025 Q6 是连续型，基只有两个，解一个 \(2\times2\) 方程即可。</p>
+
+<h2 id="s5"><span class="no">05</span>2025 Q6：连续型最小二乘逐句解</h2>
+<div class="exam"><span class="lab">2025 第 6 题（15 分）</span>
+求解极小化问题：
+$$\min_{a,b\in\mathbb R}\int_0^1\left(x-a-be^x\right)^2dx.$$</div>
+<p><b>① 对照记号：</b>区间 \([0,1]\)，权 \(w=1\)，\(f(x)=x\)，基函数 \(\varphi_0=1,\ \varphi_1=e^x\)，未知系数 \(c_0=a,\ c_1=b\)。目标函数 \(\Phi(a,b)=\int_0^1(x-a-be^x)^2dx\)。</p>
+<p><b>② 算所有需要的积分</b>（只用 \(\int e^{kx}dx=\frac1k e^{kx}\) 与分部积分 \(\int xe^xdx=xe^x-e^x\)）：</p>
+$$\int_0^1 1\,dx=1,\qquad \int_0^1 e^xdx=e-1,\qquad \int_0^1 e^{2x}dx=\frac{e^2-1}{2},$$
+$$\int_0^1 x\,dx=\frac12,\qquad \int_0^1 xe^xdx=\left[xe^x-e^x\right]_0^1=(e-e)-(0-1)=1.$$
+<p><b>③ 列法方程：</b>对 \(a\)（\(\varphi_0=1\)）：</p>
+$$\frac{\partial\Phi}{\partial a}=-2\int_0^1(x-a-be^x)\,dx=0
+\Rightarrow a\cdot1+b(e-1)=\frac12.$$
+<p>对 \(b\)（\(\varphi_1=e^x\)）：</p>
+$$\frac{\partial\Phi}{\partial b}=-2\int_0^1(x-a-be^x)e^xdx=0
+\Rightarrow a(e-1)+b\cdot\frac{e^2-1}{2}=1.$$
+<p>于是 Gram 矩阵与右端：</p>
+$$\begin{pmatrix}1&e-1\\[2pt]e-1&\dfrac{e^2-1}{2}\end{pmatrix}
+\begin{pmatrix}a\\b\end{pmatrix}
+=\begin{pmatrix}\dfrac12\\[2pt]1\end{pmatrix}.$$
+<p><b>④ 解方程：</b>行列式</p>
+$$\det G=\frac{e^2-1}{2}-(e-1)^2=\frac{(e-1)(e+1)}{2}-\frac{2(e-1)^2}{2}
+=\frac{(e-1)\bigl[(e+1)-2(e-1)\bigr]}{2}=\frac{(e-1)(3-e)}{2}.$$
+<p>因为 \(e\approx2.718\)，\((e-1)(3-e)>0\)，可逆。由第一式 \(a=\frac12-(e-1)b\)，代入第二式：</p>
+$$\frac{(e-1)}{2}-(e-1)^2b+\frac{e^2-1}{2}b=1.$$
+<p>把 \(b\) 的系数提出：\((e-1)\left[\frac{e+1}{2}-(e-1)\right]=(e-1)\frac{3-e}{2}\)。于是</p>
+$$b\,(e-1)\frac{3-e}{2}=1-\frac{e-1}{2}=\frac{3-e}{2}
+\Rightarrow b=\frac{1}{e-1}.$$
+<p>（这里 \(3-e\neq0\)，可约）再代回：</p>
+$$a=\frac12-(e-1)\frac{1}{e-1}=-\frac12.$$
+<p><b>⑤ 验算（残差正交）：</b>令 \(r=x+\frac12-\frac{e^x}{e-1}\)。则</p>
+$$\int_0^1r\,dx=\frac12+\frac12-\frac{e-1}{e-1}=1-1=0,$$
+$$\int_0^1r e^xdx=\int_0^1xe^xdx+\frac12\int_0^1e^xdx-\frac1{e-1}\int_0^1e^{2x}dx
+=1+\frac{e-1}{2}-\frac{e+1}{2}=0.$$
+<p>残差与 \(1\)、\(e^x\) 都正交，确实是最小解。最小值为（可选）</p>
+$$\Phi_{\min}=\int_0^1x^2dx-\left(a\int_0^1x\,dx+b\int_0^1xe^xdx\right)
+=\frac13-\left(-\frac14+\frac1{e-1}\right)=\frac7{12}-\frac1{e-1}.$$
+<p>而 \(\Phi_{\min}=\int_0^1 r^2dx\) 就是最小平方误差的平方式。</p>
+<div class="keybox"><span class="lab">答案</span>
+\(a=-\dfrac12,\quad b=\dfrac{1}{e-1}\)；最小值 \(\dfrac7{12}-\dfrac1{e-1}\)。</div>
+<div class="box"><h3>两个小变式（答案可自查）</h3>
+<p><b>换基为 \(\{1,x\}\)：</b>求 \(\min_{a,b}\int_0^1(x^2-a-bx)^2dx\)。Gram 矩阵 \(\begin{pmatrix}1&1/2\\1/2&1/3\end{pmatrix}\)，右端 \(\begin{pmatrix}1/3\\1/4\end{pmatrix}\)，解得 \(a=-\frac16,b=1\)，即 \(p^*(x)=x-\frac16\)，最小平方误差 \(\frac1{180}\)。它是“线性最佳平方逼近 \(x^2\)”的标准答案。</p>
+<p><b>换区间到 \([0,\pi]\)：</b>求 \(\min_{a,b}\int_0^\pi(\cos x-a-bx)^2dx\)。Gram 矩阵 \(\begin{pmatrix}\pi&\pi^2/2\\\pi^2/2&\pi^3/3\end{pmatrix}\)，右端 \(\begin{pmatrix}0\\-2\end{pmatrix}\)（因为 \(\int_0^\pi\cos xdx=0,\ \int_0^\pi x\cos xdx=-2\)），解得 \(a=\frac{12}{\pi^2},b=-\frac{24}{\pi^3}\)。</p>
+</div>
+
+<h2 id="s6"><span class="no">06</span>自测（答案折叠）</h2>
+<ol>
+<li>求 \(T_3(x)\) 并说明 \(T_3(\cos\frac{k\pi}{3})=(-1)^k\) 的 \(k\) 取哪些值、对应哪些 \(x\)。</li>
+<li>求 \(p_2\in P_2\) 使 \(\min\|2x^3-x^2+3-p\|_\infty\)（\(x\in[-1,1]\)），写出最小误差与交错点。</li>
+<li>用两种办法说明：对 \(\min_{a,b}\int_0^1(x^2-a-bx)^2dx\)，答案 \(a=-\frac16,b=1\) 是对的（① 代回法方程；② 检查残差与 \(1,x\) 正交）。</li>
+<li>为什么最佳平方逼近的“误差”不能写成 \(\max_x|f-p|\)？本题 Q6 的最小值表达式是什么？</li>
+</ol>
+<details class="check"><summary>查看答案</summary><div class="ans">
+<p><b>1.</b> \(T_3=4x^3-3x\)。\(k=0,1,2,3\) 时，\(x\) 依次为 \(1,\frac12,-\frac12,-1\)；\(T_3\) 在这些点依次取 \(1,-1,1,-1\)。</p>
+<p><b>2.</b> 首项系数 \(a_3=2\)，\(n=2\)，所以</p>
+$$p^*(x)=2x^3-x^2+3-\frac{2}{4}T_3(x)=2x^3-x^2+3-\frac12(4x^3-3x)=-x^2+\frac32x+3.$$
+<p>误差 \(\frac12T_3\)，最小值 \(\frac12\)，交错点 \(1,\frac12,-\frac12,-1\)。</p>
+<p><b>3.</b> ① 法方程：\(\int_0^1(x^2-a-bx)=0\Rightarrow a+\frac12b=\frac13\)；\(\int_0^1(x^2-a-bx)x=0\Rightarrow \frac12a+\frac13b=\frac14\)。代 \(a=-\frac16,b=1\)：第一式 \(-\frac16+\frac12=\frac13\) ✓；第二式 \(-\frac1{12}+\frac13=\frac14\) ✓。② 残差 \(r=x^2+\frac16-x\)；\(\int_0^1r=(\frac13+\frac16-\frac12)=0\)，\(\int_0^1rx=\frac14+\frac1{12}-\frac13=0\) ✓。</p>
+<p><b>4.</b> 最佳平方的目标是 \(\int(f-p)^2dx\) 最小，度量的是全区间平均平方误差，不是最大点误差。最小值为</p>
+$$\Phi_{\min}=\frac13-\Bigl(a\cdot\frac12+b\cdot1\Bigr)=\frac13-\Bigl(-\frac14+\frac1{e-1}\Bigr)=\frac7{12}-\frac1{e-1}.$$
+<p>（也就等于 \(\int_0^1r^2dx\)。）若写成 max，那就是另一道题（最佳一致），答案会变成 Chebyshev 的公式。</p>
+</div></details>
+
+<h2><span class="no">→</span>下一站</h2>
+<ul>
+<li>交互实验：<a href="./最佳一致逼近-交错定理与Remez.html">最佳一致逼近：交错定理与 Remez</a>（含 \(L^\infty\) 唯一性的平底反例与 Remez 算法）。</li>
+<li>真题验收：<a href="./2025真题全解-题型对比与复习计划.html">NA-R2 Q4、Q6</a>；<a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷的 Q4/Q6</a>。</li>
+<li>接下来：<a href="./零基础专题3-待定系数求积与复合Simpson.html">Z3 待定系数求积与复合 Simpson</a>。</li>
+</ul>
+
+
+<footer>
+<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>返回 <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · 下一站 <a href="./零基础专题3-待定系数求积与复合Simpson.html">Z3 待定系数求积与复合 Simpson</a> · <a href="./index.html">数值分析索引</a></p>
+</footer>
+
+</div>
+</body>
+</html>

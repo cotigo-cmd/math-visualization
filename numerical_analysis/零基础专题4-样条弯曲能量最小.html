@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>专题 4 · 样条：弯曲能量最小与自然三次样条 · 数值分析 NA-Z4</title>
+<!--
+  维护说明：
+  1. 零基础预习讲义（NA-Z4）：只假设数学分析基础，数值分析概念从定义开始讲。
+  2. 公式一律 $$（行间）与 \(...\)（行内）；公式内 < 写 &lt;。改完跑 node verify_formulas.js <本页>。
+  3. 页面内数字由 verify_na_zero.js 核对；站点里不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#f8f6ee; --sheet:#fffdf7; --ink:#24211b; --muted:#6c6558;
+  --line:#e2dbcb; --accent:#1d665e; --accent-soft:#eaf3f0;
+  --warm:#b85b2d; --warm-soft:#fbeee3; --blue:#334b7d; --blue-soft:#eef2fa;
+  --red:#a33a2a; --red-soft:#fbeae5;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 30px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/30px 100%,
+    var(--paper);
+  font:15.5px/1.9 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 90px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(29,102,94,.3)}
+a:hover{border-bottom-color:var(--accent)}
+h1{font-size:30px;line-height:1.32;margin:0 0 10px;font-weight:680;letter-spacing:-.01em}
+h2{font-size:22px;margin:58px 0 14px;font-weight:660;display:flex;align-items:baseline;gap:12px;
+  border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);
+  border:1px solid rgba(29,102,94,.35);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:17px;margin:28px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:24px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.8px;color:#464036;max-width:78ch}
+.meta{font-size:12.8px;color:var(--muted);font-family:var(--mono);letter-spacing:.01em}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(248,246,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:900px;margin:0 auto;padding:9px 24px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+nav a{border:0;color:var(--muted);font-family:var(--mono)}
+nav a:hover{color:var(--warm)}
+.prereq{background:var(--blue-soft);border:1px solid #ccd8ee;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.prereq b{color:var(--blue)}
+.def{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.8px}
+.def .lab,.exam .lab,.keybox .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent);font-weight:600;display:block;margin-bottom:2px}
+.exam{background:var(--warm-soft);border:1px solid #eed2bf;border-left:3px solid var(--warm);
+  border-radius:10px;padding:13px 17px;margin:18px 0}
+.exam .lab{color:var(--warm)}
+.keybox{background:var(--accent-soft);border:1px solid #c8e0da;border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.6px}
+.keybox .lab{color:var(--accent)}
+.warn{background:var(--red-soft);border:1px solid #ecc6bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.warn b{color:var(--red)}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f2eddf;font-size:12.4px;color:#575043;font-weight:650;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:650;color:#2b251b}
+table.grid tr:last-child td,table.grid tr:last-child th{border-bottom:0}
+table.grid td.c{text-align:center}
+details.check{margin:16px 0;border:1px solid #cfe2dc;border-radius:10px;background:#f5faf7;padding:0 15px}
+details.check summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--accent);font-size:14px}
+details.check .ans{padding:2px 0 12px;border-top:1px dashed #cfe2dc;font-size:14.2px}
+details.check .ans p{margin:8px 0}
+.box{border:1px solid var(--line);background:var(--sheet);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box h3{margin:0 0 6px;font-size:15px}
+small.src{font-size:12.5px;color:var(--muted)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{font-family:var(--mono);font-size:12.7px;color:#4a4438}
+footer{margin-top:62px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+@media(max-width:620px){
+ .wrap{padding:0 14px 70px}
+ h1{font-size:24px}
+ h2{font-size:19px}
+ .hero{padding-top:34px}
+ .hero p.lead{font-size:15.4px}
+ body{font-size:15px}
+ .prereq,.def,.exam,.keybox,.warn{padding:11px 13px}
+ nav .inner{padding:8px 14px;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-Z4 · 零基础专题 4 · 样条</p>
+<h1>专题 4 · 样条：自然三次样条与弯曲能量最小（2025 Q7）</h1>
+<p class="lead">Q7 的不等式证明只做两件事：写出过三点的自然三次样条，再用一次分部积分证明交叉项为 0。本页从「为什么分段三次」和三弯矩方程讲起。</p>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字与例题答案不受影响。</div>
+
+<p class="lead">2025 卷第 7 题看上去像一道「纯不等式证明」，其实只有两步：先写出过三个点的<b>自然三次样条</b> \(S\)，再对任意满足同样插值条件的 \(f\) 令 \(g=f-S\)，用一次分部积分证明交叉项为 0。剩下的就是把 \((g'')^2\) 丢掉得到下界 6。本页从「为什么不用一个高次多项式」讲起，把自然样条的构造和证明全过程拆开。</p>
+<p class="meta">对应 2025 Q7（15 分）· 先读 Z1 的 §01–§03（插值多项式与余项）更容易</p>
+
+<nav><div class="inner">
+<a href="#s1">01 为什么分段三次</a>
+<a href="#s2">02 三弯矩与构造</a>
+<a href="#s3">03 弯曲能量</a>
+<a href="#s4">04 2025 Q7 证明</a>
+<a href="#s5">05 变式与一般公式</a>
+<a href="#s6">06 自测</a>
+</div></nav>
+
+<div class="prereq"><b>前置：</b>会求导（\(x^3\) 的二阶导是 \(6x\)）、会算多项式定积分、会分部积分 \(\int u\,v'=uv-\int u'v\)。不需要变分法——本题的分部积分只用到「\(S''\) 在端点等于 0、在中间点连续」。</div>
+
+<h2 id="s1"><span class="no">01</span>为什么不用一个高次多项式？——分段三次样条的想法</h2>
+<p>如果给 \(n+1\) 个点，用 Z1 的 Lagrange 插值可以得到一个 \(n\) 次多项式。但次数高有两个麻烦：① 等距节点时可能像 Runge 现象那样在两端剧烈振荡；② 改一个数据点，整条曲线都跟着变（不局部）。工程上更常用的是<b>分段低次</b>：每两个相邻点之间用一段三次多项式，再要求接头处尽量光滑。</p>
+<div class="def"><span class="lab">定义 · 三次样条（这里只需三个节点的情形）</span>
+给定节点 \(a=x_0&lt;x_1&lt;x_2=b\) 和函数值 \(y_0,y_1,y_2\)。若分段函数 \(S(x)\) 满足：
+<ol>
+<li>每个小区间 \([x_{i-1},x_i]\) 上 \(S\) 是三次多项式；</li>
+<li>\(S\) 过三个点：\(S(x_i)=y_i\)；</li>
+<li>接头处二阶连续，即 \(S\in C^2[a,b]\)（\(S,S',S''\) 在 \(x_1\) 连续）；</li>
+<li><b>自然边界：</b>两端二阶导为 0，\(S''(a)=S''(b)=0\)；</li>
+</ol>
+则称 \(S\) 为过这三点的<b>自然三次样条</b>。</div>
+<p>为什么是「三次」而不是一次、二次？要求 \(S,S',S''\) 都连续（二阶光滑），三次多项式刚好够：二次多项式的一段二阶导是常数，两段接头处二阶导若要连续就必须处处同一常数，曲线就退化成一段抛物线，过不了三个一般点。三次项让二阶导可以在每段里是<b>一次函数</b>，从而能在接头处连续、又控制得住曲率。</p>
+
+<h2 id="s2"><span class="no">02</span>三弯矩方程：用 \(S''\) 在节点处的值当未知量</h2>
+<p>记节点处的二阶导（弯矩）为</p>
+$$M_0=S''(x_0),\qquad M_1=S''(x_1),\qquad M_2=S''(x_2).$$
+<p>因为每一段上 \(S\) 是三次多项式，所以 \(S''\) 在每段上是一次函数（一条直线）。取自然边界 \(M_0=M_2=0\)，那么在 \([x_0,x_1]\) 上 \(S''\) 从 0 线性变到 \(M_1\)，在 \([x_1,x_2]\) 上从 \(M_1\) 线性变到 0。下面令 \(h=x_1-x_0=x_2-x_1\)（等距，先用 \(h\) 记；本题 \(h=1\)）。</p>
+<p><b>先看 \([0,h]\)（平移 \(x_0=0\) 写，不影响结论）：</b>\(S''(x)=\frac{M_1}{h}x\)。积分两次：</p>
+$$S'(x)=\frac{M_1}{2h}x^2+A,\qquad S(x)=\frac{M_1}{6h}x^3+Ax+B.$$
+<p>用 \(S(0)=y_0\) 得 \(B=y_0\)；用 \(S(h)=y_1\) 得 \(\frac{M_1h^2}{6}+Ah+y_0=y_1\)，解得 \(A=\frac{y_1-y_0}{h}-\frac{M_1h}{6}\)。于是右端导数</p>
+$$S'(h^-)=\frac{M_1h}{2}+\frac{y_1-y_0}{h}-\frac{M_1h}{6}
+=\frac{y_1-y_0}{h}+\frac{M_1h}{3}.$$
+<p><b>再看 \([h,2h]\)：</b>\(S''(x)=\frac{M_1}{h}(2h-x)\)。同样积分（或把上一段左右镜像）可得左端导数</p>
+$$S'(h^+)=\frac{y_2-y_1}{h}-\frac{M_1h}{3}.$$
+<p>因为 \(S\in C^2\) 特别连着 \(S'\) 在 \(x=h\) 连续，令两者相等：</p>
+$$\frac{y_1-y_0}{h}+\frac{M_1h}{3}=\frac{y_2-y_1}{h}-\frac{M_1h}{3}
+\Rightarrow \frac{2M_1h}{3}=\frac{y_0-2y_1+y_2}{h}
+\Rightarrow 4M_1=\frac{6}{h^2}(y_0-2y_1+y_2).$$
+<p>这就是三节点（自然边界）的三弯矩方程。一般 \(n+1\) 个节点时就是每条内部节点一条：</p>
+$$M_{i-1}+4M_i+M_{i+1}=\frac{6}{h^2}(y_{i-1}-2y_i+y_{i+1}),\qquad i=1,\dots,n-1,$$
+<p>再配两个边界条件（自然：\(M_0=M_n=0\)）；解出全部 \(M_i\) 后，每段的 \(S\) 由 \(S''\) 线性插值再积分两次得到。本题只有 \(M_1\) 一个未知量。</p>
+<div class="box"><h3>例：写出 2025 Q7 的三次样条</h3>
+<p>节点 \(0,1,2\)，\(y_0=0,y_1=1,y_2=0\)，\(h=1\)。三弯矩方程：</p>
+$$4M_1=\frac{6}{1^2}(0-2\cdot1+0)=-12\Rightarrow M_1=-3,\qquad M_0=M_2=0.$$
+<p>在 \([0,1]\) 上 \(S''(x)=-3x\)，积分并匹配 \(S(0)=0,S(1)=1\)：</p>
+$$S(x)=-\frac12x^3+\frac32x.$$
+<p>在 \([1,2]\) 上 \(S''(x)=-3(x-2)\)（从 \(x=1\) 的 \(-3\) 线性到 \(x=2\) 的 0），同样积分或用对称性：</p>
+$$S(x)=-\frac12(2-x)^3+\frac32(2-x).$$
+<p>检查：\(S(0)=0,S(1)=1,S(2)=0\)；\(S''(0)=0,S''(2)=0\)；\(S''(1^-)=-3=S''(1^+)\)；\(S'(1^-)=\frac32=S'(1^+)\)。完全符合自然三次样条定义。</p></div>
+
+<h2 id="s3"><span class="no">03</span>「弯曲能量」是什么？为什么它重要</h2>
+<div class="def"><span class="lab">定义 · 弯曲能量</span>
+对二阶可导函数 \(f\)，称
+$$J(f)=\int_a^b\left[f''(x)\right]^2dx$$
+为它的<b>弯曲能量</b>（力学上，细梁的弹性势能正比于曲率平方的积分，压铁让木条过指定点时，木条会自动弯成 \(J\) 最小的那条曲线）。</div>
+<p>2025 第 7 题要证的 \(\int_0^2[f'']^2dx\ge6\)，翻译过来就是：</p>
+<blockquote><p>在所有过 \((0,0),(1,1),(2,0)\) 的二阶光滑函数里，自然三次样条 \(S\) 的弯曲能量最小，最小值为 6。</p></blockquote>
+<p>为什么最低点是 6 而不是别的？因为上面例子里算出的 \(S''(x)\) 是 \(-3x\)（\(0\le x\le1\)）和 \(-3(x-2)\)（\(1\le x\le2\)），于是</p>
+$$J(S)=\int_0^1(-3x)^2dx+\int_1^2[-3(x-2)]^2dx
+=9\cdot\frac13+9\cdot\frac13=3+3=6.$$
+<p>接下来的任务就是证明任何别的 \(f\) 的 \(J(f)\) 都不会比这个小。</p>
+
+<h2 id="s4"><span class="no">04</span>2025 Q7 完整证明：平方展开 + 一次分部积分</h2>
+<div class="exam"><span class="lab">2025 第 7 题（15 分）</span>
+设 \(f(x)\in C^2[0,2]\)，且 \(f(0)=0,\ f(1)=1,\ f(2)=0\)。求证：
+$$\int_0^2\left[f''(x)\right]^2dx\ge6,$$
+并给出等号成立的条件。</div>
+<p><b>① 先把候选 \(S\) 写出来。</b>如上：</p>
+$$S(x)=\begin{cases}
+-\dfrac12x^3+\dfrac32x, & 0\le x\le1,\\[6pt]
+-\dfrac12(2-x)^3+\dfrac32(2-x), & 1\le x\le2.
+\end{cases}$$
+<p>它的二阶导为</p>
+$$S''(x)=\begin{cases}
+-3x, & 0\le x\le1,\\
+-3(x-2)=3(2-x), & 1\le x\le2.
+\end{cases}$$
+<p>并且 \(S(0)=0,S(1)=1,S(2)=0\)，\(S''(0)=S''(2)=0\)，\(S''(1^-)=S''(1^+)=-3\)，\(J(S)=6\)。</p>
+<p><b>② 令 \(g=f-S\)。</b>因为 \(f\) 和 \(S\) 在 \(0,1,2\) 处都取值 \(0,1,0\)，所以</p>
+$$g\in C^2[0,2],\qquad g(0)=g(1)=g(2)=0.$$
+<p>并且 \(f''=S''+g''\)，于是</p>
+$$J(f)=\int_0^2(S''+g'')^2dx
+=\int_0^2(S'')^2dx+2\int_0^2S''g''dx+\int_0^2(g'')^2dx
+=6+2\int_0^2S''g''dx+\int_0^2(g'')^2dx.$$
+<p><b>③ 证明交叉项 \(\displaystyle\int_0^2S''g''dx=0\)。</b>在 \([0,1]\) 和 \([1,2]\) 上分别分部积分，写 \(g''dx=d(g')\)：</p>
+$$\int_0^2S''g''dx
+=\left[S''g'\right]_0^1+\left[S''g'\right]_1^2-\int_0^2S'''g'\,dx.$$
+<p>逐项看：</p>
+<ul>
+<li>端点项：\(S''(0)=0,\ S''(2)=0\)，且在 \(x=1\) 处两段的 \(S''\) 都等于 \(-3\)，于是
+$$\left[S''g'\right]_0^1+\left[S''g'\right]_1^2
+=\bigl(S''(1^-)g'(1)-S''(0)g'(0)\bigr)+\bigl(S''(2)g'(2)-S''(1^+)g'(1)\bigr)$$
+$$=(-3)g'(1)-0+0-(-3)g'(1)=0.$$
+（这一步用到了 \(S''\) 在 \(1\) 连续和 \(g'\in C[0,2]\)，所以 \(g'(1)\) 唯一。）</li>
+<li>剩下的 \(-\int_0^2S'''g'\,dx\)：\(S'''\) 在每段是常数：在 \([0,1]\) 上 \(S'''=-3\)；在 \([1,2]\) 上 \(S'''=3\)。而在每段上
+$$\int_{x_{i-1}}^{x_i}g'(x)dx=g(x_i)-g(x_{i-1})=0$$
+（因为 \(g(0)=g(1)=g(2)=0\)）。所以常数乘这个积分仍为 0，两段相加也是 0。</li>
+</ul>
+<p>因此交叉项确实等于 0，代回：</p>
+$$\int_0^2[f''(x)]^2dx=6+\int_0^2[g''(x)]^2dx\ge6.$$
+<p><b>④ 等号条件。</b>由上式，等号成立 \(\iff\int_0^2[g''(x)]^2dx=0\)。</p>
+<p>因为 \(g''\) 在 \([0,2]\) 上连续且平方非负，积分等于 0 \(\iff g''(x)\equiv0\)（若某点 \(g''\neq0\)，因连续在一个小区间上 \(|g''|\ge c&gt;0\)，积分就 \(&gt;0\)）。于是 \(g\) 在 \([0,1]\) 和 \([1,2]\) 上各是一次函数。再由 \(g(0)=g(1)=g(2)=0\)：在 \([0,1]\) 上一次函数两端为 0 必恒为 0；在 \([1,2]\) 同理。故 \(g\equiv0\)，即</p>
+$$f\equiv S$$
+<p>（上面写出的那座自然三次样条）。</p>
+<div class="keybox"><span class="lab">答案</span>
+不等式成立：\(\int_0^2[f'']^2dx\ge6\)。等号成立当且仅当 \(f\) 是过 \((0,0),(1,1),(2,0)\) 的自然三次样条
+$$S(x)=\begin{cases}-\frac12x^3+\frac32x,&0\le x\le1,\\ -\frac12(2-x)^3+\frac32(2-x),&1\le x\le2.\end{cases}$$
+</div>
+<div class="warn"><b>三个最容易丢的分：</b>① 没有先写出 \(S\) 就直接对 \(f\) 乱放缩；② 分部积分时漏掉 \(x=1\) 处的边界项，忘记用 \(S''(1^-)=S''(1^+)\) 相消；③ 证明等号条件时只说「\(g''=0\)」不说「于是 \(g\) 分段线性 + 三点为零 \(\Rightarrow g\equiv0\)」。</div>
+
+<h2 id="s5"><span class="no">05</span>变式与一般公式（换数据/换 h 也能一秒算）</h2>
+<p>对节点 \(0,h,2h\)，函数值 \(y_0,y_1,y_2\)，自然样条的中间弯矩与弯曲能量为</p>
+$$\Delta=y_0-2y_1+y_2,\qquad M_1=\frac{3\Delta}{2h^2},\qquad
+J(S)=\int_0^{2h}(S'')^2dx=\frac{3\Delta^2}{2h^3}.$$
+<p>推导：\(S''\) 在第一段是 \(M_1\cdot x/h\)，\(\int_0^h(S'')^2dx=\frac{h}{3}M_1^2\)；第二段关于中点对称，积分同样是 \(\frac h3M_1^2\)，合计 \(\frac{2h}{3}M_1^2=\frac{2h}{3}\cdot\frac{9\Delta^2}{4h^4}=\frac{3\Delta^2}{2h^3}\)。用它核对三种变式：</p>
+<ul>
+<li>2025 Q7：\(h=1\)，\(\Delta=0-2+0=-2\)，\(J= \frac{3\cdot4}{2}=6\) ✓。</li>
+<li>模拟卷一 Q7：\((0,0),(1,1),(2,3)\)，\(\Delta=0-2+3=1\)，\(J=\frac{3}{2}\)，\(M_1=\frac32\)。</li>
+<li>模拟卷三 Q7：\(h=\frac12\)，\((0,0),(\frac12,1),(1,0)\)，\(\Delta=-2\)，\(J=\frac{3\cdot4}{2\cdot(1/8)}=48\)，\(M_1=\frac{3(-2)}{2(1/4)}=-12\)。</li>
+</ul>
+<p>等号对应的 \(S\) 仍然由「\(M_0=M_2=0\)，中间弯矩 \(M_1\)，每段 \(S''\) 线性插值后积分两次」唯一确定；证明文字完全照抄 §04，只需把区间和 \(S''\) 换成对应的分段函数。</p>
+
+<h2 id="s6"><span class="no">06</span>自测（答案折叠）</h2>
+<ol>
+<li>对节点 \(0,1,2\) 和值 \(y_0=1,y_1=3,y_2=4\)，求自然三次样条的 \(M_1\)、\(J(S)\) 及两段上的 \(S\)。</li>
+<li>2025 Q7 中若把区间改成 \([0,1]\)，节点 \(0,\frac12,1\)，值仍为 \(0,1,0\)，下界应该是多少？写出中间弯矩。</li>
+<li>在 2025 Q7 的证明中，哪几个条件用来让 \(\int_0^2S''g''dx=0\)？如果 \(f\) 只是 \(C^1\)（二阶导不可积/不存在）会出什么问题？</li>
+<li>如果不要求自然边界（例如指定 \(S''(0)=1,S''(2)=-1\)），还能直接用上面“能量最小”的结论吗？</li>
+</ol>
+<details class="check"><summary>查看答案</summary><div class="ans">
+<p><b>1.</b> \(\Delta=1-6+4=-1\)，\(h=1\)：\(M_1=\frac{3(-1)}2=-\frac32\)；\(J=\frac{3\cdot1}{2}=\frac32\)。第一段：\(S''=-\frac32x\)，积分并用 \(S(0)=1,S(1)=3\) 得
+\(S(x)=-\frac14x^3+1+\frac94x\)。第二段：\(S''=-\frac32(2-x)\)，得
+\(S(x)=-\frac14(2-x)^3+\frac{13}{4}(2-x)+4(x-1)\)。</p>
+<p><b>2.</b> \(h=\frac12\)，\(\Delta=-2\)：\(M_1=\frac{3(-2)}{2\cdot(1/4)}=-12\)，\(J=\frac{3\cdot4}{2\cdot(1/8)}=48\)。</p>
+<p><b>3.</b> 用了：① \(S''(0)=S''(2)=0\)（端点项消失）；② \(S''\) 在 \(x=1\) 连续且 \(g'\in C\)（中间边界项相消）；③ \(S'''\) 在每段为常数且 \(g\) 在三个节点为 0（\(\int_{x_{i-1}}^{x_i}g'=g(x_i)-g(x_{i-1})=0\)）。若 \(f\) 只是 \(C^1\)，则 \(g''\) 不一定存在/可积，\(J(f)\) 本身可能没有定义，平方展开与分部积分都不合法；题目给 \(f\in C^2\) 是必须的。</p>
+<p><b>4.</b> 不能直接用这个自然样条的 6 作为下界公式。非自然边界时，极小函数换成了满足新边界条件的样条（自然样条只是边界 \(M_0=M_2=0\) 时的特例），上面 §04 的交叉项分部积分中端点项 \(S''(0)g'(0)\)、\(S''(2)g'(2)\) 不再为 0，需要按新的边界条件重新处理。考试若改边界，要按题目给的边界重新构造。</p>
+</div></details>
+
+<h2><span class="no">→</span>下一站</h2>
+<ul>
+<li>交互实验：<a href="./样条插值-三弯矩方程与保形性.html">样条插值：三弯矩方程与保形性</a>（弯曲能量抛物线实验、三弯矩追赶法、自然边界的 \(h^2\) 代价与保形反例）。</li>
+<li>真题验收：<a href="./2025真题全解-题型对比与复习计划.html">NA-R2 Q7</a>；<a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷 Q7</a>。</li>
+<li>接下来：<a href="./零基础专题5-Jacobi与Gauss-Seidel迭代.html">Z5 Jacobi 与 Gauss–Seidel 迭代</a>。</li>
+</ul>
+
+
+<footer>
+<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>返回 <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · 下一站 <a href="./零基础专题5-Jacobi与Gauss-Seidel迭代.html">Z5 Jacobi 与 Gauss–Seidel 迭代</a> · <a href="./index.html">数值分析索引</a></p>
+</footer>
+
+</div>
+</body>
+</html>

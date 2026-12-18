@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>专题 5 · 线性方程组迭代法：Jacobi 与 Gauss–Seidel · 数值分析 NA-Z5</title>
+<!--
+  维护说明：
+  1. 零基础预习讲义（NA-Z5）：只假设数学分析基础，数值分析概念从定义开始讲。
+  2. 公式一律 $$（行间）与 \(...\)（行内）；公式内 < 写 &lt;。改完跑 node verify_formulas.js <本页>。
+  3. 页面内数字由 verify_na_zero.js 核对；站点里不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#f8f6ee; --sheet:#fffdf7; --ink:#24211b; --muted:#6c6558;
+  --line:#e2dbcb; --accent:#1d665e; --accent-soft:#eaf3f0;
+  --warm:#b85b2d; --warm-soft:#fbeee3; --blue:#334b7d; --blue-soft:#eef2fa;
+  --red:#a33a2a; --red-soft:#fbeae5;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 30px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/30px 100%,
+    var(--paper);
+  font:15.5px/1.9 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:0 24px 90px}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(29,102,94,.3)}
+a:hover{border-bottom-color:var(--accent)}
+h1{font-size:30px;line-height:1.32;margin:0 0 10px;font-weight:680;letter-spacing:-.01em}
+h2{font-size:22px;margin:58px 0 14px;font-weight:660;display:flex;align-items:baseline;gap:12px;
+  border-top:1px solid var(--line);padding-top:22px;flex-wrap:wrap}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--accent);
+  border:1px solid rgba(29,102,94,.35);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:17px;margin:28px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:24px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.8px;color:#464036;max-width:78ch}
+.meta{font-size:12.8px;color:var(--muted);font-family:var(--mono);letter-spacing:.01em}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(248,246,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:900px;margin:0 auto;padding:9px 24px;display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px}
+nav a{border:0;color:var(--muted);font-family:var(--mono)}
+nav a:hover{color:var(--warm)}
+.prereq{background:var(--blue-soft);border:1px solid #ccd8ee;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.prereq b{color:var(--blue)}
+.def{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.8px}
+.def .lab,.exam .lab,.keybox .lab{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--accent);font-weight:600;display:block;margin-bottom:2px}
+.exam{background:var(--warm-soft);border:1px solid #eed2bf;border-left:3px solid var(--warm);
+  border-radius:10px;padding:13px 17px;margin:18px 0}
+.exam .lab{color:var(--warm)}
+.keybox{background:var(--accent-soft);border:1px solid #c8e0da;border-radius:10px;padding:12px 17px;margin:16px 0;font-size:14.6px}
+.keybox .lab{color:var(--accent)}
+.warn{background:var(--red-soft);border:1px solid #ecc6bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:14px}
+.warn b{color:var(--red)}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f2eddf;font-size:12.4px;color:#575043;font-weight:650;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:650;color:#2b251b}
+table.grid tr:last-child td,table.grid tr:last-child th{border-bottom:0}
+table.grid td.c{text-align:center}
+details.check{margin:16px 0;border:1px solid #cfe2dc;border-radius:10px;background:#f5faf7;padding:0 15px}
+details.check summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--accent);font-size:14px}
+details.check .ans{padding:2px 0 12px;border-top:1px dashed #cfe2dc;font-size:14.2px}
+details.check .ans p{margin:8px 0}
+.box{border:1px solid var(--line);background:var(--sheet);border-radius:10px;padding:12px 16px;margin:14px 0}
+.box h3{margin:0 0 6px;font-size:15px}
+small.src{font-size:12.5px;color:var(--muted)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+.mono{font-family:var(--mono);font-size:12.7px;color:#4a4438}
+footer{margin-top:62px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+@media(max-width:620px){
+ .wrap{padding:0 14px 70px}
+ h1{font-size:24px}
+ h2{font-size:19px}
+ .hero{padding-top:34px}
+ .hero p.lead{font-size:15.4px}
+ body{font-size:15px}
+ .prereq,.def,.exam,.keybox,.warn{padding:11px 13px}
+ nav .inner{padding:8px 14px;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-Z5 · 零基础专题 5 · 迭代法</p>
+<h1>专题 5 · 线性方程组迭代法：Jacobi 与 Gauss–Seidel（2025 Q8）</h1>
+<p class="lead">把方程组改写成「旧值算新值」，反复迭代；什么时候收敛由迭代矩阵的谱半径决定。本页从矩阵乘法补丁讲到 2025 Q8 的两种格式与一个「Jacobi 发散、GS 收敛」的反例。</p>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字与例题答案不受影响。</div>
+
+<p class="lead">第 8 题问的是：一个 3×3 线性方程组，不解方程，而是把它改写成「用旧值算新值」的迭代格式，问反复迭代会不会越来越接近真解。答案是算一个矩阵的<b>特征值</b>（最大模叫谱半径），只要谱半径小于 1 就收敛。本页从「矩阵乘向量、特征值」这些小补丁开始，把 2025 Q8 的 Jacobi 与 Gauss–Seidel 两种格式完整算完。</p>
+<p class="meta">对应 2025 Q8（15 分）· 需要矩阵乘法、行列式、解特征方程；页面里先补一遍</p>
+
+<nav><div class="inner">
+<a href="#s1">01 方程组与矩阵补丁</a>
+<a href="#s2">02 Jacobi 格式</a>
+<a href="#s3">03 Gauss–Seidel</a>
+<a href="#s4">04 为什么看谱半径</a>
+<a href="#s5">05 2025 Q8 逐句解</a>
+<a href="#s6">06 反例与自测</a>
+</div></nav>
+
+<div class="prereq"><b>前置：</b>会读线性方程组；会算 \(2\times2\) 行列式与解一元二次方程；\(3\times3\) 行列式按行/列展开在 §04 给了一个模板。不要求学过矩阵分析。</div>
+
+<h2 id="s1"><span class="no">01</span>问题长什么样，以及要用的矩阵</h2>
+<p>给定 \(n\times n\) 可逆矩阵 \(A\) 和向量 \(b\)，解线性方程组 \(Ax=b\)。对 2025 Q8，它就是</p>
+$$\begin{cases}
+-2x_1+x_2=0,\\
+x_1-2x_2+x_3=1,\\
+x_2-2x_3=0,
+\end{cases}
+\qquad
+A=\begin{pmatrix}-2&1&0\\1&-2&1\\0&1&-2\end{pmatrix},\quad
+b=\begin{pmatrix}0\\1\\0\end{pmatrix}.$$
+<p><b>矩阵乘向量</b>规则：\(A\) 的第 \(i\) 行与 \(x\) 的列做点积。例如第一行 \((-2,1,0)\) 乘 \((x_1,x_2,x_3)^T\) 得 \(-2x_1+x_2\)，就是第一个方程的左边。</p>
+<div class="def"><span class="lab">5 分钟补丁 · 对角线、上下三角、特征值</span>
+把矩阵写成 \(A=D-L-U\)：<b>\(D\)</b> 只留主对角线元素（其余为 0）；<b>\(-L\)</b> 是严格下三角部分（主对角线以下、原矩阵中的元素）；<b>\(-U\)</b> 是严格上三角部分。等价地，\(D-L\) 是「包括对角线在内的下三角部分」。<br><br>
+对方阵 \(B\)，若存在非零向量 \(v\) 和数 \(\lambda\) 使 \(Bv=\lambda v\)，称 \(\lambda\) 为 \(B\) 的<b>特征值</b>。所有特征值可由
+$$\det(\lambda I-B)=0$$
+求出。例如 \(B=\begin{pmatrix}2&1\\1&2\end{pmatrix}\)：令 \(\det(\lambda I-B)=(\lambda-2)^2-1=0\)，得 \(\lambda=1,3\)。</div>
+<p>本题中 \(D=-2I=\begin{pmatrix}-2&0&0\\0&-2&0\\0&0&-2\end{pmatrix}\)，\(L,U\) 分别对应下、上三角的非对角部分。把方程按对角元 \(a_{ii}\) 解出每个未知量：</p>
+$$\begin{cases}
+-2x_1= -x_2 &\Rightarrow x_1=\frac{x_2}{2},\\
+-2x_2=1-x_1-x_3 &\Rightarrow x_2=\frac{x_1+x_3-1}{2},\\
+-2x_3=-x_2 &\Rightarrow x_3=\frac{x_2}{2}.
+\end{cases}$$
+<p>这一步就是所有迭代法的起点：把 \(a_{ii}x_i=b_i-\sum_{j\ne i}a_{ij}x_j\) 写成 \(x_i=\dfrac1{a_{ii}}\left(b_i-\sum_{j\ne i}a_{ij}x_j\right)\)。</p>
+
+<h2 id="s2"><span class="no">02</span>Jacobi 迭代：右边全用上一轮的旧值</h2>
+<p>把上面的右端 \(x_1,x_2,x_3\) 全部加上轮次上标 \((k)\)（第 \(k\) 次迭代的近似），左边写 \((k+1)\)，得 <b>Jacobi 迭代格式</b>：</p>
+$$\begin{cases}
+x_1^{(k+1)}=\frac12 x_2^{(k)},\\[2pt]
+x_2^{(k+1)}=\frac12\left(x_1^{(k)}+x_3^{(k)}-1\right),\\[2pt]
+x_3^{(k+1)}=\frac12 x_2^{(k)}.
+\end{cases}$$
+<p>写成「向量 = 矩阵 × 旧向量 + 常数向量」的标准形式 \(x^{(k+1)}=B_Jx^{(k)}+f_J\)：</p>
+$$B_J=\begin{pmatrix}
+0&\frac12&0\\[2pt]
+\frac12&0&\frac12\\[2pt]
+0&\frac12&0
+\end{pmatrix},\qquad
+f_J=\begin{pmatrix}0\\[2pt]-\frac12\\[2pt]0\end{pmatrix}.$$
+<p>核对：第一行乘 \(x^{(k)}\) 得 \(\frac12x_2^{(k)}\) ✓；第二行得 \(\frac12x_1^{(k)}+\frac12x_3^{(k)}\)，再加常数 \(-\frac12\) ✓；第三行 \(\frac12x_2^{(k)}\) ✓。</p>
+<p><b>矩阵形式怎么来：</b>把 \(A=D-L-U\) 代入 \(Ax=b\)：\(Dx=(L+U)x+b\)，移项并用 \(D^{-1}\)（对角矩阵的逆就是对角元取倒数），</p>
+$$x^{(k+1)}=\underbrace{D^{-1}(L+U)}_{B_J}x^{(k)}+\underbrace{D^{-1}b}_{f_J}.$$
+<p>等价地 \(B_J=I-D^{-1}A\)（两边乘 \(D\) 即可验证）。本题 \(D=-2I\)，所以 \(D^{-1}=(-1/2)I\)，\(B_J=I+\frac12A\)：对角 \(1+\frac12(-2)=0\)，非对角 \(\frac12\) ✓；\(f_J=(-1/2)b=(0,-\frac12,0)^T\) ✓。</p>
+
+<h2 id="s3"><span class="no">03</span>Gauss–Seidel：每算出一个新值就立刻用</h2>
+<p>Jacobi 的「浪费」在于：算出 \(x_1^{(k+1)}\) 后，第二行其实马上就可以用它，不必等到下一轮。Gauss–Seidel（GS）规定：在同一轮里，按顺序算，<b>前面已经算出的新值立刻代入</b>，后面的仍用旧值：</p>
+$$\begin{cases}
+x_1^{(k+1)}=\frac12x_2^{(k)},\\[2pt]
+x_2^{(k+1)}=\frac12\left(x_1^{(k+1)}+x_3^{(k)}-1\right),\\[2pt]
+x_3^{(k+1)}=\frac12x_2^{(k+1)}.
+\end{cases}$$
+<p>要写成矩阵形式，先把新值从上到下代入消去 \(x_1^{(k+1)},x_2^{(k+1)}\)，只留旧值 \(x_2^{(k)},x_3^{(k)}\)。先算 \(x_2^{(k+1)}\)：</p>
+$$x_2^{(k+1)}=\frac12\left(\frac12x_2^{(k)}+x_3^{(k)}-1\right)=\frac14x_2^{(k)}+\frac12x_3^{(k)}-\frac12.$$
+<p>再算 \(x_3^{(k+1)}=\frac12x_2^{(k+1)}=\frac18x_2^{(k)}+\frac14x_3^{(k)}-\frac14\)。连同 \(x_1^{(k+1)}=\frac12x_2^{(k)}\)，得到</p>
+$$B_{GS}=\begin{pmatrix}
+0&\frac12&0\\[2pt]
+0&\frac14&\frac12\\[2pt]
+0&\frac18&\frac14
+\end{pmatrix},\qquad
+f_{GS}=\begin{pmatrix}0\\[2pt]-\frac12\\[2pt]-\frac14\end{pmatrix}.$$
+<p><b>矩阵形式推导：</b>GS 把「已经更新的分量」放在左边：$(D-L)x^{(k+1)}=Ux^{(k)}+b$（这里 \(D-L\) 是下三角部分），所以</p>
+$$x^{(k+1)}=\underbrace{(D-L)^{-1}U}_{B_{GS}}x^{(k)}+\underbrace{(D-L)^{-1}b}_{f_{GS}}.$$
+<p>做答时直接把分量格式写清楚、再整理成矩阵，最后代一行具体数字检查一下即可（例如令 \(x^{(k)}=(0,0,0)^T\)，Jacobi 得到 \((0,-\frac12,0)^T\)，GS 先得 \(x_1=0,x_2=-\frac12,x_3=-\frac14\)，与上面的 \(f\) 一致）。</p>
+
+<h2 id="s4"><span class="no">04</span>什么时候收敛？看误差被矩阵乘了多少次</h2>
+<p>先假设真解 \(x^*\) 存在：\(x^*=Bx^*+f\)。把迭代式减去它：</p>
+$$x^{(k+1)}-x^*=B\left(x^{(k)}-x^*\right).$$
+<p>记误差向量 \(e^{(k)}=x^{(k)}-x^*\)，则</p>
+$$e^{(k+1)}=Be^{(k)}\quad\Rightarrow\quad e^{(k)}=B^ke^{(0)}.$$
+<p>所以「任意初始误差最终趋近 0」\(\iff B^k\to0\)（当 \(k\to\infty\)）。这完全由 \(B\) 的特征值决定：</p>
+<div class="def"><span class="lab">收敛判据</span>
+设 \(B\) 的特征值为 \(\lambda_1,\dots,\lambda_n\)（可能复），<b>谱半径</b>定义为
+$$\rho(B)=\max_{1\le i\le n}|\lambda_i|.$$
+则迭代 \(x^{(k+1)}=Bx^{(k)}+f\) 对任意初值收敛 \(\iff \rho(B)&lt;1\)。直观理由：特征向量方向上的误差每步乘以对应特征值，\(k\) 步后是 \(\lambda_i^k\)；所有 \(|\lambda_i|&lt;1\) 才都衰减到 0；只要有一个 \(|\lambda_i|&gt;1\)，取初值误差沿该特征向量就会发散。若 \(\rho(B)=1\) 或出现模为 1 的特征值，一般不能保证收敛（需另外讨论）。</div>
+<div class="def"><span class="lab">5 分钟补丁 · 算 3×3 特征值（本题够用的两个套路）</span>
+<b>套路 A（有零行零列/分块三角）：</b>若矩阵右下或左下是块三角的，特征值就是对角块的特征值并起来。比如
+\(B=\begin{pmatrix}0&\frac12&0\\0&\frac14&\frac12\\0&\frac18&\frac14\end{pmatrix}\)，第一列除 0 外全 0，且后两行后两列构成 \(2\times2\) 块 \(\begin{pmatrix}\frac14&\frac12\\\frac18&\frac14\end{pmatrix}\)，所以特征值为 \(0\) 加上该 \(2\times2\) 块的特征值：迹 \(\frac12\)，行列式 \(\frac1{16}-\frac{1}{16}=0\)，故特征值是 \(0,\frac12\)。<br><br>
+<b>套路 B（直接展开 \(\det(\lambda I-B_J)\)）：</b>对
+\(B_J=\begin{pmatrix}0&\frac12&0\\[2pt]\frac12&0&\frac12\\[2pt]0&\frac12&0\end{pmatrix}\)，按第一行展开：
+$$
+\det(\lambda I-B_J)=
+\begin{vmatrix}\lambda&-\frac12&0\\-\frac12&\lambda&-\frac12\\0&-\frac12&\lambda\end{vmatrix}
+=\lambda\left(\lambda^2-\frac14\right)-\left(-\frac12\right)\left(-\frac12\lambda\right)
+=\lambda^3-\frac12\lambda=\lambda\left(\lambda^2-\frac12\right).
+$$
+所以 \(\lambda=0,\pm\frac1{\sqrt2}\)。
+</div>
+<div class="warn"><b>常见误解：</b>「矩阵严格对角占优就收敛」只是充分条件，不是判据；本题问「判断收敛性」，要算谱半径。另外 Jacobi 与 GS 谁快，不是看每步算了多少，而是看 \(\rho\)；本题三对角矩阵有 \(\rho(B_{GS})=\rho(B_J)^2\)，所以 GS 误差每步缩得更快。</div>
+
+<h2 id="s5"><span class="no">05</span>2025 Q8 逐句解：格式、特征值、结论</h2>
+<div class="exam"><span class="lab">2025 第 8 题（15 分）</span>
+已知
+$$\begin{pmatrix}-2&1&0\\1&-2&1\\0&1&-2\end{pmatrix}
+\begin{pmatrix}x_1\\x_2\\x_3\end{pmatrix}
+=\begin{pmatrix}0\\1\\0\end{pmatrix}.$$
+(1) 构造 Jacobi 迭代格式和 Gauss–Seidel 迭代格式；(2) 判断 (1) 中迭代格式的收敛性。</div>
+<p><b>(1) 写格式：</b>上面 §01–§03 已推完，卷面写：</p>
+$$\text{Jacobi: }\begin{cases}
+x_1^{(k+1)}=\frac12x_2^{(k)},\\
+x_2^{(k+1)}=\frac12(x_1^{(k)}+x_3^{(k)}-1),\\
+x_3^{(k+1)}=\frac12x_2^{(k)},
+\end{cases}\qquad
+\text{GS: }\begin{cases}
+x_1^{(k+1)}=\frac12x_2^{(k)},\\
+x_2^{(k+1)}=\frac12(x_1^{(k+1)}+x_3^{(k)}-1),\\
+x_3^{(k+1)}=\frac12x_2^{(k+1)}.
+\end{cases}$$
+<p>若题目要求矩阵形式，再附</p>
+$$B_J=\begin{pmatrix}0&\frac12&0\\\frac12&0&\frac12\\0&\frac12&0\end{pmatrix},\quad
+f_J=\begin{pmatrix}0\\-\frac12\\0\end{pmatrix};\qquad
+B_{GS}=\begin{pmatrix}0&\frac12&0\\0&\frac14&\frac12\\0&\frac18&\frac14\end{pmatrix},\quad
+f_{GS}=\begin{pmatrix}0\\-\frac12\\-\frac14\end{pmatrix}.$$
+<p><b>(2) 算谱半径：</b></p>
+<p>Jacobi：</p>
+$$\det(\lambda I-B_J)=\lambda\left(\lambda^2-\frac12\right)=0
+\Rightarrow \lambda=0,\ \pm\frac1{\sqrt2},\qquad
+\rho(B_J)=\frac1{\sqrt2}\approx0.7071&lt;1.$$
+<p>所以 Jacobi 迭代收敛。</p>
+<p>GS：矩阵 \(B_{GS}\) 的第一列全为 0，按第一列展开后只剩右下 \(2\times2\) 块（分块形式是块上三角），右下块迹 \(\frac14+\frac14=\frac12\)、行列式 \(\frac1{16}-\frac1{16}=0\)，特征值为 \(0,\frac12\)；再加第一个 0，得</p>
+$$\lambda=0,0,\frac12,\qquad \rho(B_{GS})=\frac12&lt;1.$$
+<p>所以 Gauss–Seidel 迭代也收敛，而且 \(\rho(B_{GS})=\frac12=\rho(B_J)^2\)，GS 更快。</p>
+<div class="keybox"><span class="lab">答案</span>
+两种格式如上。<b>两者都收敛</b>：\(\rho(B_J)=\frac1{\sqrt2}&lt;1\)，\(\rho(B_{GS})=\frac12&lt;1\)；且 GS 的谱半径更小，收敛更快。（原方程组的精确解为 \(x^*=(-\frac12,-1,-\frac12)^T\)，可代回验证。）</div>
+
+<h2 id="s6"><span class="no">06</span>变式：Jacobi 发散但 GS 收敛（别把两者绑在一起）</h2>
+<p>对另一组矩阵（模拟卷二 Q8）</p>
+$$A=\begin{pmatrix}1&1&1\\1&2&1\\1&1&2\end{pmatrix},\qquad b=\begin{pmatrix}1\\1\\1\end{pmatrix},$$
+<p>Jacobi 矩阵为</p>
+$$B_J=\begin{pmatrix}0&-1&-1\\-\frac12&0&-\frac12\\-\frac12&-\frac12&0\end{pmatrix},\qquad
+f_J=\begin{pmatrix}1\\\frac12\\\frac12\end{pmatrix}.$$
+<p>它的特征多项式为</p>
+$$\det(\lambda I-B_J)=\lambda^3-\frac54\lambda-\frac12
+=\left(\lambda-\frac12\right)\left(\lambda^2+\frac12\lambda-1\right),$$
+<p>所以特征值是 \(\frac12\) 与 \(\frac{-1\pm\sqrt{17}}4\)，其中 \(\frac{-1-\sqrt{17}}4\approx-1.28\)，故</p>
+$$\rho(B_J)=\frac{1+\sqrt{17}}4\approx1.2808&gt;1,$$
+<p>Jacobi <b>发散</b>。而 Gauss–Seidel（同一方程组，按行更新）算出的矩阵为</p>
+$$B_{GS}=\begin{pmatrix}0&-1&-1\\0&\frac12&0\\0&\frac14&\frac12\end{pmatrix},$$
+<p>它按第一列展开后只剩右下 \(2\times2\) 块 \(\begin{pmatrix}1/2&0\\1/4&1/2\end{pmatrix}\)（分块上三角），该块特征值 \(\frac12,\frac12\)；加上第一个 0，得到特征值 \(0,\frac12,\frac12\)，</p>
+$$\rho(B_{GS})=\frac12&lt;1.$$
+<p>所以 GS <b>收敛</b>。这个反例说明：Jacobi 和 GS 不是「同进同退」；做题必须分别写矩阵、分别算谱半径。</p>
+<div class="box"><h3>算 3×3 特征值的草稿纸技巧</h3>
+<ul>
+<li>先看有没有全零行/列或明显的块结构（上/下三角、分块三角）：有的话直接降成 \(2\times2\) 或读对角元。</li>
+<li>没有块结构：按 \(\det(\lambda I-B)=0\) 展开，利用 \(B\) 的对称/反对称性或很多 0；展开时用一个具体 \(\lambda\) 检验（比如本题 \(\lambda=0\) 代入是否等式成立）防止符号错。</li>
+<li>实在算不出特征值，也可以直接验证 \(\rho&lt;1\) 的充分条件（如严格对角占优），但那只能证明「收敛」，不能证明「发散」。</li>
+</ul></div>
+
+<h2 id="s7"><span class="no">07</span>自测（答案折叠）</h2>
+<ol>
+<li>对 \(A=\begin{pmatrix}3&-1\\-1&3\end{pmatrix}\)，\(b=\begin{pmatrix}1\\1\end{pmatrix}\)，写出 Jacobi 与 GS 的矩阵 \(B_J,B_{GS}\)，求谱半径并判收敛。</li>
+<li>用 2025 Q8 的精确解 \(x^*=(-\frac12,-1,-\frac12)^T\)，验证它满足原方程组。</li>
+<li>2025 Q8 中若把第三个方程改成 \(x_2-2x_3=\frac12\)（即 \(b_3=\frac12\)），迭代格式哪里变？收敛性会变吗？</li>
+<li>用自己的话说清「\(\rho(B)&lt;1\) 就收敛」这一句里的误差 \(e^{(k)}\) 是什么、为什么每步乘 \(B\)。</li>
+</ol>
+<details class="check"><summary>查看答案</summary><div class="ans">
+<p><b>1.</b> 由 \(3x_1-x_2=1,\ -x_1+3x_2=1\)：\(x_1=\frac{1+x_2}{3},x_2=\frac{1+x_1}{3}\)。
+Jacobi：\(B_J=\begin{pmatrix}0&\frac13\\\frac13&0\end{pmatrix}\)，特征值 \(\pm\frac13\)，\(\rho=\frac13&lt;1\) 收敛。GS：先把 \(x_1^{(k+1)}=(1+x_2^{(k)})/3\) 代入第二式：\(x_2^{(k+1)}=\frac13(1+\frac{1+x_2^{(k)}}3)=\frac49+\frac19x_2^{(k)}\)，故（消去 \(x_1\) 后）\(B_{GS}=\begin{pmatrix}0&\frac13\\0&\frac19\end{pmatrix}\)，特征值 \(0,\frac19\)，\(\rho=\frac19&lt;1\)，也收敛且更快。</p>
+<p><b>2.</b> 把 \(x^*=(-\frac12,-1,-\frac12)\) 代入：第一式 \(-2(-\frac12)+(-1)=1-1=0\) ✓；第二式 \(-\frac12-2(-1)-\frac12=-\frac12+2-\frac12=1\) ✓；第三式 \(-1-2(-\frac12)=-1+1=0\) ✓。</p>
+<p><b>3.</b> 只有第三行方程的常数项变：由 \(x_2-2x_3=\frac12\) 得 \(x_3=\frac12(x_2-\frac12)=\frac12x_2-\frac14\)。所以 \(f_J,f_{GS}\) 的第三分量从 0 变；而 \(B_J,B_{GS}\) 只由 \(A\) 决定，完全不变，故收敛性不变（仍收敛）。</p>
+<p><b>4.</b> \(e^{(k)}=x^{(k)}-x^*\) 是第 \(k\) 步近似解与真解的差；因为 \(x^*=Bx^*+f\)，两式相减得 \(e^{(k+1)}=B e^{(k)}\)，所以 \(e^{(k)}=B^ke^{(0)}\)。特征值都模小于 1 时 \(B^k\to0\)，任意初值误差都消掉；有特征值模大于 1 时，沿该特征向量的初值误差会按 \(|\lambda|^k\) 放大。</p>
+</div></details>
+
+<h2><span class="no">→</span>下一站</h2>
+<ul>
+<li>真题验收：<a href="./2025真题全解-题型对比与复习计划.html">NA-R2 Q8</a>；<a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷 Q8</a>（重点看卷二 Q8 的「Jacobi 发散、GS 收敛」）。</li>
+<li>回到起点：<a href="./零基础专题0-2025八题学习路线.html">零基础路线</a>，按 §04 的顺序做 2025 八题闭卷模拟。</li>
+</ul>
+
+
+<footer>
+<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>返回 <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · 验收 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2 八题全解</a> 与 <a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷</a> · <a href="./index.html">数值分析索引</a></p>
+</footer>
+
+</div>
+</body>
+</html>

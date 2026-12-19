@@ -106,6 +106,30 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
  .box{padding:10px 13px 12px}
 }
 @media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+/* 内嵌实验台（canvas + 读数） */
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:22px 0;padding:16px 20px 18px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.lab-head .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 8px;letter-spacing:.04em}
+.lab-head .t{font-size:15.5px;font-weight:680}
+.lab-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fbfcff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 2px}
+.ctrl{display:flex;align-items:center;gap:7px;font-size:13px}
+.ctrl label{color:var(--ink2);white-space:nowrap}
+.ctrl .nm{font-family:var(--mono);color:var(--ink);min-width:52px}
+input[type=range]{width:128px;accent-color:var(--indigo)}
+.readouts{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;border-bottom:1px dotted var(--grid);padding:3px 0}
+.ro .k{color:var(--ink2)}
+.ro .v{font-family:var(--mono);font-weight:600;text-align:right}
+.dgwrap{overflow-x:auto;margin:10px 0 2px}
+table.dg{border-collapse:collapse;font-family:var(--mono);font-size:12.6px;min-width:340px}
+table.dg th,table.dg td{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.dg th{background:#f7f8fd;color:var(--ink2);font-weight:600}
+table.dg th span{font-weight:400;font-size:11px;font-family:inherit}
+table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
+@media(max-width:640px){.lab{padding:12px 12px 14px}.readouts{grid-template-columns:1fr}}
+@media print{.lab{page-break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -244,6 +268,95 @@ $$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p>
 <li>要证 \(T\) 有界：把 \(T\) 的连续性换成对偶测试 \(\varphi\circ T\)（2025 五）。</li>
 </ul>
 
+<h3 id="viz">实验台：Hahn–Banach 延拓不唯一——可行范围由控制函数 p 卡住</h3>
+<p>取 \(X=\mathbb R^2\)、\(p(x)=\|x\|_1=|x_1|+|x_2|\)（次线性）、子空间 \(M=\{(t,0)\}\)、\(f(t,0)=t\)。延拓只能是 \(F_\alpha(x_1,x_2)=x_1+\alpha x_2\)（一维核、一个自由参数），问题变成：\(\alpha\) 取什么，才有 \(|F_\alpha(x)|\le p(x)\) 对一切 \(x\) 成立？答案是 \(|\alpha|\le1\)——所有可行延拓都保范，但<strong>不唯一</strong>。</p>
+<div class="lab">
+<div class="lab-head"><span class="no">实验</span><span class="t">菱形 \(p\)-球 \(\leftrightarrow\) 支撑线 \(x_1+\alpha x_2=1\)：\(|\alpha|\le1\) 恰好相切，\(|\alpha|&gt;1\) 切进内部</span></div>
+<p class="lab-sub">灰菱形是 \(\|x\|_1\le1\)，橙粗线是子空间 \(M\)，蓝线是 \(F_\alpha(x)=1\) 的等值线。可行 \(\iff\) 这条线不与菱形内部相交；\(|\alpha|&gt;1\) 时切进去的那一段画成红色。读数由页面脚本在菱形边界 720 个采样点上实算。</p>
+<canvas id="cv-z3" width="600" height="340"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>延拓参数 α</label><input type="range" id="z3-al" min="-2" max="2" step="0.05" value="0.6"><span class="nm" id="z3-val"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">α</span><span class="v" id="z3-a"></span></div>
+ <div class="ro"><span class="k">max|F_α(x)| / ‖x‖₁（边界 720 点）</span><span class="v" id="z3-mx"></span></div>
+ <div class="ro"><span class="k">延拓范数 ‖F_α‖ = max(1,|α|)</span><span class="v" id="z3-nm"></span></div>
+ <div class="ro"><span class="k">检验：≤ 1（被 p 控住）</span><span class="v" id="z3-ok"></span></div>
+ <div class="ro"><span class="k">可行区间</span><span class="v" id="z3-rg"></span></div>
+ <div class="ro"><span class="k">是否保范延拓（‖F_α‖ = ‖f‖ = 1）</span><span class="v" id="z3-kp"></span></div>
+</div>
+<p class="hint">① 把 \(F_\alpha\) 的等值线绕点 \((1,0)\) 转：\(|\alpha|\le1\) 时它是菱形的支撑线（只在 \((1,0)\) 接触），\(|\alpha|&gt;1\) 时穿进菱形——穿进去的点就是 \(|F_\alpha(x)|&gt;p(x)\) 的反例。② 所以 Hahn–Banach 给的是"存在"，不是"唯一"：可行延拓是一整段 \([-\!1,1]\)，每个都保范。③ 换成 \(p=\|\cdot\|_2\)（圆）时可行范围缩成 \(\alpha=0\)：控制函数越小，延拓越挤。</p>
+</div>
+<script>
+(function(){
+'use strict';
+function el(id){ return document.getElementById(id); }
+function F(al,x,y){ return x+al*y; }
+function maxRatio(al){
+  var mx=0, n=180, i, t, x, y;
+  for (i=0;i<n;i++){ t=i/n;
+    x=1-t; y=t;      mx=Math.max(mx, Math.abs(F(al,x,y))/(Math.abs(x)+Math.abs(y)));
+    x=-(1-t); y=t;   mx=Math.max(mx, Math.abs(F(al,x,y))/(Math.abs(x)+Math.abs(y)));
+    x=-1+t; y=-t;    mx=Math.max(mx, Math.abs(F(al,x,y))/(Math.abs(x)+Math.abs(y)));
+    x=t; y=t-1;      mx=Math.max(mx, Math.abs(F(al,x,y))/(Math.abs(x)+Math.abs(y)));
+  }
+  return mx;
+}
+function draw(al){
+  var cv=el('cv-z3'), ctx=cv.getContext('2d'), W=600, H=340, cx=W/2, cy=H/2, SC=120;
+  function X(v){ return cx+v*SC; } function Y(v){ return cy-v*SC; }
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#e7eaf4'; ctx.lineWidth=1;
+  for (var g=-2; g<=2; g++){ ctx.beginPath(); ctx.moveTo(X(g*0.5),0); ctx.lineTo(X(g*0.5),H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,Y(g*0.5)); ctx.lineTo(W,Y(g*0.5)); ctx.stroke(); }
+  ctx.strokeStyle='#1e2440'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+  // 菱形
+  ctx.beginPath(); ctx.moveTo(X(1),Y(0)); ctx.lineTo(X(0),Y(1)); ctx.lineTo(X(-1),Y(0)); ctx.lineTo(X(0),Y(-1)); ctx.closePath();
+  ctx.fillStyle='rgba(61,79,163,0.07)'; ctx.fill();
+  ctx.strokeStyle='#3d4fa3'; ctx.lineWidth=1.8; ctx.stroke();
+  // 子空间 M
+  ctx.strokeStyle='#9a6b1f'; ctx.lineWidth=3;
+  ctx.beginPath(); ctx.moveTo(X(-1.25),Y(0)); ctx.lineTo(X(1.25),Y(0)); ctx.stroke();
+  ctx.fillStyle='#9a6b1f'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('M', X(1.28), Y(0)+4);
+  // 等值线 x + al*y = 1：过 (1,0)，方向 (al,-1)
+  var dx=al, dy=-1, L=2.4/Math.sqrt(dx*dx+dy*dy);
+  ctx.strokeStyle=(Math.abs(al)<=1+1e-12)?'#3d4fa3':'#b23a2e'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(X(1-dx*L),Y(0-dy*L)); ctx.lineTo(X(1+dx*L),Y(0+dy*L)); ctx.stroke();
+  // 切进内部的那段（|al|>1）
+  if (Math.abs(al)>1+1e-12){
+    var s=(Math.abs(al)-1)/(Math.abs(al)+1);
+    var px=-s*Math.sign(al), py=1-s;   // 交点：在 x 符号与 al 同侧的斜边上
+    if (al>0){ px=-s; py=1-s; } else { px=s; py=-(1-s); }
+    ctx.strokeStyle='#b23a2e'; ctx.lineWidth=4;
+    ctx.beginPath(); ctx.moveTo(X(1),Y(0)); ctx.lineTo(X(px),Y(py)); ctx.stroke();
+  }
+  ctx.fillStyle='#1e2440'; ctx.beginPath(); ctx.arc(X(1),Y(0),4,0,6.2832); ctx.fill();
+  ctx.fillStyle='#5a6078'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('(1,0)', X(1)+6, Y(0)+16);
+  ctx.fillText('‖x‖₁ = 1（菱形）', 12, 18);
+  ctx.fillText('F_α(x) = 1', 12, 34);
+}
+function upd(){
+  var al=parseFloat(el('z3-al').value); if (!isFinite(al)) al=0;
+  el('z3-val').textContent=al.toFixed(2);
+  el('z3-a').textContent=al.toFixed(2);
+  var mx=maxRatio(al), nm=Math.max(1, Math.abs(al)), ok=(mx<=1+1e-9);
+  el('z3-mx').textContent=mx.toFixed(4);
+  el('z3-nm').textContent=nm.toFixed(4);
+  el('z3-ok').textContent=ok?'✓ 成立（可行）':'✗ 不成立（不可行）';
+  el('z3-rg').textContent='[-1, 1]';
+  el('z3-kp').textContent=(Math.abs(nm-1)<1e-9)?'是（‖F_α‖=1）':'否（‖F_α‖='+nm.toFixed(2)+'）';
+  draw(al);
+}
+el('z3-al').addEventListener('input', upd);
+upd();
+window.FAZ3 = { F:F, maxRatio:maxRatio, norm:function(al){ return Math.max(1, Math.abs(al)); } };
+})();
+</script>
+
 <h2 id="s06"><span class="no">06</span>真题落点</h2>
 <ul>
 <li><strong>2024 四（10 分）</strong>：\(R(T)\) 上定义 \(g(Tx)=F(x)\)，\(\|g\|\le\|F\|/c\)，HB 延拓。<a href="期末复习指南.html#q24-4">三块式 →</a></li>
@@ -294,7 +407,7 @@ $$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p>
 
 <footer>
 <p>FA-Z3 对偶空间与 Hahn–Banach。下一专题：FA-Z4 Hilbert 空间几何。</p>
-<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+<p>版式「靛纸」沿用 FA 系列；「真题落点」前的实验台（Hahn–Banach 延拓不唯一（菱形与支撑线））由页内脚本实时计算（canvas + 读数），读数由工作区脚本 <span class="mono">verify_readout_fa_z3.js</span> 独立对账；其余部分只依赖公式渲染。</p>
 </footer>
 
 <div class="pager">

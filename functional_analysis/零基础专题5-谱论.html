@@ -106,6 +106,30 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
  .box{padding:10px 13px 12px}
 }
 @media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+/* 内嵌实验台（canvas + 读数） */
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:22px 0;padding:16px 20px 18px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.lab-head .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 8px;letter-spacing:.04em}
+.lab-head .t{font-size:15.5px;font-weight:680}
+.lab-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fbfcff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 2px}
+.ctrl{display:flex;align-items:center;gap:7px;font-size:13px}
+.ctrl label{color:var(--ink2);white-space:nowrap}
+.ctrl .nm{font-family:var(--mono);color:var(--ink);min-width:52px}
+input[type=range]{width:128px;accent-color:var(--indigo)}
+.readouts{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;border-bottom:1px dotted var(--grid);padding:3px 0}
+.ro .k{color:var(--ink2)}
+.ro .v{font-family:var(--mono);font-weight:600;text-align:right}
+.dgwrap{overflow-x:auto;margin:10px 0 2px}
+table.dg{border-collapse:collapse;font-family:var(--mono);font-size:12.6px;min-width:340px}
+table.dg th,table.dg td{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.dg th{background:#f7f8fd;color:var(--ink2);font-weight:600}
+table.dg th span{font-weight:400;font-size:11px;font-family:inherit}
+table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
+@media(max-width:640px){.lab{padding:12px 12px 14px}.readouts{grid-template-columns:1fr}}
+@media print{.lab{page-break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -205,6 +229,98 @@ $$r(T)=\lim_{n\to\infty}\|T^n\|^{1/n}$$</p>
 </ol>
 </div>
 
+<h3 id="viz">实验台：谱半径公式 \(r(T)=\lim_{n\to\infty}\|T^n\|^{1/n}\)</h3>
+<p>取上三角 \(T=\begin{pmatrix}a&b\\0&c\end{pmatrix}\)，特征值就是 \(a,c\)，谱半径 \(r(T)=\max(|a|,|c|)\)。谱半径公式说 \(\|T^n\|^{1/n}\to r(T)\)：它给的是<strong>极限</strong>，不是 \(\|T\|\)。当 \(T\) 非正规（\(b\ne0\) 且 \(a=c\)，Jordan 块）时 \(\|T\|>r(T)\)，曲线从 \(\|T\|\) 出发慢慢降向 \(r(T)\)——降得多慢，正是"非正规"的代价。</p>
+<div class="lab">
+<div class="lab-head"><span class="no">实验</span><span class="t">\(\|T^n\|_2^{1/n}\) 对 \(n\) 的曲线：从 \(\|T\|_2\) 出发，被 \(r(T)\) 从下方托住</span></div>
+<p class="lab-sub">左图：蓝点线是 \(\|T^n\|_2^{1/n}\)（\(n=1,\dots,50\)），橙虚线是 \(r(T)\)。右图：复平面上的谱（两个特征值）与半径 \(r(T)\) 的圆。默认 \(a=c=b=1\)（Jordan 块）。</p>
+<canvas id="cv-z5" width="600" height="300"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>a</label><input type="range" id="z5-a" min="-2" max="2" step="0.1" value="1"><span class="nm" id="z5-va"></span></div>
+ <div class="ctrl"><label>b（非正规程度）</label><input type="range" id="z5-b" min="-2" max="2" step="0.1" value="1"><span class="nm" id="z5-vb"></span></div>
+ <div class="ctrl"><label>c</label><input type="range" id="z5-c" min="-2" max="2" step="0.1" value="1"><span class="nm" id="z5-vc"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">r(T) = max(|a|,|c|)</span><span class="v" id="z5-rho"></span></div>
+ <div class="ro"><span class="k">‖T‖₂ = ‖T¹‖₂（n=1）</span><span class="v" id="z5-y1"></span></div>
+ <div class="ro"><span class="k">‖T²‖₂^{1/2}</span><span class="v" id="z5-y2"></span></div>
+ <div class="ro"><span class="k">‖T⁵‖₂^{1/5}</span><span class="v" id="z5-y5"></span></div>
+ <div class="ro"><span class="k">‖T¹⁰‖₂^{1/10}</span><span class="v" id="z5-y10"></span></div>
+ <div class="ro"><span class="k">‖T²⁰‖₂^{1/20}</span><span class="v" id="z5-y20"></span></div>
+ <div class="ro"><span class="k">‖T⁵⁰‖₂^{1/50}</span><span class="v" id="z5-y50"></span></div>
+ <div class="ro"><span class="k">检验：‖Tⁿ‖^{1/n} ≥ r(T)（n≤50）</span><span class="v" id="z5-ok"></span></div>
+</div>
+<p class="hint">① 拖 \(b\)：\(b=0\) 时 \(T\) 正规，\(\|T\|_2=r(T)\)，曲线是一条水平线；\(b\ne0\) 时 \(\|T\|_2>r(T)\)，曲线要"爬"下来。② 拖 \(a,c\)：\(r(T)\) 取最大特征值模——谱半径只由特征值决定，但公式要经过 \(\|T^n\|\) 才能取到。③ 谱半径公式的用途：\(r(T)&lt;1\Leftrightarrow\|T^n\|\to0\)（Neumann 级数收敛的边界）。</p>
+</div>
+<script>
+(function(){
+'use strict';
+function el(id){ return document.getElementById(id); }
+function sig(a,b,c,n){
+  var p=1,q=0,r=0,s=1;
+  for (var i=0;i<n;i++){ var np=p*a, nq=p*b+q*c, nr=r*a, ns=r*b+s*c; p=np; q=nq; r=nr; s=ns; }
+  var S=p*p+q*q+r*r+s*s, D=p*s-q*r;
+  return Math.sqrt(Math.max(0,(S+Math.sqrt(Math.max(0,S*S-4*D*D)))/2));
+}
+function yn(a,b,c,n){ var sm=sig(a,b,c,n); return sm<=0?0:Math.pow(sm,1/n); }
+function f4(x){ return (Math.abs(x)<1e-12?0:x).toFixed(4); }
+function draw(a,b,c,ys,rho){
+  var cv=el('cv-z5'), ctx=cv.getContext('2d'), W=600, H=300;
+  ctx.clearRect(0,0,W,H);
+  var X0=56, X1=430, Y0=24, Y1=262;
+  var lo=Math.min(rho, Math.min.apply(null, ys)), hi=Math.max(rho, Math.max.apply(null, ys));
+  if (hi-lo<1e-9){ hi=lo+1; }
+  var pad=(hi-lo)*0.12; lo-=pad; hi+=pad;
+  function X(n){ return X0+(n-1)/(50-1)*(X1-X0); }
+  function Y(v){ return Y1-(v-lo)/(hi-lo)*(Y1-Y0); }
+  ctx.strokeStyle='#e7eaf4'; ctx.lineWidth=1;
+  for (var g=0; g<=4; g++){ var yy=Y0+(Y1-Y0)*g/4; ctx.beginPath(); ctx.moveTo(X0,yy); ctx.lineTo(X1,yy); ctx.stroke(); }
+  ctx.strokeStyle='#1e2440'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(X0,Y1); ctx.lineTo(X1,Y1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.stroke();
+  ctx.strokeStyle='#9a6b1f'; ctx.lineWidth=1.4; ctx.setLineDash([5,4]);
+  ctx.beginPath(); ctx.moveTo(X0,Y(rho)); ctx.lineTo(X1,Y(rho)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#9a6b1f'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('r(T)='+rho.toFixed(3), X0+6, Y(rho)-6);
+  ctx.strokeStyle='#3d4fa3'; ctx.lineWidth=2; ctx.beginPath();
+  for (var n=1;n<=50;n++){ var qx=X(n), qy=Y(ys[n-1]); if (n===1) ctx.moveTo(qx,qy); else ctx.lineTo(qx,qy); }
+  ctx.stroke();
+  ctx.fillStyle='#3d4fa3';
+  for (n=1;n<=50;n+=3){ ctx.beginPath(); ctx.arc(X(n),Y(ys[n-1]),2.2,0,6.2832); ctx.fill(); }
+  ctx.fillStyle='#5a6078';
+  ctx.fillText('n=1', X0, Y1+16); ctx.fillText('n=50', X1-24, Y1+16);
+  ctx.fillText('‖Tⁿ‖^(1/n)', 8, 16);
+  // 右：谱
+  var cx=512, cy=150, SC=36;
+  ctx.strokeStyle='#e7eaf4';
+  for (var k=-3;k<=3;k++){ ctx.beginPath(); ctx.moveTo(cx+k*SC, 70); ctx.lineTo(cx+k*SC, 230); ctx.stroke(); }
+  ctx.strokeStyle='#b9c0dd'; ctx.beginPath(); ctx.moveTo(452,cy); ctx.lineTo(590,cy); ctx.stroke();
+  ctx.strokeStyle='#9a6b1f'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.arc(cx,cy,rho*SC,0,6.2832); ctx.stroke();
+  ctx.fillStyle='#7a4fa3';
+  [a,c].forEach(function(ev){ ctx.beginPath(); ctx.arc(cx+ev*SC, cy, 4, 0, 6.2832); ctx.fill(); });
+  ctx.fillStyle='#5a6078'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('谱（a, c）', 452, 64);
+  ctx.fillText('|λ|=r(T) 圆', 452, 246);
+}
+function upd(){
+  var a=parseFloat(el('z5-a').value)||0, b=parseFloat(el('z5-b').value)||0, c=parseFloat(el('z5-c').value)||0;
+  el('z5-va').textContent=a.toFixed(1); el('z5-vb').textContent=b.toFixed(1); el('z5-vc').textContent=c.toFixed(1);
+  var ys=[]; for (var n=1;n<=50;n++) ys.push(yn(a,b,c,n));
+  var rho=Math.max(Math.abs(a),Math.abs(c));
+  el('z5-rho').textContent=f4(rho);
+  el('z5-y1').textContent=f4(ys[0]); el('z5-y2').textContent=f4(ys[1]);
+  el('z5-y5').textContent=f4(ys[4]); el('z5-y10').textContent=f4(ys[9]);
+  el('z5-y20').textContent=f4(ys[19]); el('z5-y50').textContent=f4(ys[49]);
+  var ok=true; for (n=0;n<50;n++) if (ys[n] < rho - 1e-7) ok=false;
+  el('z5-ok').textContent=ok?'✓ 成立':'✗ 不成立';
+  draw(a,b,c,ys,rho);
+}
+['z5-a','z5-b','z5-c'].forEach(function(id){ el(id).addEventListener('input', upd); });
+upd();
+window.FAZ5 = { sig:sig, yn:yn };
+})();
+</script>
+
 <h2 id="s04"><span class="no">04</span>真题落点</h2>
 <ul>
 <li><strong>2024 三（20 分）</strong>：加权移位的 \(\|T\|\)、\(\sigma_p\)、\(\sigma\)。<a href="期末复习指南.html#q24-3">三块式 →</a></li>
@@ -253,7 +369,7 @@ $$r(T)=\lim_{n\to\infty}\|T^n\|^{1/n}$$</p>
 
 <footer>
 <p>FA-Z5 谱论。下一专题：FA-Z6 紧算子与 Fredholm 两择一。</p>
-<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+<p>版式「靛纸」沿用 FA 系列；「真题落点」前的实验台（谱半径公式 ‖Tⁿ‖^{1/n} → r(T)）由页内脚本实时计算（canvas + 读数），读数由工作区脚本 <span class="mono">verify_readout_fa_z5.js</span> 独立对账；其余部分只依赖公式渲染。</p>
 </footer>
 
 <div class="pager">

@@ -107,6 +107,30 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
  .box{padding:10px 13px 12px}
 }
 @media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+/* 内嵌实验台（canvas + 读数） */
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:22px 0;padding:16px 20px 18px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.lab-head .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 8px;letter-spacing:.04em}
+.lab-head .t{font-size:15.5px;font-weight:680}
+.lab-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fbfcff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 2px}
+.ctrl{display:flex;align-items:center;gap:7px;font-size:13px}
+.ctrl label{color:var(--ink2);white-space:nowrap}
+.ctrl .nm{font-family:var(--mono);color:var(--ink);min-width:52px}
+input[type=range]{width:128px;accent-color:var(--indigo)}
+.readouts{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;border-bottom:1px dotted var(--grid);padding:3px 0}
+.ro .k{color:var(--ink2)}
+.ro .v{font-family:var(--mono);font-weight:600;text-align:right}
+.dgwrap{overflow-x:auto;margin:10px 0 2px}
+table.dg{border-collapse:collapse;font-family:var(--mono);font-size:12.6px;min-width:340px}
+table.dg th,table.dg td{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.dg th{background:#f7f8fd;color:var(--ink2);font-weight:600}
+table.dg th span{font-weight:400;font-size:11px;font-family:inherit}
+table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
+@media(max-width:640px){.lab{padding:12px 12px 14px}.readouts{grid-template-columns:1fr}}
+@media print{.lab{page-break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -216,6 +240,100 @@ $$\|x\|\le C\bigl(\|Tx\|+\|Sx\|\bigr)\qquad(x\in X)$$</li>
 (2)⇒(1)：核上 \(\|x\|\le C\|Sx\|\)，\(S\) 紧 ⇒ 核单位球相对紧 ⇒ 有限维；值域闭分 \(d_n=\operatorname{dist}(x_n,N(T))\) 有界/无界两支（见 §06 解答）。</p>
 </div>
 
+<h3 id="viz">实验台：紧算子 = 尾巴一致小（对角算子 \(T=\operatorname{diag}(n^{-p})\)）</h3>
+<p>取 \(T:\ell^2\to\ell^2\)，\(Te_n=n^{-p}e_n\)（\(p&gt;0\)）。紧性的证明只有一步：截断 \(T_N=\operatorname{diag}(1^{-p},\dots,N^{-p},0,\dots)\) 是有限秩（紧），而
+\(\|T-T_N\|=\sup_{n&gt;N}n^{-p}=(N+1)^{-p}\to0\)，紧算子空间是闭的，所以 \(T\) 紧。谱也清楚：\(\sigma(T)=\{0\}\cup\{n^{-p}:n\ge1\}\)，\(0\) 是唯一聚点，且 \(0\) 不是特征值（\(Tx=0\Rightarrow x=0\)）。</p>
+<div class="lab">
+<div class="lab-head"><span class="no">实验</span><span class="t">左：单位圆像椭圆（半轴 \(1,2^{-p}\)）+ 尾巴半径 \((N+1)^{-p}\)；右：\(n^{-p}\) 的衰减与截断</span></div>
+<p class="lab-sub">拖 \(p\) 看衰减快慢，拖 \(N\) 看截断后尾巴有多小。橙色区域是 \(n&gt;N\) 的尾巴，其高度上界就是 \(\|T-T_N\|=(N+1)^{-p}\)。</p>
+<canvas id="cv-z6" width="600" height="300"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>衰减指数 p</label><input type="range" id="s6-p" min="0.5" max="2.5" step="0.1" value="1.5"><span class="nm" id="z6-vp"></span></div>
+ <div class="ctrl"><label>截断 N</label><input type="range" id="s6-N" min="1" max="40" step="1" value="10"><span class="nm" id="z6-vN"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">p</span><span class="v" id="z6-p"></span></div>
+ <div class="ro"><span class="k">N</span><span class="v" id="z6-N"></span></div>
+ <div class="ro"><span class="k">λ₁ = ‖T‖ = 1</span><span class="v" id="z6-l1"></span></div>
+ <div class="ro"><span class="k">λ₂ = 2^{−p}</span><span class="v" id="z6-l2"></span></div>
+ <div class="ro"><span class="k">λ_{N+1} = (N+1)^{−p}</span><span class="v" id="z6-lN"></span></div>
+ <div class="ro"><span class="k">尾部 ‖T − T_N‖ = λ_{N+1}</span><span class="v" id="z6-tail"></span></div>
+ <div class="ro"><span class="k">尾部 / ‖T‖</span><span class="v" id="z6-ratio"></span></div>
+ <div class="ro"><span class="k">检验：N 增大尾巴单调降</span><span class="v" id="z6-ok"></span></div>
+ <div class="ro"><span class="k">谱</span><span class="v" id="z6-spec"></span></div>
+</div>
+<p class="hint">① 紧性不是"像集有界"，是"像集能被有限个球盖住"：尾巴一致小 \(\Rightarrow\) 用前 \(N\) 个坐标的有限维紧性就能盖住全部。② \(p\) 越小尾巴掉得越慢，但 \(p&gt;0\) 时 \((N+1)^{-p}\) 总趋于 0。③ 谱里 \(0\) 是聚点（\(\lambda_n\to0\)）却不是特征值：\(Tx=0\) 逐坐标得 \(x_n=0\)。</p>
+</div>
+<script>
+(function(){
+'use strict';
+function el(id){ return document.getElementById(id); }
+function lam(n,p){ return Math.pow(n,-p); }
+function f4(x){ return (Math.abs(x)<1e-12?0:x).toFixed(4); }
+function draw(p,N){
+  var cv=el('cv-z6'), ctx=cv.getContext('2d'), W=600, H=300;
+  ctx.clearRect(0,0,W,H);
+  // 左：单位圆与像椭圆
+  var cx=150, cy=148, SC=94, l2=lam(2,p);
+  ctx.strokeStyle='#b9c0dd'; ctx.lineWidth=1.4; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.arc(cx,cy,SC,0,6.2832); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle='#3d4fa3'; ctx.lineWidth=2; ctx.beginPath();
+  for (var i=0;i<=180;i++){ var t=i*Math.PI/90, x=cx+Math.cos(t)*SC, y=cy-Math.sin(t)*l2*SC;
+    if (i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); }
+  ctx.stroke();
+  ctx.strokeStyle='#1e2440'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(cx-SC-16,cy); ctx.lineTo(cx+SC+16,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,cy-SC-16); ctx.lineTo(cx,cy+SC+16); ctx.stroke();
+  ctx.fillStyle='#5a6078'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('单位圆', cx-SC-8, cy-SC-14);
+  ctx.fillText('像椭圆：半轴 1, 2^(−p)='+l2.toFixed(3), cx-SC-8, cy+SC+22);
+  // 尾巴圆
+  var tail=lam(N+1,p), tr=Math.max(1.2, tail*SC);
+  ctx.strokeStyle='#9a6b1f'; ctx.lineWidth=1.8; ctx.beginPath(); ctx.arc(cx, cy, tr, 0, 6.2832); ctx.stroke();
+  ctx.fillStyle='#9a6b1f';
+  ctx.fillText('尾巴半径 (N+1)^(−p)='+tail.toFixed(4), cx-SC-8, cy+SC+40);
+  // 右：衰减曲线
+  var X0=306, X1=586, Y0=30, Y1=252;
+  function X(n){ return X0+(n-1)/39*(X1-X0); }
+  function Y(v){ return Y1-v/1.08*(Y1-Y0); }
+  ctx.fillStyle='rgba(154,107,31,0.10)'; ctx.fillRect(X(N+0.5), Y0, X1-X(N+0.5), Y1-Y0);
+  ctx.strokeStyle='#e7eaf4'; ctx.lineWidth=1;
+  for (var g=0; g<=4; g++){ var yy=Y0+(Y1-Y0)*g/4; ctx.beginPath(); ctx.moveTo(X0,yy); ctx.lineTo(X1,yy); ctx.stroke(); }
+  ctx.strokeStyle='#1e2440'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(X0,Y1); ctx.lineTo(X1,Y1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X0,Y0); ctx.lineTo(X0,Y1); ctx.stroke();
+  ctx.strokeStyle='#3d4fa3'; ctx.lineWidth=2; ctx.beginPath();
+  for (var n=1;n<=40;n++){ var qx=X(n), qy=Y(lam(n,p)); if (n===1) ctx.moveTo(qx,qy); else ctx.lineTo(qx,qy); }
+  ctx.stroke();
+  ctx.strokeStyle='#9a6b1f'; ctx.lineWidth=1.4; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.moveTo(X(N+0.5), Y0); ctx.lineTo(X(N+0.5), Y1); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(X0, Y(tail)); ctx.lineTo(X1, Y(tail)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#5a6078'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('n=1', X0, Y1+16); ctx.fillText('n=40', X1-30, Y1+16);
+  ctx.fillText('λ_n = n^(−p)', X0+4, 20);
+  ctx.fillText('N='+N+' 之后的尾巴', X(N+0.5)+4, Y1-8);
+}
+function upd(){
+  var p=parseFloat(el('s6-p').value); if (!isFinite(p)) p=1.5;
+  var N=parseInt(el('s6-N').value,10)||10;
+  el('z6-vp').textContent=p.toFixed(1); el('z6-vN').textContent=String(N);
+  el('z6-p').textContent=p.toFixed(1); el('z6-N').textContent=String(N);
+  var l1=1, l2=lam(2,p), lN=lam(N+1,p), lN1=lam(N+2,p);
+  el('z6-l1').textContent=f4(l1);
+  el('z6-l2').textContent=f4(l2);
+  el('z6-lN').textContent=f4(lN);
+  el('z6-tail').textContent=f4(lN);
+  el('z6-ratio').textContent=f4(lN/l1);
+  el('z6-ok').textContent=(lN1<lN)?'✓ 成立（λ_{N+2} < λ_{N+1}）':'✗ 不成立';
+  el('z6-spec').textContent='{0} ∪ {n^(−p)}；0 不是特征值';
+  draw(p,N);
+}
+['s6-p','s6-N'].forEach(function(id){ el(id).addEventListener('input', upd); });
+upd();
+window.FAZ6 = { lam:lam };
+})();
+</script>
+
 <h2 id="s05"><span class="no">05</span>真题落点</h2>
 <ul>
 <li><strong>2024 五（10 分）</strong>：自反 ⇒ 弱紧子列；紧 ⇒ 强收敛；范数取极限。<a href="期末复习指南.html#q24-5">三块式 →</a></li>
@@ -265,7 +383,7 @@ $$\|x\|\le C\bigl(\|Tx\|+\|Sx\|\bigr)\qquad(x\in X)$$</li>
 
 <footer>
 <p>FA-Z6 紧算子与 Fredholm 两择一。下一专题：FA-Z7 自伴、正规、正算子与谱定理。</p>
-<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+<p>版式「靛纸」沿用 FA 系列；「真题落点」前的实验台（紧算子 = 尾巴一致小（diag n^(−p)））由页内脚本实时计算（canvas + 读数），读数由工作区脚本 <span class="mono">verify_readout_fa_z6.js</span> 独立对账；其余部分只依赖公式渲染。</p>
 </footer>
 
 <div class="pager">

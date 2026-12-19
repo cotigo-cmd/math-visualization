@@ -106,6 +106,30 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
  .box{padding:10px 13px 12px}
 }
 @media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+/* 内嵌实验台（canvas + 读数） */
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:22px 0;padding:16px 20px 18px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.lab-head .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 8px;letter-spacing:.04em}
+.lab-head .t{font-size:15.5px;font-weight:680}
+.lab-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fbfcff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 2px}
+.ctrl{display:flex;align-items:center;gap:7px;font-size:13px}
+.ctrl label{color:var(--ink2);white-space:nowrap}
+.ctrl .nm{font-family:var(--mono);color:var(--ink);min-width:52px}
+input[type=range]{width:128px;accent-color:var(--indigo)}
+.readouts{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;border-bottom:1px dotted var(--grid);padding:3px 0}
+.ro .k{color:var(--ink2)}
+.ro .v{font-family:var(--mono);font-weight:600;text-align:right}
+.dgwrap{overflow-x:auto;margin:10px 0 2px}
+table.dg{border-collapse:collapse;font-family:var(--mono);font-size:12.6px;min-width:340px}
+table.dg th,table.dg td{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.dg th{background:#f7f8fd;color:var(--ink2);font-weight:600}
+table.dg th span{font-weight:400;font-size:11px;font-family:inherit}
+table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
+@media(max-width:640px){.lab{padding:12px 12px 14px}.readouts{grid-template-columns:1fr}}
+@media print{.lab{page-break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -236,6 +260,120 @@ $$(Tx,y)=(x,T^*y)\qquad(x,y\in H)$$
 </ol>
 </div>
 
+<h3 id="viz">实验台：投影定理——正交分解、勾股、最佳逼近</h3>
+<p>取 \(M=\{z=0\}\subset\mathbb R^3\)（闭子空间）与 \(x=(x_1,x_2,x_3)\)。投影 \(Px=(x_1,x_2,0)\)，余项 \(x-Px=(0,0,x_3)\perp M\)。三个结论一眼可见：<strong>正交分解</strong> \(x=Px+(x-Px)\)、<strong>勾股</strong> \(\|x\|^2=\|Px\|^2+\|x-Px\|^2\)、<strong>最佳逼近</strong> \(\|x-Px\|=\operatorname{dist}(x,M)\le\|x-y\|\) 对一切 \(y\in M\)。</p>
+<div class="lab">
+<div class="lab-head"><span class="no">实验</span><span class="t">\(x\) 落在平面 \(M\) 外：蓝 \(x\)、紫 \(Px\)、橙 \(x-Px\)；灰点 \(y\in M\) 任你拖</span></div>
+<p class="lab-sub">拖 \(x_1,x_2,x_3\) 移动 \(x\)，拖 \(\phi\) 移动 \(M\) 中单位圆上的 \(y\)。橙虚线永远垂直于平面（\(\langle x-Px,\,Px\rangle=0\)），灰虚线 \(x\to y\) 永远不短于 \(x\to Px\)。</p>
+<canvas id="cv-z4" width="600" height="360"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>x₁</label><input type="range" id="z4-x1" min="-1.5" max="1.5" step="0.1" value="0.9"><span class="nm" id="z4-vx1"></span></div>
+ <div class="ctrl"><label>x₂</label><input type="range" id="z4-x2" min="-1.5" max="1.5" step="0.1" value="0.5"><span class="nm" id="z4-vx2"></span></div>
+ <div class="ctrl"><label>x₃</label><input type="range" id="z4-x3" min="-1.5" max="1.5" step="0.1" value="0.8"><span class="nm" id="z4-vx3"></span></div>
+ <div class="ctrl"><label>y 的方向 φ</label><input type="range" id="z4-ph" min="0" max="6.283" step="0.05" value="1.2"><span class="nm" id="z4-vph"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">‖x‖²</span><span class="v" id="z4-n2"></span></div>
+ <div class="ro"><span class="k">‖Px‖²</span><span class="v" id="z4-p2"></span></div>
+ <div class="ro"><span class="k">‖x−Px‖²</span><span class="v" id="z4-q2"></span></div>
+ <div class="ro"><span class="k">检验：‖x‖² = ‖Px‖² + ‖x−Px‖²</span><span class="v" id="z4-py"></span></div>
+ <div class="ro"><span class="k">⟨x−Px, Px⟩（应为 0）</span><span class="v" id="z4-dot"></span></div>
+ <div class="ro"><span class="k">dist(x,M) = |x₃|</span><span class="v" id="z4-dist"></span></div>
+ <div class="ro"><span class="k">‖x−Px‖ = |x₃|</span><span class="v" id="z4-dchk"></span></div>
+ <div class="ro"><span class="k">‖x−y‖² − ‖x−Px‖² = ‖Px−y‖²</span><span class="v" id="z4-best"></span></div>
+ <div class="ro"><span class="k">‖x−y‖ ≥ ‖x−Px‖</span><span class="v" id="z4-xy"></span></div>
+</div>
+<p class="hint">① 正交分解是"唯一的"：\(Px\) 是 \(M\) 里离 \(x\) 最近的点（\(\|x-y\|^2=\|x-Px\|^2+\|Px-y\|^2\)，多出来的 \(\|Px-y\|^2\ge0\) 就是"不最近"的代价）。② \(\phi\) 怎么转，\(\|x-y\|\) 都不小于 \(\|x-Px\|\)：\(y=Px\) 时取等。③ 换成子空间 \(M=\operatorname{span}\{e_1\}\)（一条直线）结论照旧：\(Px\) 就是正交投影，\(x-Px\perp M\)。</p>
+</div>
+<script>
+(function(){
+'use strict';
+function el(id){ return document.getElementById(id); }
+var AZ=0.62, EL=0.42;
+var e1=[Math.cos(AZ), Math.sin(AZ), 0];
+var e2=[-Math.sin(AZ)*Math.sin(EL), Math.cos(AZ)*Math.sin(EL), Math.cos(EL)];
+var CX=230, CY=196, SC=74;
+function pr(p){ var sx=p[0]*e1[0]+p[1]*e1[1]+p[2]*e1[2], sy=p[0]*e2[0]+p[1]*e2[1]+p[2]*e2[2];
+  return [CX+sx*SC, CY-sy*SC]; }
+function line(ctx,a,b,col,w,dash){ ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=w||1;
+  if (dash) ctx.setLineDash(dash);
+  var A=pr(a), B=pr(b); ctx.beginPath(); ctx.moveTo(A[0],A[1]); ctx.lineTo(B[0],B[1]); ctx.stroke(); ctx.restore(); }
+function head(ctx,a,b,col){ var A=pr(a), B=pr(b); var dx=B[0]-A[0], dy=B[1]-A[1], L=Math.sqrt(dx*dx+dy*dy)||1;
+  dx/=L; dy/=L; ctx.save(); ctx.fillStyle=col; ctx.beginPath();
+  ctx.moveTo(B[0],B[1]); ctx.lineTo(B[0]-9*dx+4.5*dy, B[1]-9*dy-4.5*dx); ctx.lineTo(B[0]-9*dx-4.5*dy, B[1]-9*dy+4.5*dx);
+  ctx.closePath(); ctx.fill(); ctx.restore(); }
+function vec(ctx,a,b,col,w,dash){ line(ctx,a,b,col,w,dash); head(ctx,a,b,col); }
+function dot3(a,b){ return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+function f4(x){ return (Math.abs(x)<1e-12?0:x).toFixed(4); }
+function draw(x, y){
+  var cv=el('cv-z4'), ctx=cv.getContext('2d'), W=600, H=360;
+  ctx.clearRect(0,0,W,H);
+  // 平面网格 z=0
+  for (var g=-1.5; g<=1.501; g+=0.5){
+    line(ctx,[g,-1.5,0],[g,1.5,0],'#e7eaf4',1);
+    line(ctx,[-1.5,g,0],[1.5,g,0],'#e7eaf4',1);
+  }
+  // 坐标轴
+  line(ctx,[-1.7,0,0],[1.7,0,0],'#b9c0dd',1.2);
+  line(ctx,[0,-1.7,0],[0,1.7,0],'#b9c0dd',1.2);
+  line(ctx,[0,0,-0.2],[0,0,1.7],'#b9c0dd',1.2);
+  ctx.fillStyle='#5a6078'; ctx.font='11px ui-monospace,Consolas,monospace';
+  var o=pr([0,0,0]);
+  var px=pr([1.7,0,0]), py=pr([0,1.7,0]), pz=pr([0,0,1.7]);
+  ctx.fillText('x', px[0]+4, px[1]); ctx.fillText('y', py[0]+4, py[1]); ctx.fillText('z', pz[0]+2, pz[1]);
+  ctx.fillText('M: z = 0', 12, 20);
+  // 单位圆（平面内）
+  ctx.strokeStyle='#d8dcee'; ctx.lineWidth=1.2; ctx.beginPath();
+  for (var i=0;i<=64;i++){ var t=i*Math.PI/32; var q=pr([Math.cos(t),Math.sin(t),0]);
+    if (i===0) ctx.moveTo(q[0],q[1]); else ctx.lineTo(q[0],q[1]); }
+  ctx.stroke();
+  // 向量
+  vec(ctx,[0,0,0], x, '#3d4fa3', 2.6);
+  vec(ctx,[0,0,0], [x[0],x[1],0], '#7a4fa3', 2.2);
+  line(ctx,[x[0],x[1],0], x, '#9a6b1f', 2.2, [5,4]);
+  // y 与 x→y
+  line(ctx, x, y, '#9a9fb8', 1.4, [3,3]);
+  var qy=pr(y); ctx.fillStyle='#5a6078'; ctx.beginPath(); ctx.arc(qy[0],qy[1],4,0,6.2832); ctx.fill();
+  ctx.fillText('y', qy[0]+6, qy[1]-5);
+  var qx=pr(x), qp=pr([x[0],x[1],0]);
+  ctx.fillStyle='#3d4fa3'; ctx.fillText('x', qx[0]+7, qx[1]-4);
+  ctx.fillStyle='#7a4fa3'; ctx.fillText('Px', qp[0]+7, qp[1]+12);
+  ctx.fillStyle='#9a6b1f'; ctx.fillText('x−Px', (qp[0]+qx[0])/2+7, (qp[1]+qx[1])/2);
+  // 右侧：勾股条
+  var bx=440, bw=120, by=60, bh=18;
+  var n2=dot3(x,x), p2=dot3([x[0],x[1],0],[x[0],x[1],0]), q2=x[2]*x[2];
+  ctx.fillStyle='#f7f8fd'; ctx.fillRect(bx,by,bw,bh);
+  if (n2>1e-12){ ctx.fillStyle='#7a4fa3'; ctx.fillRect(bx, by, bw*p2/n2, bh); ctx.fillStyle='#9a6b1f'; ctx.fillRect(bx+bw*p2/n2, by, bw*q2/n2, bh); }
+  ctx.strokeStyle='#b9c0dd'; ctx.strokeRect(bx,by,bw,bh);
+  ctx.fillStyle='#5a6078'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('‖Px‖²', bx, by-6); ctx.fillText('‖x−Px‖²', bx+56, by-6);
+  ctx.fillText('条长 = ‖x‖²', bx, by+bh+16);
+}
+function upd(){
+  var x1=parseFloat(el('z4-x1').value)||0, x2=parseFloat(el('z4-x2').value)||0, x3=parseFloat(el('z4-x3').value)||0;
+  var ph=parseFloat(el('z4-ph').value); if (!isFinite(ph)) ph=0;
+  el('z4-vx1').textContent=x1.toFixed(1); el('z4-vx2').textContent=x2.toFixed(1);
+  el('z4-vx3').textContent=x3.toFixed(1); el('z4-vph').textContent=ph.toFixed(2);
+  var x=[x1,x2,x3], P=[x1,x2,0], Q=[0,0,x3], y=[Math.cos(ph),Math.sin(ph),0];
+  var n2=x1*x1+x2*x2+x3*x3, p2=x1*x1+x2*x2, q2=x3*x3;
+  var dP=P[0]*Q[0]+P[1]*Q[1]+P[2]*Q[2];
+  var diff2=dot3([x[0]-y[0],x[1]-y[1],x[2]-y[2]],[x[0]-y[0],x[1]-y[1],x[2]-y[2]])-q2;
+  var Py=[P[0]-y[0],P[1]-y[1],P[2]-y[2]], py2=dot3(Py,Py);
+  el('z4-n2').textContent=f4(n2); el('z4-p2').textContent=f4(p2); el('z4-q2').textContent=f4(q2);
+  el('z4-py').textContent=(Math.abs(n2-(p2+q2))<1e-9)?'✓ 成立':'✗ 不成立';
+  el('z4-dot').textContent=f4(dP);
+  el('z4-dist').textContent=f4(Math.abs(x3));
+  el('z4-dchk').textContent=(Math.abs(Math.sqrt(q2)-Math.abs(x3))<1e-9)?'✓ 相等':'✗ 不等';
+  el('z4-best').textContent=f4(diff2)+'（= '+f4(py2)+' ≥ 0）';
+  el('z4-xy').textContent=(Math.sqrt(diff2+q2)>=Math.abs(x3)-1e-9)?'✓ 成立':'✗ 不成立';
+  draw(x, y);
+}
+['z4-x1','z4-x2','z4-x3','z4-ph'].forEach(function(id){ el(id).addEventListener('input', upd); });
+upd();
+window.FAZ4 = { dot:dot3, pr:pr };
+})();
+</script>
+
 <h2 id="s06"><span class="no">06</span>真题落点</h2>
 <ul>
 <li><strong>2024 六（12 分）</strong>：极化 → 正规；正规 ⇒ \(Tx=\lambda x\Rightarrow T^*x=\bar\lambda x\)；等距延拓 + 核上补恒等 ⇒ 酉。<a href="期末复习指南.html#q24-6">三块式 →</a></li>
@@ -284,7 +422,7 @@ $$(Tx,y)=(x,T^*y)\qquad(x,y\in H)$$
 
 <footer>
 <p>FA-Z4 Hilbert 空间几何。下一专题：FA-Z5 谱论。</p>
-<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+<p>版式「靛纸」沿用 FA 系列；「真题落点」前的实验台（投影定理：正交分解 + 勾股 + 最佳逼近）由页内脚本实时计算（canvas + 读数），读数由工作区脚本 <span class="mono">verify_readout_fa_z4.js</span> 独立对账；其余部分只依赖公式渲染。</p>
 </footer>
 
 <div class="pager">

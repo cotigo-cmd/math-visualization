@@ -106,6 +106,30 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
  .box{padding:10px 13px 12px}
 }
 @media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+/* 内嵌实验台（canvas + 读数） */
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:22px 0;padding:16px 20px 18px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.lab-head .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 8px;letter-spacing:.04em}
+.lab-head .t{font-size:15.5px;font-weight:680}
+.lab-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fbfcff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 2px}
+.ctrl{display:flex;align-items:center;gap:7px;font-size:13px}
+.ctrl label{color:var(--ink2);white-space:nowrap}
+.ctrl .nm{font-family:var(--mono);color:var(--ink);min-width:52px}
+input[type=range]{width:128px;accent-color:var(--indigo)}
+.readouts{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;border-bottom:1px dotted var(--grid);padding:3px 0}
+.ro .k{color:var(--ink2)}
+.ro .v{font-family:var(--mono);font-weight:600;text-align:right}
+.dgwrap{overflow-x:auto;margin:10px 0 2px}
+table.dg{border-collapse:collapse;font-family:var(--mono);font-size:12.6px;min-width:340px}
+table.dg th,table.dg td{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.dg th{background:#f7f8fd;color:var(--ink2);font-weight:600}
+table.dg th span{font-weight:400;font-size:11px;font-family:inherit}
+table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
+@media(max-width:640px){.lab{padding:12px 12px 14px}.readouts{grid-template-columns:1fr}}
+@media print{.lab{page-break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -227,6 +251,96 @@ $$\begin{aligned}(I-T)^{-1}&=\sum_{k=0}^\infty T^k\\ \|(I-T)^{-1}\|&\le\frac{1}{
 </ol>
 </div>
 
+<h3 id="viz">实验台：算子范数 = 单位圆像椭圆的长半轴</h3>
+<p>对 \(A\in\mathbb R^{2\times2}\)，算子范数 \(\|A\|_2=\sup_{\|x\|_2=1}\|Ax\|_2\)：把单位圆上的点全映过去得到一个椭圆，\(\|A\|_2\) 就是这个椭圆的最长半轴。拖矩阵的四个元素看椭圆怎么变形，三种范数同屏对比。</p>
+<div class="lab">
+<div class="lab-head"><span class="no">实验</span><span class="t">单位圆 \(\to\) 椭圆：\(\|A\|_2\) 是长半轴，最长方向是 \(u(\theta^*)\)</span></div>
+<p class="lab-sub">灰圈是单位圆，蓝线是像 \(Au(\theta)\)（\(\theta\in[0,2\pi]\)），橙点是 \(Au(\theta^*)\)（采样最大值），紫虚线是取到最大值的方向。读数全部由页面脚本实时算。</p>
+<canvas id="cv-z2" width="600" height="320"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>a₁₁</label><input type="range" id="z2-a" min="-2" max="2" step="0.1" value="1.2"><span class="nm" id="z2-va"></span></div>
+ <div class="ctrl"><label>a₁₂</label><input type="range" id="z2-b" min="-2" max="2" step="0.1" value="0.6"><span class="nm" id="z2-vb"></span></div>
+ <div class="ctrl"><label>a₂₁</label><input type="range" id="z2-c" min="-2" max="2" step="0.1" value="-0.4"><span class="nm" id="z2-vc"></span></div>
+ <div class="ctrl"><label>a₂₂</label><input type="range" id="z2-d" min="-2" max="2" step="0.1" value="0.9"><span class="nm" id="z2-vd"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">‖A‖₂（精确，长半轴）</span><span class="v" id="z2-s2"></span></div>
+ <div class="ro"><span class="k">采样 max‖Au(θ)‖（720 点）</span><span class="v" id="z2-samp"></span></div>
+ <div class="ro"><span class="k">检验：采样 ≤ ‖A‖₂</span><span class="v" id="z2-ok1"></span></div>
+ <div class="ro"><span class="k">短半轴 min‖Au(θ)‖</span><span class="v" id="z2-smin"></span></div>
+ <div class="ro"><span class="k">‖A‖₁ = max 列和</span><span class="v" id="z2-n1"></span></div>
+ <div class="ro"><span class="k">‖A‖∞ = max 行和</span><span class="v" id="z2-ni"></span></div>
+ <div class="ro"><span class="k">检验：‖A‖₂ ≤ √(‖A‖₁‖A‖∞)</span><span class="v" id="z2-ok2"></span></div>
+ <div class="ro"><span class="k">取到最大的方向 θ*（弧度）</span><span class="v" id="z2-th"></span></div>
+</div>
+<p class="hint">① 椭圆半轴 = 奇异值 \(\sigma_1\ge\sigma_2\)，\(\|A\|_2=\sigma_1\)；拖 \(a_{12}\) 看椭圆怎么被拉长。② \(\|A\|_1,\|A\|_\infty\) 是两条"矩形"范数，它们夹住 \(\|A\|_2\)：\(\|A\|_2\le\sqrt{\|A\|_1\|A\|_\infty}\)。③ 范数是"有界"的量化：\(\|Ax\|\le\|A\|\|x\|\) 对一切 \(x\) 成立，所以 \(A\) 有界 \(\Leftrightarrow\) 连续。</p>
+</div>
+<script>
+(function(){
+'use strict';
+function el(id){ return document.getElementById(id); }
+function S2(a,b,c,d){ var S=a*a+b*b+c*c+d*d, D=a*d-b*c; return Math.sqrt((S+Math.sqrt(Math.max(0,S*S-4*D*D)))/2); }
+function Smin(a,b,c,d){ var S=a*a+b*b+c*c+d*d, D=a*d-b*c; return Math.sqrt(Math.max(0,(S-Math.sqrt(Math.max(0,S*S-4*D*D)))/2)); }
+function samp(a,b,c,d){ var mx=-1, mn=1e9, th=0;
+  for (var i=0;i<720;i++){ var t=i*Math.PI/360, x=Math.cos(t), y=Math.sin(t);
+    var u=a*x+b*y, v=c*x+d*y, n=Math.sqrt(u*u+v*v);
+    if (n>mx){ mx=n; th=t; } if (n<mn) mn=n; }
+  return { mx:mx, mn:mn, th:th }; }
+function f4(x){ return (Math.abs(x)<1e-12?0:x).toFixed(4); }
+function draw(a,b,c,d,sm,th){
+  var cv=el('cv-z2'), ctx=cv.getContext('2d'), W=600, H=320, cx=W/2, cy=H/2, SC=46;
+  ctx.clearRect(0,0,W,H);
+  function X(v){ return cx+v*SC; } function Y(v){ return cy-v*SC; }
+  ctx.strokeStyle='#e7eaf4'; ctx.lineWidth=1;
+  for (var g=-4; g<=4; g++){ ctx.beginPath(); ctx.moveTo(X(g*0.5),0); ctx.lineTo(X(g*0.5),H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,Y(g*0.5)); ctx.lineTo(W,Y(g*0.5)); ctx.stroke(); }
+  ctx.strokeStyle='#1e2440'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+  ctx.strokeStyle='#b9c0dd'; ctx.lineWidth=1.5; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.arc(cx,cy,SC,0,6.2832); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle='#3d4fa3'; ctx.lineWidth=2; ctx.beginPath();
+  for (var i=0;i<=360;i++){ var t=i*Math.PI/180, x=Math.cos(t), y=Math.sin(t);
+    var u=a*x+b*y, v=c*x+d*y;
+    if (i===0) ctx.moveTo(X(u),Y(v)); else ctx.lineTo(X(u),Y(v)); }
+  ctx.stroke();
+  // 最长方向与像
+  var ux=Math.cos(th), uy=Math.sin(th);
+  ctx.strokeStyle='#7a4fa3'; ctx.lineWidth=1.4; ctx.setLineDash([3,3]);
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(X(ux),Y(uy)); ctx.stroke(); ctx.setLineDash([]);
+  var vx=a*ux+b*uy, vy=c*ux+d*uy;
+  ctx.strokeStyle='#9a6b1f'; ctx.lineWidth=2.2;
+  ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(X(vx),Y(vy)); ctx.stroke();
+  ctx.fillStyle='#9a6b1f'; ctx.beginPath(); ctx.arc(X(vx),Y(vy),4.5,0,6.2832); ctx.fill();
+  ctx.fillStyle='#5a6078'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('Au(θ*)', X(vx)+8, Y(vy)-6);
+  ctx.fillText('单位圆', cx-SC-8, cy-SC-14);
+  ctx.fillText('像椭圆', cx+0.3*SC, cy-sm*SC-10);
+}
+function upd(){
+  var a=parseFloat(el('z2-a').value)||0, b=parseFloat(el('z2-b').value)||0,
+      c=parseFloat(el('z2-c').value)||0, d=parseFloat(el('z2-d').value)||0;
+  el('z2-va').textContent=a.toFixed(1); el('z2-vb').textContent=b.toFixed(1);
+  el('z2-vc').textContent=c.toFixed(1); el('z2-vd').textContent=d.toFixed(1);
+  var s2=S2(a,b,c,d), smin=Smin(a,b,c,d), sp=samp(a,b,c,d);
+  var n1=Math.max(Math.abs(a)+Math.abs(c), Math.abs(b)+Math.abs(d));
+  var ni=Math.max(Math.abs(a)+Math.abs(b), Math.abs(c)+Math.abs(d));
+  el('z2-s2').textContent=f4(s2);
+  el('z2-samp').textContent=f4(sp.mx);
+  el('z2-ok1').textContent=(sp.mx<=s2+1e-9)?'✓ 成立':'✗ 不成立';
+  el('z2-smin').textContent=f4(smin);
+  el('z2-n1').textContent=f4(n1);
+  el('z2-ni').textContent=f4(ni);
+  el('z2-ok2').textContent=(s2<=Math.sqrt(n1*ni)+1e-9)?'✓ 成立':'✗ 不成立';
+  el('z2-th').textContent=sp.th.toFixed(3);
+  draw(a,b,c,d,smin,sp.th);
+}
+['z2-a','z2-b','z2-c','z2-d'].forEach(function(id){ el(id).addEventListener('input', upd); });
+upd();
+window.FAZ2 = { s2:S2, smin:Smin, samp:samp, n1:function(a,b,c,d){return Math.max(Math.abs(a)+Math.abs(c),Math.abs(b)+Math.abs(d));}, ni:function(a,b,c,d){return Math.max(Math.abs(a)+Math.abs(b),Math.abs(c)+Math.abs(d));} };
+})();
+</script>
+
 <h2 id="s05"><span class="no">05</span>真题落点</h2>
 <ul>
 <li><strong>2024 二（15 分）</strong>：证有界 \(\Leftrightarrow\) 闭 \(\Leftrightarrow\) 图形闭。核心是 \(G(T)\) Banach + 投影 \(p\) 用开映射。<a href="期末复习指南.html#q24-2">三块式 →</a></li>
@@ -277,7 +391,7 @@ $$\begin{aligned}(I-T)^{-1}&=\sum_{k=0}^\infty T^k\\ \|(I-T)^{-1}\|&\le\frac{1}{
 
 <footer>
 <p>FA-Z2 有界线性算子。下一专题：FA-Z3 对偶空间与 Hahn–Banach。</p>
-<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+<p>版式「靛纸」沿用 FA 系列；「真题落点」前的实验台（算子范数 = 单位圆像椭圆的长半轴）由页内脚本实时计算（canvas + 读数），读数由工作区脚本 <span class="mono">verify_readout_fa_z2.js</span> 独立对账；其余部分只依赖公式渲染。</p>
 </footer>
 
 <div class="pager">

@@ -15,7 +15,7 @@
      Arzelà–Ascoli 两条件 = 一致有界 + 等度连续（C¹ 有界靠导数有界 ⇒ Lipschitz）；
      Riesz 引理常数取 ε=1/2 得两两距离 >1/2；Baire 必须完备；ℓᵖ 完备靠逐坐标 + Fatou/控制收敛；
      有限维范数等价、单位球紧；无穷维单位球不列紧。
-  5. 版式「靛纸」，无 canvas、无脚本。
+  5. 版式「靛纸」；§04 内嵌实验台（定理 4.3 证明可视化：对角线 + 3ε，canvas + 脚本，闸门 verify_readout_fa_z1a.js）。
 -->
 <script>
 window.MathJax = {
@@ -115,6 +115,31 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
  .box{padding:10px 13px 12px}
 }
 @media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+
+/* 实验台（§04 定理 4.3 证明可视化） */
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:22px 0;padding:16px 20px 18px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.lab-head .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 8px;letter-spacing:.04em}
+.lab-head .t{font-size:15.5px;font-weight:680}
+.lab-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fbfcff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 2px}
+.ctrl{display:flex;align-items:center;gap:7px;font-size:13px}
+.ctrl label{color:var(--ink2);white-space:nowrap}
+.ctrl .nm{font-family:var(--mono);color:var(--ink);min-width:52px}
+input[type=range]{width:128px;accent-color:var(--indigo)}
+.readouts{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;border-bottom:1px dotted var(--grid);padding:3px 0}
+.ro .k{color:var(--ink2)}
+.ro .v{font-family:var(--mono);font-weight:600;text-align:right}
+.dgwrap{overflow-x:auto;margin:10px 0 2px}
+table.dg{border-collapse:collapse;font-family:var(--mono);font-size:12.6px;min-width:340px}
+table.dg th,table.dg td{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.dg th{background:#f7f8fd;color:var(--ink2);font-weight:600}
+table.dg th span{font-weight:400;font-size:11px;font-family:inherit}
+table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
+@media(max-width:640px){.lab{padding:12px 12px 14px}.readouts{grid-template-columns:1fr}}
+@media print{.lab{page-break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -148,7 +173,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <div class="note b"><p style="margin:0"><strong>证明要求（哪些要会写）：</strong>本页每条定理卡都给了完整证明，<em>都要能自己写一遍</em>，没有"不考"的。与真题直接挂钩的是：命题 2.2（闭集序列刻画，处处在用）、定理 4.3（2024 一(2) 用它）、定理 5.2（2024 七、2025 二 是它的直接应用）、定理 4.4（2024 一(3) 反例的标准来源）。3.2 / 3.3 / 4.2 / 6.2 这两卷没直接考"请证明"，但属于"被问到就得会"的一档，6.2 的结论还在多题里当工具用。Z2–Z7 里以"要点"形式给的较长证明（投影定理、Riesz 表示、谱半径公式、谱定理与函数演算、Hahn–Banach 的 Zorn 论证）要求能复述主干，不要求逐字默写。</p></div>
 
-<div class="note a"><p style="margin:0"><strong>三个抽象构造可以看：</strong>定理 4.2 的"ε-球盖住单位球、球心怎么取"、定理 5.2 Baire 证明里的"嵌套球取出 Cauchy 列"、定理 4.4 Riesz 引理的"离子空间尽量远"，做成了三维正交投影实验台 → <a href="零基础专题1-实验台-球覆盖与列.html">FA-Z1L 实验台：把"取球、取列"画出来</a>。先自己猜数值怎么变，再拖滑杆对读数。定理 4.3（Arzelà–Ascoli）的证明——对角线逐点抽子列 + 3ε 三明治——另见 <a href="零基础专题1-实验台2-Arzela-Ascoli证明.html">FA-Z1A 实验台：定理 4.3 的证明</a>。</p></div>
+<div class="note a"><p style="margin:0"><strong>三个抽象构造可以看：</strong>定理 4.2 的"ε-球盖住单位球、球心怎么取"、定理 5.2 Baire 证明里的"嵌套球取出 Cauchy 列"、定理 4.4 Riesz 引理的"离子空间尽量远"，做成了三维正交投影实验台 → <a href="零基础专题1-实验台-球覆盖与列.html">FA-Z1L 实验台：把"取球、取列"画出来</a>。先自己猜数值怎么变，再拖滑杆对读数。定理 4.3（Arzelà–Ascoli）的证明——对角线逐点抽子列 + 3ε 三明治——已做成实验台放进本页 §04（<a href="#aa-lab">跳到实验台</a>）。</p></div>
 
 <h2 id="s01"><span class="no">01</span>从绝对值到距离：什么是距离空间</h2>
 
@@ -326,6 +351,70 @@ $$\begin{aligned}|g_k(s)-g_l(s)|&\le|g_k(s)-g_k(t_{j_i})|\\&\quad+|g_k(t_{j_i})-
 </ul>
 </div>
 
+<h3 id="aa-lab">实验台：把定理 4.3 的证明画出来（对角线 + 3ε）</h3>
+<p>定理 4.3 的证明有四步：① \(K\) 可分；② <strong>对角线</strong>逐点抽子列；③ <strong>有限 \(\delta\)-网 + 等度连续</strong>拼出 \(3\varepsilon\)；④ \(C(K)\) 完备。下面用具体族 \(\mathcal F=\{f_n(t)=\sin(t+n)\}\)（\(|f_n|\le1\)，Lipschitz 常数 1，所以两个条件都满足）把 ② ③ 里"取的量"跑出来。</p>
+<p class="hint">读法：先自己猜数值会怎么变，再拖滑杆对读数。读数由页面脚本实时算，闸门 <span class="mono">verify_readout_fa_z1a.js</span> 独立重算对账。</p>
+
+<div class="lab">
+<div class="lab-head"><span class="no">实验 01</span><span class="t">第 \(j\) 行在第 \(j\) 个约束点上收敛；对角线 \(g_k=f_k^{(k)}\)</span></div>
+<p class="lab-sub">约束点 \(t_j=\frac{2j-1}{8}\)（\(j=1,2,3,4\)），容差 \(\eta_j=\frac{1}{32}\cdot0.6^{\,j-1}\)。第 \(j\) 行 = 上一行中满足 \(|\sin(t_j+n)-\sin(t_j+1)|&lt;\eta_j\) 的指标；对角线取 \(n_k=\) 第 \(k\) 行的第 \(k\) 个指标。</p>
+<div class="dgwrap" id="tbl-diag"></div>
+<canvas id="cv-diag" width="600" height="300"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>对角线长度 m</label><input type="range" id="s-m" min="1" max="4" step="1" value="4"><span class="nm" id="v-m"></span></div>
+ <div class="ctrl"><label>看哪个约束点 t_j</label><input type="range" id="s-j" min="1" max="4" step="1" value="4"><span class="nm" id="v-j"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">第 1…m 行长度</span><span class="v" id="r-rowlen"></span></div>
+ <div class="ro"><span class="k">对角线指标 n₁…n_m</span><span class="v" id="r-diag"></span></div>
+ <div class="ro"><span class="k">约束点 t_j</span><span class="v" id="r-tj"></span></div>
+ <div class="ro"><span class="k">上界 2η_j</span><span class="v" id="r-bound"></span></div>
+ <div class="ro"><span class="k">对角线前 m 项在 t_j 的极差</span><span class="v" id="r-spread"></span></div>
+ <div class="ro"><span class="k">检验：极差 ≤ 2η_j</span><span class="v" id="r-ok"></span></div>
+ <div class="ro"><span class="k">前 m 项两两最大 ‖·‖∞</span><span class="v" id="r-sup"></span></div>
+</div>
+<p class="hint">表里高亮格是"对角线"：第 \(k\) 行取第 \(k\) 个数。每往下走一行，子列在前一个约束点上仍然收敛（它是上一行的子列），只是多管住一个新点。极差一栏验证的是：对角线前 \(m\) 项在 \(t_j\) 上全部落在 \(\sin(t_j+1)\pm\eta_j\) 里，所以两两之差 \(&lt;2\eta_j\)。</p>
+</div>
+
+<div class="lab">
+<div class="lab-head"><span class="no">实验 02</span><span class="t">同一个 \(s\)：先走到网点 \(t^*\)，换函数，再走回来</span></div>
+<p class="lab-sub">取 \(\varepsilon=\frac18\)、\(M=1\)，等度连续给 \(\delta=\frac{\varepsilon}{M}=\frac18\)；网点 \(t_1,\dots,t_4\) 的球（半径 \(\delta\)）盖住 \([0,1]\)。任取 \(s\)，最近网点记 \(t^*\)，\(|s-t^*|\le\delta\)。三项：\(A=|g_k(s)-g_k(t^*)|\)、\(B=|g_k(t^*)-g_l(t^*)|\)、\(C=|g_l(t^*)-g_l(s)|\)。</p>
+<canvas id="cv-3eps" width="600" height="420"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>点 s</label><input type="range" id="s-s" min="0" max="1" step="0.005" value="0.3"><span class="nm" id="v-s"></span></div>
+ <div class="ctrl"><label>函数 g_k（k）</label><input type="range" id="s-k" min="1" max="4" step="1" value="4"><span class="nm" id="v-k"></span></div>
+ <div class="ctrl"><label>函数 g_l（l）</label><input type="range" id="s-l" min="1" max="4" step="1" value="1"><span class="nm" id="v-l"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">δ = ε / M</span><span class="v" id="r-delta"></span></div>
+ <div class="ro"><span class="k">ε</span><span class="v" id="r-eps"></span></div>
+ <div class="ro"><span class="k">最近网点 t*</span><span class="v" id="r-ts"></span></div>
+ <div class="ro"><span class="k">|s − t*|（≤ δ）</span><span class="v" id="r-dist"></span></div>
+ <div class="ro"><span class="k">A = |g_k(s) − g_k(t*)|</span><span class="v" id="r-A"></span></div>
+ <div class="ro"><span class="k">B = |g_k(t*) − g_l(t*)|</span><span class="v" id="r-B"></span></div>
+ <div class="ro"><span class="k">C = |g_l(t*) − g_l(s)|</span><span class="v" id="r-C"></span></div>
+ <div class="ro"><span class="k">A + B + C</span><span class="v" id="r-sum"></span></div>
+ <div class="ro"><span class="k">3ε</span><span class="v" id="r-3eps"></span></div>
+ <div class="ro"><span class="k">检验</span><span class="v" id="r-chk"></span></div>
+</div>
+<p class="hint">A、C 由等度连续（同一个函数、两点相距 \(\le\delta\)）：\(|g_k(s)-g_k(t^*)|\le M|s-t^*|\le M\delta=\varepsilon\)。B 由对角线（同一个网点、两个下标够大）：\(|g_k(t^*)-g_l(t^*)|\le2\eta_j\le\frac{1}{16}&lt;\varepsilon\)。三项相加 \(&lt;3\varepsilon\)，与 \(s\) 无关，所以 \(\|g_k-g_l\|_\infty\le3\varepsilon\)：\(g_k\) 一致 Cauchy。拖 \(s\) 走一遍，三项怎么变、和怎么被 \(3\varepsilon\) 卡住，一眼可见。</p>
+</div>
+
+<h3>怎么读这两张图（与定理 4.3 的对应）</h3>
+
+<table class="tb">
+<tr><th>实验</th><th>你看到的</th><th>定理 4.3 的哪一步</th></tr>
+<tr><td>01 表 + 曲线</td><td>每一行是上一行的子列，只多管住一个约束点；对角线从第 \(k\) 行取第 \(k\) 个</td><td>② 对角线：\(\{f_n(t_1)\}\) 有界 → 抽子列；再对 \(t_2\) 抽子列；……取 \(g_k=f_k^{(k)}\)</td></tr>
+<tr><td>01 读数</td><td>\(t_j\) 上极差 \(\le2\eta_j\)，\(j\) 越大越小；曲线越来越贴 \(\sin(t+1)\)</td><td>② 的结论：\(g_k(t_j)\) 对每个 \(j\) 收敛（这里收敛到 \(\sin(t_j+1)\)）</td></tr>
+<tr><td>02 读数</td><td>\(A,C\le\varepsilon\) 靠"同一个函数、距离 \(\le\delta\)"；\(B&lt;\varepsilon\) 靠"同一个网点、下标够大"；和 \(&lt;3\varepsilon\)</td><td>③ 取 \(\delta=\varepsilon/M\)、有限 \(\delta\)-网、\(N\) 使 \(k,l\ge N\) 时网点上差 \(&lt;\varepsilon\)，再三角不等式</td></tr>
+<tr><td>02 滑杆 \(s\)</td><td>\(s\) 任意走，三项和始终 \(&lt;3\varepsilon\)</td><td>③ 的结论：\(\|g_k-g_l\|_\infty\le3\varepsilon\)，与 \(s\) 无关 ⇒ 一致 Cauchy</td></tr>
+</table>
+
+<div class="note b"><p style="margin:0"><strong>三句要记：</strong>① 对角线的每一行只多管一个点，靠"子列的子列"把可数多个约束一次满足；② 从"每个网点上收敛"升级到"整个区间上一致 Cauchy"，靠的是<strong>等度连续</strong>把两点之间的差用 \(\delta\) 控住——没有它，\(\{f_n(t)=\sin(nt)\}\) 一致有界也白搭；③ \(3\varepsilon\) 的三项各管一件事：\(A,C\) 管"函数自己的振荡"，\(B\) 管"不同函数在网点上的差"。</p></div>
+
+<div class="note a"><p style="margin:0"><strong>和 FA-Z1L 实验台的分工：</strong>定理 4.2（\(\varepsilon\)-球覆盖）、定理 5.2（嵌套球取 Cauchy 列）、定理 4.4（Riesz 引理）在 <a href="零基础专题1-实验台-球覆盖与列.html">FA-Z1L 实验台</a>；上面两个实验补的是定理 4.3 的证明。</p></div>
+
+
 <div class="box thm">
 <div class="h"><span class="n">定理 4.4</span><span class="t">Riesz 引理</span></div>
 <p>设 \(M\) 是赋范空间 \(X\) 的真闭子空间，\(0&lt;\varepsilon&lt;1\)。则存在 \(x\in X\)，\(\|x\|=1\)，使 \(\operatorname{dist}(x,M)&gt;1-\varepsilon\)。</p>
@@ -469,7 +558,7 @@ $$\begin{aligned}&0&lt;r_{n+1}&lt;\min(r_n/2,\,2^{-(n+1)}),\\&\overline B(x_{n+1
 
 <footer>
 <p>FA-Z1 距离空间与 Banach 空间。前置：数学分析（极限、一致收敛、Weierstrass 逼近）+ 实变函数（测度、Lᵖ、Fatou、控制收敛）。下一专题：FA-Z2 有界线性算子。</p>
-<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+<p>版式「靛纸」沿用 FA 系列；§04 实验台（定理 4.3 证明可视化）由页内脚本实时计算，读数由工作区脚本 <span class="mono">verify_readout_fa_z1a.js</span> 独立对账；其余部分只依赖公式渲染。</p>
 </footer>
 
 <div class="pager">
@@ -478,5 +567,291 @@ $$\begin{aligned}&0&lt;r_{n+1}&lt;\min(r_n/2,\,2^{-(n+1)}),\\&\overline B(x_{n+1
 </div>
 
 </div>
+<script>
+
+(function(){
+'use strict';
+var T = [0.125, 0.375, 0.625, 0.875];
+var ETA = [0.03125, 0.01875, 0.01125, 0.00675];
+var NN = 2000000;
+var ROWS = null, DIAG = null;
+
+function el(id){ return document.getElementById(id); }
+
+function build(){
+  if (ROWS) return;
+  var rows = [], row = new Array(NN);
+  for (var i = 0; i < NN; i++) row[i] = i + 1;
+  for (var j = 0; j < 4; j++) {
+    var c = Math.sin(T[j] + 1), e = ETA[j], nr = [];
+    for (var k = 0; k < row.length; k++) {
+      var n = row[k];
+      if (Math.abs(Math.sin(T[j] + n) - c) < e) nr.push(n);
+    }
+    rows.push(nr); row = nr;
+  }
+  ROWS = rows;
+  DIAG = [rows[0][0], rows[1][1], rows[2][2], rows[3][3]];
+}
+
+function g(k, t){ return Math.sin(t + DIAG[k]); }
+
+function buildTable(){
+  var html = '<table class="dg"><tr><th>行＼列</th><th>k=1</th><th>k=2</th><th>k=3</th><th>k=4</th></tr>';
+  for (var j = 0; j < 4; j++) {
+    html += '<tr><th>第 ' + (j + 1) + ' 行<br><span>约束 t' + (j + 1) + '</span></th>';
+    for (var k = 0; k < 4; k++) {
+      var v = ROWS[j][k];
+      html += '<td' + (j === k ? ' class="d"' : '') + '>' + (v === undefined ? '—' : v) + '</td>';
+    }
+    html += '</tr>';
+  }
+  html += '</table>';
+  el('tbl-diag').innerHTML = html;
+}
+
+function label(ctx, s, x, y, color, size){
+  ctx.fillStyle = color; ctx.font = (size || 11.5) + 'px ui-monospace,Consolas,monospace';
+  ctx.fillText(s, x, y);
+}
+
+var COL = ['#3d4fa3', '#7a4fa3', '#9a6b1f', '#1f7a8c'];
+
+function drawDiag(){
+  var m = Math.min(4, Math.max(1, parseInt(el('s-m').value, 10) || 4));
+  var j = Math.min(3, Math.max(0, (parseInt(el('s-j').value, 10) || 4) - 1));
+  var cv = el('cv-diag'), ctx = cv.getContext('2d');
+  var W = 600, H = 300, L = 44, R = 14, TP = 18, B = 30;
+  var YMIN = 0.80, YMAX = 1.02;
+  function X(t){ return L + t * (W - L - R); }
+  function Y(v){ return TP + (YMAX - v) / (YMAX - YMIN) * (H - TP - B); }
+  ctx.clearRect(0, 0, W, H);
+  ctx.lineWidth = 1;
+  for (var v = 0.80; v <= 1.001; v += 0.05) {
+    ctx.strokeStyle = '#e7eaf4';
+    ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(W - R, Y(v)); ctx.stroke();
+    label(ctx, v.toFixed(2), 8, Y(v) + 4, '#5a6078', 10.5);
+  }
+  for (var a = 0; a < 4; a++) {
+    ctx.strokeStyle = (a === j) ? '#9a6b1f' : '#d8dcee';
+    ctx.setLineDash(a === j ? [4, 3] : [2, 3]);
+    ctx.beginPath(); ctx.moveTo(X(T[a]), TP); ctx.lineTo(X(T[a]), H - B); ctx.stroke();
+    ctx.setLineDash([]);
+    label(ctx, 't' + (a + 1), X(T[a]) - 6, H - B + 15, (a === j) ? '#9a6b1f' : '#5a6078', 10.5);
+  }
+  for (var k = 0; k < m; k++) {
+    ctx.strokeStyle = COL[k]; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (var q = 0; q <= 240; q++) {
+      var t = q / 240, y = g(k, t);
+      if (q === 0) ctx.moveTo(X(t), Y(y)); else ctx.lineTo(X(t), Y(y));
+    }
+    ctx.stroke();
+    for (var b = 0; b < 4; b++) {
+      ctx.fillStyle = COL[k];
+      ctx.beginPath(); ctx.arc(X(T[b]), Y(g(k, T[b])), 3, 0, 6.2832); ctx.fill();
+    }
+    var lx = 436 + (k % 2) * 78, ly = 232 + Math.floor(k / 2) * 14;
+    label(ctx, 'g' + (k + 1) + ' n=' + DIAG[k], lx, ly, COL[k], 10.5);
+  }
+  ctx.strokeStyle = '#1e2440'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(L, H - B); ctx.lineTo(W - R, H - B); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(L, TP); ctx.lineTo(L, H - B); ctx.stroke();
+  label(ctx, 't', W - R - 4, H - B + 15, '#1e2440', 11);
+  label(ctx, 'sin(t+n)', 6, 13, '#5a6078', 10.5);
+  label(ctx, '（y 轴放大到 [0.80, 1.02]）', 56, 13, '#5a6078', 10.5);
+}
+
+function updDiag(){
+  var m = Math.min(4, Math.max(1, parseInt(el('s-m').value, 10) || 4));
+  var j = Math.min(3, Math.max(0, (parseInt(el('s-j').value, 10) || 4) - 1));
+  el('v-m').textContent = m;
+  el('v-j').textContent = j + 1;
+  var lens = [], ds = [], a;
+  for (a = 0; a < m; a++) { lens.push(ROWS[a].length); ds.push(DIAG[a]); }
+  el('r-rowlen').textContent = lens.join(' / ');
+  el('r-diag').textContent = ds.join(', ');
+  el('r-tj').textContent = T[j].toFixed(3);
+  el('r-bound').textContent = (2 * ETA[j]).toFixed(4);
+  var vals = [];
+  for (a = 0; a < m; a++) vals.push(g(a, T[j]));
+  var spread = Math.max.apply(null, vals) - Math.min.apply(null, vals);
+  el('r-spread').textContent = spread.toFixed(4);
+  el('r-ok').textContent = (spread <= 2 * ETA[j] + 1e-12) ? '✓ 成立' : '✗ 不成立';
+  var mx = 0;
+  for (a = 0; a < m; a++) for (var b = 0; b < m; b++) {
+    var d = 2 * Math.abs(Math.sin((DIAG[a] - DIAG[b]) / 2));
+    if (d > mx) mx = d;
+  }
+  el('r-sup').textContent = mx.toFixed(4);
+  drawDiag();
+}
+
+var DELTA = 0.125, EPS = 0.125;
+
+function upd3(){
+  var s = parseFloat(el('s-s').value); if (!isFinite(s)) s = 0.3;
+  s = Math.min(1, Math.max(0, s));
+  var k = Math.min(4, Math.max(1, parseInt(el('s-k').value, 10) || 4)) - 1;
+  var l = Math.min(4, Math.max(1, parseInt(el('s-l').value, 10) || 1)) - 1;
+  el('v-s').textContent = s.toFixed(3);
+  el('v-k').textContent = k + 1;
+  el('v-l').textContent = l + 1;
+  var js = 0, best = 9;
+  for (var i = 0; i < 4; i++) {
+    var d = Math.abs(s - T[i]);
+    if (d < best) { best = d; js = i; }
+  }
+  var ts = T[js];
+  var A = Math.abs(g(k, s) - g(k, ts));
+  var B = Math.abs(g(k, ts) - g(l, ts));
+  var C = Math.abs(g(l, ts) - g(l, s));
+  var sum = A + B + C;
+  el('r-delta').textContent = DELTA.toFixed(3);
+  el('r-eps').textContent = EPS.toFixed(3);
+  el('r-ts').textContent = ts.toFixed(3);
+  el('r-dist').textContent = Math.abs(s - ts).toFixed(4);
+  el('r-A').textContent = A.toFixed(4);
+  el('r-B').textContent = B.toFixed(4);
+  el('r-C').textContent = C.toFixed(4);
+  el('r-sum').textContent = sum.toFixed(4);
+  el('r-3eps').textContent = (3 * EPS).toFixed(3);
+  var okA = A <= EPS + 1e-12, okB = B < EPS, okC = C <= EPS + 1e-12, okS = sum < 3 * EPS;
+  el('r-chk').textContent = (okA ? 'A≤ε✓' : 'A≤ε✗') + ' ' + (okB ? 'B<ε✓' : 'B<ε✗') + ' ' + (okC ? 'C≤ε✓' : 'C≤ε✗') + ' ' + (okS ? '和<3ε✓' : '和<3ε✗');
+  draw3(s, k, l, ts, js, A, B, C);
+}
+
+function arrow(ctx, x, y1, y2, color){
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, y2); ctx.stroke();
+  var sgn = y2 > y1 ? 1 : -1;
+  ctx.beginPath(); ctx.moveTo(x, y2); ctx.lineTo(x - 4, y2 - 7 * sgn); ctx.lineTo(x + 4, y2 - 7 * sgn); ctx.closePath(); ctx.fill();
+}
+
+function draw3(s, k, l, ts, js, A, B, C){
+  var cv = el('cv-3eps'), ctx = cv.getContext('2d');
+  var W = 600, H = 420, L = 36, R = 16;
+  ctx.clearRect(0, 0, W, H);
+  function X(t){ return L + t * (W - L - R); }
+  var yAx = 62;
+  // 顶条：四个 δ-球盖住 [0,1]
+  for (var i = 0; i < 4; i++) {
+    var a = Math.max(0, T[i] - DELTA), b = Math.min(1, T[i] + DELTA);
+    ctx.fillStyle = 'rgba(61,79,163,0.10)';
+    ctx.fillRect(X(a), 34, X(b) - X(a), 36);
+    ctx.strokeStyle = '#b9c0dd'; ctx.lineWidth = 1;
+    ctx.strokeRect(X(a), 34, X(b) - X(a), 36);
+    ctx.beginPath(); ctx.arc(X(T[i]), yAx, 2.5, 0, 6.2832); ctx.fillStyle = '#3d4fa3'; ctx.fill();
+    label(ctx, 't' + (i + 1), X(T[i]) - 7, 86, '#5a6078', 10.5);
+  }
+  ctx.strokeStyle = '#1e2440'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(L, yAx); ctx.lineTo(W - R, yAx); ctx.stroke();
+  ctx.strokeStyle = '#9a6b1f'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(X(s), 22); ctx.lineTo(X(s), 80); ctx.stroke();
+  label(ctx, 's', X(s) - 3, 16, '#9a6b1f', 11.5);
+  ctx.fillStyle = '#3d4fa3';
+  ctx.beginPath(); ctx.arc(X(ts), yAx, 5, 0, 6.2832); ctx.fill();
+  label(ctx, 't*', X(ts) - 6, 102, '#3d4fa3', 11);
+  label(ctx, '|s − t*| = ' + Math.abs(s - ts).toFixed(3) + '  ≤  δ = ' + DELTA.toFixed(3), L, 18, '#5a6078', 11);
+
+  // 左下：值链（固定槽位，不按比例）
+  var slots = [160, 214, 268, 322];
+  var v = [g(k, s), g(k, ts), g(l, ts), g(l, s)];
+  var names = ['g_k(s)', 'g_k(t*)', 'g_l(t*)', 'g_l(s)'];
+  var cols = ['#9a6b1f', '#3d4fa3', '#3d4fa3', '#9a6b1f'];
+  label(ctx, '值链（不按比例）', 34, 132, '#5a6078', 10.5);
+  var xA = 78;
+  ctx.strokeStyle = '#e7eaf4'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(xA, slots[0]); ctx.lineTo(xA, slots[3]); ctx.stroke();
+  var segs = [['A', A, '#9a6b1f'], ['B', B, '#3d4fa3'], ['C', C, '#9a6b1f']];
+  for (var q = 0; q < 3; q++) {
+    arrow(ctx, xA, slots[q] + 7, slots[q + 1] - 7, segs[q][2]);
+    label(ctx, segs[q][0] + ' = ' + segs[q][1].toFixed(4), 4, (slots[q] + slots[q + 1]) / 2 + 4, segs[q][2], 10.5);
+  }
+  for (q = 0; q < 4; q++) {
+    ctx.fillStyle = cols[q];
+    ctx.beginPath(); ctx.arc(xA, slots[q], 4, 0, 6.2832); ctx.fill();
+    label(ctx, names[q] + ' = ' + v[q].toFixed(4), xA + 14, slots[q] + 4, cols[q], 11);
+  }
+
+  // 右下：曲线（y 轴放大）
+  var XL = 368, XR = 584, YT = 152, YB = 344;
+  function Xc(t){ return XL + t * (XR - XL); }
+  function Yc(val){ return YT + (1.02 - val) / 0.22 * (YB - YT); }
+  ctx.strokeStyle = '#e7eaf4'; ctx.lineWidth = 1;
+  for (var gv = 0.80; gv <= 1.001; gv += 0.05) {
+    ctx.beginPath(); ctx.moveTo(XL, Yc(gv)); ctx.lineTo(XR, Yc(gv)); ctx.stroke();
+    label(ctx, gv.toFixed(2), XL - 30, Yc(gv) + 4, '#5a6078', 10);
+  }
+  ctx.strokeStyle = '#d8dcee';
+  ctx.beginPath(); ctx.moveTo(Xc(s), YT); ctx.lineTo(Xc(s), YB); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(Xc(ts), YT); ctx.lineTo(Xc(ts), YB); ctx.stroke();
+  var cs = ['#3d4fa3', '#7a4fa3'];
+  var kk = [k, l];
+  for (var c = 0; c < 2; c++) {
+    ctx.strokeStyle = cs[c]; ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (var z = 0; z <= 160; z++) {
+      var t = z / 160, y = g(kk[c], t);
+      if (z === 0) ctx.moveTo(Xc(t), Yc(y)); else ctx.lineTo(Xc(t), Yc(y));
+    }
+    ctx.stroke();
+  }
+  var pts = [[s, v[0], '#9a6b1f'], [s, v[3], '#9a6b1f'], [ts, v[1], '#3d4fa3'], [ts, v[2], '#3d4fa3']];
+  for (var p = 0; p < 4; p++) {
+    ctx.fillStyle = pts[p][2];
+    ctx.beginPath(); ctx.arc(Xc(pts[p][0]), Yc(pts[p][1]), 3.5, 0, 6.2832); ctx.fill();
+  }
+  label(ctx, '曲线（y 轴放大）', XL, 144, '#5a6078', 10);
+  label(ctx, 'g_k', Xc(0.02), Yc(g(k, 0.02)) - 8, '#3d4fa3', 10.5);
+  label(ctx, 'g_l', Xc(0.30), Yc(g(l, 0.30)) - 8, '#7a4fa3', 10.5);
+
+  // 底部：堆叠条 A+B+C vs 3ε
+  var bx = 40, bw = W - R - bx, by = 382, bh = 12;
+  var scale = bw / (3 * EPS);
+  ctx.fillStyle = '#f7f8fd'; ctx.fillRect(bx, by, bw, bh);
+  ctx.strokeStyle = '#b9c0dd'; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
+  var xs = bx, parts = [[A, '#9a6b1f'], [B, '#3d4fa3'], [C, '#9a6b1f']];
+  for (q = 0; q < 3; q++) {
+    var ww = parts[q][0] * scale;
+    ctx.fillStyle = parts[q][1]; ctx.fillRect(xs, by, ww, bh); xs += ww;
+  }
+  label(ctx, 'A+B+C = ' + (A + B + C).toFixed(4) + '   <   3ε = ' + (3 * EPS).toFixed(3) + '   （条长按 3ε 归一）', bx, by + bh + 17, '#1e2440', 11);
+}
+
+/* ---------- 绑定 ---------- */
+el('s-m').addEventListener('input', updDiag);
+el('s-j').addEventListener('input', updDiag);
+el('s-s').addEventListener('input', upd3);
+el('s-k').addEventListener('input', upd3);
+el('s-l').addEventListener('input', upd3);
+
+/* ---------- 初始化 ---------- */
+build();
+buildTable();
+updDiag();
+upd3();
+
+/* 暴露给闸门（浏览器里无副作用） */
+window.FAZ1A = {
+  T: T, ETA: ETA, DIAG: DIAG, DELTA: DELTA, EPS: EPS,
+  rowLens: function(){ return ROWS.map(function(r){ return r.length; }); },
+  g: g,
+  spread: function(m, j){
+    var vals = [];
+    for (var a = 0; a < m; a++) vals.push(g(a, T[j]));
+    return Math.max.apply(null, vals) - Math.min.apply(null, vals);
+  },
+  supPair: function(m){
+    var mx = 0;
+    for (var a = 0; a < m; a++) for (var b = 0; b < m; b++) {
+      var d = 2 * Math.abs(Math.sin((DIAG[a] - DIAG[b]) / 2));
+      if (d > mx) mx = d;
+    }
+    return mx;
+  }
+};
+})();
+</script>
 </body>
 </html>

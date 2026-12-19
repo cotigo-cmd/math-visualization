@@ -106,6 +106,30 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
  .box{padding:10px 13px 12px}
 }
 @media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+/* 内嵌实验台（canvas + 读数） */
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:22px 0;padding:16px 20px 18px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.lab-head .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);border-radius:4px;padding:2px 8px;letter-spacing:.04em}
+.lab-head .t{font-size:15.5px;font-weight:680}
+.lab-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fbfcff;border:1px solid var(--line);border-radius:8px;touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 2px}
+.ctrl{display:flex;align-items:center;gap:7px;font-size:13px}
+.ctrl label{color:var(--ink2);white-space:nowrap}
+.ctrl .nm{font-family:var(--mono);color:var(--ink);min-width:52px}
+input[type=range]{width:128px;accent-color:var(--indigo)}
+.readouts{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;border-bottom:1px dotted var(--grid);padding:3px 0}
+.ro .k{color:var(--ink2)}
+.ro .v{font-family:var(--mono);font-weight:600;text-align:right}
+.dgwrap{overflow-x:auto;margin:10px 0 2px}
+table.dg{border-collapse:collapse;font-family:var(--mono);font-size:12.6px;min-width:340px}
+table.dg th,table.dg td{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.dg th{background:#f7f8fd;color:var(--ink2);font-weight:600}
+table.dg th span{font-weight:400;font-size:11px;font-family:inherit}
+table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
+@media(max-width:640px){.lab{padding:12px 12px 14px}.readouts{grid-template-columns:1fr}}
+@media print{.lab{page-break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -207,6 +231,109 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <p class="pf"><b>用法</b>① 2025 六(1)：正 \(\Leftarrow\) 取 \(S=\sqrt T\)；② 极分解 \(T=U|T|\)，\(|T|=(T^*T)^{1/2}\)；③ 判断"\(T\) 可逆 \(\Leftrightarrow\) 0 不在 \(\sigma(T)\)"。</p>
 </div>
 
+<h3 id="viz">实验台：实对称 \(2\times2\) 的谱定理——特征值实、特征向量正交、二次型被夹住</h3>
+<p>取 \(A=\begin{pmatrix}a&b\\b&c\end{pmatrix}\)（自伴）。三件事可验证：① 特征值 \(\lambda_1\ge\lambda_2\) 都是实数；② 对应的特征向量 \(v_1\perp v_2\)，可正交归一；③ <strong>谱分解</strong> \(A=\lambda_1v_1v_1^{\mathsf T}+\lambda_2v_2v_2^{\mathsf T}\)，并且对单位向量 \(x\)，\(\lambda_2\le x^{\mathsf T}Ax\le\lambda_1\)（Rayleigh 商被夹住），\(A\) 正 \(\Leftrightarrow\lambda_2\ge0\)。</p>
+<div class="lab">
+<div class="lab-head"><span class="no">实验</span><span class="t">单位圆 \(\to\) 椭圆：两条半轴就是 \(|\lambda_1|,|\lambda_2|\)，方向是 \(v_1,v_2\)</span></div>
+<p class="lab-sub">灰虚线是单位圆，蓝线是像 \(A(\cos\theta,\sin\theta)\)；紫箭头 \(Av_1=\lambda_1v_1\)，橙箭头 \(Av_2=\lambda_2v_2\)；灰细线是两条特征方向。读数由页面脚本实时算。</p>
+<canvas id="cv-z7" width="600" height="320"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>a</label><input type="range" id="z7-a" min="-2" max="2" step="0.1" value="1.4"><span class="nm" id="z7-va"></span></div>
+ <div class="ctrl"><label>b</label><input type="range" id="z7-b" min="-2" max="2" step="0.1" value="0.8"><span class="nm" id="z7-vb"></span></div>
+ <div class="ctrl"><label>c</label><input type="range" id="z7-c" min="-2" max="2" step="0.1" value="0.6"><span class="nm" id="z7-vc"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">λ₁（大）</span><span class="v" id="z7-l1"></span></div>
+ <div class="ro"><span class="k">λ₂（小）</span><span class="v" id="z7-l2"></span></div>
+ <div class="ro"><span class="k">v₁</span><span class="v" id="z7-v1"></span></div>
+ <div class="ro"><span class="k">v₂</span><span class="v" id="z7-v2"></span></div>
+ <div class="ro"><span class="k">⟨v₁, v₂⟩（应为 0）</span><span class="v" id="z7-orth"></span></div>
+ <div class="ro"><span class="k">谱分解重构误差 max|A − λ₁v₁v₁ᵀ − λ₂v₂v₂ᵀ|</span><span class="v" id="z7-rec"></span></div>
+ <div class="ro"><span class="k">Rayleigh 商采样 min / max（720 点）</span><span class="v" id="z7-ray"></span></div>
+ <div class="ro"><span class="k">检验：λ₂ ≤ xᵀAx ≤ λ₁</span><span class="v" id="z7-ok"></span></div>
+ <div class="ro"><span class="k">正算子？</span><span class="v" id="z7-pos"></span></div>
+</div>
+<p class="hint">① 拖 \(b\)：两条特征方向跟着转，但永远垂直（\(\langle v_1,v_2\rangle=0\)）；\(b=0\) 时退化为坐标轴。② 拖 \(a,c\) 让 \(\lambda_2\) 变负：\(A\) 不再正，\(x^{\mathsf T}Ax\) 出现负值（"正算子 \(\Leftrightarrow\) 特征值全 \(\ge0\)"）。③ 谱分解就是"把 \(A\) 拆成两个秩 1 投影的加权和"：\(\lambda_1,\lambda_2\) 是权重，\(v_iv_i^{\mathsf T}\) 是到 \(v_i\) 方向的正交投影。</p>
+</div>
+<script>
+(function(){
+'use strict';
+function el(id){ return document.getElementById(id); }
+function eig(a,b,c){
+  var m=(a+c)/2, d=Math.sqrt((a-c)*(a-c)/4+b*b);
+  var l1=m+d, l2=m-d, v1, v2;
+  if (Math.abs(b)>1e-12){
+    var n1=Math.sqrt(b*b+(l1-a)*(l1-a)); v1=[b/n1,(l1-a)/n1];
+    var n2=Math.sqrt(b*b+(l2-a)*(l2-a)); v2=[b/n2,(l2-a)/n2];
+  } else {
+    if (a>=c){ v1=[1,0]; v2=[0,1]; } else { v1=[0,1]; v2=[1,0]; }
+  }
+  return { l1:l1, l2:l2, v1:v1, v2:v2 };
+}
+function f4(x){ return (Math.abs(x)<1e-12?0:x).toFixed(4); }
+function f2(x){ return (Math.abs(x)<1e-12?0:x).toFixed(2); }
+function draw(a,b,c,E){
+  var cv=el('cv-z7'), ctx=cv.getContext('2d'), W=600, H=320, cx=W/2, cy=H/2, SC=70;
+  function X(v){ return cx+v*SC; } function Y(v){ return cy-v*SC; }
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle='#e7eaf4'; ctx.lineWidth=1;
+  for (var g=-4;g<=4;g++){ ctx.beginPath(); ctx.moveTo(X(g*0.5),0); ctx.lineTo(X(g*0.5),H); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0,Y(g*0.5)); ctx.lineTo(W,Y(g*0.5)); ctx.stroke(); }
+  ctx.strokeStyle='#1e2440'; ctx.lineWidth=1.2;
+  ctx.beginPath(); ctx.moveTo(0,cy); ctx.lineTo(W,cy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx,0); ctx.lineTo(cx,H); ctx.stroke();
+  ctx.strokeStyle='#b9c0dd'; ctx.lineWidth=1.4; ctx.setLineDash([4,3]);
+  ctx.beginPath(); ctx.arc(cx,cy,SC,0,6.2832); ctx.stroke(); ctx.setLineDash([]);
+  // 特征方向
+  ctx.strokeStyle='#c9cde0'; ctx.lineWidth=1.2;
+  [E.v1,E.v2].forEach(function(v){ ctx.beginPath(); ctx.moveTo(X(-1.7*v[0]),Y(-1.7*v[1])); ctx.lineTo(X(1.7*v[0]),Y(1.7*v[1])); ctx.stroke(); });
+  // 像椭圆
+  ctx.strokeStyle='#3d4fa3'; ctx.lineWidth=2; ctx.beginPath();
+  for (var i=0;i<=360;i++){ var t=i*Math.PI/180, x=Math.cos(t), y=Math.sin(t);
+    var u=a*x+b*y, w=b*x+c*y; if (i===0) ctx.moveTo(X(u),Y(w)); else ctx.lineTo(X(u),Y(w)); }
+  ctx.stroke();
+  // Av1, Av2
+  function arrow(v, l, col){
+    var ex=l*v[0], ey=l*v[1];
+    ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(X(ex),Y(ey)); ctx.stroke();
+    var dx=X(ex)-cx, dy=Y(ey)-cy, L=Math.sqrt(dx*dx+dy*dy)||1; dx/=L; dy/=L;
+    ctx.beginPath(); ctx.moveTo(X(ex),Y(ey)); ctx.lineTo(X(ex)-9*dx+4.5*dy, Y(ey)-9*dy-4.5*dx);
+    ctx.lineTo(X(ex)-9*dx-4.5*dy, Y(ey)-9*dy+4.5*dx); ctx.closePath(); ctx.fill();
+  }
+  arrow(E.v1, E.l1, '#7a4fa3');
+  arrow(E.v2, E.l2, '#9a6b1f');
+  ctx.fillStyle='#5a6078'; ctx.font='11px ui-monospace,Consolas,monospace';
+  ctx.fillText('Av₁ = λ₁v₁', 12, 20); ctx.fillText('Av₂ = λ₂v₂', 12, 36);
+  ctx.fillText('A(单位圆)', W-96, 20);
+}
+function upd(){
+  var a=parseFloat(el('z7-a').value)||0, b=parseFloat(el('z7-b').value)||0, c=parseFloat(el('z7-c').value)||0;
+  el('z7-va').textContent=a.toFixed(1); el('z7-vb').textContent=b.toFixed(1); el('z7-vc').textContent=c.toFixed(1);
+  var E=eig(a,b,c), v1=E.v1, v2=E.v2;
+  var orth=v1[0]*v2[0]+v1[1]*v2[1];
+  var rec=0;
+  var r00=E.l1*v1[0]*v1[0]+E.l2*v2[0]*v2[0], r01=E.l1*v1[0]*v1[1]+E.l2*v2[0]*v2[1], r11=E.l1*v1[1]*v1[1]+E.l2*v2[1]*v2[1];
+  rec=Math.max(Math.abs(a-r00), Math.abs(b-r01), Math.abs(c-r11));
+  var mn=1e9, mx=-1e9;
+  for (var i=0;i<720;i++){ var t=i*Math.PI/360, x=Math.cos(t), y=Math.sin(t);
+    var q=a*x*x+2*b*x*y+c*y*y; if (q<mn) mn=q; if (q>mx) mx=q; }
+  el('z7-l1').textContent=f4(E.l1); el('z7-l2').textContent=f4(E.l2);
+  el('z7-v1').textContent='('+f2(v1[0])+', '+f2(v1[1])+')';
+  el('z7-v2').textContent='('+f2(v2[0])+', '+f2(v2[1])+')';
+  el('z7-orth').textContent=f4(orth);
+  el('z7-rec').textContent=f4(rec);
+  el('z7-ray').textContent=f4(mn)+' / '+f4(mx);
+  el('z7-ok').textContent=(mn>=E.l2-0.01 && mx<=E.l1+0.01)?'✓ 成立':'✗ 不成立';
+  el('z7-pos').textContent=(E.l2>1e-12)?'正定（λ₂ > 0）':((E.l2>=-1e-12)?'半正定（λ₂ = 0）':'不是正算子（λ₂ < 0）');
+  draw(a,b,c,E);
+}
+['z7-a','z7-b','z7-c'].forEach(function(id){ el(id).addEventListener('input', upd); });
+upd();
+window.FAZ7 = { eig:eig };
+})();
+</script>
+
 <h2 id="s06"><span class="no">06</span>真题落点</h2>
 <ul>
 <li><strong>2024 六（12 分）</strong>：(1) 极化 → 正规；(2) 正规 ⇒ \(Tx=\lambda x\Rightarrow T^*x=\bar\lambda x\) → 正交；(3) 等距延拓 + 核上补恒等 → 酉 \(U\)，\(T^*=UT\)。<a href="期末复习指南.html#q24-6">三块式 →</a></li>
@@ -255,7 +382,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <footer>
 <p>FA-Z7 自伴、正规、正算子与谱定理。至此七个专题全部上线；回到 <a href="零基础专题0-学习路线与专题地图.html">FA-Z0</a> 用覆盖表做整卷验收。</p>
-<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+<p>版式「靛纸」沿用 FA 系列；「真题落点」前的实验台（实对称 2×2 的谱定理（正交特征向量 + 谱分解 + Rayleigh））由页内脚本实时计算（canvas + 读数），读数由工作区脚本 <span class="mono">verify_readout_fa_z7.js</span> 独立对账；其余部分只依赖公式渲染。</p>
 </footer>
 
 <div class="pager">

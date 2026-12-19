@@ -329,10 +329,12 @@ $$\begin{aligned}|g_k(s)-g_l(s)|&\le|g_k(s)-g_k(t_{j_i})|\\&\quad+|g_k(t_{j_i})-
 <div class="box thm">
 <div class="h"><span class="n">定理 4.4</span><span class="t">Riesz 引理</span></div>
 <p>设 \(M\) 是赋范空间 \(X\) 的真闭子空间，\(0&lt;\varepsilon&lt;1\)。则存在 \(x\in X\)，\(\|x\|=1\)，使 \(\operatorname{dist}(x,M)&gt;1-\varepsilon\)。</p>
-<p class="pf"><b>证明</b>取 \(y\notin M\)（\(M\) 真子空间）。因 \(M\) 闭，\(d:=\operatorname{dist}(y,M)=\inf_{m\in M}\|y-m\|&gt;0\)。由下确界定义取 \(m_0\in M\) 使 \(\|y-m_0\|&lt;d/\varepsilon\)。令
+<p class="pf"><b>证明</b>取 \(y\notin M\)（\(M\) 真子空间）。因 \(M\) 闭，\(d:=\operatorname{dist}(y,M)=\inf_{m\in M}\|y-m\|&gt;0\)。由下确界定义（\(d\) 是下确界，比 \(d\) 大一点的数都取得到）取 \(m_0\in M\) 使 \(\|y-m_0\|&lt;\dfrac{d}{1-\varepsilon}\)。令
 $$x=\frac{y-m_0}{\|y-m_0\|},\qquad\|x\|=1$$
 对任意 \(m\in M\)，点 \(m_0+\|y-m_0\|\,m\) 属于 \(M\)，故由 \(d=\operatorname{dist}(y,M)\) 有 \(\|y-(m_0+\|y-m_0\|m)\|\ge d\)。于是
-$$\begin{aligned}\|x-m\|&=\frac{\|y-m_0-\|y-m_0\|m\|}{\|y-m_0\|}\\&\ge\frac{d}{\|y-m_0\|}&gt;\varepsilon\end{aligned}$$</p>
+$$\begin{aligned}\|x-m\|&=\frac{\|y-m_0-\|y-m_0\|m\|}{\|y-m_0\|}\\&\ge\frac{d}{\|y-m_0\|}&gt;1-\varepsilon\end{aligned}$$</p>
+<p class="pf">最后一步即 \(\|y-m_0\|&lt;d/(1-\varepsilon)\) ⟺ \(d/\|y-m_0\|&gt;1-\varepsilon\)。对任意 \(m\in M\) 都有这个下界，取 inf 即得 \(\operatorname{dist}(x,M)&gt;1-\varepsilon\)。</p>
+<p class="pf"><b>易错点</b>结论是 \(&gt;1-\varepsilon\)，取 \(m_0\) 时就必须配 \(\dfrac{d}{1-\varepsilon}\)；若误写成 \(\|y-m_0\|&lt;d/\varepsilon\)，只能推出 \(&gt;\varepsilon\)——当 \(\varepsilon&lt;1/2\) 时 \(&gt;\varepsilon\) 比 \(&gt;1-\varepsilon\) 更弱，证不出结论。有的书把结论写成 \(\ge1-\varepsilon\)（把严格不等号换成 \(\le\) 取 \(m_0\) 即可），或改设 \(\theta\in(0,1)\) 写成 \(&gt;\theta\)，都是同一件事，别和 \(\varepsilon\) 混用。</p>
 <p class="pf"><b>用法</b>取 \(\varepsilon=1/2\)：从单位球里逐次挑出 \(x_n\)，使 \(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;1/2\)，于是两两距离 \(&gt;1/2\)——没有 Cauchy 子列。由此得<strong>无穷维赋范空间的单位球不列紧</strong>，也是 2024 一(3) 的"标准反例"来源。</p>
 </div>
 

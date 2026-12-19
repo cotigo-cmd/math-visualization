@@ -146,6 +146,8 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <p>学完本专题，你应当能：① 说清"完备 / 列紧 / 可分 / 稠密"各在排除什么；② 拿到一个空间，判断它完备吗、可分吗；③ 用 Arzelà–Ascoli 证某个函数集列紧；④ 用 Baire 把"某个闭集列覆盖全空间"变成"某块有内点"。</p>
 
+<div class="note b"><p style="margin:0"><strong>证明要求（哪些要会写）：</strong>本页每条定理卡都给了完整证明，<em>都要能自己写一遍</em>，没有"不考"的。与真题直接挂钩的是：命题 2.2（闭集序列刻画，处处在用）、定理 4.3（2024 一(2) 用它）、定理 5.2（2024 七、2025 二 是它的直接应用）、定理 4.4（2024 一(3) 反例的标准来源）。3.2 / 3.3 / 4.2 / 6.2 这两卷没直接考"请证明"，但属于"被问到就得会"的一档，6.2 的结论还在多题里当工具用。Z2–Z7 里以"要点"形式给的较长证明（投影定理、Riesz 表示、谱半径公式、谱定理与函数演算、Hahn–Banach 的 Zorn 论证）要求能复述主干，不要求逐字默写。</p></div>
+
 <h2 id="s01"><span class="no">01</span>从绝对值到距离：什么是距离空间</h2>
 
 <p>数学分析里说 \(x_n\to x\)，用的是 \(|x_n-x|\to0\)。把 \(|x_n-x|\) 换成任意一个"量远近"的函数 \(d(x_n,x)\)，只要它满足三条最朴素的公理，\(\varepsilon\)-\(N\) 的整套语言就照搬。</p>
@@ -249,13 +251,21 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <div class="box thm">
 <div class="h"><span class="n">定理 3.2</span><span class="t">闭子空间完备</span></div>
 <p>完备空间的闭子集（按同一距离）完备；反之，完备空间中的完备子集必闭。</p>
-<p class="pf"><b>要点</b>闭集含所有极限点；Cauchy 列在完备空间里有极限，由闭性极限落在子集里。</p>
+<p class="pf"><b>证明</b>「完备 \(\Rightarrow\) 闭子集完备」：设 \(F\subset X\) 闭，\(\{x_n\}\subset F\) 是 Cauchy 列。它在 \(X\) 中也是 Cauchy 列，由 \(X\) 完备存在 \(x\in X\) 使 \(x_n\to x\)。由命题 2.2（闭集的序列刻画）得 \(x\in F\)。所以 \(F\) 中每个 Cauchy 列都在 \(F\) 内收敛，\(F\) 完备。</p>
+<p class="pf"><b>证明（反向）</b>「\(F\) 完备 \(\Rightarrow\) \(F\) 闭」：设 \(x_n\in F\)、\(x_n\to x\)。则 \(\{x_n\}\) Cauchy；由 \(F\) 完备它在 \(F\) 内收敛到某 \(y\in F\)。但同一列在 \(X\) 中收敛到 \(x\)，极限唯一给 \(y=x\)，故 \(x\in F\)。由命题 2.2，\(F\) 闭。</p>
 </div>
 
 <div class="box thm">
 <div class="h"><span class="n">定理 3.3</span><span class="t">压缩映射原理（Banach 不动点定理）</span></div>
 <p>设 \(X\) 完备，\(T:X\to X\) 满足 \(d(Tx,Ty)\le\theta\,d(x,y)\)（\(0\le\theta&lt;1\)）。则 \(T\) 有唯一不动点 \(x^*\)，且对任意 \(x_0\)，迭代 \(x_{n+1}=Tx_n\) 收敛到 \(x^*\)。</p>
-<p class="pf"><b>要点</b>\(d(x_{n+1},x_n)\le\theta^n d(x_1,x_0)\)，几何级数给 Cauchy；完备给极限 \(x^*\)；连续性给 \(Tx^*=x^*\)；唯一性：两个不动点距离 \(\le\theta\) 倍自身。</p>
+<p class="pf"><b>证明</b>任取 \(x_0\in X\)，令 \(x_{n+1}=Tx_n\)（\(n\ge0\)）。</p>
+<p class="pf">① 压缩：\(d(x_{n+1},x_n)=d(Tx_n,Tx_{n-1})\le\theta\,d(x_n,x_{n-1})\)，反复用即 \(d(x_{n+1},x_n)\le\theta^n d(x_1,x_0)\)。</p>
+<p class="pf">② Cauchy：对 \(m&gt;n\)，反复用三角不等式，
+$$\begin{aligned}d(x_m,x_n)&\le\sum_{k=n}^{m-1}d(x_{k+1},x_k)\le\sum_{k=n}^{m-1}\theta^k d(x_1,x_0)\\&\le\frac{\theta^n}{1-\theta}\,d(x_1,x_0)\to0\end{aligned}$$
+故 \(\{x_n\}\) 是 Cauchy 列。由 \(X\) 完备，存在 \(x^*\in X\) 使 \(x_n\to x^*\)。</p>
+<p class="pf">③ 不动点：压缩映射满足 \(d(Tx,Ty)\le\theta\,d(x,y)\)，故 \(T\) 连续。在 \(x_{n+1}=Tx_n\) 两边令 \(n\to\infty\)：左端 \(x_{n+1}\to x^*\)，右端 \(Tx_n\to Tx^*\)，故 \(Tx^*=x^*\)。</p>
+<p class="pf">④ 唯一：若 \(Tx^*=x^*\)、\(Ty^*=y^*\)，则 \(d(x^*,y^*)=d(Tx^*,Ty^*)\le\theta\,d(x^*,y^*)\)，即 \((1-\theta)d(x^*,y^*)\le0\)；因 \(1-\theta&gt;0\) 得 \(d(x^*,y^*)=0\)，\(x^*=y^*\)。</p>
+<p class="pf">⑤ 误差估计：在 ② 的估计里令 \(m\to\infty\) 得 \(d(x_n,x^*)\le\frac{\theta^n}{1-\theta}d(x_1,x_0)\)。</p>
 <p class="pf"><b>用法</b>解存在唯一性定理的标准工具（ODE、积分方程）。本课程不直接考，但它是"完备 \(\Rightarrow\) 极限存在"的示范。</p>
 </div>
 
@@ -282,7 +292,9 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <div class="box thm">
 <div class="h"><span class="n">定理 4.2</span><span class="t">度量空间中的列紧判据</span></div>
 <p>（\(X\) 完备时）\(A\) 相对列紧 \(\Leftrightarrow\) \(A\) 全有界。</p>
-<p class="pf"><b>要点</b>全有界给"对角线 + 选子列"造 Cauchy 列，完备给极限。这也解释了为什么无穷维空间的有界集不列紧：单位球不全有界（Riesz 引理）。</p>
+<p class="pf"><b>证明</b>（⇒）设 \(A\) 相对列紧但存在 \(\varepsilon&gt;0\) 使 \(A\) 不能被有限个半径 \(\varepsilon\) 的球覆盖。归纳取 \(x_n\in A\)：\(x_1\) 任取；已有 \(x_1,\dots,x_{n-1}\) 时，它们为中心、半径 \(\varepsilon\) 的球盖不住 \(A\)，故可取 \(x_n\in A\) 使 \(d(x_n,x_k)\ge\varepsilon\)（\(k&lt;n\)）。这样的列两两距离 \(\ge\varepsilon\)，没有 Cauchy 子列，与相对列紧矛盾。</p>
+<p class="pf"><b>证明</b>（⇐）设 \(A\) 全有界，\(\{x_n\}\subset A\)。用半径 \(1\) 的有限个球盖住 \(A\)，必有一个含无穷多项，取出子列 \(\{x_n^{(1)}\}\) 落在某个半径 \(1\) 的球内。再对 \(\{x_n^{(1)}\}\) 用半径 \(1/2\) 的球盖，取子列 \(\{x_n^{(2)}\}\) 落在半径 \(1/2\) 的球内；如此下去得 \(\{x_n^{(k)}\}\) 落在半径 \(1/k\) 的球内，且每一列是前一列的子列。取对角线 \(y_k=x_k^{(k)}\)：当 \(m&gt;k\) 时 \(y_m,y_k\) 同在上一个半径 \(1/k\) 的球内，故 \(d(y_m,y_k)&lt;2/k\)。于是 \(\{y_k\}\) 是 Cauchy 列，由 \(X\) 完备收敛。即 \(A\) 中任一序列有收敛子列，故 \(\bar A\) 列紧。</p>
+<p class="pf"><b>推论</b>无穷维赋范空间的单位球有界但不全有界（下一条 Riesz 引理给出两两距离 \(&gt;1/2\) 的列），所以不列紧。</p>
 </div>
 
 <div class="box thm">
@@ -293,7 +305,14 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <li><strong>等度连续</strong>：\(\forall\varepsilon&gt;0,\ \exists\delta&gt;0\)，使 \(|s-t|&lt;\delta\) 时 \(|f(s)-f(t)|&lt;\varepsilon\) 对一切 \(f\in\mathcal F\) 成立（\(\delta\) 与 \(f\) 无关）；</li>
 </ol>
 <p>则 \(\mathcal F\) 在 \(C(K)\) 中相对列紧。</p>
-<p class="pf"><b>要点</b>\(K\) 可分（取有理端点）→ 对角线法取子列在有理点上收敛 → 等度连续把有理点上的收敛升级为处处一致收敛。</p>
+<p class="pf"><b>证明</b>任取序列 \(\{f_n\}\subset\mathcal F\)，要抽出在 \(\|\cdot\|_\infty\) 下收敛的子列。</p>
+<p class="pf">① <strong>\(K\) 可分</strong>：对每个 \(k\)，用半径 \(1/k\) 的球盖住 \(K\)（紧），取有限个球心；对 \(k=1,2,\dots\) 合起来得可数集 \(D=\{t_1,t_2,\dots\}\) 在 \(K\) 中稠密。</p>
+<p class="pf">② <strong>对角线</strong>：\(\{f_n(t_1)\}\) 有界（\(\le M\)），故有子列 \(\{f_n^{(1)}\}\) 在 \(t_1\) 收敛；\(\{f_n^{(1)}(t_2)\}\) 有界，再取子列 \(\{f_n^{(2)}\}\) 在 \(t_1,t_2\) 收敛；如此下去，\(\{f_n^{(k)}\}\) 在 \(t_1,\dots,t_k\) 收敛且每列是前列的子列。取对角线 \(g_k=f_k^{(k)}\)，则 \(g_k(t_j)\) 对每个 \(j\) 收敛。</p>
+<p class="pf">③ <strong>一致 Cauchy</strong>：给定 \(\varepsilon&gt;0\)，由等度连续取 \(\delta&gt;0\)，使 \(|s-t|&lt;\delta\) 时 \(|f(s)-f(t)|&lt;\varepsilon\) 对一切 \(f\in\mathcal F\)（特别对 \(g_k\)）成立。用半径 \(\delta\) 的球盖住 \(K\)，取有限个球心并从稠密集 \(D\) 中选点 \(t_{j_1},\dots,t_{j_m}\) 近似它们。因 \(g_k\) 在每个 \(t_{j_i}\) 收敛，存在 \(N\) 使 \(k,l\ge N\) 时 \(|g_k(t_{j_i})-g_l(t_{j_i})|&lt;\varepsilon\) 对 \(i=1,\dots,m\) 成立。对任意 \(s\in K\)，取 \(i\) 使 \(|s-t_{j_i}|&lt;\delta\)，则
+$$\begin{aligned}|g_k(s)-g_l(s)|&\le|g_k(s)-g_k(t_{j_i})|\\&\quad+|g_k(t_{j_i})-g_l(t_{j_i})|\\&\quad+|g_l(t_{j_i})-g_l(s)|&lt;3\varepsilon\end{aligned}$$
+故 \(\{g_k\}\) 在 \(\|\cdot\|_\infty\) 下是 Cauchy 列。</p>
+<p class="pf">④ \(C(K)\) 完备（一致收敛的连续函数列极限连续），故 \(g_k\to g\in C(K)\)。即 \(\{f_n\}\) 有子列在 \(C(K)\) 中收敛，\(\mathcal F\) 相对列紧。□</p>
+<p class="pf"><b>用法</b>结论只给"相对列紧"；两个条件里"一致有界"管住振幅，"等度连续"管住振荡——缺等度连续时反例是 \(f_n(x)=\sin nx\)：一致有界（\(\le1\)），但任一子列都不一致收敛（在 \(0\) 附近振荡），故不相对列紧。</p>
 </div>
 
 <div class="box use">
@@ -308,7 +327,10 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <div class="box thm">
 <div class="h"><span class="n">定理 4.4</span><span class="t">Riesz 引理</span></div>
 <p>设 \(M\) 是赋范空间 \(X\) 的真闭子空间，\(0&lt;\varepsilon&lt;1\)。则存在 \(x\in X\)，\(\|x\|=1\)，使 \(\operatorname{dist}(x,M)&gt;1-\varepsilon\)。</p>
-<p class="pf"><b>要点</b>取 \(y\notin M\)，\(d=\operatorname{dist}(y,M)&gt;0\)，令 \(x=(y-m_0)/\|y-m_0\|\)（\(m_0\) 近似最近点）。</p>
+<p class="pf"><b>证明</b>取 \(y\notin M\)（\(M\) 真子空间）。因 \(M\) 闭，\(d:=\operatorname{dist}(y,M)=\inf_{m\in M}\|y-m\|&gt;0\)。由下确界定义取 \(m_0\in M\) 使 \(\|y-m_0\|&lt;d/\varepsilon\)。令
+$$x=\frac{y-m_0}{\|y-m_0\|},\qquad\|x\|=1$$
+对任意 \(m\in M\)，点 \(m_0+\|y-m_0\|\,m\) 属于 \(M\)，故由 \(d=\operatorname{dist}(y,M)\) 有 \(\|y-(m_0+\|y-m_0\|m)\|\ge d\)。于是
+$$\begin{aligned}\|x-m\|&=\frac{\|y-m_0-\|y-m_0\|m\|}{\|y-m_0\|}\\&\ge\frac{d}{\|y-m_0\|}&gt;\varepsilon\end{aligned}$$</p>
 <p class="pf"><b>用法</b>取 \(\varepsilon=1/2\)：从单位球里逐次挑出 \(x_n\)，使 \(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;1/2\)，于是两两距离 \(&gt;1/2\)——没有 Cauchy 子列。由此得<strong>无穷维赋范空间的单位球不列紧</strong>，也是 2024 一(3) 的"标准反例"来源。</p>
 </div>
 
@@ -324,7 +346,10 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <div class="h"><span class="n">定理 5.2</span><span class="t">Baire 纲定理</span></div>
 <p>完备距离空间是第二纲：可数个无处稠密集之并不能盖住全空间。</p>
 <p>等价形式（做题更常用）：<strong>可数个稠密开集之交仍稠密</strong>。</p>
-<p class="pf"><b>要点</b>设 \(F_n\) 闭且无内点。取球 \(B(x_0,1)\)；\(F_1\) 无内点故含开球 \(B(x_1,r_1)\subset B(x_0,1)\setminus F_1\)，取 \(r_1&lt;1/2\)；归纳取 \(B(x_n,r_n)\subset B(x_{n-1},r_{n-1})\setminus F_n\)，\(r_n&lt;2^{-n}\)。则 \(\{x_n\}\) Cauchy（半径趋于 0），完备给 \(x_n\to x\)，且 \(x\in B(x_0,1)\setminus\bigcup F_n\)。</p>
+<p class="pf"><b>证明</b>设 \(F_n\) 闭且无内点，证 \(\bigcup_nF_n\ne X\)。任取开球 \(B(x_0,r_0)\)，\(r_0&gt;0\)。由 \(F_1\) 无内点，\(B(x_0,r_0)\setminus F_1\) 是非空开集，取 \(x_1\) 与 \(0&lt;r_1&lt;\min\{r_0/2,1/2\}\) 使
+$$\bar B(x_1,r_1)\subset B(x_0,r_0)\setminus F_1$$
+（闭球小一点放进开集里）。归纳：已有 \(x_n,r_n\)，因 \(F_{n+1}\) 无内点，存在 \(x_{n+1}\) 与 \(0&lt;r_{n+1}&lt;2^{-(n+1)}\) 使 \(\bar B(x_{n+1},r_{n+1})\subset B(x_n,r_n)\setminus F_{n+1}\)。</p>
+<p class="pf">于是 \(\{x_n\}\) 是 Cauchy 列：\(m&gt;n\) 时 \(x_m\in\bar B(x_n,r_n)\)，\(d(x_m,x_n)&lt;r_n\to0\)。由完备存在 \(x=\lim x_n\)。对每个 \(n\)，所有 \(m\ge n\) 的 \(x_m\) 都在闭球 \(\bar B(x_n,r_n)\) 里，取极限得 \(x\in\bar B(x_n,r_n)\subset X\setminus F_n\)。故 \(x\notin\bigcup_nF_n\)，且 \(x\in B(x_0,r_0)\)。这说明每个开球都含 \(\bigcup_nF_n\) 之外的点，即 \(\bigcup_nF_n\) 不稠密、更不等于 \(X\)。等价地，\(G_n=X\setminus F_n\) 稠密开，\(\bigcap_nG_n\) 稠密。□</p>
 </div>
 
 <div class="box use">
@@ -359,6 +384,9 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <div class="h"><span class="n">定理 6.2</span><span class="t">有限维 vs 无穷维</span></div>
 <p>有限维赋范空间：所有范数等价（存在 \(c,C&gt;0\) 使 \(c\|x\|_a\le\|x\|_b\le C\|x\|_a\)）、完备、单位球列紧。</p>
 <p>无穷维赋范空间：单位球<strong>不</strong>列紧（Riesz 引理）；完备性必须单独验证。</p>
+<p class="pf"><b>证明（有限维）</b>取基 \(e_1,\dots,e_n\)，对 \(x=\sum c_ie_i\) 记 \(\|x\|_0=\sum|c_i|\)。由三角不等式 \(\|x\|\le C\|x\|_0\)，\(C=\max_i\|e_i\|\)。反向：\(\psi(c)=\|\sum c_ie_i\|\) 在 \(\mathbb R^n\) 的紧集 \(\{\|c\|_1=1\}\) 上连续，且由线性无关恒正，故有正的最小值 \(m&gt;0\)，于是 \(\|x\|\ge m\|x\|_0\)。两向合起来：任意两个范数等价。</p>
+<p class="pf">由此（1）<strong>完备</strong>：\(\mathbb R^n\) 按 \(\|\cdot\|_0\) 完备，等价范数不改变收敛列与 Cauchy 列，故有限维赋范空间完备。（2）<strong>单位球列紧</strong>：按 \(\|\cdot\|_0\) 的闭有界集紧（Heine–Borel），等价范数下仍紧。</p>
+<p class="pf"><b>证明（无穷维）</b>用 Riesz 引理（\(\varepsilon=1/2\)）逐次取 \(\|x_n\|=1\) 使 \(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;1/2\)，则 \(n&gt;m\) 时 \(\|x_n-x_m\|&gt;1/2\)，没有 Cauchy 子列。故单位球不列紧。</p>
 <p class="pf"><b>用法</b>证"某空间是 Banach"只能走 §03 的三步模板；证"单位球不列紧"直接引 Riesz 引理或举正交基。</p>
 </div>
 

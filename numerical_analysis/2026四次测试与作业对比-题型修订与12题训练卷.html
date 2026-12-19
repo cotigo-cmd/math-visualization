@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 四次测试 + 六次作业对比：题型修订与 12 题训练卷 · 数值分析 NA-R4</title>
+<!--
+  维护说明：
+  1. 复习件（NA-R4）：2026 四次单元测试（T1–T4）+ 六次作业（HW1–HW6）+ 二维实验，与 2025 A 卷、2016–2021 六套旧卷逐题对比，给出「考 / 不考」修订清单与 12 题训练卷。
+  2. 结论：2025 八题型全部保留；条件数/范数、Richardson、数值微分、加权 Gauss、正交多项式从「剔除」收回为 B 类低频保底；只有非线性方程迭代 0 次。
+  3. 训练 12 题答案由 verify_na_r4.js 数值核对（101 项）；公式由 verify_formulas.js 编译检查。
+  4. 站点内不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#faf7f1; --sheet:#fffdf8; --ink:#23201a; --muted:#6d665a;
+  --line:#e3dccd; --orange:#c2531f; --orange-soft:#fbeee5;
+  --teal:#0d6b5d; --teal-soft:#e7f3ef; --indigo:#39417e;
+  --red:#a32b1e; --red-soft:#fbeae7;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/28px 100%,
+    var(--paper);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(13,107,93,.3)}
+a:hover{border-bottom-color:var(--teal)}
+h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:21px;margin:60px 0 14px;font-weight:650;display:flex;align-items:baseline;gap:12px;
+   border-top:1px solid var(--line);padding-top:22px}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--indigo);
+  border:1px solid rgba(57,65,126,.32);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:16.5px;margin:26px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:22px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.5px;color:#4a4438;max-width:78ch}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(250,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:920px;margin:0 auto;padding:9px 22px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav a{border:0;color:var(--muted);font-family:var(--mono);font-size:12px}
+nav a:hover{color:var(--orange)}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+.cards div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.cards .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--indigo);margin:0}
+.cards .n{font-size:21px;font-weight:650;line-height:1.25;margin:4px 0 2px}
+.cards .q{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:620px;border-collapse:collapse;font-size:13.4px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);
+  padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f4efe4;font-size:12.4px;color:#5c5548;font-weight:600;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:600;color:#2c2418}
+table.grid tr.foot th,table.grid tr.foot td{background:#f4efe4;font-weight:600;border-bottom:0}
+table.grid td.num,table.grid th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+table.grid td.mono{font-family:var(--mono);font-size:12.4px;color:#4a4438}
+.up{color:var(--orange);font-weight:600}
+.down{color:var(--teal);font-weight:600}
+.note{background:var(--teal-soft);border:1px solid #c9e0d8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn{background:var(--red-soft);border:1px solid #e8c4bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn b{color:var(--red)}
+.sol{border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:10px;
+  background:var(--sheet);padding:14px 18px;margin:18px 0}
+.sol h3{margin:0 0 6px;font-size:16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.sol h3 .pt{font-family:var(--mono);font-size:11.5px;color:var(--indigo);
+  background:#eef0f8;border-radius:99px;padding:2px 8px;font-weight:500}
+.sol h3 .ck{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.sol .qbox{font-size:14px;background:#f7f2e8;border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin:8px 0 12px}
+.sol .qbox b{font-family:var(--mono);font-size:11.5px;color:var(--orange);letter-spacing:.05em;margin-right:6px}
+.sol .key{background:#f2f8f5;border:1px solid #cfe3da;border-radius:8px;padding:9px 13px;margin:12px 0;font-size:14px}
+.sol .var{font-size:13.4px;color:#4a4438;border-top:1px dashed var(--line);padding-top:9px;margin-top:12px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.tagrow span{font-family:var(--mono);font-size:11.3px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
+ol.qs{padding-left:26px}
+ol.qs li{margin:12px 0}
+.mjx{font-size:1em}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+
+.keybox{background:#fdf6ec;border:1px solid #e8d5b5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14px}
+.keybox .lab,.def .lab{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--indigo);background:#eef0f8;border-radius:99px;padding:1px 10px;margin:0 0 8px}
+.def{border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;background:var(--sheet);padding:13px 18px;margin:14px 0;font-size:14px}
+.box{border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:10px;background:var(--sheet);padding:14px 18px 10px;margin:20px 0}
+.box h3{margin:0 0 6px;font-size:16px}
+details.check{margin:10px 0 4px;border:1px solid #cfe3da;border-radius:8px;background:#f5faf7;padding:0 13px}
+details.check summary{cursor:pointer;padding:8px 0;font-weight:650;color:var(--teal);font-size:13.8px}
+details.check .ans{padding:2px 0 10px;border-top:1px dashed #cfe3da;font-size:14px}
+details.check .ans p{margin:10px 0}
+details.check .ans .boxed{font-family:var(--mono);font-size:12.6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./2025真题全解-题型对比与复习计划.html">2025 真题全解与计划</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-R4 · 2026 四次测试 × 六次作业对比 · 复习件（非教学页）</p>
+<h1>2026 四次测试 + 六次作业 vs 2025 真题：题型修订与 12 题训练卷</h1>
+<p class="lead">2026 秋又发到了第 4 次单元测试。现在手上有 <b>4 次测试 + 6 次作业 + 1 个二维实验</b>；把它们逐题归类，再和 2025 A 卷、2016–2021 六套旧卷并排，就能得到一份比只看 2025 卷更可靠的「考 / 不考」清单。结论先放这里：<b>2025 的八个题型仍全部有效，而且每个都被 2026 平时题从不同方向加深了</b>；此前被当作「剔除」的条件数证明、Richardson、数值微分、加权 Gauss、正交多项式，在 2026 测试/作业里都重新出现了；只有<b>非线性方程迭代</b>在 2025 卷、4 次 2026 测试、6 次 2026 作业里全部为 0 次。</p>
+<p class="meta">NA-R4 · 依据：2026 四次测试（T1–T4）· 2026 六次作业（HW1–HW6）+ 二维实验 · 2025 A 卷 · 2016–2021 六套旧卷 · 训练卷 12 题</p>
+
+<nav><div class="inner">
+<a href="#s1">01 2026测试</a>
+<a href="#s2">02 2026作业</a>
+<a href="#s3">03 三方对比</a>
+<a href="#s4">04 最终判定</a>
+<a href="#s5">05 训练12题</a>
+<a href="#s6">06 怎么用</a>
+</div></nav>
+
+<h2 id="s0"><span class="no">00</span>先看结论：和上一版（只看 2025 卷）比，改了什么</h2>
+<div class="keybox"><span class="lab">最终判定 · 三句话</span>
+<b>① 2025 八题型 8/8 保留，仍是卷面主计划。</b>2026 四次测试和作业把它们逐个又考了一遍：稳定性、Hermite、样条、最佳一致、最佳平方、待定系数/Gauss、复合公式、Jacobi/GS，全部出现。<br>
+<b>② 上一版删掉的条件数、Richardson、数值微分要收回：不再叫「剔除」，改为「低频保底」。</b>依据是 T4 Q4 证 cond(AR)=cond(A)、T3 Q3 带 log 项的 Richardson、T3 Q6 三点二阶差分、HW6 Q4 矩阵范数。<br>
+<b>③ 真正 0 次的是非线性方程迭代（以及二维插值实验不是闭卷笔试题）。</b>2025 卷、T1–T4、HW1–HW6 共 11 份材料里没有一道 Newton / 不动点 / 收敛阶。</div>
+
+<div class="note"><b>方法说明：</b>「2025 八题 = 卷面模板」来自「今年题型约 95% 同 2025」；「2026 平时题 = 范围与深度」来自本学期实际测验/作业。两者不冲突：2025 决定<b>怎么出题</b>，2026 平时题决定<b>哪些变式必须会</b>。本页最后给了 12 道从 2026 测试里选出的新题型训练（带完整答案）。</div>
+
+<h2 id="s1"><span class="no">01</span>2026 四次单元测试逐题清单</h2>
+<div class="tw">
+<table class="grid">
+<caption>2026 四次测试（T1–T4）：每题的考点与对应 2025 / 旧卷题</caption>
+<thead><tr><th>卷</th><th>题</th><th>考什么</th><th>对应 2025 / 旧卷</th></tr></thead>
+<tbody>
+<tr><th scope="row">T1</th><td>Q1 (20)</td><td>Lagrange 基恒等式：Σ xₖᵐ lₖ(x)=xᵐ，Σ(xₖ−x)ᵐ lₖ(x)=0</td><td>插值唯一性/代数精度；2025 Q1、Q3 的基础</td></tr>
+<tr><th scope="row">T1</th><td>Q2 (20)</td><td>重节点 Hermite：0 单节点、1 与 2 为二重节点，构造 H₄ 并估 C⁵ 余项</td><td>2025 Q3 的高阶版</td></tr>
+<tr><th scope="row">T1</th><td>Q3 (20)</td><td>三点样条 / 三弯矩法的系数矩阵（给函数值+端点一阶导边界）</td><td>2025 Q7；样条页；旧卷样条计算</td></tr>
+<tr><th scope="row">T1</th><td>Q4 (20)</td><td>差商凸性：f⁽ⁿ⁾ 凸 ⇒ f[x₁,…,xₙ,x] 凸</td><td>差商中值定理；旧卷 2018 差值/凸性</td></tr>
+<tr><th scope="row">T1</th><td>Q5 (20)</td><td>自然三次样条极小能量（f(0)=0, f(1/2)=f(1)=1）——证明唯一并求样条</td><td>2025 Q7 的构造+等号证明</td></tr>
+<tr><th scope="row">T2</th><td>Q1 (10)</td><td>线性最小二乘 min‖Ax−b‖₂ 的法方程组</td><td>2025 Q6 的离散版；HW4</td></tr>
+<tr><th scope="row">T2</th><td>Q2 (10)</td><td>连续最佳平方：x⁴ 在 P₂ 中（权 1，[−1,1]）的法方程、p*、最小误差</td><td>2025 Q6 同型；HW4 Q10</td></tr>
+<tr><th scope="row">T2</th><td>Q3 (10)</td><td>min_c max_{[a,b]} |1−c(x−a)| 及最优 c 是否唯一</td><td>最佳一致；旧卷 2016 最佳一致</td></tr>
+<tr><th scope="row">T2</th><td>Q4 (10)</td><td>3x³+x+1 在 [0,2] 上 P₂ 的最佳一致逼近</td><td>2025 Q4 的区间换元版</td></tr>
+<tr><th scope="row">T2</th><td>Q5 (10)</td><td>证明 ‖u‖₂ ≤ √(b−a) ‖u‖∞</td><td>范数不等式；旧卷 2019/2020 范数</td></tr>
+<tr><th scope="row">T2</th><td>Q6 (15)</td><td>正交多项式系：在 x₀ 处取 η 且 ∫ρp² 最小的 n 次多项式</td><td>最佳平方/正交多项式核；旧卷 2021</td></tr>
+<tr><th scope="row">T2</th><td>Q7 (15)</td><td>凸集最佳逼近的变分不等式 &lt;u−û, v−û&gt;≤0 + 几何意义</td><td>Hilbert 空间投影/HW4；旧卷 2021</td></tr>
+<tr><th scope="row">T2</th><td>Q8 (20)</td><td>[−1,1] 权 1 首一正交多项式 Q₀–Q₃；展开 x³+x²；P₂ 最佳平方</td><td>Legendre 正交展开；HW4 Q9/Q10</td></tr>
+<tr><th scope="row">T3</th><td>Q1 (10)</td><td>权 ρ(x)=x 在 [0,1] 上的两点 Gauss 公式</td><td>2025 Q2 的加权版；T4 Q2 重复</td></tr>
+<tr><th scope="row">T3</th><td>Q2 (10)</td><td>固定权 (1/3,2/3,1) 与 x₀=−1，求 x₁,x₂ 使代数精度最高</td><td>2025 Q2 的待定节点变式</td></tr>
+<tr><th scope="row">T3</th><td>Q3 (20)</td><td>Q−Q_h = c₀h ln h + c₂h²+… 的 Richardson 外推（要求 O(h²)）</td><td>旧卷 2017 外推失效；HW5 Romberg</td></tr>
+<tr><th scope="row">T3</th><td>Q4 (20)</td><td>∫₀¹ (ln x)f(x)dx 的两种数值积分法与解释（log 端点奇性）</td><td>HW5 Q9/Q10；奇性换元/加权 Gauss</td></tr>
+<tr><th scope="row">T3</th><td>Q5 (20)</td><td>代数精度 ≥m 的求积公式误差 |I−Q|≤(1+σ(Q))E_m(f)</td><td>最佳一致+求积误差结合</td></tr>
+<tr><th scope="row">T3</th><td>Q6 (20)</td><td>确定 A,B,C 使 f″(x₀)≈A f(x₀+h)+B f(x₀)+C f(x₀−h) 截断阶最高</td><td>数值微分；旧卷 2017 填空</td></tr>
+<tr><th scope="row">T4</th><td>Q1 (10)</td><td>四条件+导数（−1,0,1）构造四次 Hermite p₄ 并估 C⁵ 误差</td><td>2025 Q3 升级；T1 Q2</td></tr>
+<tr><th scope="row">T4</th><td>Q2 (20)</td><td>∫₀¹ x f(x)dx 的两点 Gauss 型公式（权 x）</td><td>T3 Q1 同题；加权 Gauss</td></tr>
+<tr><th scope="row">T4</th><td>Q3 (20)</td><td>f(x)=sin x 在 [0,π/2] 上 P₁ 的 L² 最小二乘解</td><td>2025 Q6 换目标函数</td></tr>
+<tr><th scope="row">T4</th><td>Q4 (20)</td><td>证明 cond₂(A)=cond₂(AR)=cond₂(RA)（R 正交）</td><td>条件数；旧卷 2019/2020</td></tr>
+<tr><th scope="row">T4</th><td>Q5 (20)</td><td>3×3 方程组：Jacobi 与 GS 敛散性</td><td>2025 Q8 同型（反转：J 收敛、GS 发散）</td></tr>
+<tr><th scope="row">T4</th><td>Q6 (10)</td><td>3×3 网格编号生成邻接矩阵；删边 3–9、换号 2↔7；是否相容次序/性质 A</td><td>迭代法矩阵结构；旧卷未考</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s2"><span class="no">02</span>2026 六次作业 + 二维实验：覆盖到的题型</h2>
+<div class="tw">
+<table class="grid">
+<caption>HW1–HW6 与二维实验的考点（作业往往就是测试/期末题的慢速版）</caption>
+<thead><tr><th>作业</th><th>覆盖内容</th><th>对复习的意义</th></tr></thead>
+<tbody>
+<tr><th scope="row">HW1</th><td>误差敏感度（y=1/(1−x) 绝对/相对误差）；不稳定递推与倒推稳定化（Iₙ 积分/Kahan 型）；相近数相减 √(2+h)−√(2−h) 的有理化；C++ 正推/倒推对比</td><td>第 1 章概念；为稳定性/Q1 的语言打底；闭卷考公式概念，不考代码</td></tr>
+<tr><th scope="row">HW2</th><td>Lagrange 余项证 |f|≤(b−a)²/8·max|f″|；等距节点选 3 点使 eˣ 误差&lt;10⁻⁷；三点 Lebesgue 常数 Λ₂(X) 与端点发散；差商恒等式；含积分条件的插值唯一性；Newton 差商递推</td><td>插值稳定性/余项/差商；直接对应 2025 Q1、Q3、T1</td></tr>
+<tr><th scope="row">HW3</th><td>重节点差商表；分片线性扰动稳定与最优 h；Runge 逐点收敛；端点函数值+导数+积分条件的四次 Lagrange 插值与误差；分片四次 Hermite+每片积分约束；三弯矩法→分段系数；紧支样条与积分约束</td><td>插值理论加深；分段/样条与积分约束（低频难题）</td></tr>
+<tr><th scope="row">HW4</th><td>|x| 在 [−2,3] 的一次最佳一致；奇偶函数最佳逼近的对称性；Eₙ(f) 严格下降；正交多项式变号定理；ln x 在 span{1,x} 最佳平方；离散 2 范数 5×3 矛盾方程组；正交展开 L² 收敛；5 点对称 stencil 的离散最小二乘；Chebyshev 三恒等式；首一 Legendre 的最佳平方</td><td>最佳一致/最佳平方证明题大本营；对应 Q4、Q6、T2 全部</td></tr>
+<tr><th scope="row">HW5</th><td>带 f′(b)−f′(a) 的求积公式待定；中点公式精度与 C² 误差；复合 Simpson 误差；复合梯形选 h 与 Romberg；周期积分 Eₙ/E₂ₙ 比值解释；固定权 3 节点求 x₁,x₂；Hermite 插值导出的求积公式+复合；∫₀¹ (ln x)/√x 型两点 Gauss 与正交多项式；log 奇性两种处理</td><td>数值积分全套；对应 Q2、Q5、T3 Q1–Q4</td></tr>
+<tr><th scope="row">HW6</th><td>Jordan 块平均收敛速度；三对角 Toeplitz 特征值与正定 α 范围；五对角矩阵三种分裂迭代收敛性；矩阵范数相容性、‖A‖₂≤‖A‖F、F 范数不是从属范数</td><td>迭代法/特征值/矩阵范数；对应 Q8、T4 Q4/Q5/Q6</td></tr>
+<tr><th scope="row">二维实验</th><td>非均匀散点插值/拟合：RBF、B 样条、正则化最小二乘、交叉验证</td><td>报告型作业；不进入闭卷 100 分笔试范围</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s3"><span class="no">03</span>三方对比：2026 平时题 vs 2025 A 卷 vs 2016–2021 旧六卷</h2>
+<div class="tw">
+<table class="grid">
+<caption>知识点 × 三方证据（✓ = 出现；— = 未出现）</caption>
+<thead><tr><th>知识块</th><th>2025 A 卷</th><th>旧六卷</th><th>2026 测试</th><th>2026 作业</th><th>判定</th></tr></thead>
+<tbody>
+<tr><th scope="row">插值稳定性 / Lebesgue / Runge</th><td>Q1</td><td>✓</td><td>T1 HW2</td><td>HW2/HW3</td><td><b>必考</b></td></tr>
+<tr><th scope="row">Hermite / 重节点 / 差商表</th><td>Q3</td><td>✓</td><td>T1 Q2/Q4 · T4 Q1</td><td>HW2/HW3</td><td><b>必考</b></td></tr>
+<tr><th scope="row">三次样条 / 三弯矩 / 极小能量</th><td>Q7</td><td>✓</td><td>T1 Q3/Q5</td><td>HW3</td><td><b>必考</b></td></tr>
+<tr><th scope="row">最佳一致逼近 / Chebyshev</th><td>Q4</td><td>✓</td><td>T2 Q3/Q4</td><td>HW4</td><td><b>必考</b></td></tr>
+<tr><th scope="row">最佳平方 / 最小二乘 / 正交多项式</th><td>Q6</td><td>✓</td><td>T2 Q1/Q2/Q6/Q8 · T4 Q3</td><td>HW4</td><td><b>必考</b></td></tr>
+<tr><th scope="row">待定系数求积 / Gauss（含权）</th><td>Q2</td><td>✓</td><td>T3 Q1/Q2 · T4 Q2</td><td>HW5</td><td><b>必考</b></td></tr>
+<tr><th scope="row">复合梯形/Simpson / 误差 / Romberg</th><td>Q5</td><td>✓</td><td>T3 Q3/Q4/Q5</td><td>HW5</td><td><b>高频</b></td></tr>
+<tr><th scope="row">Jacobi / GS / 谱半径</th><td>Q8</td><td>✓</td><td>T4 Q5</td><td>HW6</td><td><b>必考</b></td></tr>
+<tr><th scope="row">条件数 / 矩阵范数证明</th><td>—</td><td>✓</td><td>T4 Q4 · T2 Q5</td><td>HW6 Q4</td><td><b>低频保底（收回）</b></td></tr>
+<tr><th scope="row">Richardson 外推 / 奇性</th><td>—</td><td>2017</td><td>T3 Q3/Q4</td><td>HW5</td><td><b>低频保底（收回）</b></td></tr>
+<tr><th scope="row">数值微分 / 差分系数</th><td>—</td><td>2017（4 分）</td><td>T3 Q6</td><td>HW5</td><td><b>低频会算</b></td></tr>
+<tr><th scope="row">相容次序 / 性质 A / 迭代矩阵结构</th><td>—</td><td>—</td><td>T4 Q6</td><td>HW6 Q2/Q3</td><td><b>低频了解</b></td></tr>
+<tr><th scope="row">非线性方程迭代 / 收敛阶</th><td>—</td><td>2017–2019</td><td>—</td><td>—</td><td><b>确认不考 / 不排</b></td></tr>
+<tr><th scope="row">二维插值 / RBF 实验</th><td>—</td><td>—</td><td>—</td><td>报告</td><td><b>非闭卷</b></td></tr>
+</tbody>
+</table>
+</div>
+<p><b>判读：</b>① 2025 卷的 8 个位置在 2026 平时题里全部有对应，而且每个位置都有「换区间/换权/加导数/加积分/换矩阵」的升级；② T4 是最近一次测试，它的 6 题代表老师当前偏好的综合度——Hermite 5 条件、加权 Gauss、L² 目标换 sin、cond 正交不变、J/GS 反转、网格矩阵性质 A；③ 旧六卷里 2016–2021 的「最难题」（Bernoulli/Sidi/Chebyshev 截断系数/参数迭代域）仍未在 2026 出现，维持不优先。</p>
+
+<h2 id="s4"><span class="no">04</span>最终复习范围（替代上一版 §04 的剔除表）</h2>
+<div class="def"><span class="lab">A 类 · 必须拿下（占复习时间 75%）</span>
+① 2025 八题原题与三套模拟卷（R2/R3）；② 2026 加深度：重节点 Hermite（含 H₄ 5 条件）与余项；三次样条三弯矩矩阵与极小能量；最佳一致含区间换元/奇偶性；最佳平方含离散/连续/正交展开/核多项式；待定系数求积含权 ρ=x 与固定权待定节点；复合梯形/Simpson 恒等式与误差；Jacobi/GS 与谱半径（含 J 收 GS 发）。</div>
+<div class="def"><span class="lab">B 类 · 低频保底（占 20%，不能完全不看）</span>
+条件数/范数：会写 cond(AR)=cond(A)（正交不变）、‖u‖₂≤√(b−a)‖u‖∞、矩阵范数相容性；Richardson：会推带 h ln h 项的三层外推；数值微分：会定 A,B,C 使对称二阶差分 O(h²)；求积误差：会用最佳一致误差 E_m 证 |I−Q|≤(1+σ(Q))E_m；相容次序/性质 A：知道二分图/块 2-循环判据。</div>
+<div class="warn"><b>C 类 · 不排时间（0 证据）</b>非线性方程（Newton/不动点/收敛阶）：2025 卷 + 四次 2026 测试 + 六次作业全 0 次，旧卷 2017–2019 的题干也已被 2025 新格式取代。二维插值/RBF 只交报告，不进闭卷。旧卷偏题（Bernoulli 数、Sidi 变换、Chebyshev 系数截断、有限步终止、参数迭代域）仍不碰。<br><b>注意：</b>上一版把「条件数、Richardson、数值微分」放进剔除，是只看 2025 卷的误判；本页按 T3/T4 修正为 B 类。</div>
+
+<h2 id="s5"><span class="no">05</span>新题型训练卷：2026 测试精选 12 题（每题附完整答案）</h2>
+<p>这 12 题优先选「2025 没考、2026 测试新出/加深」的题；每题先自己限时做（10 分题 10 分钟，20 分题 18–20 分钟），再看折叠答案。做完回 R2 做 2025 八题。</p>
+
+<div class="box"><h3>训练 1 · 四次 Hermite p₄（2026 T4 Q1，10 分）</h3>
+<p>构造四次多项式 \(p_4\)，满足下列 5 个条件：</p>
+$$p_4(-1)=-1,\quad p_4'(-1)=1,\quad p_4(0)=0,\quad p_4(1)=1,\quad p_4'(1)=-1.$$
+<p>若 \(f\in C^5[-1,1]\)，估计插值误差。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p>设 \(p_4=ax^4+bx^3+cx^2+dx+e\)。条件：</p>
+$$p_4(0)=e=0,$$
+$$p_4(1)+p_4(-1)=2a+2c=0\Rightarrow c=-a,$$
+$$p_4'(1)+p_4'(-1)=6b+2d=0\Rightarrow d=-3b,$$
+$$p_4(1)=a+b+c+d=1\Rightarrow -2b=1\Rightarrow b=-\frac12,\ d=\frac32,$$
+$$p_4'(1)=4a+3b+2c+d=-1\Rightarrow 2a-\frac32+\frac32=-1\Rightarrow a=-\frac12,\ c=\frac12.$$
+<p>所以 \(p_4(x)=-\frac12x^4-\frac12x^3+\frac12x^2+\frac32x\)。节点重数：\(-1\) 二重、0 一重、1 二重，共 \(N=5\) 个节点，因子 \((x+1)^2x(x-1)^2=x(x^2-1)^2\)，分母 \(5!=120\)：</p>
+$$f(x)-p_4(x)=\frac{f^{(5)}(\xi_x)}{120}\,x(x^2-1)^2.$$
+<p>令 \(g(x)=x(1-x^2)^2\)，\(g'(x)=(1-x^2)(1-5x^2)\)，最大在 \(|x|=1/\sqrt5\)，值 \(\left|\frac1{\sqrt5}\right|\left(\frac45\right)^2=\frac{16}{25\sqrt5}\)。故</p>
+$$\|f-p_4\|_\infty\le\frac{1}{120}\cdot\frac{16}{25\sqrt5}\|f^{(5)}\|_\infty=\frac{2}{375\sqrt5}\|f^{(5)}\|_\infty.$$
+</div></details></div>
+
+<div class="box"><h3>训练 2 · 加权 Gauss：∫₀¹ x f(x)dx（2026 T4 Q2 = T3 Q1，20 分）</h3>
+<p>确定两点 Gauss 型公式 \(\int_0^1 x f(x)\,dx\approx A_1f(x_1)+A_2f(x_2)\)（权函数 \(w(x)=x\)）。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p>权 \(w=x\) 的矩 \(\mu_k=\int_0^1x^{k+1}dx=\frac1{k+2}\)。设首一二阶正交多项式 \(q_2(x)=x^2+ax+b\)，令 \(\int_0^1 x q_2(x)dx=0\)、\(\int_0^1 x^2 q_2(x)dx=0\)：</p>
+$$\frac14+\frac a3+\frac b2=0,\qquad \frac15+\frac a4+\frac b3=0.$$
+<p>解得 \(a=-\frac65,\ b=\frac3{10}\)，即 \(q_2(x)=x^2-\frac65x+\frac3{10}\)。两根</p>
+$$x_{1,2}=\frac{6\mp\sqrt6}{10}.$$
+<p>再由 \(f=1,x\) 精确：\(A_1+A_2=\frac12\)，\(A_1x_1+A_2x_2=\frac13\)，解得</p>
+$$A_1=\frac{9-\sqrt6}{36}\ \text{（配 }x_1=\frac{6-\sqrt6}{10}\text{）},\qquad
+A_2=\frac{9+\sqrt6}{36}\ \text{（配 }x_2=\frac{6+\sqrt6}{10}\text{）}.$$
+<p>验算：对 \(x^3\)（\(f=x^3\) 即 ∫x⁴=1/5）也可验证精确；对 \(x^4\)（∫x⁵=1/6）不再精确，所以代数精度为 \(2\cdot2-1=3\)，是真正的加权 Gauss 型。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 3 · 连续 L² 最小二乘 sin x（2026 T4 Q3，20 分）</h3>
+<p>在 \(P_1\) 中求 \(f(x)=\sin x\) 在 \([0,\pi/2]\) 上的 L² 最佳逼近 \(p^*=a+bx\)。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p>目标 \(\Phi(a,b)=\int_0^{\pi/2}(\sin x-a-bx)^2dx\)。法方程（右端 \(\int\sin x=1\)，分部积分 \(\int x\sin x=1\)）：</p>
+$$\begin{pmatrix}\frac{\pi}{2}&\frac{\pi^2}{8}\\[2pt]\frac{\pi^2}{8}&\frac{\pi^3}{24}\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}1\\1\end{pmatrix}.$$
+<p>行列式 \(\frac{\pi^4}{48}-\frac{\pi^4}{64}=\frac{\pi^4}{192}\)，解得</p>
+$$\boxed{a=\frac{8(\pi-3)}{\pi^2},\qquad b=\frac{24(4-\pi)}{\pi^3}}.$$
+<p>验算：\(\frac{\pi}{2}a+\frac{\pi^2}{8}b=\frac{4(\pi-3)}{\pi}+\frac{3(4-\pi)}{\pi}=1\)；第二式 \((\pi-3)+(4-\pi)=1\)。故 \(p^*(x)=\frac{8(\pi-3)}{\pi^2}+\frac{24(4-\pi)}{\pi^3}x\)，最小平方误差为 \(\frac{\pi}{4}-a-b\)。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 4 · cond₂ 的正交不变性（2026 T4 Q4，20 分）</h3>
+<p>设 \(A\in\mathbb R^{n\times n}\) 非奇异，\(R\in\mathbb R^{n\times n}\) 为正交矩阵。证明 \(\operatorname{cond}_2(A)=\operatorname{cond}_2(AR)=\operatorname{cond}_2(RA)\)。</p>
+<details class="check"><summary>证明</summary><div class="ans">
+<p>2-范数下 \(\|A\|_2=\max_{\|x\|_2=1}\|Ax\|_2\)，\(\operatorname{cond}_2(A)=\|A\|_2\|A^{-1}\|_2\)。正交矩阵保持欧氏范数：\(\|Rx\|_2=\|x\|_2,\ \|R^Ty\|_2=\|y\|_2\)，且 \(R\) 把单位球面映到自身。</p>
+<p><b>对 \(AR\)：</b>因 \(Rx\) 遍取单位球面，</p>
+$$\|AR\|_2=\sup_{\|x\|=1}\|A(Rx)\|_2=\sup_{\|y\|=1}\|Ay\|_2=\|A\|_2.$$
+<p>又 \((AR)^{-1}=R^{-1}A^{-1}=R^{\mathsf T}A^{-1}\)，而 \(R^{\mathsf T}\) 也把单位球面映到自身，所以</p>
+$$\|(AR)^{-1}\|_2=\sup_{\|y\|=1}\|A^{-1}R^{\mathsf T}y\|_2=\sup_{\|z\|=1}\|A^{-1}z\|_2=\|A^{-1}\|_2.$$
+<p>两式相乘得 \(\operatorname{cond}_2(AR)=\operatorname{cond}_2(A)\)。</p>
+<p><b>对 \(RA\)：</b>同理，令 \(z=Ax\) 并用 \(\|Rz\|_2=\|z\|_2\)：</p>
+$$\|RA\|_2=\sup_{\|x\|=1}\|R(Ax)\|_2=\sup_{\|z\|=1}\|Rz\|_2=\sup_{\|x\|=1}\|Ax\|_2=\|A\|_2.$$
+$$(RA)^{-1}=A^{-1}R^{-1}=A^{-1}R^{\mathsf T},\qquad \|(RA)^{-1}\|_2=\sup_{\|y\|=1}\|A^{-1}R^{\mathsf T}y\|_2=\sup_{\|z\|=1}\|A^{-1}z\|_2=\|A^{-1}\|_2.$$
+<p>故 \(\operatorname{cond}_2(RA)=\operatorname{cond}_2(A)\)。三者相等，\(\square\)</p>
+</div></details></div>
+
+<div class="box"><h3>训练 5 · Jacobi 收敛而 GS 发散（2026 T4 Q5，20 分）</h3>
+<p>设 \(A=\begin{pmatrix}1&-1&-2\\-2&1&4\\-1&-1&1\end{pmatrix}\)。判断 Jacobi 与 Gauss–Seidel 迭代的敛散性。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p>\(D=I\)，按行解出未知量：</p>
+$$x_1=b_1+x_2+2x_3,\quad x_2=b_2+2x_1-4x_3,\quad x_3=b_3+x_1+x_2.$$
+<p><b>Jacobi：</b>右边全用旧值，</p>
+$$B_J=\begin{pmatrix}0&1&2\\2&0&-4\\1&1&0\end{pmatrix}.$$
+<p>特征多项式：\(\det(\lambda I-B_J)=\lambda^3\)（且 \(B_J^2\ne0,B_J^3=0\)），三个特征值都是 0，</p>
+$$\rho(B_J)=0&lt;1\quad\Rightarrow\quad\text{Jacobi 收敛（齐次误差至多 3 步变 0）}.$$
+<p><b>GS：</b>同一行用刚算出的新值：</p>
+$$x_1^{k+1}=b_1+x_2^k+2x_3^k,\quad
+x_2^{k+1}=b_2+2x_1^{k+1}-4x_3^k,\quad
+x_3^{k+1}=b_3+x_1^{k+1}+x_2^{k+1}.$$
+<p>消去新值：\(x_2^{k+1}=b_2+2b_1+2x_2^k\)；\(x_3^{k+1}=b_3+3b_1+b_2+3x_2^k+2x_3^k\)。故</p>
+$$B_{GS}=\begin{pmatrix}0&1&2\\0&2&0\\0&3&2\end{pmatrix},\qquad
+\det(\lambda I-B_{GS})=\lambda(\lambda-2)^2.$$
+<p>\(\rho(B_{GS})=2&gt;1\)，GS 发散。结论：<b>Jacobi 收敛、Gauss–Seidel 发散</b>（不能用「GS 总比 Jacobi 好」）。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 6 · 网格邻接矩阵与性质 A（2026 T4 Q6，10 分）</h3>
+<p>3×3 网格编号为（上排）2,8,5；（中排）7,3,9；（下排）1,6,4，相邻格连边。(1) 写出邻接矩阵 \(M\)；(2) 删去边 3–9 并交换编号 2 与 7，写出矩阵；(3) 是否具有相容次序或性质 A？</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p><b>(1)</b> 原图的邻接矩阵（零对角、对称，行/列按 1…9）：</p>
+<pre style="font-family:var(--mono);font-size:12.2px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto">0 0 0 0 0 1 1 0 0
+0 0 0 0 0 0 1 1 0
+0 0 0 0 0 1 1 1 1
+0 0 0 0 0 1 0 0 1
+0 0 0 0 0 0 0 1 1
+1 0 1 1 0 0 0 0 0
+1 1 1 0 0 0 0 0 0
+0 1 1 0 1 0 0 0 0
+0 0 1 1 1 0 0 0 0</pre>
+<p><b>(2)</b> 删边 3–9 后 \(a_{39}=a_{93}=0\)。交换编号 2 与 7 相当于把 \(M\) 的第 2、7 行互换后再把第 2、7 列互换（置换相似），得</p>
+<pre style="font-family:var(--mono);font-size:12.2px;line-height:1.5;background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto">0 1 0 0 0 1 0 0 0
+1 0 1 0 0 0 1 0 0
+0 1 0 0 0 1 0 1 0
+0 0 0 0 0 1 0 0 1
+0 0 0 0 0 0 0 1 1
+1 0 1 1 0 0 0 0 0
+0 1 0 0 0 0 0 1 0
+0 0 1 0 1 0 1 0 0
+0 0 0 1 1 0 0 0 0</pre>
+<p><b>(3)</b> 具有<b>性质 A</b>，并且经置换后可以排成<b>相容次序</b>形式。把 3×3 网格按棋盘染成两色：原编号下红点 {1,2,3,4,5}、黑点 {6,7,8,9}，所有边都跨两色（无奇圈，图为二分图）；删去一条边、交换 2 与 7 的编号（红组变 {1,3,4,5,7}，黑组变 {2,6,8,9}）都不破坏二分性。二分 ⇒ 存在置换 \(P\) 使 \(PMP^{\mathsf T}=\begin{pmatrix}0&amp;B\\B^{\mathsf T}&amp;0\end{pmatrix}\)（两组分别连续编号），这就是性质 A，也是相容次序的块 2-循环形式。注意：按题中 1…9 的<b>原顺序</b>写出的矩阵并不直接是 2-循环形，但「性质 A / 相容次序」都允许重排编号（置换相似），所以答案是肯定的。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 7 · 带 h ln h 的 Richardson 外推（2026 T3 Q3，20 分）</h3>
+<p>设 \(Q-Q_h=c_0h\ln h+c_2h^2+O(h^3)\)。试利用 \(Q_h,Q_{h/2},Q_{h/4}\) 组合提高精度到 \(O(h^2)\)。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p>记误差主部为</p>
+$$E(h)=Q-Q_h=c_0h\ln h+c_2h^2+O(h^3).$$
+<p>把 \(h\) 换成 \(h/2\)、\(h/4\)（注意 \(\ln(h/2)=\ln h-\ln2\)）：</p>
+$$E(h/2)=\frac{c_0h}{2}(\ln h-\ln2)+\frac{c_2h^2}{4}+O(h^3),\quad
+E(h/4)=\frac{c_0h}{4}(\ln h-2\ln2)+\frac{c_2h^2}{16}+O(h^3).$$
+<p>设组合</p>
+$$R=\alpha Q_h+\beta Q_{h/2}+\gamma Q_{h/4},\qquad R-Q=-\bigl[\alpha E(h)+\beta E(h/2)+\gamma E(h/4)\bigr].$$
+<p>先要 \(\alpha+\beta+\gamma=1\) 保证 \(R\to Q\)；再要消去 \(h\ln h\) 项与 \(h\) 项（后者来自 \(\ln2\)），需</p>
+$$\alpha+\frac\beta2+\frac\gamma4=0,\qquad \frac\beta2+\frac\gamma2=0.$$
+<p>解得 \(\alpha=1,\ \beta=-4,\ \gamma=4\)。即</p>
+$$\boxed{R=Q_h-4Q_{h/2}+4Q_{h/4}}.$$
+<p>代回验算：\(h\ln h\) 项系数 \(1-4\cdot\frac12+4\cdot\frac14=0\)；\(\ln2\) 项来自 \(\ln(h/2)\)、\(\ln(h/4)\)，系数 \(-4\cdot(-\frac12)+4\cdot(-\frac12)\cdot2=0\)；\(h^2\) 项系数 \(1-4\cdot\frac14+4\cdot\frac1{16}=\frac14\)，故</p>
+$$R-Q=-\frac14c_2h^2+O(h^3)=O(h^2).$$
+<p><b>对照：</b>两点组合 \(2Q_{h/2}-Q_h\) 只能消 \(h\ln h\)，会留下 \(c_0h\ln2\) 的 \(O(h)\) 项，所以必须用三点；而 \(Q_h,Q_{h/2},Q_{h/4}\) 三点组合的系数恰是 \(1,-4,4\)。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 8 · [0,2] 上的最佳一致（2026 T2 Q4，10 分）</h3>
+<p>在 \(P_2\) 中求 \(f(x)=3x^3+x+1\) 在 \([0,2]\) 上的最佳一致逼近多项式，并写出最小误差与交错点。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p>令 \(t=x-1\in[-1,1]\)，则 \(x=1+t\)，</p>
+$$f=3(1+t)^3+(1+t)+1=3t^3+9t^2+10t+5.$$
+<p>首项系数 \(a_3=3\)，在 \(t\) 变量中减去 \(\frac34T_3(t)=3t^3-\frac94t\)：</p>
+$$p_t^*(t)=9t^2+10t+5+\frac94t=9t^2+\frac{49}{4}t+5.$$
+<p>换回 \(x\)（\(t=x-1\)）：</p>
+$$p^*(x)=9(x-1)^2+\frac{49}{4}(x-1)+5=9x^2-\frac{23}{4}x+\frac74.$$
+<p>最小误差</p>
+$$\|f-p^*\|_\infty=\frac34.$$
+<p>交错点 \(t=\cos\frac{k\pi}{3}\) 即 \(x=1+t=0,\frac12,\frac32,2\)，误差依次 \(-\frac34,+\frac34,-\frac34,+\frac34\)。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 9 · x⁴ 在 P₂ 的最佳平方 + 正交展开（2026 T2 Q2/Q8，10+20 分）</h3>
+<p>(a) 在 [−1,1]、权 1 下求 \(x^4\) 在 \(P_2\) 中的最佳平方逼近多项式 \(p^*\) 及最小平方误差。(b) 同权下首一正交多项式 \(Q_0,\dots,Q_3\) 展开 \(x^3+x^2\)，求 \(P_2\) 最佳平方逼近。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p><b>(a)</b> 用 Legendre 正交基</p>
+$$P_0=1,\quad P_1=x,\quad P_2=\frac12(3x^2-1),\quad P_4=\frac18(35x^4-30x^2+3),$$
+<p>Gram 矩阵对角（\(\|P_k\|_2^2=\frac{2}{2k+1}\)）。把 \(x^4\) 展开：</p>
+$$x^4=\frac15P_0+\frac47P_2+\frac{8}{35}P_4.$$
+<p>（系数 \(a_k=\frac{2k+1}{2}\int_{-1}^1x^4P_k\,dx\)；\(P_1,P_3\) 是奇函数，系数为 0。）截到 \(P_2\)：</p>
+$$p^*(x)=\frac15+\frac47\cdot\frac{3x^2-1}{2}=\frac67x^2-\frac3{35},\qquad x^4-p^*=\frac8{35}P_4.$$
+<p>最小平方误差</p>
+$$\|x^4-p^*\|_2^2=\left(\frac8{35}\right)^2\|P_4\|_2^2=\frac{64}{1225}\cdot\frac29=\frac{128}{11025}.$$
+<p><b>(b)</b> 首一正交多项式为</p>
+$$Q_0=1,\quad Q_1=x,\quad Q_2=x^2-\frac13,\quad Q_3=x^3-\frac35x.$$
+<p>于是</p>
+$$x^3=Q_3+\frac35Q_1,\quad x^2=Q_2+\frac13Q_0
+\Rightarrow x^3+x^2=Q_3+Q_2+\frac35Q_1+\frac13Q_0.$$
+<p>最佳 \(P_2\) 逼近取到 \(Q_2\) 项为止：\(p^*=Q_2+\frac35Q_1+\frac13Q_0=x^2+\frac35x\)；最小平方误差 \(=\|Q_3\|_2^2=\int_{-1}^1(x^3-\frac35x)^2dx=\frac8{175}\)。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 10 · 固定点值的核多项式（2026 T2 Q6，15 分）</h3>
+<p>设 \(\{Q_k\}_{k=0}^\infty\) 是 \([a,b]\) 上关于权 \(\rho\) 的正交多项式系，\(h_k=\int_a^b\rho Q_k^2>0\)。求次数 \(\le n\)、满足 \(p(x_0)=\eta\) 且使 \(\int_a^b\rho(x)p^2(x)\,dx\) 最小的多项式 \(p^*\)。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p>展开 \(p=\sum_{k=0}^n c_kQ_k\)。目标 \(=\sum c_k^2h_k\)，约束 \(\sum c_kQ_k(x_0)=\eta\)。由 Cauchy–Schwarz，</p>
+$$\eta^2=\Bigl(\sum c_kQ_k(x_0)\Bigr)^2
+=\Bigl(\sum \frac{c_k\sqrt{h_k}\cdot Q_k(x_0)}{\sqrt{h_k}}\Bigr)^2
+\le\Bigl(\sum c_k^2h_k\Bigr)\Bigl(\sum\frac{Q_k(x_0)^2}{h_k}\Bigr).$$
+<p>等号当 \(c_k\) 与 \(Q_k(x_0)/h_k\) 成比例：\(c_k=\lambda Q_k(x_0)/h_k\)。代入约束 \(\lambda\sum Q_k(x_0)^2/h_k=\eta\)，得</p>
+$$\boxed{\,p^*(x)=\eta\,\frac{K_n(x,x_0)}{K_n(x_0,x_0)}\,},\qquad K_n(x,t)=\sum_{k=0}^n\frac{Q_k(x)Q_k(t)}{h_k}.$$
+<p>最小值为 \(\eta^2/K_n(x_0,x_0)\)。称 \(K_n\) 为前 \(n+1\) 个正交多项式的<b>再生核</b>：\(\langle p,K_n(\cdot,x_0)\rangle=p(x_0)\) 对一切 \(p\in P_n\) 成立。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 11 · 求积误差与最佳一致误差（2026 T3 Q5，20 分）</h3>
+<p>设 \(f\in C[a,b]\)，\(E_m(f)=\inf_{p\in P_m}\|f-p\|_\infty\)。设 \(Q[f]=\sum_{i=1}^n A_if(x_i)\) 是 \([a,b]\) 上的求积公式，\(\sigma(Q)=\sum_{i=1}^n|A_i|\)。若 \(Q\) 的代数精度至少为 \(m\)，证明</p>
+$$\Bigl|\int_a^b f(x)\,dx-Q[f]\Bigr|\le\bigl((b-a)+\sigma(Q)\bigr)E_m(f).$$
+<details class="check"><summary>证明</summary><div class="ans">
+<p>任取 \(p\in P_m\)。因 \(Q\) 对 \(p\) 精确，\(\int_a^b p=Q[p]\)。插入 \(p\)：</p>
+$$\int_a^b f-Q[f]=\int_a^b(f-p)-\bigl(Q[f]-Q[p]\bigr).$$
+<p>逐项估：第一项</p>
+$$\Bigl|\int_a^b(f-p)\Bigr|\le(b-a)\|f-p\|_\infty,$$
+<p>第二项</p>
+$$\bigl|Q[f]-Q[p]\bigr|=\Bigl|\sum_i A_i\bigl(f(x_i)-p(x_i)\bigr)\Bigr|\le\sum_i|A_i|\,\|f-p\|_\infty=\sigma(Q)\|f-p\|_\infty.$$
+<p>故</p>
+$$\Bigl|\int_a^b f-Q[f]\Bigr|\le\bigl((b-a)+\sigma(Q)\bigr)\|f-p\|_\infty,\qquad \forall p\in P_m.$$
+<p>右边对 \(p\in P_m\) 取下确界，即得</p>
+$$\boxed{\bigl|\int_a^b f-Q[f]\bigr|\le\bigl((b-a)+\sigma(Q)\bigr)E_m(f)}.$$
+<p>\(\square\)</p>
+<p><b>特例：</b>\([a,b]=[0,1]\) 时就是 \((1+\sigma(Q))E_m\)；复合公式把 \([a,b]\) 分成 \(N\) 段时，\(\sigma\) 按整条公式权重绝对值求和计算。</p>
+</div></details></div>
+
+<div class="box"><h3>训练 12 · 三点对称二阶差分（2026 T3 Q6，20 分）</h3>
+<p>设 \(f\in C^3[a,b]\)，\(x_0,x_0\pm h\in(a,b)\)，\(h&gt;0\)。确定 \(A,B,C\)，使</p>
+$$f''(x_0)\approx Af(x_0+h)+Bf(x_0)+Cf(x_0-h)$$
+<p>的截断误差关于 \(h\) 的阶数尽可能高。</p>
+<details class="check"><summary>答案与步骤</summary><div class="ans">
+<p>对 \(x_0\pm h\) 作三阶 Taylor：</p>
+$$f(x_0\pm h)=f_0\pm hf_0'+\frac{h^2}{2}f_0''\pm\frac{h^3}{6}f^{(3)}(\xi_\pm).$$
+<p>代入组合，按 \(h\) 的幂次逐项匹配 \(f''(x_0)\)：</p>
+$$\begin{cases} f_0: & A+B+C=0,\\[2pt] f_0': & h(A-C)=0,\\[2pt] f_0'': & \dfrac{h^2}{2}(A+C)=1.\end{cases}$$
+<p>解得 \(A=C=\dfrac1{h^2},\ B=-\dfrac2{h^2}\)，即</p>
+$$\boxed{f''(x_0)\approx\frac{f(x_0+h)-2f(x_0)+f(x_0-h)}{h^2}}.$$
+<p>此时 \(f_0^{(3)}\) 的形式系数 \(h^3(A-C)/6=0\)，余项来自两个不同点：</p>
+$$f''(x_0)-\frac{f(x_0+h)-2f(x_0)+f(x_0-h)}{h^2}=-\frac{h}{6}\bigl(f^{(3)}(\xi_+)-f^{(3)}(\xi_-)\bigr).$$
+<p><b>阶数：</b>按题设 \(f\in C^3\)，只能保证该式 \(=o(h)\)（若 \(f^{(3)}\) Lipschitz 或 \(f\in C^4\)，则 \(\xi_+,\xi_-\) 之差为 \(O(h)\)，误差 \(=O(h^2)\)，且标准形式为 \(\dfrac{h^2}{12}f^{(4)}(\eta)\)）。所以系数唯一是 \(A=C=1/h^2,\ B=-2/h^2\)；「尽可能高的阶」在 \(C^4\) 下是 2 阶，在 \(C^3\) 下严格只保证 \(o(h)\)。</p>
+</div></details></div>
+
+<h2 id="s6"><span class="no">06</span>怎么把这套训练排进你的计划（你没开始时）</h2>
+<div class="tw">
+<table class="grid">
+<caption>从 0 开始的顺序：先 2025 模板，再 2026 加深度，最后原题与模拟</caption>
+<thead><tr><th>阶段</th><th>做什么</th><th>完成判据</th></tr></thead>
+<tbody>
+<tr><td class="mono">0 · 零基础</td><td>NA-Z0 → Z1–Z5（五篇从零讲义）</td><td>每篇自测能独立写；看懂 §01–§05</td></tr>
+<tr><td class="mono">1 · 2025 模板</td><td>NA-R2 八题全解 + NA-R3 三套模拟卷（限时）</td><td>2025 八题闭卷 85+；三套模拟卷各 8 题会做</td></tr>
+<tr><td class="mono">2 · 2026 加深</td><td>本页 §05 训练 12 题（先做后看答案）+ §03 表格里对应 T1–T4 其余题</td><td>12 题独立完成；Hermite 5 条件、加权 Gauss、L² sin、cond、J/GS 反转、网格矩阵能默写</td></tr>
+<tr><td class="mono">3 · 原题训练</td><td>T4 全卷限时；T3 Q1–Q3/Q5/Q6；T2 Q2/Q4/Q6/Q8；T1 Q1–Q3/Q5；HW2–HW5 对应题</td><td>错题能归因到「概念 / 计算 / 步骤遗漏」；同类变式再做 1 道</td></tr>
+<tr><td class="mono">4 · 保底</td><td>B 类速记：cond(AR)=cond(A) 证明；h ln h 三点外推；f″ 系数；|I−Q|≤(1+σ)E_m；性质 A 的二分图判据</td><td>这 5 个证明/推导能在 10 分钟内写完</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warn"><b>最后提醒：</b>不要把「2025 没考」直接等同于「不考」。条件数、Richardson、数值微分、加权 Gauss、正交多项式在 2026 测试/作业里已经出现；它们至少是 B 类。相反，<b>非线性方程迭代</b>在 2025 卷、四次 2026 测试、六次 2026 作业中都没有出现，可以继续不排时间。</div>
+
+<h2><span class="no">→</span>配套入口</h2>
+<ul>
+<li><a href="./2025真题全解-题型对比与复习计划.html">NA-R2 · 2025 真题全解与修订版复习计划</a>（2025 八题逐题）· <a href="./模拟卷三套-按2025题型.html">NA-R3 · 三套模拟卷</a></li>
+<li><a href="./零基础专题0-2025八题学习路线.html">NA-Z0 · 零基础路线</a>（Z1–Z5 从数分起点；没学过数值分析先走这里）</li>
+<li>原题/作业文本在工作区外；本页只做考点对比与训练，不重复抄全卷。</li>
+</ul>
+
+<div id="mjx-offline">公式未能渲染（离线）。文字、表格与答案结论不受影响。</div>
+
+<nav><div class="inner">
+<a href="#s0">00 结论</a>
+<a href="#s1">01 2026测试</a>
+<a href="#s2">02 2026作业</a>
+<a href="#s3">03 三方对比</a>
+<a href="#s4">04 最终判定</a>
+<a href="#s5">05 训练12题</a>
+<a href="#s6">06 怎么用</a>
+</div></nav>
+
+
+<footer>
+<p>训练 12 题的数值结论由 <code>verify_na_r4.js</code> 核对（Hermite 系数与余项极值、加权 Gauss 的矩与代数精度、L² 法方程残差正交、cond₂ 正交不变、Jacobi/GS 谱半径与迭代、3×3 网格邻接矩阵与二分性、h ln h 外推余项、最佳一致交错点、Legendre 展开、核多项式、求积误差界、对称二阶差分等 101 项全过）；公式由 <code>verify_formulas.js</code> 编译检查。</p>
+<p>本页是复习件，不替代教学页；概念回 <a href="./index.html">数值分析系列</a>。离线时公式不渲染，文字与答案结论完整。</p>
+</footer>
+
+</div>
+</body>
+</html>

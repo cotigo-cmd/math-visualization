@@ -113,7 +113,7 @@ footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:
 <p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="../index.html">全部学科</a></p>
 <p class="kicker">NA-R2 · 2025 真题全解 · 复习件（非教学页）</p>
 <h1>2025 期末 A 卷：八题全解、题型对比与修订版复习计划</h1>
-<p class="lead">最新一份 A 卷只有 <b>8 道题</b>：<b>4 道 10 分 + 4 道 15 分</b>，题型高度固定。把它和 2016–2021 六套旧卷对照后，结论很干净：<b>只围绕 2025 的 8 类题型复习</b>——插值 35 分、最佳逼近 25 分、数值积分 25 分、线性方程组迭代法 15 分；旧卷里的条件数/范数证明、非线性方程迭代、Richardson 外推失效等不再投入时间。</p>
+<p class="lead">最新一份 A 卷只有 <b>8 道题</b>：<b>4 道 10 分 + 4 道 15 分</b>，题型高度固定。把它和 2016–2021 六套旧卷对照后，结论很干净：<b>只围绕 2025 的 8 类题型复习</b>——插值 35 分、最佳逼近 25 分、数值积分 25 分、线性方程组迭代法 15 分；旧卷里的非线性方程迭代、Chebyshev 截断估计、参数迭代域等不再投入时间；<b>条件数/范数证明、Richardson、数值微分经 2026 测试复核已收回</b>（见 <a href="./2026四次测试与作业对比-题型修订与12题训练卷.html">NA-R4</a>）。</p>
 <p class="meta">2025 秋 A 卷（闭卷）· 8 题 / 100 分 · 统计与逐题验算：<code>verify_na2025.js</code>（110 项全过）</p>
 
 <div id="mjx-offline">公式未能渲染（离线）。文字、表格与结论不受影响。</div>
@@ -136,7 +136,7 @@ footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:
 <div><p class="k">STRUCTURE</p><p class="n">8 题</p><p class="q">4 × 10 分 + 4 × 15 分；每类一题，题号即题型。</p></div>
 <div><p class="k">TOP BLOCK</p><p class="n">插值 35 分</p><p class="q">稳定性 10 + Hermite 10 + 样条极小性质 15，占全卷三分之一。</p></div>
 <div><p class="k">SECOND</p><p class="n">逼近 25 · 积分 25</p><p class="q">最佳一致 10 + 最佳平方 15；待定参数求积 10 + 复合梯形→Simpson 15。</p></div>
-<div><p class="k">REMOVED</p><p class="n">0 分</p><p class="q">条件数 / 范数证明、非线性方程迭代、Richardson 外推失效：旧卷常见，2025 全无。</p></div>
+<div><p class="k">REMOVED</p><p class="n">0 分</p><p class="q">非线性方程迭代、Chebyshev 截断估计、参数迭代域：旧卷常见，2025 全无。条件数/Richardson/数值微分已按 2026 测试收回。</p></div>
 </div>
 
 <p>2025 卷的八个位置与分值：</p>
@@ -151,7 +151,7 @@ footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:
 <li><b>8（15）</b>三对角方程组 Jacobi / Gauss–Seidel 格式与收敛性</li>
 </ul>
 
-<div class="note"><b>一句话复习策略：</b>把 2025 八题独立默写一遍，再按 §06 的变式雷达各练 2–3 道（见 <a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷</a>）。旧卷里被 2025 排除的题型，不再排时间。<br><b>如果你是零基础/还没学过数值分析：</b>先读 <a href="./零基础专题0-2025八题学习路线.html">NA-Z0 零基础路线（Z1–Z5 五篇从零讲义）</a>，再回本页对答案。</div>
+<div class="note"><b>一句话复习策略：</b>把 2025 八题独立默写一遍，再按 §06 的变式雷达各练 2–3 道（见 <a href="./模拟卷三套-按2025题型.html">NA-R3 三套模拟卷</a>）。旧卷里被 2025 排除的题型，不再排时间（2026 四次测试复核后，条件数、数值微分、Richardson 已收回为低频保底，见 <a href="./2026四次测试与作业对比-题型修订与12题训练卷.html">NA-R4</a>）。<br><b>如果你是零基础/还没学过数值分析：</b>先读 <a href="./零基础专题0-2025八题学习路线.html">NA-Z0 零基础路线（Z1–Z5 五篇从零讲义）</a>，再回本页对答案。</div>
 
 <h2 id="s1"><span class="no">01</span>2025 原卷（8 题，100 分）</h2>
 
@@ -532,22 +532,22 @@ $$
 <li><b>逼近与迭代法分值基本不变：</b>但 2025 的逼近只考“三次多项式一致逼近 + 连续最小二乘”，不考正交多项式展开的复杂题；迭代法只考给定数值矩阵，不考参数收敛域。</li>
 </ul>
 
-<h3>明确剔除：旧卷里“太难/2025 已不考”的题型</h3>
-<div class="warn"><b>依据：</b>2025 卷 8 题中完全没有下列内容；结合“今年题型 95% 与 2025 一致”的说法，这些不再作为复习重点，<b>从修订版计划中删除</b>。除非你已把 §02 八题和模拟卷全部吃透、还有大量时间，否则不回头补。</div>
+<h3>旧卷里“太难/2025 没考”的题型（2026 复核见 NA-R4）</h3>
+<div class="warn"><b>依据：</b>2025 卷 8 题中完全没有下列内容，本页成稿时按「今年题型 95% 与 2025 一致」把它们从主计划删除。<b>2026 四次测试下发后复核：条件数/范数证明、Richardson（带 h ln h 项）、数值微分、加权 Gauss 在 2026 测试/作业里重新出现</b>，已由 <a href="./2026四次测试与作业对比-题型修订与12题训练卷.html">NA-R4</a> 收回为 B 类低频保底；真正 0 次的只有非线性方程迭代与二维实验。下表保留 2025 成稿时的判读，涉及行以「处理」列的 2026 标注为准。</div>
 <div class="tw">
 <table class="grid">
 <caption>旧六卷出现但 2025 不考的题型 → 处理</caption>
 <thead><tr><th>旧卷题型</th><th>旧卷出现</th><th>2025 卷</th><th>处理</th></tr></thead>
 <tbody>
-<tr><td>条件数/范数证明题：cond(A) ≥ 1、cond(AB) ≤ cond(A)cond(B)、扰动不等式、特征值定界、λ 使 cond<sub>∞</sub> 最小</td><td class="mono">2017 / 2018 / 2019 / 2020</td><td>0 分</td><td><b>剔除</b>：不背证明、不排时间</td></tr>
+<tr><td>条件数/范数证明题：cond(A) ≥ 1、cond(AB) ≤ cond(A)cond(B)、扰动不等式、特征值定界、λ 使 cond<sub>∞</sub> 最小</td><td class="mono">2017 / 2018 / 2019 / 2020</td><td>0 分</td><td><b>2026 收回（B 类）</b>：T4 Q4 考 cond(AR)=cond(A)、T2 Q5 考 ‖u‖₂≤√(b−a)‖u‖∞；会这两类即可，深水证明仍不背</td></tr>
 <tr><td>非线性方程迭代：Newton 求立方根、不动点收敛证明、收敛阶、Aitken/Steffensen 加速</td><td class="mono">2017 / 2018 / 2019</td><td>0 分</td><td><b>剔除</b></td></tr>
-<tr><td>Richardson 外推失效：Euler–Maclaurin、Bernoulli 数、奇性换元、Sidi 变换、周期梯形公式</td><td class="mono">2017（20 分）等</td><td>0 分</td><td><b>剔除</b>（只保留 S=(4T<sub>2n</sub>−T<sub>n</sub>)/3 这一条恒等式）</td></tr>
+<tr><td>Richardson 外推失效：Euler–Maclaurin、Bernoulli 数、奇性换元、Sidi 变换、周期梯形公式</td><td class="mono">2017（20 分）等</td><td>0 分</td><td><b>2026 收回（B 类）</b>：T3 Q3 考带 h ln h 项的三层外推（保留 S=(4T<sub>2n</sub>−T<sub>n</sub>)/3）；Bernoulli/Sidi 深水仍不碰</td></tr>
 <tr><td>Chebyshev 展开估计截断项数（如 |x| 展开到误差 10<sup>−4</sup> 要多少项）</td><td class="mono">2018（15 分）</td><td>0 分</td><td><b>剔除</b></td></tr>
 <tr><td>参数化迭代矩阵收敛域、有限步精确终止、2D−A 与 GS 关系</td><td class="mono">2017 / 2018 / 2020</td><td>0 分</td><td><b>剔除</b>（2025 只考给定数值矩阵算谱半径）</td></tr>
 <tr><td>离散矛盾方程组最小二乘、加权最小二乘 x⁴</td><td class="mono">2018 / 2020</td><td>0 分</td><td><b>降频</b>：只练与连续最小二乘共用的法方程骨架</td></tr>
 <tr><td>样条：给分段式反解系数、只求节点处 M<sub>i</sub></td><td class="mono">2016 / 2020</td><td>0 分</td><td><b>降频</b>；2025 要的是极小性质证明 + 等号样条</td></tr>
 <tr><td>非多项式最佳一致逼近（|x|、√(1+x²)、3x³+x+1）、奇偶函数逼近</td><td class="mono">2020 等</td><td>0 分</td><td><b>降频</b>：2025 是三次多项式的 Chebyshev 一步解</td></tr>
-<tr><td>数值微分、二维插值/RBF/B 样条实验</td><td class="mono">2017 填空 / 实验</td><td>0 分</td><td><b>剔除</b></td></tr>
+<tr><td>数值微分、二维插值/RBF/B 样条实验</td><td class="mono">2017 填空 / 实验</td><td>0 分</td><td>数值微分 <b>2026 收回（B 类）</b>：T3 Q6；二维插值/RBF <b>仍只做实验</b></td></tr>
 </tbody>
 </table>
 </div>
@@ -573,7 +573,7 @@ $$
 <b>D1</b> Q1+Q3+Q4（背骨架，各做 2 题）；
 <b>D2</b> Q2+Q5+Q6（重点推 2025 Q5 恒等式，练 3 道法方程）；
 <b>D3</b> Q7+Q8 + 2025 原卷限时重做一遍（目标 85+）。<br>
-<b>不排进计划：</b>条件数/范数证明、非线性方程迭代与收敛阶、Richardson 外推失效、Chebyshev 展开截断估计、参数迭代矩阵收敛域、数值微分/二维插值。</div>
+<b>不排进计划：</b>非线性方程迭代与收敛阶、Chebyshev 展开截断估计、参数迭代矩阵收敛域、Sidi/Bernoulli 等深水外推、二维插值/RBF。<b>已收回（低频保底，做完 2025 八题再补）：</b>条件数/范数、数值微分、带 h ln h 的 Richardson——见 NA-R4。</div>
 
 <h2 id="s6"><span class="no">06</span>变式雷达：结合课件，2025 题可能怎么改</h2>
 <p>“95% 题型一致”不等于原题照搬。对照课件各讲的知识点，最可能的改动都落在“同骨架、换数据/换问法”的范围内。下表左列是 2025 原题，中间是可改动方向，右列是三套模拟卷的对应题。</p>

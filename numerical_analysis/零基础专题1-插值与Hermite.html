@@ -85,6 +85,13 @@ table.grid tr:last-child td,table.grid tr:last-child th{border-bottom:0}
 table.grid td.c{text-align:center}
 details.check{margin:16px 0;border:1px solid #cfe2dc;border-radius:10px;background:#f5faf7;padding:0 15px}
 details.check summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--accent);font-size:14px}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:10px 0 6px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--blue);list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.2px;margin:5px 0;line-height:1.75}
 details.check .ans{padding:2px 0 12px;border-top:1px dashed #cfe2dc;font-size:14.2px}
 details.check .ans p{margin:8px 0}
 .box{border:1px solid var(--line);background:var(--sheet);border-radius:10px;padding:12px 16px;margin:14px 0}
@@ -349,16 +356,56 @@ $$l_0\!\left(\frac12\right)=\frac{3}{8},\quad l_1\!\left(\frac12\right)=\frac{3}
 $$\tilde p_2\!\left(\tfrac12\right)-p_2\!\left(\tfrac12\right)=\frac38\varepsilon+\frac34\varepsilon+\frac18\varepsilon=\frac54\varepsilon=1.25\varepsilon.$$
 <p>这就是「一点点数据误差被放大 1.25 倍」的具体样子；节点越多，这个倍数涨得越快。</p></div>
 
-<h3>第三步：等距节点时 Λ_n 到底怎么长</h3>
-<p>把区间长度归一化到 1 后，等距节点的 Lebesgue 常数按下面的速度增长：</p>
-$$\Lambda_n\sim \frac{2^{\,n+1}}{e\,n\ln n}\qquad(n\to\infty).$$
-<p>它是<b>指数增长</b>的。数值上（本系列实验页实测）：</p>
-<ul>
-<li>等距节点 \(n=10\)：\(\Lambda_{10}\approx 30\)（约 30 倍放大）；</li>
-<li>等距节点 \(n=30\)：\(\Lambda_{30}\approx 6.6\times10^6\)（六百多万倍放大！）；</li>
-<li>同样 \(n=30\) 的 Chebyshev 节点（端点密、中间疏）：\(\Lambda_{30}\approx3.13\)，增长阶只有 \(O(\ln n)\)。</li>
-</ul>
-<p>为什么等距会指数增长？直观上，节点越均匀，区间端点附近离最近的节点越「远」，而基函数 \(l_k\) 要在相距很近的节点之间从 0 冲到 1 再回到 0，需要很大的斜率；端点处的基函数交替取大值，相加时 \(\sum|l_k|\) 被放大。Chebyshev 节点把点堆在端点附近，正好压住这个增长。</p>
+<h3>第三步：等距节点时 Λ_n 到底怎么长——结论 + 一个能自己推的下界</h3>
+<p>先给标准结论。区间伸缩不改变 \(\Lambda_n\)（作换元 \(x=a+(b-a)t\)，基函数 \(l_k\) 只依赖节点的相对位置），所以只需看 \([0,1]\) 上等距节点 \(x_k=\frac{k}{n}\)。此时</p>
+$$ \Lambda_n\sim\frac{2^{\,n+1}}{e\,n\ln n}\qquad(n\to\infty), $$
+<p>比任何 \(n\) 的多项式都快，是<b>指数增长</b>。数值上（本页脚本对 \(\sum|l_k(x)|\) 网格实测，末位仅供参考）：</p>
+<div class="tw">
+<table class="grid">
+<caption>等距节点 Λ_n（[0,1]，n+1 个节点）的实测值 vs 渐近式 vs 下面证明的初等下界</caption>
+<thead><tr><th>n</th><th class="num">Λ_n（实测）</th><th class="num">2^{n+1}/(e n ln n)</th><th class="num">初等下界 (2^n−1)/((2n+1)·2n)</th></tr></thead>
+<tbody>
+<tr><td class="mono">2</td><td class="num">1.25 = 5/4</td><td class="num">2.12</td><td class="num">3/20 = 0.15</td></tr>
+<tr><td class="mono">4</td><td class="num">2.208</td><td class="num">2.12</td><td class="num">5/24 ≈ 0.208</td></tr>
+<tr><td class="mono">6</td><td class="num">4.549</td><td class="num">4.38</td><td class="num">21/52 ≈ 0.404</td></tr>
+<tr><td class="mono">8</td><td class="num">10.95</td><td class="num">11.32</td><td class="num">15/16 = 0.9375</td></tr>
+<tr><td class="mono">10</td><td class="num">29.90</td><td class="num">32.72</td><td class="num">341/140 ≈ 2.436</td></tr>
+<tr><td class="mono">16</td><td class="num">934.5</td><td class="num">1087</td><td class="num">≈ 62.06</td></tr>
+<tr><td class="mono">20</td><td class="num">10987</td><td class="num">12877</td><td class="num">≈ 639.4</td></tr>
+<tr><td class="mono">30</td><td class="num">6.60×10⁶</td><td class="num">7.74×10⁶</td><td class="num">≈ 2.93×10⁵</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><b>课件是怎么处理的：</b>这一条在课件里是<b>直接给结论</b>（写「可以证明」并配扰动演示图），没有推导；它带常数 \(1/e\) 的渐近式要用 Stirling 公式，从零不必追。但答题与理解真正需要的只是「指数增长」，而这有一个完全初等、三行就能推完的下界——下面给出。</div>
+
+<h4>为什么等距 Λ_n 一定指数增长：挑一个点算 Σ|l_k|</h4>
+<p>思路：\(\Lambda_n\) 是对 \(x\) 取最大值，那我们只要找到一个具体的点 \(x_*\)，使 \(\sum|l_k(x_*)|\) 已经很大就够了。取<b>第一段的中点</b></p>
+$$ x_*=\frac{1}{2n}\in\left(0,\frac1n\right). $$
+<p>先算分母（节点到节点的距离）。对 \(x_k=\frac{k}{n}\)：</p>
+$$\prod_{j\ne k}|x_k-x_j|=\underbrace{\frac{k}{n}\cdot\frac{k-1}{n}\cdots\frac{1}{n}}_{k\text{ 个}}\cdot\underbrace{\frac{1}{n}\cdot\frac{2}{n}\cdots\frac{n-k}{n}}_{n-k\text{ 个}}=\frac{k!\,(n-k)!}{n^n}.$$
+<p>再算分子 \(\prod_{j\ne k}|x_*-x_j|\)。因为 \(x_*=1/(2n)\)，对 \(j=1,\dots,n\) 有</p>
+$$ \left|x_*-\frac{j}{n}\right|=\frac{|1-2j|}{2n}=\frac{2j-1}{2n},\qquad \left|x_*-0\right|=\frac{1}{2n}. $$
+<p><b>(i) \(k=0\)：</b>分子为 \(\prod_{j=1}^n\frac{2j-1}{2n}\)，除以分母 \(n!/n^n\)：</p>
+$$ |l_0(x_*)|=\prod_{j=1}^n\frac{2j-1}{2j}=\frac{(2n)!/(2^n n!)}{2^n n!}=\frac{\binom{2n}{n}}{4^n}. $$
+<p>（\((2n-1)!!=\frac{(2n)!}{2^n n!}\)，而 \((2n)!!=2^n n!\)，所以乘积是 \((2n)!/(2^n n!)^2=\binom{2n}{n}/4^n\)。）</p>
+<p><b>(ii) \(k\ge1\)：</b>分子比 (i) 少掉第 \(k\) 个因子 \(\frac{2k-1}{2n}\)，所以</p>
+$$ \prod_{j\ne k}|x_*-x_j|=\frac{(2n-1)!!}{(2k-1)(2n)^n}. $$
+<p>与分母相除：</p>
+$$ |l_k(x_*)|=\frac{(2n-1)!!\,n^n}{(2k-1)(2n)^n\,k!(n-k)!}
+=\frac{\binom{2n}{n}\binom{n}{k}}{4^n(2k-1)}. $$
+<p>（用了 \((2n-1)!!=2^{-n}(2n)!/n!\) 与 \(\binom{n}{k}=\frac{n!}{k!(n-k)!}\)。）</p>
+<p><b>求和：</b>把 \(k=0\) 与 \(k\ge1\) 两部分加起来，并注意 \(2k-1\le2n-1&lt;2n\)，</p>
+$$ \sum_{k=0}^n|l_k(x_*)|=\frac{\binom{2n}{n}}{4^n}\left[1+\sum_{k=1}^n\frac{\binom{n}{k}}{2k-1}\right]
+\ge\frac{\binom{2n}{n}}{4^n}\left[1+\frac{1}{2n}\sum_{k=1}^n\binom{n}{k}\right]
+=\frac{\binom{2n}{n}}{4^n}\left(1+\frac{2^n-1}{2n}\right). $$
+<p><b>消掉中心二项式系数：</b>对二项式定理 \((1+1)^{2n}\) 展开，右边共 \(2n+1\) 项，最大的一项就是 \(\binom{2n}{n}\)，故</p>
+$$ 4^n=\sum_{k=0}^{2n}\binom{2n}{k}\le(2n+1)\binom{2n}{n}\quad\Rightarrow\quad\frac{\binom{2n}{n}}{4^n}\ge\frac{1}{2n+1}. $$
+<p>代回并丢掉正项 \(1\)：</p>
+$$\boxed{\ \Lambda_n\ \ge\ \sum_{k=0}^n|l_k(x_*)|\ \ge\ \frac{2^n-1}{(2n+1)\cdot 2n}\ }\qquad(n\ge1).$$
+<p>右边分母只是 \(n^2\) 量级，分子是 \(2^n\)，所以 \(n\to\infty\) 时至少按指数增长——这就把「为什么是指数」证完了，全程只用了乘法、二项式定理和 \(\sum\binom{n}{k}=2^n\)，没有 Stirling、没有积分估计。</p>
+<div class="exam"><span class="lab">手算核对 n=2（就是前面 5/4 的例子）</span>
+\([0,1]\) 上节点 \(0,\frac12,1\)，取 \(x_*=\frac14\)：直接算得 \(l_0(x_*)=\frac38,\ l_1(x_*)=\frac34,\ l_2(x_*)=\frac18\)，和 \(=\frac38+\frac34+\frac18=\frac54=\Lambda_2\)；而公式给下界 \(\frac{2^2-1}{(2\cdot2+1)(2\cdot2)}=\frac3{20}\)，确实在下（下界在 \(n\) 小时很松，但指数性已经抓住）。</div>
+<p><b>直观图像（记在证明后面，不当证明）：</b>节点越均匀，越靠边的间隔里，各基函数的分母 \(\prod_{j\ne k}|x_k-x_j|\) 相对越小、分子又同时被同一位置拉扯，取段中点把每个 \(|l_k|\) 加起来时，项数 \(n+1\) 多、每一项又不衰减，总和就被推成指数。换成 Chebyshev 节点（端点附近加密）后，端点间隔缩小、中间间隔放大，不再出现「一边全小、一边全挤」的共振，\(\Lambda_n\) 就只剩 \(O(\ln n)\)。</p>
 
 <h3>第四步：不稳定会带来什么坏事——Runge 现象</h3>
 <p>稳定性不是说「算错了」，而是说插值过程对数据太敏感，误差还只是其中一种表现；另一种更戏剧的表现是：<b>即使 \(f\) 是光滑函数，用等距节点做高次插值，插值多项式也可能根本不收敛到 \(f\)</b>。经典反例是 Runge 函数</p>
@@ -369,10 +416,16 @@ $$f(x)=\frac{1}{1+25x^2},\qquad x\in[-1,1].$$
 <div class="keybox"><span class="lab">2025 Q1 标准答案（可直接背）</span>
 <b>不稳定。</b>设节点为等距节点，\(l_k\) 为 Lagrange 基函数，\(\Lambda_n=\max_{x\in[a,b]}\sum_{k=0}^n|l_k(x)|\) 为 Lebesgue 常数。若节点函数值有误差 \(|\tilde y_k-y_k|\le\varepsilon\)，则
 $$\|\tilde p_n-p_n\|_\infty\le \max_{x}\sum_{k=0}^n|\tilde y_k-y_k|\,|l_k(x)|\le\varepsilon\Lambda_n.$$
-对等距节点，\(\Lambda_n\sim\dfrac{2^{n+1}}{e\,n\ln n}\to\infty\)（指数增长），数据误差可被指数放大；且存在连续函数（如 Runge 函数 \(\frac1{1+25x^2}\) 在 \([-1,1]\)）使等距节点插值多项式发散。因此等距节点上的 Lagrange 插值不稳定；改用 Chebyshev 节点（\(\Lambda_n=O(\ln n)\)）或分段低次插值可改善。</div>
+对等距节点，\(\Lambda_n\sim\dfrac{2^{n+1}}{e\,n\ln n}\to\infty\)（指数增长；若想自证「指数」而不引用渐近式，取 \(x_*=h/2\) 可三行推出 \(\Lambda_n\ge\frac{2^n-1}{(2n+1)\,2n}\)，见 §05 第三步），数据误差可被指数放大；且存在连续函数（如 Runge 函数 \(\frac1{1+25x^2}\) 在 \([-1,1]\)）使等距节点插值多项式发散。因此等距节点上的 Lagrange 插值不稳定；改用 Chebyshev 节点（\(\Lambda_n=O(\ln n)\)）或分段低次插值可改善。</div>
 
 <div class="warn"><b>本题常见丢分点：</b>
 ① 只写「不稳定，因为 Runge 现象」——没有给出 \(\Lambda_n\) 的定量放大关系，最多拿到一半分；② 把「稳定」说成「能不能算出结果」，没有提到数据误差传播；③ 把「重心 Lagrange 公式」当成「插值问题稳定」的理由——重心形式是计算技巧，不改变问题本身的性态；④ 不写 \(\Lambda_n\) 的 \(2^{n+1}/(e\,n\ln n)\) 增长（至少写「指数增长、无界」）。</div>
+
+<details class="qa">
+<summary>问题卡 · 2025 Q1 标准答案太短？为什么等距 Λ_n 指数增长没给理由？</summary>
+<p><b>问：</b>2025 Q1 的答案只写「Λ_n 指数增长」，没有理由，是不是太短了？PPT 上也是直接给的吗？</p>
+<p><b>答：</b>课件同样直接给结论（「可以证明」+ 演示图，没有推导）。本页 §05 第三步已补一个初等自证：取第一段中点 \(x_*=1/(2n)\)，算出 \(\sum_{k=0}^n|l_k(x_*)|\) 并用二项式定理得 \(\Lambda_n\ge\frac{2^n-1}{(2n+1)\,2n}\)，不用 Stirling，三行可复现。卷面至少写「定义 + 扰动 \(\le\varepsilon\Lambda_n\) + 等距指数增长（\(\Lambda_{10}\approx30,\ \Lambda_{30}\approx6.6\times10^6\)）+ 换 Chebyshev/分段」。</p>
+</details>
 
 <h3>换个角度再说一遍「不稳定」</h3>
 <ul>
@@ -518,7 +571,7 @@ $$\|f-p_3\|_\infty\le\frac1{24\cdot16}\|f^{(4)}\|_\infty=\frac1{384}\|f^{(4)}\|_
 \(f-p_2=\dfrac{f'''(\xi_x)}{6}x(x-1)^2\)。</p>
 <p><b>3.</b> \(p_2=3x^2-2x\)；\(f(\frac12)-p_2(\frac12)=\frac18-(\frac34-1)=\frac18+\frac14=\frac38\)。误差 \(=x(x-1)(x-2)\)，在 \([0,2]\) 上最大值 \(\frac{2}{3\sqrt3}\)（在 \(x=1\pm\frac1{\sqrt3}\) 取到）。</p>
 <p><b>4.</b> 见 §05 手算框：在 \([0,1]\) 上 \(\sum|l_k|=1+x-x^2\)，最大在 \(x=\frac12\) 为 \(\frac54\)；\([1,2]\) 对称，故 \(\Lambda_2=\frac54\)。取 \(\varepsilon_0=\varepsilon,\varepsilon_1=\varepsilon,\varepsilon_2=-\varepsilon\)，在 \(x=\frac12\) 处误差 \(=\frac38\varepsilon+\frac34\varepsilon+\frac18\varepsilon=\frac54\varepsilon\)。</p>
-<p><b>5.</b> 换 Chebyshev 节点：\(\Lambda_n=O(\ln n)\)（如 \(n=30\) 约 3.13），不再指数增长，问题稳定；Runge 现象消失。换分段线性：每段只有两个基函数非零且和为 1，Lebesgue 常数为 1（稳定），插值误差 \(O(h^2)\)（需 \(f\in C^2\)），代价是节点处导数一般不连续。</p>
+<p><b>5.</b> 换 Chebyshev 节点：\(\Lambda_n=O(\ln n)\)（如 \(n=30\) 约 3.15），不再指数增长，问题稳定；Runge 现象消失。换分段线性：每段只有两个基函数非零且和为 1，Lebesgue 常数为 1（稳定），插值误差 \(O(h^2)\)（需 \(f\in C^2\)），代价是节点处导数一般不连续。</p>
 <p><b>6.</b> 不能唯一。条件只有 2 个，二次多项式有 3 个系数；例如 \(p=x^2\) 与 \(p=x\) 都满足 \(p(0)=0,p(1)=1\)，还有无穷多个 \(p=x^2+t x(1-x)\)（\(t\) 任意）都满足。至少还需要 1 个独立条件（例如再给一个点或一个导数，如 \(f'(0)=0\) 或 \(f'(1)=0\)）才能唯一确定。原题给 \(f'(0)=0\) 正好补足第 3 个条件。</p>
 <p><b>7.</b> 解得 \(p_3(x)=-3x^3+4x^2+x\)（过程见 §08 变式 2）；余项因子 \(x^2(x-1)^2\)，最大 \(1/16\)，故 \(\|f-p_3\|_\infty\le\frac1{24}\cdot\frac1{16}\|f^{(4)}\|_\infty=\frac1{384}\|f^{(4)}\|_\infty\)。</p>
 <p><b>8.</b> 反证：设 \(p\ne q\) 都满足，则 \(r=p-q\) 的次数 \(\le n\) 且 \(r(x_i)=0\) 对所有 \(i=0,\dots,n\) 成立，即 \(r\) 有 \(n+1\) 个不同零点。但非零 \(n\) 次多项式至多 \(n\) 个零点，矛盾，所以 \(p\equiv q\)。</p>

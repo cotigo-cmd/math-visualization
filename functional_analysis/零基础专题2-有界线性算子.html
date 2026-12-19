@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 2 · 有界线性算子 · 泛函分析</title>
+<!--
+  维护说明：FA-Z2。六段式同 Z1。覆盖真题：2024 二（15）、2024 三(1)（20 分里的第一问）、2025 五（10）、2025 七（10 分里用逆算子）。
+  数学要点：有界 ⇔ 连续；‖T‖=sup_{‖x‖≤1}‖Tx‖；L(X,Y) 完备当 Y 完备；闭算子=图形闭；闭图像定理需 X,Y Banach；
+  Neumann：‖T‖<1 ⇒ (I−T)^{-1}=ΣT^k 且 ‖(I−T)^{-1}‖≤1/(1−‖T‖)；共轭算子 ‖T*‖=‖T‖（≥ 方向用 Hahn–Banach）。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:14px 0;padding:12px 18px 14px}
+.box .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 6px}
+.box .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px;flex:none}
+.box .t{font-size:14.6px;font-weight:680}
+.box.def{border-left:3px solid var(--indigo)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.thm .n{background:var(--violet)}
+.box.use{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.box.use .n{background:var(--amber)}
+.box.use .t{font-size:14px}
+.box p{margin:5px 0}
+.box ol,.box ul{margin:6px 0;padding-left:22px}
+.box .pf{font-size:13.2px;color:#3c4260;background:#f7f8fd;border-radius:7px;padding:7px 12px;margin:8px 0 2px}
+.box .pf b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.2px;margin:5px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;
+ border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .box{padding:10px 13px 12px}
+}
+@media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z2</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">专题</p><p class="v">有界线性算子</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">Z1</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>算子的"大小"：范数、连续、可逆</h1>
+<p class="lead">线性算子把"无穷维"变成"一个数"——算子范数 \(\|T\|\)。这一专题做四件事：定义算子范数并会算它；证有界 \(\Leftrightarrow\) 连续；把"图形闭"当成"有界"的替身（闭图像定理）；用 Neumann 级数把"可逆"变成一个范数条件 \(\|T\|&lt;1\)。2024 二、2025 五、2025 七都踩在这里。</p>
+<p class="hint">读法同 Z1：定义看例子，定理看条件与要点，用法看"什么时候想起它"。</p>
+
+<h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
+<table class="tb">
+<tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
+<tr><td class="c">2024 二</td><td class="c">15</td><td>有界 \(\Leftrightarrow\) 闭 \(\Leftrightarrow\) 图形闭（闭图像定理）</td></tr>
+<tr><td class="c">2024 三(1)</td><td class="c">20</td><td>算子范数：\(\|Tx\|_p\le\|x\|_p\) + 取等向量</td></tr>
+<tr><td class="c">2025 五</td><td class="c">10</td><td>\(\varphi\circ T\) 连续 \(\Rightarrow\) 图形闭 \(\Rightarrow\) 有界</td></tr>
+<tr><td class="c">2025 七</td><td class="c">10</td><td>有界双射 \(\Rightarrow\) 逆有界（逆算子定理）</td></tr>
+</table>
+
+<h2 id="s01"><span class="no">01</span>有界线性算子与算子范数</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 1.1</span><span class="t">线性算子、有界、算子范数</span></div>
+<p>\(X,Y\) 是赋范空间（同一数域 \(\mathbb R\) 或 \(\mathbb C\)）。映射 \(T:X\to Y\) 叫<strong>线性算子</strong>：\(T(ax+by)=aTx+bTy\)。</p>
+<p>称 \(T\) <strong>有界</strong>：存在 \(C\ge0\) 使 \(\|Tx\|_Y\le C\|x\|_X\) 对一切 \(x\in X\)。</p>
+<p>此时定义<strong>算子范数</strong>
+$$\|T\|=\sup_{\|x\|\le1}\|Tx\|=\sup_{x\ne0}\frac{\|Tx\|}{\|x\|}$$</p>
+<p>于是 \(\|Tx\|\le\|T\|\,\|x\|\)，且 \(\|T\|\) 是使此式成立的最小常数。全体有界线性算子记 \(L(X,Y)\)，\(L(X)=L(X,X)\)。</p>
+</div>
+
+<p><strong>例子</strong>（算子范数怎么算）：</p>
+<ul>
+<li><strong>矩阵</strong> \(A\)（\(\mathbb C^n\) 欧氏范数）：\(\|A\|=\sigma_1(A)\)（最大奇异值）。</li>
+<li><strong>积分算子</strong> \((Kf)(x)=\int_0^1K(x,y)f(y)dy\)（\(C[0,1]	o C[0,1]\)，\(K\) 连续）：\(\|K\|\le\max_x\int_0^1|K(x,y)|dy\)。把 \(|f(y)|\le\|f\|_\infty\) 提出即可。</li>
+<li><strong>乘法算子</strong> \((M_af)(x)=a(x)f(x)\)：\(\|M_a\|=\|a\|_\infty\)，取 \(f\equiv1\) 取等。</li>
+<li><strong>移位</strong> \(S(x_1,x_2,\dots)=(0,x_1,x_2,\dots)\)（\(\ell^p\)）：\(\|S\|=1\)，逐项估计 + \(e_1\) 取等。</li>
+<li><strong>微分算子</strong> \(Df=f'\)（\(C^1[0,1]	o C[0,1]\)，都用 sup 范数）：<em>无界</em>。取 \(f_n=\sin nx/n\)：\(\|f_n\|=1/n\)，\(\|Df_n\|=1\)，比值 \(n	o\infty\)。</li>
+</ul>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 1.2</span><span class="t">有界 \(\Leftrightarrow\) 连续</span></div>
+<p>设 \(T:X\to Y\) 线性。下列等价：① \(T\) 有界；② \(T\) 在 \(X\) 上连续；③ \(T\) 在 \(x=0\) 处连续；④ \(T\) 在某个球上有界。</p>
+<p class="pf"><b>要点</b>①\(\Rightarrow\)②：\(\|Tx_n-Tx\|\le\|T\|\|x_n-x\|\to0\)。②\(\Rightarrow\)③ 显然。③\(\Rightarrow\)①：若 \(\|Tx_n\|/\|x_n\|\to\infty\)，令 \(y_n=x_n/\|Tx_n\|\)，则 \(y_n\to0\) 但 \(\|Ty_n\|=1\)，与在 0 连续矛盾。④\(\Rightarrow\)①：平移 + 齐性放大。</p>
+</div>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">证有界 / 证无界</span></div>
+<ul>
+<li><strong>证有界</strong>：写出 \(\|Tx\|\le C\|x\|\)（逐项估计、积分估计、用已知不等式），再找一个 \(x\) 让比值逼近 \(C\) 得 \(\|T\|=C\)。</li>
+<li><strong>证无界</strong>：造一列 \(x_n\) 使 \(\|Tx_n\|/\|x_n\|\to\infty\)（微分算子用高频 \(\sin nx/n\)）。</li>
+</ul>
+</div>
+
+<h2 id="s02"><span class="no">02</span>算子空间 \(L(X,Y)\) 与共轭算子</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.1</span><span class="t">\(L(X,Y)\) 是赋范空间；\(Y\) 完备则它完备</span></div>
+<p>\(L(X,Y)\) 按 \(\|\cdot\|\) 是赋范线性空间；若 \(Y\) 是 Banach 空间，则 \(L(X,Y)\) 是 Banach 空间。</p>
+<p class="pf"><b>要点</b>取 Cauchy 列 \(\{T_n\}\)：对每个 \(x\)，\(\|T_nx-T_mx\|\le\|T_n-T_m\|\|x\|\)，故 \(\{T_nx\}\) Cauchy，由 \(Y\) 完备令 \(Tx=\lim T_nx\)；\(T\) 线性且 \(\|Tx\|\le(\sup_n\|T_n\|)\|x\|\)；再证 \(\|T_n-T\|\to0\)。</p>
+<p class="pf"><b>用法</b>「\(T_n\to T\)」在算子范数下收敛 \(\Rightarrow\) 对每个 \(x\) 有 \(T_nx\to Tx\)（反之不然，逐点收敛弱于范数收敛）。</p>
+</div>
+
+<div class="box def">
+<div class="h"><span class="n">定义 2.2</span><span class="t">共轭算子（伴随）</span></div>
+<p>\(T\in L(X,Y)\)。对 \(\varphi\in Y'\)，定义 \(T^*\varphi\in X'\)：\((T^*\varphi)(x)=\varphi(Tx)\)。称 \(T^*:Y'\to X'\) 为<strong>共轭算子</strong>。</p>
+<p>\(\|T^*\|=\|T\|\)（\(\le\) 显然；\(\ge\) 用 Hahn–Banach 取到范数的 \(\varphi\)）。</p>
+</div>
+
+<h2 id="s03"><span class="no">03</span>闭算子与闭图像定理</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 3.1</span><span class="t">闭算子</span></div>
+<p>\(T:X\to Y\) 线性，定义域 \(D(T)\subset X\)。称 \(T\) <strong>闭</strong>：若 \(x_n\in D(T)\)，\(x_n\to x\)，\(Tx_n\to y\)，则 \(x\in D(T)\) 且 \(Tx=y\)。</p>
+<p>等价说法：图形 \(G(T)=\{(x,Tx):x\in D(T)\}\) 在 \(X\times Y\) 中闭。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.2</span><span class="t">闭图像定理</span></div>
+<p>设 \(X,Y\) 是 Banach 空间，\(T:X\to Y\) 线性且<strong>处处定义</strong>。则
+$$T\ \text{闭}\ \Longleftrightarrow\ T\ \text{有界}$$</p>
+<p class="pf"><b>要点</b>「\(\Leftarrow\)」有界 \(\Rightarrow\) 连续 \(\Rightarrow\) 图形闭。「\(\Rightarrow\)」\(G(T)\) 是 Banach 空间，投影 \(p:G(T)\to X\) 连续双射，由开映射定理 \(p^{-1}\) 有界 \(\Rightarrow\|Tx\|\le C\|x\|\)。</p>
+<p class="pf"><b>用法</b>不好直接估 \(\|Tx\|\) 时，改证「\(x_n\to x\)，\(Tx_n\to y\) \(\Rightarrow y=Tx\)」。2024 二、2025 五都是这一招。注意：两边都要 Banach，且 \(T\) 要处处定义。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.3</span><span class="t">开映射、逆算子、一致有界（工具卡）</span></div>
+<ul>
+<li><strong>开映射</strong>：\(X,Y\) Banach，\(T\in L(X,Y)\) 满射 \(\Rightarrow\) \(T(B_X(0,1))\supset B_Y(0,\delta)\)。</li>
+<li><strong>逆算子</strong>：\(X,Y\) Banach，\(T\in L(X,Y)\) 双射 \(\Rightarrow\) \(T^{-1}\in L(Y,X)\)，即 \(\|Tx\|\ge c\|x\|\)。</li>
+<li><strong>一致有界</strong>：\(\{T_\lambda\}\subset L(X,Y)\) 逐点有界 \(\Rightarrow\sup_\lambda\|T_\lambda\|&lt;\infty\)。</li>
+</ul>
+<p class="pf"><b>用法</b>三条都是"Banach 空间上"的结论；完整条件拆解见 <a href="五大定理-内容用法与真题.html">FA-T1</a>。</p>
+</div>
+
+<h2 id="s04"><span class="no">04</span>Neumann 级数：\(\|T\|&lt;1\) 时可逆</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 4.1</span><span class="t">Neumann 级数</span></div>
+<p>设 \(X\) Banach，\(T\in L(X)\)，\(\|T\|&lt;1\)。则 \(I-T\) 可逆且
+$$\begin{aligned}(I-T)^{-1}&=\sum_{k=0}^\infty T^k\\ \|(I-T)^{-1}\|&\le\frac{1}{1-\|T\|}\end{aligned}$$</p>
+<p class="pf"><b>要点</b>部分和 \(S_N=\sum_{k=0}^NT^k\)：\(\|S_N-S_M\|\le\sum_{k=M+1}^N\|T\|^k\to0\)（几何级数），故 \(S_N\) 在 Banach 空间 \(L(X)\) 中收敛到某 \(S\)；\((I-T)S_N=I-T^{N+1}\to I\)，同理 \(S_N(I-T)\to I\)，故 \(S=(I-T)^{-1}\)；范数估计 \(\|S_N\|\le\sum\|T\|^k\le1/(1-\|T\|)\)。</p>
+<p class="pf"><b>用法</b>① 证 \(I-T\) 可逆只要估 \(\|T\|&lt;1\)；② \(\lambda I-T=\lambda(I-T/\lambda)\) 在 \(|\lambda|&gt;\|T\|\) 时可逆；③ 谱半径 \(r(T)\le\|T\|\) 的起点。</p>
+</div>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">"可逆"题的三条路</span></div>
+<ol>
+<li><strong>Neumann</strong>：\(\|I-A\|&lt;1\) 型，直接写逆级数。</li>
+<li><strong>逆算子定理</strong>：先证双射（单射 + 满射），逆有界白送。</li>
+<li><strong>下有界 + 值域闭</strong>：\(\|Tx\|\ge c\|x\|\) 给单射与闭值域，再补满射（2025 六）。</li>
+</ol>
+</div>
+
+<h2 id="s05"><span class="no">05</span>真题落点</h2>
+<ul>
+<li><strong>2024 二（15 分）</strong>：证有界 \(\Leftrightarrow\) 闭 \(\Leftrightarrow\) 图形闭。核心是 \(G(T)\) Banach + 投影 \(p\) 用开映射。<a href="期末复习指南.html#q24-2">三块式 →</a></li>
+<li><strong>2024 三(1)</strong>：加权移位 \(\|T\|=1\)：逐项估计给 \(\le1\)，取 \(e_2\) 得 \(=1\)。<a href="期末复习指南.html#q24-3">三块式 →</a></li>
+<li><strong>2025 五（10 分）</strong>：\(\varphi\circ T\) 连续 \(\Rightarrow\) 图形闭 \(\Rightarrow\) 有界。<a href="期末复习指南.html#q25-5">三块式 →</a></li>
+<li><strong>2025 七（10 分）</strong>：\(T|_{\ker P}\) 是有界双射 \(\Rightarrow\) 逆有界（逆算子定理）。<a href="期末复习指南.html#q25-7">三块式 →</a></li>
+</ul>
+
+<p class="kp"><b>本专题考点</b><span>线性算子</span><span>有界 ⇔ 连续</span><span>算子范数</span><span>L(X,Y) 完备</span><span>共轭算子</span><span>闭算子 / 图形闭</span><span>闭图像定理</span><span>开映射 / 逆算子</span><span>Neumann 级数</span></p>
+
+<h2 id="s06"><span class="no">06</span>自测</h2>
+<h3>L0 指认</h3>
+<ol>
+<li>「线性算子有界」和「连续」是什么关系？</li>
+<li>「闭算子」和「值域闭」是一回事吗？</li>
+<li>\(\|T\|&lt;1\) 能推出 \(I-T\) 可逆吗？逆怎么表示？</li>
+<li>闭图像定理要求哪两个空间完备？</li>
+<li>微分算子 \(D:C^1[0,1]\to C[0,1]\) 有界吗？</li>
+</ol>
+<details class="ans"><summary>L0 答案（点开）</summary>
+<p>1. 等价（对线性算子）。2. 不是：闭算子说的是图形闭；值域闭是 \(R(T)\) 是闭子空间。3. 能，\((I-T)^{-1}=\sum T^k\)。4. \(X,Y\) 都要 Banach。5. 无界（\(\sin nx/n\) 型）。</p></details>
+
+<h3>L1 补一步</h3>
+<ol>
+<li>\(\|T\|=\sup\)____。</li>
+<li>证有界 \(\Rightarrow\) 连续：\(\|Tx_n-Tx\|=\)____。</li>
+<li>Neumann 级数：\((I-T)\sum_{k=0}^NT^k=\)____。</li>
+<li>闭图像定理证明里 \(p:G(T)\to X\) 的逆有界给____。</li>
+<li>\(\lambda I-T=\lambda(I-T/\lambda)\)，当 \(|\lambda|&gt;\)____ 时可用 Neumann。</li>
+</ol>
+<details class="ans"><summary>L1 答案（点开）</summary>
+<p>1. \(\sup_{\|x\|\le1}\|Tx\|\)（或 \(\sup_{x\ne0}\|Tx\|/\|x\|\)）。2. \(\|T(x_n-x)\|\le\|T\|\|x_n-x\|\to0\)。3. \(I-T^{N+1}\)。4. \(\|(x,Tx)\|\le C\|x\|\)，即 \(\|Tx\|\le C\|x\|\)。5. \(\|T\|\)。</p></details>
+
+<h3>L2 整题</h3>
+<p><strong>L2-A</strong>　设 \(T\in L(X)\)，\(\|T\|&lt;1\)。证明 \(I-T\) 可逆且 \(\|(I-T)^{-1}\|\le\frac{1}{1-\|T\|}\)。</p>
+<p><strong>L2-B</strong>　设 \(X,Y\) Banach，\(T:X\to Y\) 线性且 \(G(T)\) 闭。证明 \(T\) 有界。</p>
+<details class="ans"><summary>L2 参考要点（点开）</summary>
+<p><strong>L2-A</strong>：令 \(S_N=\sum_{k=0}^NT^k\)；\(\|S_N-S_M\|\le\sum_{M+1}^N\|T\|^k\)，几何级数 ⇒ Cauchy，\(L(X)\) 完备（Y=X Banach）⇒ 收敛到 \(S\)；\((I-T)S_N=I-T^{N+1}\to I\)，同理左乘；范数 \(\|S_N\|\le1/(1-\|T\|)\)，极限保号。<br>
+<strong>L2-B</strong>：\(G(T)\) 闭子空间 ⇒ Banach；\(p(x,Tx)=x\) 连续线性双射；开映射 ⇒ \(p^{-1}\) 有界 ⇒ \(\|(x,Tx)\|\le C\|x\|\) ⇒ \(\|Tx\|\le C\|x\|\)。</p></details>
+
+<p class="rel"><b>相关</b> <a href="零基础专题0-学习路线与专题地图.html">FA-Z0 学习路线</a> · <a href="零基础专题1-距离空间与Banach空间.html">FA-Z1 距离空间</a> · <a href="五大定理-内容用法与真题.html#t2">FA-T1 开映射</a> · <a href="五大定理-内容用法与真题.html#t3">FA-T1 逆算子</a> · <a href="五大定理-内容用法与真题.html#t4">FA-T1 闭图像</a> · <a href="期末复习指南.html#q24-2">2024 二</a> · <a href="期末复习指南.html#q25-5">2025 五</a> · <a href="算子范数与共轭空间.html">FA-03 算子范数与共轭空间（交互）</a></p>
+
+<details class="qa">
+<summary>本专题问题卡 · 暂无提问，点开看可问的方向</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么线性算子只需在 0 点连续？· 算子范数和矩阵范数什么关系？· 闭图像定理为什么要求处处定义？· Neumann 级数为什么要求完备？</p>
+</details>
+
+<footer>
+<p>FA-Z2 有界线性算子。下一专题：FA-Z3 对偶空间与 Hahn–Banach。</p>
+<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题1-距离空间与Banach空间.html">← FA-Z1 距离空间</a>
+<a href="零基础专题3-对偶空间与Hahn-Banach.html">FA-Z3 对偶与 Hahn–Banach →</a>
+</div>
+
+</div>
+</body>
+</html>

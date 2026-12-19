@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 4 · Hilbert 空间几何 · 泛函分析</title>
+<!--
+  维护说明：FA-Z4。覆盖真题：2024 六（12，正规/正交/酉）、2025 四(1)（15 里的第一问，Bessel）。
+  数学要点：复内积对第一变量线性、第二变量共轭；Cauchy–Schwarz；极化 (x,y)=¼Σ i^k‖x+i^k y‖²；
+  投影定理；Bessel/Parseval；Riesz 表示；伴随 (Tx,y)=(x,T*y)；N(T*)=R(T)^⊥。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:14px 0;padding:12px 18px 14px}
+.box .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 6px}
+.box .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px;flex:none}
+.box .t{font-size:14.6px;font-weight:680}
+.box.def{border-left:3px solid var(--indigo)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.thm .n{background:var(--violet)}
+.box.use{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.box.use .n{background:var(--amber)}
+.box.use .t{font-size:14px}
+.box p{margin:5px 0}
+.box ol,.box ul{margin:6px 0;padding-left:22px}
+.box .pf{font-size:13.2px;color:#3c4260;background:#f7f8fd;border-radius:7px;padding:7px 12px;margin:8px 0 2px}
+.box .pf b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.2px;margin:5px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;
+ border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .box{padding:10px 13px 12px}
+}
+@media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z4</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">专题</p><p class="v">Hilbert 空间几何</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">Z1 · Z2</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>有角度的空间：内积、正交、投影</h1>
+<p class="lead">Hilbert 空间 = 完备的内积空间。多出来的"内积"给了我们三件新武器：<strong>正交</strong>（Bessel、正交分解）、<strong>投影定理</strong>（最近点存在唯一）、<strong>Riesz 表示</strong>（\(H'\cong H\)）。2024 六（正规算子）与 2025 四(1)（\(e_n\rightharpoonup0\)）都靠这一层。</p>
+<p class="hint">约定：内积对<strong>第一变量线性</strong>、第二变量共轭线性：\((ax+by,z)=a(x,z)+b(y,z)\)，\((x,cy)=\bar c(x,y)\)。这是本站全系列统一约定。</p>
+
+<h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
+<table class="tb">
+<tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
+<tr><td class="c">2024 六</td><td class="c">12</td><td>极化恒等式、伴随、正规、等距延拓到酉</td></tr>
+<tr><td class="c">2025 四(1)</td><td class="c">15</td><td>Bessel 不等式 ⇒ \(e_n\rightharpoonup0\)</td></tr>
+</table>
+
+<h2 id="s01"><span class="no">01</span>内积与范数</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 1.1</span><span class="t">内积空间、Hilbert 空间</span></div>
+<p>线性空间 \(H\) 上的<strong>内积</strong> \((x,y)\in\mathbb C\) 满足：</p>
+<ol>
+<li>对第一变量线性：\((ax+by,z)=a(x,z)+b(y,z)\)；</li>
+<li>共轭对称：\((x,y)=\overline{(y,x)}\)（实空间就是对称）；</li>
+<li>正定：\((x,x)\ge0\)，且 \((x,x)=0\Leftrightarrow x=0\)。</li>
+</ol>
+<p>令 \(\|x\|=\sqrt{(x,x)}\)，则它是范数（由 Cauchy–Schwarz）。完备的内积空间叫 <strong>Hilbert 空间</strong>。</p>
+</div>
+
+<table class="tb">
+<tr><th style="width:130px">空间</th><th>内积</th><th style="width:120px">备注</th></tr>
+<tr><td>\(\mathbb C^n\)</td><td>\((x,y)=\sum_{k=1}^nx_k\bar y_k\)</td><td>欧氏范数</td></tr>
+<tr><td>\(\ell^2\)</td><td>\((x,y)=\sum_kx_k\bar y_k\)</td><td>数列空间</td></tr>
+<tr><td>\(L^2[a,b]\)</td><td>\((f,g)=\int_a^bf\bar g\)</td><td>a.e. 相等视为同一元</td></tr>
+</table>
+
+<div class="box thm">
+<div class="h"><span class="n">命题 1.2</span><span class="t">三条恒等式</span></div>
+<ol>
+<li><strong>Cauchy–Schwarz</strong>：\(|(x,y)|\le\|x\|\,\|y\|\)。</li>
+<li><strong>平行四边形</strong>：\(\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2\)。</li>
+<li><strong>极化恒等式</strong>：
+$$(x,y)=\frac14\sum_{k=0}^3 i^k\,\|x+i^ky\|^2$$</li>
+</ol>
+<p class="pf"><b>要点</b>Cauchy–Schwarz 由 \(0\le\|x-\lambda y\|^2\) 取 \(\lambda=(x,y)/\|y\|^2\)；极化把内积用范数表示出来——这是"范数等式 \(\to\) 内积等式 \(\to\) 算子等式"的桥（2024 六(1)）。</p>
+</div>
+
+<h2 id="s02"><span class="no">02</span>正交、投影定理、Bessel</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 2.1</span><span class="t">正交、正交补、正交规范集</span></div>
+<p>\(x\perp y\) 指 \((x,y)=0\)；\(M^\perp=\{x:(x,y)=0\ \forall y\in M\}\)。\(\{e_n\}\) 叫<strong>正交规范集</strong>：\((e_m,e_n)=\delta_{mn}\)。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.2</span><span class="t">投影定理（变分形式）</span></div>
+<p>\(M\) 是 Hilbert 空间 \(H\) 的<strong>闭</strong>子空间。则对每个 \(x\in H\)，存在唯一 \(y\in M\)、\(z\in M^\perp\) 使 \(x=y+z\)；且 \(y\) 是 \(M\) 中离 \(x\) 最近的点：\(\|x-y\|=\operatorname{dist}(x,M)\)。</p>
+<p class="pf"><b>要点</b>最近点存在：取 \(M\) 中极小化列，用平行四边形证明它 Cauchy，\(M\) 闭 ⇒ 极限在 \(M\)。唯一：两个最近点的中点在 \(M\) 中且严格更近，矛盾。\(z=x-y\in M^\perp\)：对 \(m\in M\)，\(y+tm\) 仍最近，展开 \(\|z-tm\|^2\) 得 \((z,m)=0\)。</p>
+<p class="pf"><b>用法</b>① 正交分解 \(H=M\oplus M^\perp\)；② \(M^\perp=\{0\}\Leftrightarrow M\) 稠密（与闭一起得 \(M=H\)，2025 六）；③ \(R(T)^\perp=N(T^*)\)（见 §04）。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.3</span><span class="t">Bessel 不等式与 Parseval</span></div>
+<p>\(\{e_n\}\) 正交规范。对任意 \(x\in H\)：
+$$\sum_n|(x,e_n)|^2\le\|x\|^2$$
+若 \(\{e_n\}\) 完备（\(\overline{\operatorname{span}}\{e_n\}=H\)），则等号成立（Parseval）且 \(x=\sum_n(x,e_n)e_n\)。</p>
+<p class="pf"><b>要点</b>对前 \(N\) 项，
+$$\Bigl\|x-\sum_{n\le N}(x,e_n)e_n\Bigr\|^2=\|x\|^2-\sum_{n\le N}|(x,e_n)|^2$$
+右端 \(\ge0\)，令 \(N\to\infty\) 即得。推论：\((x,e_n)\to0\)，即 \(e_n\rightharpoonup0\)（2025 四(1) 的关键一句）。</p>
+</div>
+
+<h2 id="s03"><span class="no">03</span>Riesz 表示定理</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.1</span><span class="t">Riesz 表示</span></div>
+<p>\(H\) 是 Hilbert 空间。对每个 \(\varphi\in H'\)，存在唯一 \(y\in H\) 使
+$$\varphi(x)=(x,y)\qquad(x\in H)$$
+且 \(\|\varphi\|=\|y\|\)。于是 \(H'\cong H\)（共轭线性同构）。</p>
+<p class="pf"><b>要点</b>唯一：\((x,y_1-y_2)=0\ \forall x\) 取 \(x=y_1-y_2\) 得 0。存在：若 \(\varphi=0\) 取 \(y=0\)；否则 \(M=\ker\varphi\) 是闭真子空间，取 \(z\in M^\perp\)，\(\|z\|=1\)，令 \(y=\overline{\varphi(z)}\,z\)，验证 \(\varphi(x)=(x,y)\)。</p>
+<p class="pf"><b>用法</b>把"泛函"换成"向量"：Hilbert 空间上的弱收敛 \(x_n\rightharpoonup x\) 就是 \((x_n,y)\to(x,y)\ \forall y\)；2025 四(1) 用 Bessel 验证 \((y,e_n)\to0\)。</p>
+</div>
+
+<h2 id="s04"><span class="no">04</span>伴随算子</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 4.1</span><span class="t">伴随 \(T^*\)</span></div>
+<p>\(T\in L(H)\)。由 Riesz 表示，对每个 \(y\in H\)，映射 \(x\mapsto(Tx,y)\) 是连续线性泛函，故存在唯一 \(T^*y\in H\) 使
+$$(Tx,y)=(x,T^*y)\qquad(x,y\in H)$$
+称 \(T^*\) 为 \(T\) 的<strong>伴随算子</strong>。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">命题 4.2</span><span class="t">伴随的性质（背下来）</span></div>
+<ol>
+<li>\((T^*)^*=T\)；\(\|T^*\|=\|T\|\)；\(\|T^*T\|=\|T\|^2\)。</li>
+<li>\((aT+bS)^*=\bar aT^*+\bar bS^*\)；\((TS)^*=S^*T^*\)。</li>
+<li>\(N(T^*)=R(T)^\perp\)，\(N(T)=R(T^*)^\perp\)；\(\overline{R(T)}=N(T^*)^\perp\)。</li>
+<li>\(T\) 可逆 \(\Rightarrow\) \(T^*\) 可逆且 \((T^*)^{-1}=(T^{-1})^*\)。</li>
+</ol>
+<p class="pf"><b>要点</b>3 是"\(\perp\)"的定义直接翻译：\(y\in N(T^*)\) \(\Leftrightarrow\) \((Tx,y)=(x,T^*y)=0\) 对一切 \(x\) \(\Leftrightarrow\) \(y\perp R(T)\)。</p>
+</div>
+
+<h2 id="s05"><span class="no">05</span>几类特殊算子（预告 Z7）</h2>
+<table class="tb">
+<tr><th style="width:120px">名称</th><th style="width:170px">定义</th><th>一句话性质</th></tr>
+<tr><td>自伴</td><td>\(T=T^*\)</td><td>\((Tx,x)\) 实；谱实；\(\|T\|=\sup_{\|x\|=1}|(Tx,x)|\)</td></tr>
+<tr><td>正规</td><td>\(T^*T=TT^*\)</td><td>等价于 \(\|Tx\|=\|T^*x\|\)；特征向量正交</td></tr>
+<tr><td>等距</td><td>\(\|Tx\|=\|x\|\)</td><td>等价于 \(T^*T=I\)</td></tr>
+<tr><td>酉</td><td>\(U^*U=UU^*=I\)</td><td>等距满射；保内积</td></tr>
+<tr><td>正</td><td>\((Tx,x)\ge0\)</td><td>等价于自伴 + \(\sigma(T)\subset[0,\infty)\)</td></tr>
+</table>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">Hilbert 空间证明的三件套</span></div>
+<ol>
+<li><strong>要证算子相等</strong>：用极化把"范数/内积等式"变成 \((Sx,x)=0\)，再极化一次得 \(S=0\)（2024 六(1)）。</li>
+<li><strong>要证正交</strong>：算 \((Tx,y)\) 与 \((x,T^*y)\) 两个写法（2024 六(2)）。</li>
+<li><strong>要证弱收敛</strong>：用 Riesz 把 \(\varphi\) 换成 \(y\)，再用 Bessel/Parseval（2025 四(1)）。</li>
+</ol>
+</div>
+
+<h2 id="s06"><span class="no">06</span>真题落点</h2>
+<ul>
+<li><strong>2024 六（12 分）</strong>：极化 → 正规；正规 ⇒ \(Tx=\lambda x\Rightarrow T^*x=\bar\lambda x\)；等距延拓 + 核上补恒等 ⇒ 酉。<a href="期末复习指南.html#q24-6">三块式 →</a></li>
+<li><strong>2025 四(1)</strong>：Bessel 给 \((y,e_n)\to0\) 即 \(e_n\rightharpoonup0\)，紧算子升强收敛。<a href="期末复习指南.html#q25-4">三块式 →</a></li>
+</ul>
+
+<p class="kp"><b>本专题考点</b><span>内积与范数</span><span>Cauchy–Schwarz</span><span>极化恒等式</span><span>投影定理</span><span>正交分解</span><span>Bessel / Parseval</span><span>Riesz 表示</span><span>伴随</span><span>\(N(T^*)=R(T)^\perp\)</span></p>
+
+<h2 id="s07"><span class="no">07</span>自测</h2>
+<h3>L0 指认</h3>
+<ol>
+<li>复内积对第几个变量线性？</li>
+<li>投影定理要求子空间闭吗？</li>
+<li>Bessel 不等式的等号什么时候成立？</li>
+<li>\(N(T^*)\) 等于什么？</li>
+<li>酉算子和等距算子差在哪？</li>
+</ol>
+<details class="ans"><summary>L0 答案（点开）</summary>
+<p>1. 第一变量（第二变量共轭线性）。2. 要求闭（否则最近点可能不存在）。3. \(\{e_n\}\) 完备（Parseval）。4. \(R(T)^\perp\)。5. 酉 = 等距 + 满射（等距只要求 \(T^*T=I\)）。</p></details>
+
+<h3>L1 补一步</h3>
+<ol>
+<li>极化恒等式：\((x,y)=\)____。</li>
+<li>投影定理：\(x=y+z\) 中 \(z\in\)____。</li>
+<li>\(\|T^*T\|=\)____。</li>
+<li>若 \(Tx=\lambda x\) 且 \(T\) 正规，则 \(T^*x=\)____。</li>
+<li>\(R(T)^\perp=N(\)____\()\)。</li>
+</ol>
+<details class="ans"><summary>L1 答案（点开）</summary>
+<p>1. \(\frac14\sum_{k=0}^3i^k\|x+i^ky\|^2\)。2. \(M^\perp\)。3. \(\|T\|^2\)。4. \(\bar\lambda x\)。5. \(T^*\)。</p></details>
+
+<h3>L2 整题</h3>
+<p><strong>L2-A</strong>　设 \(T\in L(H)\)，\(\|Tx\|=\|T^*x\|\) 对一切 \(x\)。证明 \(T^*T=TT^*\)。</p>
+<p><strong>L2-B</strong>　设 \(\{e_n\}\) 是 \(H\) 的正交规范集。证明对任意 \(y\in H\)，\((y,e_n)\to0\)。</p>
+<details class="ans"><summary>L2 参考要点（点开）</summary>
+<p><strong>L2-A</strong>：\(\|Tx\|^2=(T^*Tx,x)\)，\(\|T^*x\|^2=(TT^*x,x)\)；相等给 \((Sx,x)=0\)，\(S=T^*T-TT^*\) 自伴；极化 ⇒ \(S=0\)。<br>
+<strong>L2-B</strong>：Bessel：\(\sum|(y,e_n)|^2\le\|y\|^2&lt;\infty\)，级数收敛 ⇒ 通项 \((y,e_n)\to0\)。</p></details>
+
+<p class="rel"><b>相关</b> <a href="零基础专题0-学习路线与专题地图.html">FA-Z0</a> · <a href="零基础专题3-对偶空间与Hahn-Banach.html">FA-Z3 对偶</a> · <a href="零基础专题7-自伴正规正算子与谱定理.html">FA-Z7 算子结构</a> · <a href="期末复习指南.html#q24-6">2024 六</a> · <a href="期末复习指南.html#q25-4">2025 四</a> · <a href="正交投影与最佳逼近.html">FA-01 正交投影（交互）</a></p>
+
+<details class="qa">
+<summary>本专题问题卡 · 暂无提问，点开看可问的方向</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么内积对第二变量共轭？· 投影定理里"闭"用在哪？· Riesz 表示和 Hahn–Banach 什么关系？· 为什么 \(\|T^*T\|=\|T\|^2\)？</p>
+</details>
+
+<footer>
+<p>FA-Z4 Hilbert 空间几何。下一专题：FA-Z5 谱论。</p>
+<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题3-对偶空间与Hahn-Banach.html">← FA-Z3 对偶与 Hahn–Banach</a>
+<a href="零基础专题5-谱论.html">FA-Z5 谱论 →</a>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 5 · 谱论：预解式、谱、谱半径 · 泛函分析</title>
+<!--
+  维护说明：FA-Z5。覆盖真题：2024 三（20，加权移位的 σ_p 与 σ）、2025 六(1)（15 里的谱部分）。
+  数学要点：ρ 开、σ 闭、σ⊂{|λ|≤‖T‖}、σ≠∅；预解式恒等式 R(λ)−R(μ)=(μ−λ)R(λ)R(μ)；
+  谱半径 r(T)=lim‖Tⁿ‖^{1/n}=sup|λ|；点谱/连续谱/剩余谱；单侧移位 σ=闭盘、σ_p=开盘；乘法算子 σ=[0,1]、σ_p=∅。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:14px 0;padding:12px 18px 14px}
+.box .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 6px}
+.box .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px;flex:none}
+.box .t{font-size:14.6px;font-weight:680}
+.box.def{border-left:3px solid var(--indigo)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.thm .n{background:var(--violet)}
+.box.use{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.box.use .n{background:var(--amber)}
+.box.use .t{font-size:14px}
+.box p{margin:5px 0}
+.box ol,.box ul{margin:6px 0;padding-left:22px}
+.box .pf{font-size:13.2px;color:#3c4260;background:#f7f8fd;border-radius:7px;padding:7px 12px;margin:8px 0 2px}
+.box .pf b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.2px;margin:5px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;
+ border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .box{padding:10px 13px 12px}
+}
+@media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z5</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">专题</p><p class="v">谱论：预解式、谱、谱半径</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">Z2（· Z4）</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>不可逆的那些 λ：谱</h1>
+<p class="lead">有限维里"\(\lambda\) 不是特征值"就等于"\(\lambda I-T\) 可逆"；无穷维里这两件事分开了：\(\lambda I-T\) 可以单射、值域稠密，却仍不可逆。于是要定义<strong>谱</strong> \(\sigma(T)=\{\lambda:\lambda I-T\ \text{不可逆}\}\)，再用<strong>谱半径公式</strong>把它和 \(\|T^n\|\) 连起来。2024 三（加权移位）与 2025 六（正算子）都用到这一层。</p>
+<p class="hint">约定：本章 \(X\) 是复 Banach 空间，\(T\in L(X)\)。</p>
+
+<h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
+<table class="tb">
+<tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
+<tr><td class="c">2024 三</td><td class="c">20</td><td>加权移位的 \(\sigma_p=\varnothing\)、\(\sigma=\{0\}\)（谱半径公式）</td></tr>
+<tr><td class="c">2025 六(1)</td><td class="c">15</td><td>自伴算子谱实；\(\lambda&lt;0\) 在谱中 ⇒ 近似特征值</td></tr>
+</table>
+
+<h2 id="s01"><span class="no">01</span>预解集、预解式、谱</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 1.1</span><span class="t">预解集与谱</span></div>
+<p>\(\rho(T)=\{\lambda\in\mathbb C:\lambda I-T\ \text{是双射（有界逆）}\}\) 叫<strong>预解集</strong>；\(\lambda\in\rho(T)\) 时
+$$R(\lambda,T)=(\lambda I-T)^{-1}$$
+叫<strong>预解式</strong>。\(\sigma(T)=\mathbb C\setminus\rho(T)\) 叫<strong>谱</strong>。</p>
+<p>注：\(\lambda I-T\) 双射 \(\Rightarrow\) 逆自动有界（逆算子定理，Z2 定理 3.3），所以定义里"有界逆"不必额外要求。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 1.2</span><span class="t">谱的四条基本性质</span></div>
+<ol>
+<li>\(\rho(T)\) 是开集，\(\sigma(T)\) 是闭集。</li>
+<li>\(\sigma(T)\subset\{\lambda:|\lambda|\le\|T\|\}\)，即 \(|\lambda|&gt;\|T\|\Rightarrow\lambda\in\rho(T)\)。</li>
+<li>\(\sigma(T)\ne\varnothing\)（复 Banach 空间，\(T\in L(X)\)）。</li>
+<li>预解式恒等式：\(\lambda,\mu\in\rho(T)\) 时
+$$R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)$$</li>
+</ol>
+<p class="pf"><b>要点</b>2：\(\lambda I-T=\lambda(I-T/\lambda)\)，\(\|T/\lambda\|&lt;1\) 用 Neumann（Z2 定理 4.1）可逆。1：\(\lambda_0\in\rho\) 时，\(|\lambda-\lambda_0|&lt;1/\|R(\lambda_0)\|\) 内 \(\lambda I-T\) 可逆（把 \(\lambda I-T=(\lambda_0I-T)[I-(\lambda-\lambda_0)R(\lambda_0)]\) 用 Neumann）。4：两边夹 \(R(\lambda)\) 与 \(R(\mu)\)：\(R(\lambda)[(\mu I-T)-(\lambda I-T)]R(\mu)\)。</p>
+<p class="pf"><b>用法</b>2 与 Neumann 合起来是"\(\lambda\) 很大时可逆"的标准判据；4 用来证预解式连续（从而 \(\rho\) 开）。</p>
+</div>
+
+<h2 id="s02"><span class="no">02</span>谱半径公式</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.1</span><span class="t">谱半径公式</span></div>
+<p>定义<strong>谱半径</strong> \(r(T)=\sup_{\lambda\in\sigma(T)}|\lambda|\)。则
+$$r(T)=\lim_{n\to\infty}\|T^n\|^{1/n}$$</p>
+<p>推论：\(r(T)\le\|T\|\)；对每个 \(|\lambda|&gt;r(T)\)，\(\lambda\in\rho(T)\)，且 \(R(\lambda)=\sum_{k\ge0}\lambda^{-k-1}T^k\)。</p>
+<p class="pf"><b>要点</b>「\(\le\)」：若 \(|\lambda|&gt;\|T\|\) 则 \(\lambda\in\rho\)，故 \(r\le\|T\|\)，再用 \(\|T^n\|\le\|T\|^n\) 得 \(\limsup\|T^n\|^{1/n}\le r\)。「\(\ge\)」：对 \(|\lambda|&gt;\limsup\|T^n\|^{1/n}\)，Neumann 级数 \(\sum T^k/\lambda^{k+1}\) 收敛且给出逆，故 \(\lambda\in\rho\)，于是 \(r\le\liminf\|T^n\|^{1/n}\)。</p>
+<p class="pf"><b>用法</b>要证 \(\sigma(T)\subset\{0\}\)，只需算 \(\|T^n\|\) 并让 \(n\) 次根趋于 0——2024 三就是这么做的。</p>
+</div>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">算谱的三条路（按性价比排序）</span></div>
+<ol>
+<li><strong>谱半径公式</strong>：能写出 \(T^n\) 的范数时最快（2024 三：\(\|T^n\|=1/n!\to\) \(r=0\)）。</li>
+<li><strong>直接解方程</strong>：\(\sigma_p\) 解 \(Tx=\lambda x\)；\(\lambda\notin\sigma\) 就构造逆（解 \((\lambda I-T)x=y\) 并估界）。</li>
+<li><strong>已知结论 / 谱映射</strong>：单侧移位 \(\sigma=\) 闭盘；乘法算子 \(\sigma=\) 值域；多项式谱映射 \(\sigma(p(T))=p(\sigma(T))\)。</li>
+</ol>
+</div>
+
+<h2 id="s03"><span class="no">03</span>点谱、连续谱、剩余谱</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 3.1</span><span class="t">谱的三分</span></div>
+<ul>
+<li><strong>点谱</strong> \(\sigma_p(T)\)：\(\lambda I-T\) 不是单射（有特征向量）。</li>
+<li><strong>连续谱</strong> \(\sigma_c(T)\)：\(\lambda I-T\) 单射、值域稠密、不满射。</li>
+<li><strong>剩余谱</strong> \(\sigma_r(T)\)：\(\lambda I-T\) 单射、值域不稠密。</li>
+</ul>
+<p>三者不交，并起来是 \(\sigma(T)\)。有限维时 \(\sigma=\sigma_p\)（只有特征值）。</p>
+</div>
+
+<table class="tb">
+<tr><th style="width:130px">算子</th><th style="width:100px">\(\sigma_p\)</th><th style="width:110px">\(\sigma\)</th><th>怎么看出来</th></tr>
+<tr><td>\(n\times n\) 矩阵</td><td>特征值全体</td><td>\(=\sigma_p\)</td><td>线性代数</td></tr>
+<tr><td>加权移位 \(Tx=(0,x_1,x_2/2,\dots)\)（\(\ell^p\)）</td><td>\(\varnothing\)</td><td>\(\{0\}\)</td><td>逐坐标递推 + 谱半径公式（2024 三）</td></tr>
+<tr><td>单侧移位 \(S(x_1,x_2,\dots)=(0,x_1,\dots)\)</td><td>\(\varnothing\)</td><td>\(\overline{\mathbb D}\)</td><td>\(S^*\) 有特征向量 \((1,\lambda,\lambda^2,\dots)\)，\(|\lambda|&lt;1\)；谱半径 \(=1\)</td></tr>
+<tr><td>\(L^2[0,1]\) 上乘法算子 \((M_sf)(s)=sf(s)\)</td><td>\(\varnothing\)</td><td>\([0,1]\)</td><td>\(\lambda\notin[0,1]\) 时 \(1/(s-\lambda)\) 有界；\(\lambda\in[0,1]\) 时不可逆</td></tr>
+<tr><td>紧算子</td><td>非零谱点都是特征值</td><td>\(\{0\}\cup\) 特征值</td><td>见 Z6</td></tr>
+</table>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">2024 三的两问怎么接</span></div>
+<ol>
+<li>先证 \(\|T\|=1\)（逐项估计 + \(e_2\) 取等）。</li>
+<li>\(\sigma_p\)：\(Tx=\lambda x\) 写坐标方程，\(\lambda\ne0\) 与 \(\lambda=0\) 分别推出 \(x=0\)。</li>
+<li>\(\sigma\)：写 \(T^n\) 的系数 \(=\frac{1}{(N-n)\cdots(N-1)}\le\frac1{n!}\)，取 \(e_1\) 取等，得 \(\|T^n\|=1/n!\)；\(r(T)=\lim(1/n!)^{1/n}=0\)。</li>
+<li>\(0\in\sigma\)：\(e_1\notin R(T)\)，不满射。</li>
+</ol>
+</div>
+
+<h2 id="s04"><span class="no">04</span>真题落点</h2>
+<ul>
+<li><strong>2024 三（20 分）</strong>：加权移位的 \(\|T\|\)、\(\sigma_p\)、\(\sigma\)。<a href="期末复习指南.html#q24-3">三块式 →</a></li>
+<li><strong>2025 六(1)</strong>：自伴算子的谱实、正算子谱非负（用"自伴谱点都是近似特征值"）。<a href="期末复习指南.html#q25-6">三块式 →</a></li>
+</ul>
+
+<p class="kp"><b>本专题考点</b><span>预解集 / 预解式</span><span>谱</span><span>谱半径公式</span><span>Neumann 级数</span><span>点谱 / 连续谱 / 剩余谱</span><span>单侧移位</span><span>乘法算子</span><span>近似特征值</span></p>
+
+<h2 id="s05"><span class="no">05</span>自测</h2>
+<h3>L0 指认</h3>
+<ol>
+<li>\(\sigma_p=\varnothing\) 能否推出 \(\sigma=\varnothing\)？</li>
+<li>\(|\lambda|&gt;\|T\|\) 时 \(\lambda\) 在谱里吗？</li>
+<li>谱半径公式是什么？</li>
+<li>有限维空间里 \(\sigma\) 和 \(\sigma_p\) 什么关系？</li>
+<li>2024 三里 \(0\in\sigma\) 的理由是什么？</li>
+</ol>
+<details class="ans"><summary>L0 答案（点开）</summary>
+<p>1. 不能（加权移位、单侧移位都是反例）。2. 不在，\(\lambda\in\rho\)。3. \(r(T)=\lim\|T^n\|^{1/n}\)。4. \(\sigma=\sigma_p\)。5. \(T\) 不满射（\(e_1\notin R(T)\)）。</p></details>
+
+<h3>L1 补一步</h3>
+<ol>
+<li>预解式恒等式：\(R(\lambda)-R(\mu)=\)____。</li>
+<li>2024 三：\(\|T^n\|=\)____。</li>
+<li>单侧移位 \(S^*\) 的特征向量是 \((1,\lambda,\lambda^2,\dots)\)，要求 \(|\lambda|&lt;1\) 是因为____。</li>
+<li>谱半径 \(r(T)=\)____（用 \(\sigma\) 写）。</li>
+<li>\(\lambda I-T\) 双射时逆自动有界，依据是____。</li>
+</ol>
+<details class="ans"><summary>L1 答案（点开）</summary>
+<p>1. \((\mu-\lambda)R(\lambda)R(\mu)\)。2. \(1/n!\)。3. 该列要在 \(\ell^2\) 里，\(\sum|\lambda|^{2n}&lt;\infty\)。4. \(\sup_{\lambda\in\sigma(T)}|\lambda|\)。5. 逆算子定理（Banach 空间）。</p></details>
+
+<h3>L2 整题</h3>
+<p><strong>L2-A</strong>　设 \(T\in L(X)\)，\(X\) Banach，\(\|T\|&lt;1\)。证明 \(\sigma(T)\subset\{\lambda:|\lambda|&lt;1\}\) 且 \(r(T)=\lim\|T^n\|^{1/n}\le\|T\|\)。</p>
+<p><strong>L2-B</strong>　设 \(T\) 是 \(\ell^p\) 上加权移位 \(Tx=(0,x_1,x_2/2,\dots)\)。求 \(\sigma_p(T)\) 与 \(\sigma(T)\)，写出 \(\|T^n\|\)。</p>
+<details class="ans"><summary>L2 参考要点（点开）</summary>
+<p><strong>L2-A</strong>：\(|\lambda|&gt;\|T\|\) 时 \(\lambda I-T=\lambda(I-T/\lambda)\)，\(\|T/\lambda\|&lt;1\) 用 Neumann 可逆 ⇒ \(\sigma\subset\{|\lambda|\le\|T\|\}\)；再由 \(\|T^n\|\le\|T\|^n\) 得 \(r\le\|T\|\)。<br>
+<strong>L2-B</strong>：\(\sigma_p=\varnothing\)（逐坐标递推）；\(\|T^n\|=1/n!\)（系数 \(\frac1{(N-n)\cdots(N-1)}\)，最大在 \(N-n=1\)）；\(r(T)=\lim(1/n!)^{1/n}=0\) ⇒ \(\sigma\subset\{0\}\)；\(e_1\notin R(T)\) ⇒ \(0\in\sigma\) ⇒ \(\sigma=\{0\}\)。</p></details>
+
+<p class="rel"><b>相关</b> <a href="零基础专题0-学习路线与专题地图.html">FA-Z0</a> · <a href="零基础专题2-有界线性算子.html">FA-Z2 有界线性算子</a> · <a href="零基础专题6-紧算子与Fredholm.html">FA-Z6 紧算子</a> · <a href="期末复习指南.html#q24-3">2024 三</a> · <a href="期末复习指南.html#q25-6">2025 六</a> · <a href="谱与预解式.html">FA-04 谱与预解式（交互）</a></p>
+
+<details class="qa">
+<summary>本专题问题卡 · 暂无提问，点开看可问的方向</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么 \(\sigma(T)\) 非空？· 谱半径公式为什么成立？· 单侧移位的谱为什么是闭盘？· 「近似特征值」是什么？</p>
+</details>
+
+<footer>
+<p>FA-Z5 谱论。下一专题：FA-Z6 紧算子与 Fredholm 两择一。</p>
+<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题4-Hilbert空间几何.html">← FA-Z4 Hilbert 空间几何</a>
+<a href="零基础专题6-紧算子与Fredholm.html">FA-Z6 紧算子与 Fredholm →</a>
+</div>
+
+</div>
+</body>
+</html>

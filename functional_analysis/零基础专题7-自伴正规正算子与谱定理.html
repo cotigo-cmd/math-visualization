@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 7 · 自伴、正规、正算子与谱定理 · 泛函分析</title>
+<!--
+  维护说明：FA-Z7。覆盖真题：2024 六（12，正规/正交/酉）、2025 六（15，正算子 ⇔ 自伴+谱非负；双射判据）。
+  数学要点：自伴 σ⊂ℝ、‖T‖=sup|(Tx,x)|；正规 T*T=TT* ⇔ ‖Tx‖=‖T*x‖；正 ⇔ 自伴 + σ⊂[0,∞)；
+  严格正 (Ax,x)>0 (x≠0) 不蕴含可逆；TT*−εI 严格正 ⇔ ‖T*x‖²≥ε‖x‖²；谱定理 / 连续函数演算 / 极分解。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:14px 0;padding:12px 18px 14px}
+.box .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 6px}
+.box .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px;flex:none}
+.box .t{font-size:14.6px;font-weight:680}
+.box.def{border-left:3px solid var(--indigo)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.thm .n{background:var(--violet)}
+.box.use{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.box.use .n{background:var(--amber)}
+.box.use .t{font-size:14px}
+.box p{margin:5px 0}
+.box ol,.box ul{margin:6px 0;padding-left:22px}
+.box .pf{font-size:13.2px;color:#3c4260;background:#f7f8fd;border-radius:7px;padding:7px 12px;margin:8px 0 2px}
+.box .pf b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.2px;margin:5px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;
+ border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .box{padding:10px 13px 12px}
+}
+@media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z7</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">专题</p><p class="v">自伴、正规、正算子与谱定理</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">Z4 · Z5</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>Hilbert 空间上"好算子"的分类</h1>
+<p class="lead">有了内积与伴随，就能按 \(T\) 与 \(T^*\) 的关系给算子分类：<strong>自伴</strong>（\(T=T^*\)）、<strong>正规</strong>（\(T^*T=TT^*\)）、<strong>酉</strong>（\(U^*U=UU^*=I\)）、<strong>正</strong>（\((Tx,x)\ge0\)）。这一专题给出它们的谱性质与相互转化，以及 2024 六、2025 六 的全部工具。</p>
+<p class="hint">约定：\(H\) 是复 Hilbert 空间，\(T\in L(H)\)。</p>
+
+<h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
+<table class="tb">
+<tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
+<tr><td class="c">2024 六</td><td class="c">12</td><td>\(\|Tx\|=\|T^*x\|\) \(\Rightarrow\) 正规；特征向量正交；\(T^*=UT\)</td></tr>
+<tr><td class="c">2025 六</td><td class="c">15</td><td>正 \(\Leftrightarrow\) 自伴 + 谱非负；双射 \(\Leftrightarrow\) \(TT^*-\varepsilon I\)、\(T^*T-\varepsilon I\) 严格正</td></tr>
+</table>
+
+<h2 id="s01"><span class="no">01</span>自伴算子</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 1.1</span><span class="t">自伴</span></div>
+<p>\(T=T^*\)，等价地 \((Tx,y)=(x,Ty)\) 对一切 \(x,y\)。等价地 \((Tx,x)\in\mathbb R\) 对一切 \(x\)。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 1.2</span><span class="t">自伴算子的四条性质</span></div>
+<ol>
+<li>\(\sigma(T)\subset\mathbb R\)；且剩余谱为空（谱点都是近似特征值：\(\exists\|x_n\|=1\)，\((T-\lambda)x_n\to0\)）。</li>
+<li>\(\|T\|=\sup_{\|x\|=1}|(Tx,x)|\)。</li>
+<li>若 \(T\) 自伴，则 \(T\) 正 \(\Leftrightarrow\) \(\sigma(T)\subset[0,\infty)\)（见 §03）。</li>
+<li>自伴算子可逆 \(\Leftrightarrow\) 存在 \(c&gt;0\) 使 \(|(Tx,x)|\ge c\|x\|^2\)。</li>
+</ol>
+<p class="pf"><b>要点</b>1 用"若 \(\lambda=a+ib\) 且 \(b\ne0\)，则 \(\|(T-\lambda)x\|^2\ge b^2\|x\|^2\)"（展开后用自伴性消去交叉项）。2：\(\|T\|\le\sup|(Tx,x)|\le\|T\|\) 中间用极化。</p>
+</div>
+
+<h2 id="s02"><span class="no">02</span>正规算子</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 2.1</span><span class="t">正规</span></div>
+<p>\(T^*T=TT^*\)。等价刻画：\(\|Tx\|=\|T^*x\|\) 对一切 \(x\in H\)（证明见 2024 六(1)：平方 → 内积 → 极化）。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.2</span><span class="t">正规算子的性质</span></div>
+<ol>
+<li>\(Tx=\lambda x\Rightarrow T^*x=\bar\lambda x\)（令 \(S=T-\lambda I\) 仍正规，\(\|Sx\|=0\Rightarrow\|S^*x\|=0\)）。</li>
+<li>不同特征值的特征向量正交。</li>
+<li>谱定理：存在酉 \(U\) 使 \(U^*TU\) 是乘法算子（或酉对角化）。</li>
+<li>\(T\) 正规且 \(\|Tx\|=\|T^*x\|\) 时，\(T^*=UT\)（2024 六(3)）：在 \(R(T)\) 上定义 \(U(Tx)=T^*x\)，等距延拓到闭包，核上补恒等（\(N(T)=N(T^*)\)）成酉。</li>
+</ol>
+<p class="pf"><b>要点</b>2：由 1，\(\lambda(x,y)=(Tx,y)=(x,T^*y)\)，而 \((x,T^*y)=(x,\bar\mu y)=\mu(x,y)\)，故 \((\lambda-\mu)(x,y)=0\)。</p>
+</div>
+
+<h2 id="s03"><span class="no">03</span>正算子</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 3.1</span><span class="t">正、严格正</span></div>
+<p><strong>正</strong>：\((Tx,x)\ge0\) 对一切 \(x\)。<strong>严格正</strong>：\((Tx,x)&gt;0\) 对一切 \(x\ne0\)。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.2</span><span class="t">正 \(\Leftrightarrow\) 自伴 + 谱非负</span></div>
+<p>\(T\) 正 \(\Leftrightarrow\) \(T\) 自伴且 \(\sigma(T)\subset[0,\infty)\)。</p>
+<p class="pf"><b>要点</b>⇒：\((Tx,x)\in\mathbb R\) ⇒ 自伴；若 \(\lambda&lt;0\) 在谱中，自伴谱点是近似特征值，\((Tx_n,x_n)\to\lambda&lt;0\) 矛盾。⇐：\(T=S^2\)（\(S=\sqrt T\) 自伴，连续函数演算），\((Tx,x)=\|Sx\|^2\ge0\)。</p>
+<p class="pf"><b>用法</b>要证 \(T\) 正：要么直接算 \((Tx,x)\ge0\)，要么证"自伴 + 谱非负"。要证严格正：对 \(x\ne0\) 算 \((Tx,x)&gt;0\)。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.3</span><span class="t">严格正不蕴含可逆（坑）</span></div>
+<p>严格正只逐点严格，不给一致下界；可逆需要 \(\sigma(T)\) 离 0 有正距离。反例：\(\mathrm{diag}(1,1/2,1/3,\dots)\) 在 \(\ell^2\) 上严格正但不可逆（值域不闭、0 是聚点）。</p>
+</div>
+
+<h2 id="s04"><span class="no">04</span>双射判据（2025 六(2)）</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 4.1</span><span class="t">\(T\) 双射 \(\Leftrightarrow\) \(TT^*-\varepsilon I\)、\(T^*T-\varepsilon I\) 严格正</span></div>
+<p>\(T\in L(H)\) 双射 \(\Leftrightarrow\) 存在 \(\varepsilon&gt;0\) 使 \(TT^*-\varepsilon I\) 与 \(T^*T-\varepsilon I\) 都严格正。</p>
+<p class="pf"><b>要点</b>⇒：\(T\) 双射 ⇒ \(T^*\) 双射 ⇒ \(TT^*\) 可逆自伴正 ⇒ \(\sigma(TT^*)\subset[\delta,\infty)\)，\(\delta=\|(TT^*)^{-1}\|^{-1}&gt;0\)；取 \(\varepsilon=\delta/2\)，\((TT^*x,x)\ge\delta\|x\|^2\) 给严格正；\(T^*T\) 同理。<br>
+⇐：严格正给 \(\|T^*x\|^2\ge\varepsilon\|x\|^2\) 与 \(\|Tx\|^2\ge\varepsilon\|x\|^2\) ⇒ \(T^*,T\) 下有界 ⇒ 单射、值域闭；\(R(T)^\perp=N(T^*)=\{0\}\) ⇒ 稠密 + 闭 ⇒ 满射。</p>
+</div>
+
+<h2 id="s05"><span class="no">05</span>谱定理与函数演算（会用即可）</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 5.1</span><span class="t">谱定理的三种形态</span></div>
+<ol>
+<li><strong>紧自伴</strong>：存在正交规范特征向量组 \(\{e_k\}\) 与实数 \(\lambda_k\to0\) 使 \(Tx=\sum_k\lambda_k(x,e_k)e_k\)。</li>
+<li><strong>一般自伴</strong>：存在谱测度 \(E\) 使 \(T=\int_{\sigma(T)}\lambda\,dE_\lambda\)。</li>
+<li><strong>连续函数演算</strong>：对 \(\sigma(T)\) 上连续函数 \(f\)，\(f(T)=\int f(\lambda)\,dE_\lambda\)，且 \(\|f(T)\|=\sup_{\lambda\in\sigma(T)}|f(\lambda)|\)。</li>
+</ol>
+<p class="pf"><b>用法</b>① 2025 六(1)：正 \(\Leftarrow\) 取 \(S=\sqrt T\)；② 极分解 \(T=U|T|\)，\(|T|=(T^*T)^{1/2}\)；③ 判断"\(T\) 可逆 \(\Leftrightarrow\) 0 不在 \(\sigma(T)\)"。</p>
+</div>
+
+<h2 id="s06"><span class="no">06</span>真题落点</h2>
+<ul>
+<li><strong>2024 六（12 分）</strong>：(1) 极化 → 正规；(2) 正规 ⇒ \(Tx=\lambda x\Rightarrow T^*x=\bar\lambda x\) → 正交；(3) 等距延拓 + 核上补恒等 → 酉 \(U\)，\(T^*=UT\)。<a href="期末复习指南.html#q24-6">三块式 →</a></li>
+<li><strong>2025 六（15 分）</strong>：(1) 正 ⇔ 自伴 + 谱非负；(2) 双射 ⇔ 两个严格正。<a href="期末复习指南.html#q25-6">三块式 →</a></li>
+</ul>
+
+<p class="kp"><b>本专题考点</b><span>自伴</span><span>正规</span><span>酉</span><span>正算子</span><span>严格正</span><span>近似特征值</span><span>谱定理</span><span>连续函数演算</span><span>极分解</span></p>
+
+<h2 id="s07"><span class="no">07</span>自测</h2>
+<h3>L0 指认</h3>
+<ol>
+<li>自伴算子的谱在哪里？</li>
+<li>正规算子等价于什么范数等式？</li>
+<li>正算子一定自伴吗？</li>
+<li>严格正算子一定可逆吗？</li>
+<li>\(TT^*-\varepsilon I\) 严格正能推出什么？</li>
+</ol>
+<details class="ans"><summary>L0 答案（点开）</summary>
+<p>1. 实轴（\(\sigma\subset\mathbb R\)）。2. \(\|Tx\|=\|T^*x\|\)。3. 是（正 ⇒ \((Tx,x)\) 实 ⇒ 极化 ⇒ 自伴）。4. 不一定（\(\mathrm{diag}(1/n)\)）。5. \(\|T^*x\|^2\ge\varepsilon\|x\|^2\)，即 \(T^*\) 下有界。</p></details>
+
+<h3>L1 补一步</h3>
+<ol>
+<li>极化：\((x,y)=\)____。</li>
+<li>正规且 \(Tx=\lambda x\) ⇒ \(T^*x=\)____。</li>
+<li>正 + 自伴 ⇒ \(T=\)____（平方根），故 \((Tx,x)=\)____。</li>
+<li>\(\|T^*x\|^2=(\)____\(,x)\)。</li>
+<li>\(R(T)^\perp=N(\)____\()\)。</li>
+</ol>
+<details class="ans"><summary>L1 答案（点开）</summary>
+<p>1. \(\frac14\sum_{k=0}^3i^k\|x+i^ky\|^2\)。2. \(\bar\lambda x\)。3. \(S^2\)；\(\|Sx\|^2\)。4. \(TT^*\)。5. \(T^*\)。</p></details>
+
+<h3>L2 整题</h3>
+<p><strong>L2-A</strong>　设 \(T\in L(H)\) 且 \(\|Tx\|=\|T^*x\|\) 对一切 \(x\)。证明 \(T\) 正规，且不同特征值的特征向量正交。</p>
+<p><strong>L2-B</strong>　设 \(T\in L(H)\) 双射。证明存在 \(\varepsilon&gt;0\) 使 \(TT^*-\varepsilon I\) 与 \(T^*T-\varepsilon I\) 严格正。</p>
+<details class="ans"><summary>L2 参考要点（点开）</summary>
+<p><strong>L2-A</strong>：平方 → \((T^*Tx,x)=(TT^*x,x)\) → \(S\) 自伴且 \((Sx,x)=0\) → 极化 \(S=0\)。正交：引理 \(Tx=\lambda x\Rightarrow T^*x=\bar\lambda x\)，则 \(\lambda(x,y)=(Tx,y)=(x,T^*y)=\mu(x,y)\)，\(\lambda\ne\mu\) ⇒ \((x,y)=0\)。<br>
+<strong>L2-B</strong>：\(T\) 双射 ⇒ \(T^*\) 双射 ⇒ \(TT^*\) 可逆自伴正 ⇒ \(\sigma(TT^*)\subset[\delta,\infty)\)，\(\delta=\|(TT^*)^{-1}\|^{-1}&gt;0\)；取 \(\varepsilon=\delta/2\)，\((TT^*x,x)\ge\delta\|x\|^2&gt;\varepsilon\|x\|^2\)（\(x\ne0\)）；\(T^*T\) 同理。</p></details>
+
+<p class="rel"><b>相关</b> <a href="零基础专题0-学习路线与专题地图.html">FA-Z0</a> · <a href="零基础专题4-Hilbert空间几何.html">FA-Z4 Hilbert 几何</a> · <a href="零基础专题5-谱论.html">FA-Z5 谱论</a> · <a href="期末复习指南.html#q24-6">2024 六</a> · <a href="期末复习指南.html#q25-6">2025 六</a> · <a href="谱与预解式.html">FA-04 谱与预解式（交互）</a></p>
+
+<details class="qa">
+<summary>本专题问题卡 · 暂无提问，点开看可问的方向</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：自伴算子的谱为什么是实的？· 为什么正规算子特征向量正交？· 正算子为什么能开平方？· 严格正和"谱离 0 有距离"差在哪？</p>
+</details>
+
+<footer>
+<p>FA-Z7 自伴、正规、正算子与谱定理。至此七个专题全部上线；回到 <a href="零基础专题0-学习路线与专题地图.html">FA-Z0</a> 用覆盖表做整卷验收。</p>
+<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题6-紧算子与Fredholm.html">← FA-Z6 紧算子与 Fredholm</a>
+<a href="零基础专题0-学习路线与专题地图.html">FA-Z0 学习路线 →</a>
+</div>
+
+</div>
+</body>
+</html>

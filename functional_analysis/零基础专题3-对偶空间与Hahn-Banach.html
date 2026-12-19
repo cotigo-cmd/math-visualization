@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 3 · 对偶空间与 Hahn–Banach · 泛函分析</title>
+<!--
+  维护说明：FA-Z3。覆盖真题：2024 四（10，延拓）、2025 一（15，核余维 1）、2025 三（20，弱收敛）、2025 五（10 里的分离点）。
+  数学要点：X′ 的例子；HB 保范延拓；分离点 ‖x‖=sup_{‖φ‖≤1}|φ(x)|；二次对偶 τ 保范；自反 ⇔ 单位球弱紧；
+  弱收敛 ⇔ 对所有 φ 收敛；弱收敛列有界（UBP）；Lᵖ 判据（有界 + 区间积分收敛，1<p<∞）。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:14px 0;padding:12px 18px 14px}
+.box .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 6px}
+.box .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px;flex:none}
+.box .t{font-size:14.6px;font-weight:680}
+.box.def{border-left:3px solid var(--indigo)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.thm .n{background:var(--violet)}
+.box.use{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.box.use .n{background:var(--amber)}
+.box.use .t{font-size:14px}
+.box p{margin:5px 0}
+.box ol,.box ul{margin:6px 0;padding-left:22px}
+.box .pf{font-size:13.2px;color:#3c4260;background:#f7f8fd;border-radius:7px;padding:7px 12px;margin:8px 0 2px}
+.box .pf b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.2px;margin:5px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;
+ border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .box{padding:10px 13px 12px}
+}
+@media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z3</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">专题</p><p class="v">对偶空间与 Hahn–Banach</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">Z1 · Z2</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>看不见的空间：用泛函把点"测"出来</h1>
+<p class="lead">\(X'\) 是 \(X\) 上全体有界线性泛函。它干两件事：<strong>把点分开</strong>（Hahn–Banach 分离点）、<strong>定义更弱的收敛</strong>（弱收敛）。2024 四的延拓、2025 一的核余维 1、2025 三的弱收敛判据、2025 五的最后一步都在这里。</p>
+<p class="hint">读法同 Z1。</p>
+
+<h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
+<table class="tb">
+<tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
+<tr><td class="c">2024 四</td><td class="c">10</td><td>Hahn–Banach 延拓：\(R(T)\) 上的泛函延拓到 \(X'\)</td></tr>
+<tr><td class="c">2025 一</td><td class="c">15</td><td>非零泛函的核余维 1（\(X/\ker f\cong\mathbb C\)）</td></tr>
+<tr><td class="c">2025 三</td><td class="c">20</td><td>弱收敛的定义、例子（\(e^{2\pi ins}\)）、判据（有界 + 区间积分）</td></tr>
+<tr><td class="c">2025 五</td><td class="c">10</td><td>分离点：\(\varphi(y-Tx)=0\ \forall\varphi\Rightarrow y=Tx\)</td></tr>
+</table>
+
+<h2 id="s01"><span class="no">01</span>共轭空间 \(X'\)</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 1.1</span><span class="t">共轭空间（对偶空间）</span></div>
+<p>\(X\) 是赋范空间。\(X'=L(X,\mathbb C)\)（实空间取 \(\mathbb R\)）叫<strong>共轭空间</strong>；元素叫<strong>有界线性泛函</strong>，范数 \(\|\varphi\|=\sup_{\|x\|\le1}|\varphi(x)|\)。</p>
+<p>由 Z2 定理 2.1：\(X'\) 总是 Banach 空间（因 \(\mathbb C\) 完备），不管 \(X\) 完不完备。</p>
+</div>
+
+<table class="tb">
+<tr><th style="width:150px">\(X\)</th><th style="width:120px">\(X'\)</th><th>怎么把泛函写成"配对"</th></tr>
+<tr><td>\(\ell^p\)（\(1\le p&lt;\infty\)）</td><td>\(\ell^q\)（\(\frac1p+\frac1q=1\)）</td><td>\(\varphi(x)=\sum x_ky_k\)，\(\|\varphi\|=\|y\|_q\)</td></tr>
+<tr><td>\(L^p[a,b]\)（\(1\le p&lt;\infty\)）</td><td>\(L^q[a,b]\)</td><td>\(\varphi(f)=\int fg\)，\(\|\varphi\|=\|g\|_q\)</td></tr>
+<tr><td>\(c_0\)（收敛到 0 的数列）</td><td>\(\ell^1\)</td><td>\(\varphi(x)=\sum x_ky_k\)</td></tr>
+<tr><td>\(\ell^1\)</td><td>\(\ell^\infty\)</td><td>\(\varphi(x)=\sum x_ky_k\)</td></tr>
+<tr><td>Hilbert 空间 \(H\)</td><td>\(H\) 自己</td><td>\(\varphi(x)=(x,y)\)（Riesz 表示，见 Z4）</td></tr>
+</table>
+
+<p class="hint">这些等距同构的证明是"验证线性 + 用 Hölder 证 \(\|\varphi\|\le\|y\|_q\) + 取特殊 \(x\) 取等"，本专题不证，但要知道结果——考场上写"由 \((\ell^p)'=\ell^q\)"是允许的。</p>
+
+<h2 id="s02"><span class="no">02</span>Hahn–Banach 延拓定理</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.1</span><span class="t">Hahn–Banach（延拓形式）</span></div>
+<p>\(X\) 赋范空间，\(M\le X\) 是线性子空间，\(f\in M'\)。则存在 \(F\in X'\) 使
+$$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p>
+<p class="pf"><b>要点</b>实情形：先证一维扩张不增范（取 \(x_0\notin M\)，定义 \(F(x+tx_0)=f(x)+tc\)，选 \(c\) 使 \(|f(x)+tc|\le\|f\|\|x+tx_0\|\)，这归结为对 \(x\in M\) 的上下确界比较）；再用 Zorn 引理取极大扩张。复情形先化成实形式再补复线性。</p>
+<p class="pf"><b>用法</b>只在子空间上有泛函时，用它把泛函搬到全空间，且范数不变。2024 四就是这一步。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">推论 2.2</span><span class="t">分离点与范数表示</span></div>
+<ol>
+<li>对任意 \(x\ne0\)，存在 \(\varphi\in X'\) 使 \(\|\varphi\|=1\) 且 \(\varphi(x)=\|x\|\)。</li>
+<li>\(\|x\|=\sup_{\|\varphi\|\le1}|\varphi(x)|\)。</li>
+<li>若 \(\varphi(x)=\varphi(y)\) 对一切 \(\varphi\in X'\) 成立，则 \(x=y\)。</li>
+</ol>
+<p class="pf"><b>要点</b>在 \(M=\{\lambda x\}\) 上定义 \(f(\lambda x)=\lambda\|x\|\)，\(\|f\|=1\)，延拓即得 1；2 是 1 的改写；3 对 \(x-y\ne0\) 用 1 取 \(\varphi(x-y)=\|x-y\|\ne0\)。</p>
+<p class="pf"><b>用法</b>「要证 \(x=0\)」\(\to\)「证所有 \(\varphi\) 都把 \(x\) 看成 0」（2025 五）；「要证 \(\|x\|=\)某数」\(\to\)「取 \(\varphi\) 让 \(\varphi(x)=\|x\|\)」。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">命题 2.3</span><span class="t">非零泛函的核余维 1</span></div>
+<p>设 \(f\in X'\)，\(f\ne0\)，\(M=\ker f\)。则 \(M\) 是闭子空间，且存在 \(x_0\) 使 \(X=\operatorname{span}(\{x_0\}\cup M)\)。</p>
+<p class="pf"><b>要点</b>\(M=f^{-1}(\{0\})\) 闭；取 \(x_0\) 使 \(f(x_0)\ne0\)，则 \(x-\frac{f(x)}{f(x_0)}x_0\in M\)。2025 一原题。</p>
+</div>
+
+<h2 id="s03"><span class="no">03</span>二次对偶与自反</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 3.1</span><span class="t">二次对偶、自反</span></div>
+<p>对 \(x\in X\)，定义 \(\tau(x)\in X''\)：\(\tau(x)(\varphi)=\varphi(x)\)。由推论 2.2，\(\|\tau(x)\|=\|x\|\)，\(\tau:X\to X''\) 是等距嵌入。</p>
+<p>若 \(\tau(X)=X''\)（即 \(\tau\) 满射），称 \(X\) <strong>自反</strong>。</p>
+</div>
+
+<table class="tb">
+<tr><th style="width:150px">空间</th><th class="c" style="width:70px">自反？</th><th>理由</th></tr>
+<tr><td>\(\mathbb R^n\)、\(\mathbb C^n\)、任何有限维空间</td><td class="c">是</td><td>维数相同</td></tr>
+<tr><td>Hilbert 空间</td><td class="c">是</td><td>\(H'\cong H\)，故 \(H''\cong H\)</td></tr>
+<tr><td>\(\ell^p\)、\(L^p\)（\(1&lt;p&lt;\infty\)）</td><td class="c">是</td><td>\((L^p)'=L^q\)，\((L^q)'=L^p\)</td></tr>
+<tr><td>\(c_0\)、\(\ell^1\)、\(\ell^\infty\)、\(C[0,1]\)</td><td class="c">否</td><td>\(c_0'=\ell^1\)，\((\ell^1)'=\ell^\infty\)，\(\tau(c_0)\ne\ell^\infty\)</td></tr>
+</table>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.2</span><span class="t">自反 \(\Leftrightarrow\) 单位球弱紧</span></div>
+<p>\(X\) 自反 \(\Leftrightarrow\) 闭单位球 \(B_X\) 弱紧（Banach–Alaoglu：\(B_{X^{**}}\) 弱*紧；Goldstine：\(\tau(B_X)\) 弱*稠密）。序列版本：自反 \(\Rightarrow\) 任何有界列有弱收敛子列（Eberlein–Šmulian）。</p>
+<p class="pf"><b>用法</b>2024 五：自反给弱收敛子列，紧算子再把弱收敛升成强收敛。</p>
+</div>
+
+<h2 id="s04"><span class="no">04</span>弱收敛</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 4.1</span><span class="t">弱收敛</span></div>
+<p>点列 \(x_n\in X\) <strong>弱收敛</strong>于 \(x\)（记 \(x_n\rightharpoonup x\)）：对每个 \(\varphi\in X'\)，\(\varphi(x_n)\to\varphi(x)\)。</p>
+<p>按范数收敛叫<strong>强收敛</strong>。弱拓扑 = 使所有 \(\varphi\in X'\) 连续的最弱拓扑。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 4.2</span><span class="t">弱收敛的基本性质</span></div>
+<ol>
+<li>强收敛 \(\Rightarrow\) 弱收敛（\(\|\varphi(x_n)-\varphi(x)\|\le\|\varphi\|\|x_n-x\|\)）；反之不然。</li>
+<li>弱极限唯一。</li>
+<li><strong>弱收敛列必有界</strong>（一致有界原理：把 \(x_n\) 看成 \(X''\) 的元素，逐点有界 \(\Rightarrow\) 一致有界）。</li>
+<li>有限维空间：弱收敛 = 强收敛。</li>
+</ol>
+<p class="pf"><b>要点</b>3 是 2025 三(2) 必要性 (a) 的全部内容：\(\sup_n|\varphi(x_n)|&lt;\infty\) 对每个 \(\varphi\)，故 \(\sup_n\|x_n\|=\sup_n\|\tau(x_n)\|&lt;\infty\)。</p>
+</div>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">怎么造一个"弱收敛不强收敛"的列</span></div>
+<ul>
+<li><strong>Hilbert</strong>：正交基 \(e_n\rightharpoonup0\)（Bessel：\((y,e_n)\to0\)），\(\|e_n\|=1\)。</li>
+<li><strong>\(L^p[a,b]\)</strong>：振荡列 \(x_n(s)=e^{2\pi ins}\)，\(\|x_n\|_p=1\)，对每个 \(g\in L^q\) 有 \(\int x_ng\to0\)（Riemann–Lebesgue）。</li>
+<li>不能用 \(n^{1/p}\mathbf{1}_{[0,1/n]}\)：它只在 \(p&lt;q\) 时弱收敛，\(p=q=2\) 时指数为 0，不是弱零列。</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 4.3</span><span class="t">\(L^p\) 弱收敛判据（\(1&lt;p&lt;\infty\)）</span></div>
+<p>\(x_n\rightharpoonup x\) \(\Leftrightarrow\) (a) \(\sup_n\|x_n\|_p&lt;\infty\)；(b) 对每个 \(t\in[a,b]\)，\(\int_a^t x_n\to\int_a^t x\)。</p>
+<p class="pf"><b>要点</b>必要性：UBP 给 (a)；取 \(g=\mathbf{1}_{[a,t]}\in L^q\) 给 (b)。充分性：阶梯函数在 \(L^q\) 稠密（\(q&lt;\infty\)），把一般 \(g\) 换成阶梯 \(h\)，误差项 \(\le(M+\|x\|_p)\varepsilon\) 与 \(n\) 无关。</p>
+</div>
+
+<h2 id="s05"><span class="no">05</span>用法汇总：什么时候想起本专题</h2>
+<ul>
+<li>要证 \(x=y\)：改证 \(\forall\varphi,\ \varphi(x)=\varphi(y)\)，再分离点（2025 五）。</li>
+<li>子空间上有泛函、要搬到全空间：Hahn–Banach（2024 四）。</li>
+<li>要证 \(T\) 下有界 \(\Rightarrow R(T^*)=X'\)：2024 四的算子版。</li>
+<li>要证某列有界：一致有界原理 + 把列看成 \(X''\) 元素（2025 三）。</li>
+<li>要证 \(T\) 有界：把 \(T\) 的连续性换成对偶测试 \(\varphi\circ T\)（2025 五）。</li>
+</ul>
+
+<h2 id="s06"><span class="no">06</span>真题落点</h2>
+<ul>
+<li><strong>2024 四（10 分）</strong>：\(R(T)\) 上定义 \(g(Tx)=F(x)\)，\(\|g\|\le\|F\|/c\)，HB 延拓。<a href="期末复习指南.html#q24-4">三块式 →</a></li>
+<li><strong>2025 一（15 分）</strong>：核闭 + 余维 1。<a href="期末复习指南.html#q25-1">三块式 →</a></li>
+<li><strong>2025 三（20 分）</strong>：弱收敛例子 + 判据。<a href="期末复习指南.html#q25-3">三块式 →</a></li>
+<li><strong>2025 五（10 分）</strong>：最后一步分离点。<a href="期末复习指南.html#q25-5">三块式 →</a></li>
+</ul>
+
+<p class="kp"><b>本专题考点</b><span>X′ 与具体对偶</span><span>Hahn–Banach 延拓</span><span>分离点</span><span>核余维 1</span><span>二次对偶 / 自反</span><span>弱紧</span><span>弱收敛</span><span>Riemann–Lebesgue</span><span>Lᵖ 判据</span></p>
+
+<h2 id="s07"><span class="no">07</span>自测</h2>
+<h3>L0 指认</h3>
+<ol>
+<li>\((\ell^p)'\) 是谁？\(1&lt;p&lt;\infty\)。</li>
+<li>Hahn–Banach 延拓是"保范"的吗？</li>
+<li>弱收敛列一定有界吗？</li>
+<li>\(L^p\) 中 \(e^{2\pi ins}\) 弱收敛到谁？</li>
+<li>\(c_0\) 自反吗？</li>
+</ol>
+<details class="ans"><summary>L0 答案（点开）</summary>
+<p>1. \(\ell^q\)，\(\frac1p+\frac1q=1\)。2. 是，\(\|F\|=\|f\|\)。3. 是（一致有界原理）。4. 到 0（Riemann–Lebesgue），但范数为 1 不强收敛。5. 不自反。</p></details>
+
+<h3>L1 补一步</h3>
+<ol>
+<li>分离点：对 \(x\ne0\)，存在 \(\varphi\) 使 \(\|\varphi\|=1\) 且 \(\varphi(x)=\)____。</li>
+<li>证 \(x=y\)：若 \(\varphi(x)=\varphi(y)\ \forall\varphi\)，则 \(\varphi(x-y)=0\)，取 \(\varphi\) 使 \(\varphi(x-y)=\)____，得 \(x=y\)。</li>
+<li>2024 四中 \(\|g\|\le\)____（\(c\) 是下有界常数）。</li>
+<li>弱收敛列有界的理由：____。</li>
+<li>\(L^p\) 判据的充分性里，把一般 \(g\) 换成阶梯 \(h\)，依据是____。</li>
+</ol>
+<details class="ans"><summary>L1 答案（点开）</summary>
+<p>1. \(\|x\|\)。2. \(\|x-y\|\)。3. \(\|F\|/c\)。4. 一致有界原理（把 \(x_n\) 视为 \(X''\) 元素，逐点有界）。5. 阶梯函数在 \(L^q\) 稠密（\(q&lt;\infty\)）。</p></details>
+
+<h3>L2 整题</h3>
+<p><strong>L2-A</strong>　设 \(X\) Banach，\(T\in L(X)\) 下有界。证明对任意 \(F\in X'\)，存在 \(f\in X'\) 使 \(F=f\circ T\)。</p>
+<p><strong>L2-B</strong>　设 \(x_n\rightharpoonup x\) 于 \(X\)。证明 \(\{x_n\}\) 有界。</p>
+<details class="ans"><summary>L2 参考要点（点开）</summary>
+<p><strong>L2-A</strong>：下有界 \(\Rightarrow\) 单射；\(R(T)\) 上 \(g(Tx)=F(x)\) 良定义；\(|g(Tx)|\le\|F\|\|x\|\le\frac{\|F\|}{c}\|Tx\|\) ⇒ 连续；HB 延拓。<br>
+<strong>L2-B</strong>：对每个 \(\varphi\in X'\)，\(\varphi(x_n)\) 收敛故有界；由一致有界原理（族 \(\{\tau(x_n)\}\subset X''\)）得 \(\sup_n\|\tau(x_n)\|=\sup_n\|x_n\|&lt;\infty\)。</p></details>
+
+<p class="rel"><b>相关</b> <a href="零基础专题0-学习路线与专题地图.html">FA-Z0</a> · <a href="零基础专题2-有界线性算子.html">FA-Z2 有界线性算子</a> · <a href="五大定理-内容用法与真题.html#t5">FA-T1 有界延拓（Hahn–Banach）</a> · <a href="期末复习指南.html#q24-4">2024 四</a> · <a href="期末复习指南.html#q25-1">2025 一</a> · <a href="期末复习指南.html#q25-3">2025 三</a> · <a href="算子范数与共轭空间.html">FA-03 共轭空间（交互）</a></p>
+
+<details class="qa">
+<summary>本专题问题卡 · 暂无提问，点开看可问的方向</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么 \((c_0)'=\ell^1\)？· 弱收敛为什么只对"有界线性泛函"要求？· 自反到底有什么用？· 为什么 \(L^p\) 判据要 \(1&lt;p&lt;\infty\)？</p>
+</details>
+
+<footer>
+<p>FA-Z3 对偶空间与 Hahn–Banach。下一专题：FA-Z4 Hilbert 空间几何。</p>
+<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题2-有界线性算子.html">← FA-Z2 有界线性算子</a>
+<a href="零基础专题4-Hilbert空间几何.html">FA-Z4 Hilbert 空间几何 →</a>
+</div>
+
+</div>
+</body>
+</html>

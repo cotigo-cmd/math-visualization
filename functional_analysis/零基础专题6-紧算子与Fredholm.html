@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 6 · 紧算子与 Fredholm · 泛函分析</title>
+<!--
+  维护说明：FA-Z6。覆盖真题：2024 五（10，自反 + 紧 ⇒ 范数可达）、2025 四（15，Te_n→0、‖x_n‖=1 使 Tx_n→0）、2025 七（10，Fredholm 型刻画）。
+  数学要点：紧 ⇔ 有界集像相对紧；有限秩紧；diag(1/n) 紧；恒等非紧；K 闭；复合仍紧；Schauder；
+  紧 ⇒ 弱收敛升强收敛；Riesz 引理 ⇒ 下有界不紧；紧算子谱：非零谱点全为特征值、特征空间有限维、唯一聚点 0；
+  Fredholm 两择一；N(T) 有限维 + R(T) 闭 ⇔ ∃紧 S,C: ‖x‖≤C(‖Tx‖+‖Sx‖)。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:14px 0;padding:12px 18px 14px}
+.box .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 6px}
+.box .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px;flex:none}
+.box .t{font-size:14.6px;font-weight:680}
+.box.def{border-left:3px solid var(--indigo)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.thm .n{background:var(--violet)}
+.box.use{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.box.use .n{background:var(--amber)}
+.box.use .t{font-size:14px}
+.box p{margin:5px 0}
+.box ol,.box ul{margin:6px 0;padding-left:22px}
+.box .pf{font-size:13.2px;color:#3c4260;background:#f7f8fd;border-radius:7px;padding:7px 12px;margin:8px 0 2px}
+.box .pf b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.2px;margin:5px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;
+ border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .box{padding:10px 13px 12px}
+}
+@media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z6</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">专题</p><p class="v">紧算子与 Fredholm 两择一</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">Z1 · Z2 · Z5</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>把无穷维"压"成有限维：紧算子</h1>
+<p class="lead">紧算子 = 把有界集映成"看起来像有限维"的集合（相对紧）。它有一条黄金性质：<strong>弱收敛列 \(\mapsto\) 强收敛列</strong>；它的谱几乎全是特征值；它的扰动有 Fredholm 两择一。2024 五、2025 四、2025 七三题都靠它。</p>
+<p class="hint">约定：\(X,Y\) 是 Banach 空间；\(B_X\) 是闭单位球。</p>
+
+<h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
+<table class="tb">
+<tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
+<tr><td class="c">2024 五</td><td class="c">10</td><td>自反 + 紧 ⇒ 范数可达（弱紧 + 紧升强）</td></tr>
+<tr><td class="c">2025 四</td><td class="c">15</td><td>\(Te_n\to0\)；\(\|x_n\|=1\) 使 \(Tx_n\to0\)（反证 + Riesz）</td></tr>
+<tr><td class="c">2025 七</td><td class="c">10</td><td>Fredholm 型刻画：\(N(T)\) 有限维 + \(R(T)\) 闭</td></tr>
+</table>
+
+<h2 id="s01"><span class="no">01</span>定义与例子</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 1.1</span><span class="t">紧算子</span></div>
+<p>\(T\in L(X,Y)\) 叫<strong>紧算子</strong>：\(T(B_X)\) 在 \(Y\) 中相对紧（\(\overline{T(B_X)}\) 紧）。等价地：\(X\) 中任一有界序列 \(\{x_n\}\)，\(\{Tx_n\}\) 有收敛子列。</p>
+<p>记 \(\mathcal K(X,Y)\) 为全体紧算子；\(\mathcal K(X)=\mathcal K(X,X)\)。</p>
+</div>
+
+<table class="tb">
+<tr><th style="width:170px">算子</th><th class="c" style="width:70px">紧？</th><th>理由</th></tr>
+<tr><td>有限秩算子（像有限维）</td><td class="c">是</td><td>有界集的像有界且落在有限维空间 ⇒ 相对紧</td></tr>
+<tr><td>\(\ell^2\) 上对角算子 \(\mathrm{diag}(1,1/2,1/3,\dots)\)</td><td class="c">是</td><td>有限秩截断 \(P_N\) 逼近，误差 \(1/(N+1)\to0\)</td></tr>
+<tr><td>恒等算子 \(I\)（无穷维）</td><td class="c">否</td><td>\(e_n\) 有界，\(Ie_n=e_n\) 无收敛子列</td></tr>
+<tr><td>积分算子 \((Kf)(x)=\int_0^1K(x,y)f(y)dy\)，\(C[0,1]\)，\(K\) 连续</td><td class="c">是</td><td>Arzelà–Ascoli（像一致有界 + 等度连续）</td></tr>
+<tr><td>Volterra 算子 \((Vf)(x)=\int_0^xf(t)dt\)，\(C[0,1]\)</td><td class="c">是</td><td>同上（核 \(K=1_{y\le x}\)）</td></tr>
+</table>
+
+<h2 id="s02"><span class="no">02</span>基本性质</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.1</span><span class="t">紧算子的四条性质</span></div>
+<ol>
+<li>紧 \(\Rightarrow\) 有界。</li>
+<li>\(\mathcal K(X,Y)\) 是 \(L(X,Y)\) 的闭线性子空间（紧算子的范数极限仍紧）。</li>
+<li>\(T\) 紧，\(A\in L(Y,Z)\)、\(B\in L(W,X)\) \(\Rightarrow\) \(AT\)、\(TB\) 紧。</li>
+<li>Schauder：\(T\) 紧 \(\Leftrightarrow\) \(T^*\) 紧。</li>
+</ol>
+<p class="pf"><b>要点</b>1：\(T(B_X)\) 相对紧 ⇒ 有界。2：取 \(T_n\to T\) 紧，对任意有界列用对角线取子列使 \(T_nx_k\) 对前 \(n\) 个都收敛，再估
+$$\begin{aligned}\|T(x_k-x_l)\|&\le\|T-T_n\|\,\|x_k-x_l\|\\&\quad+\|T_n(x_k-x_l)\|\end{aligned}$$</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.2</span><span class="t">紧算子把弱收敛升成强收敛</span></div>
+<p>\(T\) 紧，\(x_n\rightharpoonup x\) \(\Rightarrow\) \(Tx_n\to Tx\)。</p>
+<p class="pf"><b>要点</b>弱收敛列有界；紧性给子列 \(Tx_{n_k}\to y\)；对任意 \(\varphi\in Y'\)，\(\varphi(Tx_n)=(T^*\varphi)(x_n)\to(T^*\varphi)(x)=\varphi(Tx)\)，故全列弱收敛到 \(Tx\)，于是 \(y=Tx\)；子列极限唯一 ⇒ 全列强收敛。</p>
+<p class="pf"><b>用法</b>① Hilbert 中 \(e_n\rightharpoonup0\)（Bessel）⇒ \(Te_n\to0\)（2025 四(1)）；② 自反 + 紧 ⇒ 范数可达（2024 五）：弱紧给子列，紧性升强收敛，范数取极限。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 2.3</span><span class="t">下有界 \(\Rightarrow\) 不紧（无穷维）</span></div>
+<p>\(X\) 无穷维、\(T\) 紧。则存在 \(\|x_n\|=1\) 使 \(Tx_n\to0\)。等价地：紧算子不满足 \(\|Tx\|\ge c\|x\|\)（\(c&gt;0\)）。</p>
+<p class="pf"><b>要点</b>反证：若不存在这样的列，则 \(c=\inf_{\|x\|=1}\|Tx\|&gt;0\)，即 \(\|Tx\|\ge c\|x\|\)。用 Riesz 引理取 \(\|x_n\|=1\)、\(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;1/2\)，则 \(\|T(x_n-x_m)\|&gt;c/2\)，\(\{Tx_n\}\) 无 Cauchy 子列，与紧性矛盾。</p>
+</div>
+
+<h2 id="s03"><span class="no">03</span>紧算子的谱与 Fredholm 两择一</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.1</span><span class="t">紧算子的谱</span></div>
+<p>\(T\) 紧。则：</p>
+<ol>
+<li>非零谱点全是特征值：\(\sigma(T)\setminus\{0\}\subset\sigma_p(T)\)。</li>
+<li>每个非零特征值 \(\lambda\) 的特征空间 \(N(\lambda I-T)\) 有限维。</li>
+<li>\(\sigma(T)\setminus\{0\}\) 至多可数，且唯一可能的聚点是 \(0\)。</li>
+<li>\(X\) 无穷维时 \(0\in\sigma(T)\)（否则 \(T\) 可逆 ⇒ \(I\) 紧 ⇒ 有限维）。</li>
+</ol>
+<p class="pf"><b>要点</b>1 的证明骨架：\(\lambda\ne0\) 时 \(\lambda I-T=\lambda(I-T/\lambda)\) 与 \(I\) 差一个紧算子；若 \(\lambda I-T\) 单射不满射（或反之），可在有限维核/值域上推出矛盾。3 用"非零特征值的特征向量近似正交"+ 有界性。</p>
+<p class="pf"><b>用法</b>2024 三的加权移位 \(Tx=(0,x_1,x_2/2,\dots)\) 其实是<em>紧</em>算子：用投影 \(P_N\) 截断前 \(N\) 个坐标，\(\|T-P_NT\|=\sup_{k\ge N}1/k\to0\)，而 \(P_NT\) 有限秩。它的 \(\sigma_p=\varnothing\)、\(\sigma=\{0\}\) 正好符合定理 3.1：非零谱点为空，0 是唯一可能的聚点。判断紧性最常用的两条：有限秩逼近、或定义（有界列取像子列）。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.2</span><span class="t">Fredholm 两择一（Riesz–Schauder）</span></div>
+<p>\(T\) 紧，\(\lambda\ne0\)。则恰有两种情形之一：</p>
+<ol>
+<li><strong>可解且唯一</strong>：\((\lambda I-T)x=y\) 对每个 \(y\in X\) 有唯一解，且解连续依赖 \(y\)。</li>
+<li><strong>齐次有非零解</strong>：\((\lambda I-T)x=0\) 有非零解（解空间有限维），此时 \((\lambda I-T)x=y\) 可解 \(\Leftrightarrow\) \(y\perp N(\lambda I-T^*)\)（即 \(\varphi(y)=0\ \forall\varphi\in N(\lambda I-T^*)\)）。</li>
+</ol>
+<p class="pf"><b>要点</b>把 \(\lambda I-T\) 写成 \(\lambda(I-T/\lambda)\)；对紧算子 \(S=T/\lambda\)，\(I-S\) 的值域闭、核有限维，用"有限维核 + 闭值域"的标准论证（正交关系 \(R(T)^\perp=N(T^*)\) 给出可解性判据）。</p>
+</div>
+
+<h2 id="s04"><span class="no">04</span>Fredholm 型刻画（2025 七）</h2>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 4.1</span><span class="t">核有限维 + 值域闭 \(\Leftrightarrow\) 紧扰动下有下界</span></div>
+<p>\(T\in L(X,Y)\)。下列等价：</p>
+<ol>
+<li>\(N(T)\) 有限维且 \(R(T)\) 闭；</li>
+<li>存在 Banach 空间 \(Z\)、紧算子 \(S:X\to Z\)、\(C&gt;0\) 使
+$$\|x\|\le C\bigl(\|Tx\|+\|Sx\|\bigr)\qquad(x\in X)$$</li>
+</ol>
+<p class="pf"><b>要点</b>(1)⇒(2)：\(N(T)\) 有限维 ⇒ 有限秩投影 \(P\)（紧）；在 \(\ker P\) 上 \(T\) 单射且满到 \(R(T)\)，\(R(T)\) 闭 ⇒ 逆有界 \(\|Qx\|\le c\|Tx\|\)；\(\|x\|\le\|Px\|+\|Qx\|\le\|Sx\|+c\|Tx\|\)，取 \(S=P\)。<br>
+(2)⇒(1)：核上 \(\|x\|\le C\|Sx\|\)，\(S\) 紧 ⇒ 核单位球相对紧 ⇒ 有限维；值域闭分 \(d_n=\operatorname{dist}(x_n,N(T))\) 有界/无界两支（见 §06 解答）。</p>
+</div>
+
+<h2 id="s05"><span class="no">05</span>真题落点</h2>
+<ul>
+<li><strong>2024 五（10 分）</strong>：自反 ⇒ 弱紧子列；紧 ⇒ 强收敛；范数取极限。<a href="期末复习指南.html#q24-5">三块式 →</a></li>
+<li><strong>2025 四（15 分）</strong>：(1) Bessel + 弱→强；(2) 反证 + Riesz 引理。<a href="期末复习指南.html#q25-4">三块式 →</a></li>
+<li><strong>2025 七（10 分）</strong>：Fredholm 型刻画（有限秩投影 + 双射逆有界；反证两支）。<a href="期末复习指南.html#q25-7">三块式 →</a></li>
+</ul>
+
+<p class="kp"><b>本专题考点</b><span>紧算子定义</span><span>有限秩逼近</span><span>K 闭</span><span>Schauder</span><span>弱→强</span><span>Riesz 引理</span><span>紧算子谱</span><span>Fredholm 两择一</span><span>核有限维 + 值域闭</span></p>
+
+<h2 id="s06"><span class="no">06</span>自测</h2>
+<h3>L0 指认</h3>
+<ol>
+<li>无穷维恒等算子紧吗？</li>
+<li>紧算子的非零谱点是什么？</li>
+<li>紧算子能把弱收敛列变成强收敛列吗？</li>
+<li>\(\|x_n\|=1\) 且 \(Tx_n\to0\) 存在的理由？</li>
+<li>\(N(T)\) 有限维且 \(R(T)\) 闭，等价于什么范数不等式？</li>
+</ol>
+<details class="ans"><summary>L0 答案（点开）</summary>
+<p>1. 不紧（\(e_n\) 无收敛子列）。2. 全是特征值（特征空间有限维，至多可数，唯一聚点 0）。3. 能（紧算子弱→强）。4. 反证：若不存在则 \(T\) 下有界，与 Riesz 引理造出的列矛盾。5. \(\|x\|\le C(\|Tx\|+\|Sx\|)\)，\(S\) 紧。</p></details>
+
+<h3>L1 补一步</h3>
+<ol>
+<li>\(T\) 紧的序列刻画：有界列 \(\{x_n\}\) ⇒ \(\{Tx_n\}\) ____。</li>
+<li>\(\mathrm{diag}(1,1/2,\dots)\) 紧的证明：\(\|T-P_N\|=\)____。</li>
+<li>紧算子谱定理：\(\sigma(T)\setminus\{0\}\subset\)____。</li>
+<li>Riesz 引理给 \(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;\)____。</li>
+<li>Fredholm 两择一里，齐次有非零解时非齐次可解的条件：\(y\perp\)____。</li>
+</ol>
+<details class="ans"><summary>L1 答案（点开）</summary>
+<p>1. 有收敛子列。2. \(1/(N+1)\)。3. \(\sigma_p(T)\)（特征值）。4. \(1/2\)。5. \(N(\lambda I-T^*)\)。</p></details>
+
+<h3>L2 整题</h3>
+<p><strong>L2-A</strong>　设 \(X\) 无穷维 Banach，\(T\in\mathcal K(X)\)。证明存在 \(\|x_n\|=1\) 使 \(Tx_n\to0\)。</p>
+<p><strong>L2-B</strong>　设 \(T\in\mathcal K(X)\)，\(x_n\rightharpoonup x\)。证明 \(Tx_n\to Tx\)。</p>
+<details class="ans"><summary>L2 参考要点（点开）</summary>
+<p><strong>L2-A</strong>：反证，若不存在则 \(c=\inf_{\|x\|=1}\|Tx\|&gt;0\)；Riesz 引理取两两距离 \(&gt;1/2\) 的列，像列两两距离 \(&gt;c/2\)，无 Cauchy 子列，与紧性矛盾。<br>
+<strong>L2-B</strong>：弱收敛列有界；紧性取子列 \(Tx_{n_k}\to y\)；\(\varphi(Tx_n)=(T^*\varphi)(x_n)\to(T^*\varphi)(x)=\varphi(Tx)\) ⇒ 全列弱收敛到 \(Tx\) ⇒ \(y=Tx\) ⇒ 全列强收敛（否则抽子列与紧性再造另一个极限）。</p></details>
+
+<p class="rel"><b>相关</b> <a href="零基础专题0-学习路线与专题地图.html">FA-Z0</a> · <a href="零基础专题1-距离空间与Banach空间.html">FA-Z1（Riesz 引理）</a> · <a href="零基础专题5-谱论.html">FA-Z5 谱论</a> · <a href="零基础专题7-自伴正规正算子与谱定理.html">FA-Z7 算子结构</a> · <a href="期末复习指南.html#q24-5">2024 五</a> · <a href="期末复习指南.html#q25-4">2025 四</a> · <a href="期末复习指南.html#q25-7">2025 七</a> · <a href="谱与预解式.html">FA-04 紧算子实验台（交互）</a></p>
+
+<details class="qa">
+<summary>本专题问题卡 · 暂无提问，点开看可问的方向</summary>
+<p><b>已记录的问题</b>：暂无。</p>
+<p><b>可先问</b>：为什么紧算子的谱只有 0 可能聚？· 恒等算子为什么不紧？· 为什么 Fredholm 刻画里核要有限维？· Riesz 引理怎么证？</p>
+</details>
+
+<footer>
+<p>FA-Z6 紧算子与 Fredholm 两择一。下一专题：FA-Z7 自伴、正规、正算子与谱定理。</p>
+<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题5-谱论.html">← FA-Z5 谱论</a>
+<a href="零基础专题7-自伴正规正算子与谱定理.html">FA-Z7 算子结构 →</a>
+</div>
+
+</div>
+</body>
+</html>

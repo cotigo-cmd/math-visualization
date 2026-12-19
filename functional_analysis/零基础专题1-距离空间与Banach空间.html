@@ -427,14 +427,37 @@ $$\bar B(x_1,r_1)\subset B(x_0,r_0)\setminus F_1$$
 <li>Baire 证明里取球嵌套要求 \(r_n\to0\)，这一步为了得到____。</li>
 <li>\(\ell^p\subset\ell^q\) 的分段：\(|x_k|\le1\) 时 \(|x_k|^q\le\)____。</li>
 </ol>
-<details class="ans"><summary>L1 答案（点开）</summary>
-<p>1. \(r-d(x_0,y)\)（用三角不等式）。2. 稠密（再配合系数有理化）。3. \(\|f'\|_\infty|t-s|\le M|t-s|\)。4. Cauchy 列（完备性才能用）。5. \(|x_k|^p\)。</p></details>
+<details class="ans"><summary>L1 答案（点开）· 完整写法</summary>
+<p><b>1.</b> 取 \(\rho=r-d(x_0,y)\)。对任意 \(y\in B(x_0,r)\) 有 \(\rho&gt;0\)；若 \(z\in B(y,\rho)\)，由三角不等式
+$$d(x_0,z)\le d(x_0,y)+d(y,z)&lt;d(x_0,y)+\rho=r,$$
+故 \(z\in B(x_0,r)\)，即 \(B(y,\rho)\subset B(x_0,r)\)。由 \(y\) 任意，\(B(x_0,r)\) 是开集。</p>
+<p><b>2.</b> 稠密。\(\mathcal P_{\mathbb Q}=\bigcup_{n\ge0}\mathbb Q^{n+1}\) 可数；对任意 \(f\in C[0,1]\) 与 \(\varepsilon&gt;0\)，Weierstrass 定理给实系数多项式 \(p\) 使 \(\|f-p\|_\infty&lt;\varepsilon/2\)。写 \(p=\sum_{k=0}^n a_kx^k\)，取有理数 \(b_k\) 使 \(|a_k-b_k|&lt;\varepsilon/(2(n+1))\)，则 \(q=\sum b_kx^k\in\mathcal P_{\mathbb Q}\) 且
+$$\|p-q\|_\infty\le\sum_{k=0}^n|a_k-b_k|&lt;\varepsilon/2,$$
+故 \(\|f-q\|_\infty&lt;\varepsilon\)。所以 \(\mathcal P_{\mathbb Q}\) 可数稠密，\(C[0,1]\) 可分。</p>
+<p><b>3.</b> \(\|f'\|_\infty|t-s|\le M|t-s|\)。设 \(A\subset C^1[0,1]\) 且 \(\sup_{f\in A}\|f'\|_\infty\le M\)。对 \(f\in A\) 与 \(s,t\in[0,1]\)，由微积分基本定理
+$$\begin{aligned}|f(t)-f(s)|&=\Bigl|\int_s^t f'(u)\,du\Bigr|\\&\le\|f'\|_\infty\,|t-s|\le M|t-s|.\end{aligned}$$
+对 \(\varepsilon&gt;0\) 取 \(\delta=\varepsilon/(M+1)\)，当 \(|t-s|&lt;\delta\) 时对一切 \(f\in A\) 同时有 \(|f(t)-f(s)|&lt;\varepsilon\)，故 \(A\) 等度连续。</p>
+<p><b>4.</b> Cauchy 列。闭球嵌套 \(\overline B(x_{n+1},r_{n+1})\subset B(x_n,r_n)\) 且 \(r_n\to0\)：当 \(m\ge n\) 时 \(x_m\in\overline B(x_n,r_n)\)，故 \(d(x_m,x_n)\le r_n\to0\)，\(\{x_n\}\) 是 Cauchy 列，再由 \(X\) 完备得 \(x_n\to x\)。这一步不可省：只嵌套不缩半径，闭球之交可以为空（如 \([n,\infty)\subset\mathbb R\)）。</p>
+<p><b>5.</b> \(|x_k|^p\)。设 \(1\le p&lt;q&lt;\infty\)，\(x\in\ell^p\)。若 \(|x_k|\le1\)，则 \(|x_k|^q\le|x_k|^p\)；若 \(|x_k|&gt;1\)，则
+$$|x_k|^q=|x_k|^p|x_k|^{q-p}\le|x_k|^p\|x\|_p^{q-p}.$$
+求和得 \(\sum_k|x_k|^q\le\|x\|_p^p+\|x\|_p^q&lt;\infty\)，故 \(x\in\ell^q\)，即 \(\ell^p\subset\ell^q\)。</p></details>
 
 <h3>L2 整题（合上页面写）</h3>
 <p><strong>L2-A</strong>　设 \(A\subset C^1[0,1]\) 按 \(\|f\|_1=\max(\sup|f'|,\sup|f|)\) 有界，证明 \(A\) 在 \(C[0,1]\) 中列紧。</p>
 <p><strong>L2-B</strong>　设 \(F_n\subset X\) 是闭集且 \(\bigcup_nF_n=X\)（\(X\) Banach）。证明：存在 \(n\) 与开球 \(B(x_0,r)\subset F_n\)，并由此推出 \(\exists x_0,r\) 使 \(F_n\) 含球。</p>
-<details class="ans"><summary>L2 参考要点（点开）</summary>
-<p><strong>L2-A</strong>：① 有界给 \(\sup\|f\|_\infty\le M\)、\(\sup\|f'\|_\infty\le M\)；② 微积分基本定理 + 导数界 ⇒ Lipschitz ⇒ 等度连续；③ Arzelà–Ascoli ⇒ 相对列紧；④ 说明极限只连续不一定 \(C^1\)。<br><strong>L2-B</strong>：Baire 直接给：若每个 \(F_n\) 无内点则 \(X\) 第一纲，与完备矛盾；故某个 \(F_n\) 有内点，即含球 \(B(x_0,r)\)。</p></details>
+<details class="ans"><summary>L2 完整证明（点开）</summary>
+<p><b>L2-A.</b> 设 \(A\subset C^1[0,1]\)，对一切 \(f\in A\) 有 \(\|f\|_1=\max(\|f\|_\infty,\|f'\|_\infty)\le M\)。证 \(A\) 在 \(C[0,1]\) 中列紧。</p>
+<p><b>① 一致有界.</b> 对 \(f\in A\)，\(\|f\|_\infty\le\|f\|_1\le M\)。</p>
+<p><b>② 等度连续.</b> 对 \(f\in A\) 与 \(s,t\in[0,1]\)，由微积分基本定理
+$$\begin{aligned}|f(t)-f(s)|&=\Bigl|\int_s^t f'(u)\,du\Bigr|\\&\le\|f'\|_\infty\,|t-s|\le M|t-s|.\end{aligned}$$
+对 \(\varepsilon&gt;0\) 取 \(\delta=\varepsilon/(M+1)\)，当 \(|t-s|&lt;\delta\) 时对一切 \(f\in A\) 同时有 \(|f(t)-f(s)|&lt;\varepsilon\)，故 \(A\) 等度连续。</p>
+<p><b>③ 用 Arzelà–Ascoli.</b> 任取 \(\{f_n\}\subset A\)，由 A–A 定理存在子列 \(\{f_{n_k}\}\) 与 \(f\in C[0,1]\) 使 \(\|f_{n_k}-f\|_\infty\to0\)，故 \(A\) 列紧。</p>
+<p><b>④ 说明.</b> 极限 \(f\) 只知连续且 1-Lipschitz，未必 \(C^1\)（如 \(\sqrt{x^2+1/n}\to|x|\)），故 \(A\) 未必在 \(C[0,1]\) 中闭；「列紧」只要求子列在 \(C[0,1]\) 中收敛，不要求极限落在 \(A\) 内。</p>
+<p><b>L2-B.</b> 设 \(X\) 是 Banach 空间，\(F_n\subset X\) 闭，\(X=\bigcup_nF_n\)。证存在 \(n\) 与开球 \(B(x_0,r)\subset F_n\)。</p>
+<p><b>反证.</b> 设每个 \(F_n\) 都不含开球，即 \(\operatorname{int}F_n=\varnothing\)。因 \(F_n\) 闭，\(F_n=\overline{F_n}\)，故每个 \(F_n\) 是无处稠密闭集。于是 \(X=\bigcup_nF_n\) 是可数个无处稠密闭集之并，即 \(X\) 是第一纲集。但 \(X\) 是 Banach 空间，从而完备；由 Baire 纲定理，完备距离空间不是第一纲集（等价地，可数个稠密开集之交稠密）。矛盾。故存在 \(n\) 使 \(F_n\) 有内点，即存在 \(x_0\in F_n\) 与 \(r&gt;0\) 使 \(B(x_0,r)\subset F_n\)。</p>
+<p><b>附：不引用定理，把 Baire 证出来.</b> 令 \(G_n=X\setminus F_n\)，则 \(G_n\) 开且稠密。取 \(x_1\in G_1\) 与 \(0&lt;r_1&lt;1\) 使 \(\overline B(x_1,r_1)\subset G_1\)。归纳地，已有 \(\overline B(x_n,r_n)\)，由 \(G_{n+1}\) 稠密且开，取 \(x_{n+1}\) 与
+$$\begin{aligned}&0&lt;r_{n+1}&lt;\min(r_n/2,\,2^{-(n+1)}),\\&\overline B(x_{n+1},r_{n+1})\subset B(x_n,r_n)\cap G_{n+1}.\end{aligned}$$
+闭球嵌套且 \(r_n\to0\)，故 \(\{x_n\}\) 是 Cauchy 列；\(X\) 完备，\(x_n\to x\)。由 \(\overline B(x_n,r_n)\) 闭得 \(x\in\overline B(x_n,r_n)\subset G_n\) 对一切 \(n\) 成立，于是 \(x\in\bigcap_nG_n\)，即 \(x\notin\bigcup_nF_n\)，矛盾。</p></details>
 
 <p class="rel"><b>相关</b> <a href="零基础专题0-学习路线与专题地图.html">FA-Z0 学习路线</a> · <a href="期末复习指南.html#q24-1">2024 一 三块式</a> · <a href="期末复习指南.html#q24-7">2024 七</a> · <a href="期末复习指南.html#q25-2">2025 二</a> · <a href="五大定理-内容用法与真题.html#t1">FA-T1 一致有界原理</a> · <a href="单位球-开闭集与完备性.html">FA-02 单位球与完备性（交互）</a> · <a href="零基础专题1-实验台-球覆盖与列.html">FA-Z1L 实验台：球覆盖与嵌套球</a></p>
 

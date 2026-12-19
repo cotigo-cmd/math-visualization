@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 1 · 距离空间与 Banach 空间 · 泛函分析</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 本页 = 泛函分析零基础系列第 1 个专题（FA-Z1）。读者：只有数学分析 + 实变函数基础。
+  2. 六段式：§00 本专题考什么 → §01 距离空间 → §02 开闭集/稠密/可分 → §03 完备性 →
+     §04 列紧与 Arzelà–Ascoli（含 Riesz 引理）→ §05 Baire 纲 → §06 范数与 Banach 空间 →
+     §07 真题落点 → §08 自测（L0–L2）→ 问答卡。
+  3. 覆盖真题：2024 一（25 分，可分/列紧/反例）、2024 七（8 分，Baire 二分）、2025 二（15 分，ℓᵖ⊂ℓᵠ + 第一纲）。
+  4. 数学要点（易错）：开球是开集靠三角不等式；闭 ⇔ 序列封闭；可分要给可数稠密子集；
+     Arzelà–Ascoli 两条件 = 一致有界 + 等度连续（C¹ 有界靠导数有界 ⇒ Lipschitz）；
+     Riesz 引理常数取 ε=1/2 得两两距离 >1/2；Baire 必须完备；ℓᵖ 完备靠逐坐标 + Fatou/控制收敛；
+     有限维范数等价、单位球紧；无穷维单位球不列紧。
+  5. 版式「靛纸」，无 canvas、无脚本。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+/* 定义 / 定理 / 用法 卡 */
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:14px 0;padding:12px 18px 14px}
+.box .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 6px}
+.box .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px;flex:none}
+.box .t{font-size:14.6px;font-weight:680}
+.box.def{border-left:3px solid var(--indigo)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.thm .n{background:var(--violet)}
+.box.use{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.box.use .n{background:var(--amber)}
+.box.use .t{font-size:14px}
+.box p{margin:5px 0}
+.box ol,.box ul{margin:6px 0;padding-left:22px}
+.box .pf{font-size:13.2px;color:#3c4260;background:#f7f8fd;border-radius:7px;padding:7px 12px;margin:8px 0 2px}
+.box .pf b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.2px;margin:5px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;
+ border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .box{padding:10px 13px 12px}
+}
+@media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z1</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">专题</p><p class="v">距离空间与 Banach 空间</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">数学分析 · 实变函数</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>先有"远近"，才谈"收敛"</h1>
+<p class="lead">泛函分析的第一层，是把数学分析里"\(\varepsilon\)-\(N\) 语言"只依赖的三条距离公理抽出来，装到函数、数列、积分上。这一专题只干四件事：定义距离与范数、定义开闭集与稠密、补上"完备"这块地基、再装上两个引擎——<strong>Arzelà–Ascoli</strong>（怎么证列紧）与 <strong>Baire 纲定理</strong>（怎么证"不列紧/第一纲"）。后面六个专题全部踩在这一层上。</p>
+<p class="hint">读法：每个「定义」先看例子再看条文；每个「定理」先记陈述条件，再读要点，最后看用法。全部读完做 §08 自测。</p>
+
+<h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
+
+<table class="tb">
+<tr><th class="c" style="width:70px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
+<tr><td class="c">2024 一(1)</td><td class="c">—</td><td>可分：可数稠密子集；Weierstrass 逼近</td></tr>
+<tr><td class="c">2024 一(2)</td><td class="c">—</td><td>列紧：Arzelà–Ascoli（一致有界 + 等度连续）</td></tr>
+<tr><td class="c">2024 一(3)</td><td class="c">—</td><td>反例：ℓ² 中 {eₙ} 有界不列紧</td></tr>
+<tr><td class="c">2024 七</td><td class="c">8</td><td>Baire 二分：闭集列之并，要么某块有内点，要么第一纲</td></tr>
+<tr><td class="c">2025 二</td><td class="c">15</td><td>ℓᵖ⊂ℓᵠ 的分段估计；Fₙ 闭（Fatou）+ 无内点 ⇒ 第一纲</td></tr>
+</table>
+
+<p>学完本专题，你应当能：① 说清"完备 / 列紧 / 可分 / 稠密"各在排除什么；② 拿到一个空间，判断它完备吗、可分吗；③ 用 Arzelà–Ascoli 证某个函数集列紧；④ 用 Baire 把"某个闭集列覆盖全空间"变成"某块有内点"。</p>
+
+<h2 id="s01"><span class="no">01</span>从绝对值到距离：什么是距离空间</h2>
+
+<p>数学分析里说 \(x_n\to x\)，用的是 \(|x_n-x|\to0\)。把 \(|x_n-x|\) 换成任意一个"量远近"的函数 \(d(x_n,x)\)，只要它满足三条最朴素的公理，\(\varepsilon\)-\(N\) 的整套语言就照搬。</p>
+
+<div class="box def">
+<div class="h"><span class="n">定义 1.1</span><span class="t">距离空间（度量空间）</span></div>
+<p>设 \(X\) 是非空集合。映射 \(d:X\times X\to[0,\infty)\) 叫<strong>距离</strong>，若对一切 \(x,y,z\in X\)：</p>
+<ol>
+<li><strong>正定性</strong>：\(d(x,y)\ge0\)，且 \(d(x,y)=0\Leftrightarrow x=y\)；</li>
+<li><strong>对称性</strong>：\(d(x,y)=d(y,x)\)；</li>
+<li><strong>三角不等式</strong>：\(d(x,z)\le d(x,y)+d(y,z)\)。</li>
+</ol>
+<p>称 \((X,d)\) 为距离空间。点列 \(x_n\to x\) 指 \(d(x_n,x)\to0\)；此时称 \(x\) 为极限。</p>
+</div>
+
+<p><strong>例子</strong>（每个都记住，后面天天用）：</p>
+<table class="tb">
+<tr><th style="width:112px">空间</th><th>距离</th><th style="width:112px">备注</th></tr>
+<tr><td>\(\mathbb R^n\)、\(\mathbb C^n\)</td><td>\(d(x,y)=\|x-y\|_2\)</td><td>欧氏距离（2-范数）；也可用 1-范数</td></tr>
+<tr><td>\(C[0,1]\)</td><td>\(d(f,g)=\sup_{[0,1]}|f-g|\)</td><td>收敛 = 一致收敛</td></tr>
+<tr><td>\(\ell^p\)（\(1\le p&lt;\infty\)）</td><td>\(d(x,y)=\bigl(\sum_k|x_k-y_k|^p\bigr)^{1/p}\)</td><td>数列空间；三角不等式 = Minkowski</td></tr>
+<tr><td>\(\ell^\infty\)</td><td>\(d(x,y)=\sup_k|x_k-y_k|\)</td><td>有界数列空间</td></tr>
+<tr><td>\(L^p[a,b]\)（\(1\le p&lt;\infty\)）</td><td>\(\|f-g\|_p=\bigl(\int_a^b|f-g|^p\bigr)^{1/p}\)</td><td>a.e. 相等的函数视为同一元素</td></tr>
+<tr><td>离散空间</td><td>\(d(x,y)=1\)（\(x\ne y\)）</td><td>任何点列只有"最终常值"才收敛</td></tr>
+</table>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">三条公理各自在哪一步用</span></div>
+<ul>
+<li><strong>正定性</strong>：极限唯一、\(\|f\|=0\Rightarrow f=0\)（范数正定）都靠它。</li>
+<li><strong>对称性</strong>：写 \(\|x_n-x\|\to0\) 与 \(\|x-x_n\|\to0\) 是同一件事。</li>
+<li><strong>三角不等式</strong>：几乎所有估计的起点——\(d(x_n,x)\le d(x_n,y)+d(y,x)\)、\(\|a+b\|\le\|a\|+\|b\|\)。</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">命题 1.2</span><span class="t">极限唯一</span></div>
+<p>若 \(x_n\to x\) 且 \(x_n\to y\)，则 \(x=y\)。</p>
+<p class="pf"><b>要点</b>对任意 \(\varepsilon&gt;0\)，\(d(x,y)\le d(x,x_n)+d(x_n,y)&lt;\varepsilon\)，令 \(\varepsilon\to0\) 得 \(d(x,y)=0\)，由正定性 \(x=y\)。</p>
+</div>
+
+<h2 id="s02"><span class="no">02</span>开集、闭集、闭包、稠密、可分</h2>
+
+<p>这一组定义全是把"距离"翻译成"集合"，为后面的连续、列紧、稠密做准备。</p>
+
+<div class="box def">
+<div class="h"><span class="n">定义 2.1</span><span class="t">开球、开集、闭集</span></div>
+<p>开球 \(B(x_0,r)=\{x:d(x,x_0)&lt;r\}\)，闭球 \(\bar B(x_0,r)=\{x:d(x,x_0)\le r\}\)。</p>
+<p>集合 \(G\) 叫<strong>开集</strong>：\(\forall x\in G\)，存在 \(r&gt;0\) 使 \(B(x,r)\subset G\)。</p>
+<p>集合 \(F\) 叫<strong>闭集</strong>：补集 \(X\setminus F\) 是开集。</p>
+</div>
+
+<p>第一个要会证的事实：<strong>开球是开集</strong>。证法只有一句三角不等式：对 \(y\in B(x_0,r)\)，取 \(\rho=r-d(x_0,y)&gt;0\)，则 \(z\in B(y,\rho)\) 时 \(d(z,x_0)\le d(z,y)+d(y,x_0)\)，而 \(d(z,y)&lt;\rho=r-d(x_0,y)\)，故 \(d(z,x_0)&lt;r\)。同理闭球是闭集。</p>
+
+<div class="box thm">
+<div class="h"><span class="n">命题 2.2</span><span class="t">闭集的序列刻画</span></div>
+<p>\(F\) 闭 \(\Leftrightarrow\) 若 \(x_n\in F\) 且 \(x_n\to x\)，则 \(x\in F\)。</p>
+<p class="pf"><b>要点</b>「\(\Rightarrow\)」若 \(x\notin F\)，则 \(x\in X\setminus F\) 开，有球 \(B(x,r)\subset X\setminus F\)，与 \(x_n\to x\) 且 \(x_n\in F\) 矛盾。「\(\Leftarrow\)」证补集开：若 \(x\notin F\) 但每个 \(B(x,r)\) 都含 \(F\) 中的点，取 \(x_n\in F\) 使 \(d(x_n,x)&lt;1/n\)，得 \(x_n\to x\)，故 \(x\in F\)，矛盾。</p>
+</div>
+
+<div class="box def">
+<div class="h"><span class="n">定义 2.3</span><span class="t">闭包、稠密、可分</span></div>
+<p><strong>闭包</strong> \(\bar A\)：包含 \(A\) 的最小闭集；等价地 \(x\in\bar A\Leftrightarrow\exists x_n\in A,\ x_n\to x\)。</p>
+<p><strong>稠密</strong>：\(A\) 在 \(X\) 中稠密指 \(\bar A=X\)，即每个开球都含 \(A\) 的点，即每个 \(x\in X\) 都是 \(A\) 中某列的极限。</p>
+<p><strong>可分</strong>：\(X\) 含可数稠密子集。</p>
+</div>
+
+<p><strong>例 2.4</strong>　\(C[0,1]\) 可分：有理系数多项式全体 \(\mathcal P_{\mathbb Q}\) 可数（\(\bigcup_n\mathbb Q^{n+1}\)），且由 Weierstrass 定理稠密。证可分就是这两句：<em>可数</em> + <em>稠密</em>。</p>
+
+<p><strong>例 2.5</strong>　\(\ell^\infty\) 不可分：取所有 0-1 数列，共不可数多个，任意两个不同者距离为 1；若 \(\ell^\infty\) 有可数稠密子集 \(\{y^{(k)}\}\)，则每个 0-1 数列落在某个 \(B(y^{(k)},1/2)\) 里，而每个开球至多含一个 0-1 数列，矛盾。可数个球装不下不可数个点——这是"不可分"的标准反例。</p>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">证"可分"的三步模板</span></div>
+<ol>
+<li>找一个"天然稠密"的大集合（多项式、有理数、有理系数的简单函数）；</li>
+<li>把它缩成<em>可数</em>的子集（有理系数、有理端点）；</li>
+<li>验证稠密：任给 \(x\) 与 \(\varepsilon&gt;0\)，先逼近到一半，再换可数子集逼近另一半。</li>
+</ol>
+<p>2024 一(1) 就是第 2、3 步各一半分。</p>
+</div>
+
+<h2 id="s03"><span class="no">03</span>完备性：把"洞"补掉</h2>
+
+<p>数学分析里最核心的定理——单调有界收敛、闭区间套、Cauchy 收敛准则——在 \(\mathbb R\) 里成立，在 \(\mathbb Q\) 里不成立。泛函分析把"每个 Cauchy 列都收敛"抽象成完备性，它是整个课程的<strong>地基</strong>：Baire、开映射、闭图像、谱半径公式全都要它。</p>
+
+<div class="box def">
+<div class="h"><span class="n">定义 3.1</span><span class="t">Cauchy 列、完备空间</span></div>
+<p>\(x_n\) 叫<strong>Cauchy 列</strong>：\(\forall\varepsilon&gt;0,\ \exists N,\ \forall m,n\ge N:\ d(x_n,x_m)&lt;\varepsilon\)。</p>
+<p>距离空间完备：每个 Cauchy 列都在空间中收敛。</p>
+</div>
+
+<table class="tb">
+<tr><th style="width:150px">空间</th><th style="width:70px" class="c">完备？</th><th>理由 / 反例</th></tr>
+<tr><td>\(\mathbb R^n\)、\(\mathbb C^n\)</td><td class="c">是</td><td>逐坐标用 \(\mathbb R\) 的 Cauchy 准则</td></tr>
+<tr><td>\(C[0,1]\)（sup 范数）</td><td class="c">是</td><td>一致收敛的连续函数列极限连续</td></tr>
+<tr><td>\(\ell^p\)（\(1\le p&lt;\infty\)）</td><td class="c">是</td><td>逐坐标取极限 \(x_k\)，Fatou/控制收敛证 \(x\in\ell^p\) 且 \(\|x^{(n)}-x\|_p\to0\)</td></tr>
+<tr><td>\(\mathbb Q\)</td><td class="c">否</td><td>\(\sqrt2\) 的截断列 Cauchy 不收敛</td></tr>
+<tr><td>\(C[0,1]\)（\(\|\cdot\|_1\) 范数）</td><td class="c">否</td><td>连续函数逼近阶跃函数的列，L¹ 下 Cauchy，极限不连续</td></tr>
+</table>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.2</span><span class="t">闭子空间完备</span></div>
+<p>完备空间的闭子集（按同一距离）完备；反之，完备空间中的完备子集必闭。</p>
+<p class="pf"><b>要点</b>闭集含所有极限点；Cauchy 列在完备空间里有极限，由闭性极限落在子集里。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 3.3</span><span class="t">压缩映射原理（Banach 不动点定理）</span></div>
+<p>设 \(X\) 完备，\(T:X\to X\) 满足 \(d(Tx,Ty)\le\theta\,d(x,y)\)（\(0\le\theta&lt;1\)）。则 \(T\) 有唯一不动点 \(x^*\)，且对任意 \(x_0\)，迭代 \(x_{n+1}=Tx_n\) 收敛到 \(x^*\)。</p>
+<p class="pf"><b>要点</b>\(d(x_{n+1},x_n)\le\theta^n d(x_1,x_0)\)，几何级数给 Cauchy；完备给极限 \(x^*\)；连续性给 \(Tx^*=x^*\)；唯一性：两个不动点距离 \(\le\theta\) 倍自身。</p>
+<p class="pf"><b>用法</b>解存在唯一性定理的标准工具（ODE、积分方程）。本课程不直接考，但它是"完备 \(\Rightarrow\) 极限存在"的示范。</p>
+</div>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">证一个空间完备的固定三步</span></div>
+<ol>
+<li>取任意 Cauchy 列 \(\{x_n\}\)；</li>
+<li>找"候选极限"：逐坐标取极限（\(\ell^p\)）、逐点取极限（\(C[0,1]\)）；</li>
+<li>证候选属于空间，且 \(x_n\) 按范数收敛到它（用 Fatou / 控制收敛 / 一致收敛）。</li>
+</ol>
+<p>模板对应 2025 二(2) 里 \(F_n\) 闭的证明——那里用的是同一套"取子列逐点收敛 + Fatou"。</p>
+</div>
+
+<h2 id="s04"><span class="no">04</span>列紧与 Arzelà–Ascoli：什么时候能取出收敛子列</h2>
+
+<p>\(\mathbb R^n\) 的有界闭集紧（Heine–Borel）；无穷维空间不再如此。把"紧"翻译成序列语言就是<strong>列紧</strong>——它对证明题最好用：要证存在性，就造一列，再取收敛子列。</p>
+
+<div class="box def">
+<div class="h"><span class="n">定义 4.1</span><span class="t">列紧、相对列紧、ε-网</span></div>
+<p>\(A\) <strong>列紧</strong>：\(A\) 中任一序列有收敛子列且极限在 \(A\) 中。\(A\) <strong>相对列紧</strong>：\(\bar A\) 列紧（等价于任一序列有收敛子列，极限可在 \(A\) 外）。</p>
+<p>\(A\) <strong>全有界</strong>：\(\forall\varepsilon&gt;0\)，存在有限个点 \(x_1,\dots,x_m\) 使 \(A\subset\bigcup_iB(x_i,\varepsilon)\)（有限 \(\varepsilon\)-网）。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 4.2</span><span class="t">度量空间中的列紧判据</span></div>
+<p>（\(X\) 完备时）\(A\) 相对列紧 \(\Leftrightarrow\) \(A\) 全有界。</p>
+<p class="pf"><b>要点</b>全有界给"对角线 + 选子列"造 Cauchy 列，完备给极限。这也解释了为什么无穷维空间的有界集不列紧：单位球不全有界（Riesz 引理）。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 4.3</span><span class="t">Arzelà–Ascoli</span></div>
+<p>设 \(K\) 紧（如 \([0,1]\)），\(\mathcal F\subset C(K)\)。若</p>
+<ol>
+<li><strong>一致有界</strong>：\(\exists M\) 使 \(\|f\|_\infty\le M\) 对一切 \(f\in\mathcal F\)；</li>
+<li><strong>等度连续</strong>：\(\forall\varepsilon&gt;0,\ \exists\delta&gt;0\)，使 \(|s-t|&lt;\delta\) 时 \(|f(s)-f(t)|&lt;\varepsilon\) 对一切 \(f\in\mathcal F\) 成立（\(\delta\) 与 \(f\) 无关）；</li>
+</ol>
+<p>则 \(\mathcal F\) 在 \(C(K)\) 中相对列紧。</p>
+<p class="pf"><b>要点</b>\(K\) 可分（取有理端点）→ 对角线法取子列在有理点上收敛 → 等度连续把有理点上的收敛升级为处处一致收敛。</p>
+</div>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">怎么验两个条件（2024 一(2) 就是这条）</span></div>
+<ul>
+<li>一致有界：由范数直接给。\(\|f\|_1\le M\) \(\Rightarrow\) \(\|f\|_\infty\le M\)。</li>
+<li>等度连续：<em>不要</em>指望 \(\|f\|_\infty\) 有界给；要找"导数的界"。若 \(\sup|f'|\le M\)，则 \(|f(t)-f(s)|\le M|t-s|\)（Lipschitz）\(\Rightarrow\) 等度连续。</li>
+<li>结论是"相对列紧"：闭包紧；极限函数只连续，不一定还在 \(C^1\) 里。</li>
+</ul>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 4.4</span><span class="t">Riesz 引理</span></div>
+<p>设 \(M\) 是赋范空间 \(X\) 的真闭子空间，\(0&lt;\varepsilon&lt;1\)。则存在 \(x\in X\)，\(\|x\|=1\)，使 \(\operatorname{dist}(x,M)&gt;1-\varepsilon\)。</p>
+<p class="pf"><b>要点</b>取 \(y\notin M\)，\(d=\operatorname{dist}(y,M)&gt;0\)，令 \(x=(y-m_0)/\|y-m_0\|\)（\(m_0\) 近似最近点）。</p>
+<p class="pf"><b>用法</b>取 \(\varepsilon=1/2\)：从单位球里逐次挑出 \(x_n\)，使 \(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;1/2\)，于是两两距离 \(&gt;1/2\)——没有 Cauchy 子列。由此得<strong>无穷维赋范空间的单位球不列紧</strong>，也是 2024 一(3) 的"标准反例"来源。</p>
+</div>
+
+<h2 id="s05"><span class="no">05</span>Baire 纲定理：完备空间的"不能太瘦"</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 5.1</span><span class="t">无处稠密、第一纲、第二纲</span></div>
+<p>\(A\) <strong>无处稠密</strong>：\(\bar A\) 无内点（每个开球都含不含 \(A\) 的点）。</p>
+<p>\(A\) <strong>第一纲</strong>：可数个无处稠密集之并。不是第一纲的叫<strong>第二纲</strong>。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 5.2</span><span class="t">Baire 纲定理</span></div>
+<p>完备距离空间是第二纲：可数个无处稠密集之并不能盖住全空间。</p>
+<p>等价形式（做题更常用）：<strong>可数个稠密开集之交仍稠密</strong>。</p>
+<p class="pf"><b>要点</b>设 \(F_n\) 闭且无内点。取球 \(B(x_0,1)\)；\(F_1\) 无内点故含开球 \(B(x_1,r_1)\subset B(x_0,1)\setminus F_1\)，取 \(r_1&lt;1/2\)；归纳取 \(B(x_n,r_n)\subset B(x_{n-1},r_{n-1})\setminus F_n\)，\(r_n&lt;2^{-n}\)。则 \(\{x_n\}\) Cauchy（半径趋于 0），完备给 \(x_n\to x\)，且 \(x\in B(x_0,1)\setminus\bigcup F_n\)。</p>
+</div>
+
+<div class="box use">
+<div class="h"><span class="n">用法</span><span class="t">Baire 的三种典型用法</span></div>
+<ol>
+<li><strong>二分</strong>（2024 七）：把集合写成 \(\bigcup F_m\)（闭集列）。要么某个 \(F_m\) 有内点（→ 放大成全部），要么全无内点（→ 第一纲）。</li>
+<li><strong>证明某集合是第一纲</strong>（2025 二(2)）：写出闭集列、证每个无内点。</li>
+<li><strong>一致有界 / 开映射 / 闭图像</strong>（Z2、<a href="五大定理-内容用法与真题.html#t1">FA-T1</a>）：都是"某块有内点 \(\Rightarrow\) 放大成全局估计"的同一动作。</li>
+</ol>
+</div>
+
+<div class="note a"><p style="margin:0"><strong>三条坑：</strong>① 定理要求<em>完备</em>（\(\mathbb Q\) 是反例）；② 用之前确认集合是<em>闭</em>集（Baire 说的是闭集列）；③ "第一纲"必须<em>相对某个空间</em>说——\(\ell^p\) 在 \(\ell^q\) 里第一纲，在 \(\ell^p\) 自己是第二纲。</p></div>
+
+<h2 id="s06"><span class="no">06</span>范数与 Banach 空间</h2>
+
+<div class="box def">
+<div class="h"><span class="n">定义 6.1</span><span class="t">范数、赋范空间、Banach 空间</span></div>
+<p>\(X\) 是线性空间，\(\|\cdot\|:X\to[0,\infty)\) 叫<strong>范数</strong>，若：</p>
+<ol>
+<li><strong>正定</strong>：\(\|x\|=0\Leftrightarrow x=0\)；</li>
+<li><strong>齐性</strong>：\(\|\lambda x\|=|\lambda|\,\|x\|\)；</li>
+<li><strong>三角不等式</strong>：\(\|x+y\|\le\|x\|+\|y\|\)。</li>
+</ol>
+<p>\((X,\|\cdot\|)\) 叫赋范空间；它按 \(d(x,y)=\|x-y\|\) 是距离空间。完备的赋范空间叫 <strong>Banach 空间</strong>。</p>
+</div>
+
+<p><strong>例子</strong>：\(\ell^p\)（\(1\le p&lt;\infty\)，\(\|x\|_p=(\sum|x_k|^p)^{1/p}\)）、\(\ell^\infty\)（\(\|x\|_\infty=\sup|x_k|\)）、\(C[0,1]\)（sup 范数）、\(L^p[a,b]\)（\(\|f\|_p=(\int|f|^p)^{1/p}\)）、\(\mathbb R^n\) 的 1/2/∞ 范数。它们都是 Banach 空间。</p>
+
+<p>\(\ell^p\) 是赋范空间靠两条不等式：<strong>Hölder</strong>（\(\sum|x_ky_k|\le\|x\|_p\|y\|_q\)，\(\frac1p+\frac1q=1\)）与 <strong>Minkowski</strong>（\(\|x+y\|_p\le\|x\|_p+\|y\|_p\)）。这两条在 Z3 的对偶里还会用到。</p>
+
+<div class="box thm">
+<div class="h"><span class="n">定理 6.2</span><span class="t">有限维 vs 无穷维</span></div>
+<p>有限维赋范空间：所有范数等价（存在 \(c,C&gt;0\) 使 \(c\|x\|_a\le\|x\|_b\le C\|x\|_a\)）、完备、单位球列紧。</p>
+<p>无穷维赋范空间：单位球<strong>不</strong>列紧（Riesz 引理）；完备性必须单独验证。</p>
+<p class="pf"><b>用法</b>证"某空间是 Banach"只能走 §03 的三步模板；证"单位球不列紧"直接引 Riesz 引理或举正交基。</p>
+</div>
+
+<h2 id="s07"><span class="no">07</span>真题落点：这些知识怎么被考</h2>
+
+<ul>
+<li><strong>2024 一(1)（可分）</strong>：把 \(\mathcal P_{\mathbb Q}\) 说清"可数"与"稠密"，稠密靠 Weierstrass + 系数有理化。<a href="期末复习指南.html#q24-1">三块式解答 →</a></li>
+<li><strong>2024 一(2)（列紧）</strong>：\(\|f\|_1\) 有界 \(\Rightarrow\) 一致有界 + Lipschitz 等度连续 \(\Rightarrow\) Arzelà–Ascoli。注意极限不必在 \(C^1\)。<a href="期末复习指南.html#q24-1">解答 →</a></li>
+<li><strong>2024 一(3)（反例）</strong>：\(\{e_n\}\subset\ell^2\)，两两距离 \(\sqrt2\)，无 Cauchy 子列。<a href="期末复习指南.html#q24-1">解答 →</a></li>
+<li><strong>2024 七（Baire 二分）</strong>：把 \(B\) 写成 \(\bigcup F_m\)（闭），有内点则用线性放大成 \(X\)，否则第一纲。<a href="期末复习指南.html#q24-7">解答 →</a></li>
+<li><strong>2025 二（ℓᵖ⊂ℓᵠ 与第一纲）</strong>：分段估计给包含；\(F_n\) 闭（Fatou）+ 无内点（凸、平衡 ⇒ \(B(0,r)\subset F_N\)）⇒ 第一纲。<a href="期末复习指南.html#q25-2">解答 →</a></li>
+</ul>
+
+<p class="kp"><b>本专题考点</b><span>距离三公理</span><span>开集 / 闭集 / 闭包</span><span>稠密 / 可分</span><span>完备 / Banach</span><span>列紧 / 全有界</span><span>Arzelà–Ascoli</span><span>Riesz 引理</span><span>Baire 纲</span><span>Hölder / Minkowski</span></p>
+
+<h2 id="s08"><span class="no">08</span>自测：过关了再进 Z2</h2>
+
+<h3>L0 指认（每题 10 秒，说出用哪个定义/定理）</h3>
+<ol>
+<li>「\(C[0,1]\) 中任一有界集都有收敛子列」——对不对？缺了什么条件？</li>
+<li>「\(\ell^\infty\) 可分」——对不对？给理由。</li>
+<li>「\(\mathbb Q\) 完备」——对不对？</li>
+<li>「无穷维赋范空间的闭单位球列紧」——对不对？</li>
+<li>「可数个稠密开集之交稠密」——这是什么定理的等价形式？</li>
+</ol>
+<details class="ans"><summary>L0 答案（点开）</summary>
+<p>1. 错：有界只给一致有界，缺等度连续（反例：\(\sin nx\) 的某种缩放，或 \(\{e_n\}\) 型）。2. 错：0-1 数列不可数、两两距离 1。3. 错：\(\sqrt2\) 截断列。4. 错：Riesz 引理 / 正交基反例。5. Baire 纲定理。</p></details>
+
+<h3>L1 补一步（说出空格处该写什么）</h3>
+<ol>
+<li>证开球 \(B(x_0,r)\) 是开集：对 \(y\in B(x_0,r)\)，取 \(\rho=\)____，则 \(B(y,\rho)\subset B(x_0,r)\)。</li>
+<li>证 \(C[0,1]\) 可分：\(\mathcal P_{\mathbb Q}\) 可数且____（由 Weierstrass）。</li>
+<li>证 \(C^1\) 有界集等度连续：\(|f(t)-f(s)|=|\int_s^tf'|\le\)____。</li>
+<li>Baire 证明里取球嵌套要求 \(r_n\to0\)，这一步为了得到____。</li>
+<li>\(\ell^p\subset\ell^q\) 的分段：\(|x_k|\le1\) 时 \(|x_k|^q\le\)____。</li>
+</ol>
+<details class="ans"><summary>L1 答案（点开）</summary>
+<p>1. \(r-d(x_0,y)\)（用三角不等式）。2. 稠密（再配合系数有理化）。3. \(\|f'\|_\infty|t-s|\le M|t-s|\)。4. Cauchy 列（完备性才能用）。5. \(|x_k|^p\)。</p></details>
+
+<h3>L2 整题（合上页面写）</h3>
+<p><strong>L2-A</strong>　设 \(A\subset C^1[0,1]\) 按 \(\|f\|_1=\max(\sup|f'|,\sup|f|)\) 有界，证明 \(A\) 在 \(C[0,1]\) 中列紧。</p>
+<p><strong>L2-B</strong>　设 \(F_n\subset X\) 是闭集且 \(\bigcup_nF_n=X\)（\(X\) Banach）。证明：存在 \(n\) 与开球 \(B(x_0,r)\subset F_n\)，并由此推出 \(\exists x_0,r\) 使 \(F_n\) 含球。</p>
+<details class="ans"><summary>L2 参考要点（点开）</summary>
+<p><strong>L2-A</strong>：① 有界给 \(\sup\|f\|_\infty\le M\)、\(\sup\|f'\|_\infty\le M\)；② 微积分基本定理 + 导数界 ⇒ Lipschitz ⇒ 等度连续；③ Arzelà–Ascoli ⇒ 相对列紧；④ 说明极限只连续不一定 \(C^1\)。<br><strong>L2-B</strong>：Baire 直接给：若每个 \(F_n\) 无内点则 \(X\) 第一纲，与完备矛盾；故某个 \(F_n\) 有内点，即含球 \(B(x_0,r)\)。</p></details>
+
+<p class="rel"><b>相关</b> <a href="零基础专题0-学习路线与专题地图.html">FA-Z0 学习路线</a> · <a href="期末复习指南.html#q24-1">2024 一 三块式</a> · <a href="期末复习指南.html#q24-7">2024 七</a> · <a href="期末复习指南.html#q25-2">2025 二</a> · <a href="五大定理-内容用法与真题.html#t1">FA-T1 一致有界原理</a> · <a href="单位球-开闭集与完备性.html">FA-02 单位球与完备性（交互）</a></p>
+
+<details class="qa">
+<summary>本专题问题卡 · 暂无提问，点开看可问的方向</summary>
+<p><b>已记录的问题</b>：暂无。问过之后把「问 + 精简答」追加在这里。</p>
+<p><b>可先问</b>：为什么开球是开集？· 完备和闭集有什么区别？· 为什么无穷维单位球不列紧？· Baire 定理为什么要求完备？· 「第一纲」为什么不是「稀疏」那么简单？</p>
+</details>
+
+<footer>
+<p>FA-Z1 距离空间与 Banach 空间。前置：数学分析（极限、一致收敛、Weierstrass 逼近）+ 实变函数（测度、Lᵖ、Fatou、控制收敛）。下一专题：FA-Z2 有界线性算子。</p>
+<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题0-学习路线与专题地图.html">← FA-Z0 学习路线</a>
+<a href="./index.html">泛函分析索引 →</a>
+</div>
+
+</div>
+</body>
+</html>

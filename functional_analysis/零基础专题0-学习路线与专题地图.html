@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 0 · 学习路线与专题地图 · 泛函分析</title>
+<!--
+  维护说明（给未来的自己）：
+  1. 本页 = 泛函分析零基础系列入口（FA-Z0）。读者设定：只有数学分析 + 实变函数基础，从零学泛函，目标是两卷期末都能动手。
+  2. 组织原则（2026-12-19 用户定）：以「知识点模块」为骨架，不以真题为骨架（真题是测试集）。
+     Z1 距离空间与 Banach 空间 / Z2 有界线性算子 / Z3 对偶空间与 Hahn–Banach /
+     Z4 Hilbert 空间几何 / Z5 谱论 / Z6 紧算子与 Fredholm / Z7 自伴正规正算子与谱定理。
+     每个 Zn 页固定六段：本专题考什么 → 定义（带例子）→ 定理（陈述+要点+用法）→ 真题落点 → 自测 → 问答卡。
+  3. 覆盖保证：§03 把两卷 14 题逐题映射到专题；全部 Zn 学完 + L2 过关 = 14 题都能下手。
+  4. 依赖关系（画图时别写错）：Z1→Z2→Z3→Z5→Z6；Z1→Z4→Z7；Z2→Z7；Z5→Z7。
+  5. 版式「靛纸」，无 canvas、无脚本，只依赖公式渲染。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+table.tb{border-collapse:collapse;margin:14px 0;font-size:13.4px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:13px;color:#232a4e}
+table.tb tr.hi td{background:var(--indigo-soft)}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+table.tb .z{font-family:var(--mono);font-weight:700;color:var(--indigo);white-space:nowrap}
+/* 模块卡 */
+.mods{display:grid;grid-template-columns:1fr;gap:11px;margin:14px 0}
+.mod{display:block;border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:10px;
+ background:var(--card);padding:13px 17px;text-decoration:none;color:var(--ink)}
+.mod:hover{border-color:var(--indigo)}
+.mod.soon{border-left-style:dashed;border-left-color:var(--line2);opacity:.72;background:transparent}
+.mod .t{font-size:15px;font-weight:680;margin:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+.mod .z{font-family:var(--mono);font-size:11.5px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px}
+.mod.soon .z{background:#8b91ad}
+.mod .d{font-size:13.2px;color:var(--ink2);margin:0;line-height:1.75}
+.mod .tag{font-family:var(--mono);font-size:11px;color:var(--violet);background:var(--violet-soft);
+ border-radius:4px;padding:0 6px;margin-left:auto}
+.fig{margin:18px 0;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 10px 6px}
+.fig svg{display:block;width:100%;height:auto}
+.fig .cap{font-size:12.4px;color:var(--ink2);padding:6px 8px 8px;line-height:1.7}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.3px;margin:5px 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+@media(max-width:640px){table.tb{font-size:12.4px}table.tb td,table.tb th{padding:5px 6px}}
+@media print{h2{page-break-after:avoid}.mod,table.tb,.fig{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z0</p></div>
+ <div class="cell" style="flex:2 1 240px"><p class="k">主题</p><p class="v">零基础专题 · 学习路线与专题地图</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">数学分析 + 实变函数</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>先把地图画出来，再一个专题一个专题走</h1>
+<p class="lead">拿真题当骨架学，等于用测试集训练：两卷 14 题只采样了 25 个小问，换个壳就不认识了。这一页按<strong>知识点模块</strong>把泛函分析切成 7 个专题（Z1–Z7），给出它们的依赖顺序、每个专题要学的定义与定理、以及这些知识在真题里<strong>落在哪一题、哪一步</strong>。你只有数学分析 + 实变的基础没关系——每个专题都从"你在数学分析里已经会的东西"出发重讲一遍。</p>
+<p class="hint">本页是入口：<a href="#s02">§02 专题清单</a>逐个点进去学；<a href="#s03">§03 覆盖表</a>用来自查"学完能不能考"。</p>
+
+<h2 id="s00"><span class="no">00</span>为什么不能拿真题当骨架</h2>
+
+<ul>
+<li><strong>真题是抽样，不是大纲。</strong>两卷 14 题覆盖 25 个小问，而课程的知识点远多于此；同一个知识点明年会换问法（比如「闭图像」今年考"证等价"，明年考"用闭图像证连续"）。按题背，只会背到壳。</li>
+<li><strong>真题的顺序是乱的。</strong>它按卷面拼盘，不按依赖：不先有「完备」就讲不了 Baire，不先有「有界线性算子」就讲不了谱。按题学，你会在不该卡的地方卡住。</li>
+<li><strong>从零学需要的是"定义 \(\to\) 例子 \(\to\) 定理 \(\to\) 用法"这条链。</strong>真题解答里每个定理都是"拿来就用"的，省略了它为什么成立、条件少了会怎样——那正是你从零学时最需要的部分。</li>
+</ul>
+
+<div class="note b">
+<p style="margin:0"><strong>正确的用法是把真题放到最后：</strong>每个专题学完做它对应的真题落点（§03 表里有），全部专题学完再做整卷（<a href="期末复习指南.html">FA-R1 期末复习指南</a> §03 的 14 题三块式）。这样真题是<em>验收</em>，不是<em>教材</em>。</p>
+</div>
+
+<h2 id="s01"><span class="no">01</span>七个专题与依赖顺序</h2>
+
+<div class="fig">
+<svg viewBox="0 0 680 300" role="img" aria-label="七个专题的依赖关系图：Z1 到 Z2 到 Z3 到 Z5 到 Z6；Z1 到 Z4 到 Z7；Z5 到 Z7">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#7a86b8"/>
+</marker>
+</defs>
+<style>
+.bx{fill:#ffffff;stroke:#b9c0dd;stroke-width:1.2}
+.bx.k{fill:#e9ecfa;stroke:#3d4fa3;stroke-width:1.5}
+.bx.v{fill:#f1eaf8;stroke:#7a4fa3;stroke-width:1.5}
+.t1{font:11px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;fill:#1e2440;text-anchor:middle}
+.t2{font:9.6px ui-monospace,Consolas,monospace;fill:#5a6078;text-anchor:middle}
+.eg{stroke:#7a86b8;stroke-width:1.2;fill:none;marker-end:url(#ar)}
+</style>
+
+<rect class="bx k" x="14" y="24" width="140" height="46"/>
+<text class="t1" x="84" y="43">Z1 距离空间</text>
+<text class="t1" x="84" y="57">与 Banach 空间</text>
+
+<rect class="bx k" x="184" y="24" width="140" height="46"/>
+<text class="t1" x="254" y="43">Z2 有界线性</text>
+<text class="t1" x="254" y="57">算子</text>
+
+<rect class="bx k" x="354" y="24" width="140" height="46"/>
+<text class="t1" x="424" y="43">Z3 对偶空间</text>
+<text class="t1" x="424" y="57">与 Hahn–Banach</text>
+
+<rect class="bx k" x="524" y="24" width="142" height="46"/>
+<text class="t1" x="595" y="43">Z5 谱论</text>
+<text class="t1" x="595" y="57">预解式与谱</text>
+
+<rect class="bx v" x="14" y="170" width="140" height="46"/>
+<text class="t1" x="84" y="189">Z4 Hilbert</text>
+<text class="t1" x="84" y="203">空间几何</text>
+
+<rect class="bx v" x="354" y="170" width="140" height="46"/>
+<text class="t1" x="424" y="189">Z7 自伴正规</text>
+<text class="t1" x="424" y="203">正算子与谱定理</text>
+
+<rect class="bx k" x="524" y="170" width="142" height="46"/>
+<text class="t1" x="595" y="189">Z6 紧算子</text>
+<text class="t1" x="595" y="203">与 Fredholm</text>
+
+<path class="eg" d="M154,47 L180,47"/>
+<path class="eg" d="M324,47 L350,47"/>
+<path class="eg" d="M494,47 L520,47"/>
+<path class="eg" d="M658,70 L658,166"/>
+<path class="eg" d="M154,60 C110,100 90,130 84,166"/>
+<path class="eg" d="M254,70 C300,110 380,130 418,166"/>
+<path class="eg" d="M595,70 C590,120 500,140 470,168"/>
+</svg>
+<p class="cap">箭头 = 学习顺序上的前置。主线是上排 <strong>Z1 → Z2 → Z3 → Z5 → Z6</strong>（空间 → 算子 → 对偶 → 谱 → 紧）；下排是 Hilbert 支线 <strong>Z4 → Z7</strong>。图里的连线只画了最必要的几条；文字说明：Z4 需要 Z1（内积空间也是空间）与 Z2（算子）；Z7 需要 Z4 与 Z5。</p>
+</div>
+
+<h2 id="s02"><span class="no">02</span>七个专题：每个学什么、对应哪几题</h2>
+
+<div class="mods">
+<a class="mod" href="零基础专题1-距离空间与Banach空间.html">
+<p class="t"><span class="z">Z1</span>距离空间与 Banach 空间<span class="tag">2024 一 · 2024 七 · 2025 二</span></p>
+<p class="d">距离三公理、开集/闭集/闭包/稠密/可分、完备、列紧与 Arzelà–Ascoli、Riesz 引理、Baire 纲定理、范数与 Banach 空间、ℓᵖ 与 C[0,1] 的完备性。这是全课程的地基：后面每个专题都要回来用「完备」和「Baire」。</p>
+</a>
+
+<div class="mod soon">
+<p class="t"><span class="z">Z2</span>有界线性算子：范数、连续、闭图像、Neumann 级数<span class="tag">2024 二 · 2024 三(1) · 2025 五 · 2025 七</span></p>
+<p class="d">线性算子的有界性、算子范数怎么算、有界 ⇔ 连续、L(X,Y) 是 Banach、闭算子与图形闭、开映射/逆算子/闭图像三大定理的用法、Neumann 级数给可逆性。对应 FA-T1 的 02–04 三条。</p>
+</div>
+
+<div class="mod soon">
+<p class="t"><span class="z">Z3</span>对偶空间与 Hahn–Banach<span class="tag">2024 四 · 2025 一 · 2025 三 · 2025 五</span></p>
+<p class="d">X′ 是什么、Hahn–Banach 延拓与分离点、核的余维 1、二次对偶与自反、弱收敛的定义与判据、Lᵖ 中的弱零列。对应 FA-T1 的第 05 条。</p>
+</div>
+
+<div class="mod soon">
+<p class="t"><span class="z">Z4</span>Hilbert 空间几何<span class="tag">2024 六 · 2025 四(1)</span></p>
+<p class="d">内积与范数、正交、投影定理（最近点）、正交分解、Bessel/Parseval、Riesz 表示定理、伴随算子、酉/自伴/正规的定义与基本运算。</p>
+</div>
+
+<div class="mod soon">
+<p class="t"><span class="z">Z5</span>谱论：预解式、谱、谱半径<span class="tag">2024 三 · 2025 六</span></p>
+<p class="d">预解集与预解式、谱、点谱/连续谱/剩余谱、谱半径公式、Neumann 级数、谱映射、移位算子与乘法算子的谱。</p>
+</div>
+
+<div class="mod soon">
+<p class="t"><span class="z">Z6</span>紧算子与 Fredholm 两择一<span class="tag">2024 五 · 2025 四 · 2025 七</span></p>
+<p class="d">紧算子定义与等价刻画、有限秩逼近、紧算子把弱收敛升强收敛、紧算子谱的结构、Riesz–Schauder、Fredholm 两择一、核有限维 + 值域闭的刻画。</p>
+</div>
+
+<div class="mod soon">
+<p class="t"><span class="z">Z7</span>自伴、正规、正算子与谱定理<span class="tag">2024 六 · 2025 六</span></p>
+<p class="d">自伴算子的谱实、正规算子的结构、正算子 ⇔ 自伴 + 谱非负、严格正与双射判据、T*=UT 与极分解、自伴谱定理与连续函数演算。</p>
+</div>
+</div>
+
+<p class="hint">除 Z1 外，其余专题页在陆续上线；本页的 §03 表已经先写全，可当作学习任务清单。</p>
+
+<h2 id="s03"><span class="no">03</span>覆盖保证：两卷 14 题逐题落在哪个专题</h2>
+
+<p>用法：每学完一个专题，把表里对应的题拿出来做；做不动就回到该专题重读。全部 L2 过关后，14 题应当每题都能写出完整骨架。</p>
+
+<table class="tb">
+<tr><th class="c" style="width:58px">卷 / 题</th><th class="c" style="width:42px">分</th><th style="width:150px">主专题</th><th>辅助专题</th><th style="width:120px">考什么</th></tr>
+<tr><td class="c">2024 一</td><td class="c">25</td><td class="z">Z1</td><td>—</td><td>可分 · 列紧 · 反例</td></tr>
+<tr><td class="c">2024 二</td><td class="c">15</td><td class="z">Z2</td><td>Z1（Baire）</td><td>有界 ⇔ 闭 ⇔ 图形闭</td></tr>
+<tr><td class="c">2024 三</td><td class="c">20</td><td class="z">Z5</td><td>Z2（算子范数）</td><td>加权移位：‖T‖、σₚ、σ</td></tr>
+<tr><td class="c">2024 四</td><td class="c">10</td><td class="z">Z3</td><td>Z2（下有界）</td><td>Hahn–Banach 延拓</td></tr>
+<tr><td class="c">2024 五</td><td class="c">10</td><td class="z">Z6</td><td>Z1（弱紧）· Z3（自反）</td><td>自反 + 紧 ⇒ 范数可达</td></tr>
+<tr><td class="c">2024 六</td><td class="c">12</td><td class="z">Z7</td><td>Z4（极化、等距延拓）</td><td>正规 · 正交 · 酉</td></tr>
+<tr><td class="c">2024 七</td><td class="c">8</td><td class="z">Z1</td><td>—</td><td>Baire 二分</td></tr>
+<tr class="hi"><td class="c">2025 一</td><td class="c">15</td><td class="z">Z3</td><td>Z1（闭子空间）</td><td>核闭 · 余维 1</td></tr>
+<tr><td class="c">2025 二</td><td class="c">15</td><td class="z">Z1</td><td>—</td><td>ℓᵖ⊂ℓᵠ · 第一纲</td></tr>
+<tr><td class="c">2025 三</td><td class="c">20</td><td class="z">Z3</td><td>Z1（一致有界）· Z2（有界）</td><td>弱收敛例子与判据</td></tr>
+<tr><td class="c">2025 四</td><td class="c">15</td><td class="z">Z6</td><td>Z4（Bessel）</td><td>紧算子：Teₙ→0、‖xₙ‖=1</td></tr>
+<tr><td class="c">2025 五</td><td class="c">10</td><td class="z">Z2</td><td>Z3（分离点）</td><td>φ∘T 连续 ⇒ T 连续</td></tr>
+<tr><td class="c">2025 六</td><td class="c">15</td><td class="z">Z7</td><td>Z5（谱）· Z2（下有界）</td><td>正算子 · 双射判据</td></tr>
+<tr><td class="c">2025 七</td><td class="c">10</td><td class="z">Z6</td><td>Z2（逆算子）</td><td>Fredholm 型刻画</td></tr>
+</table>
+
+<div class="note a">
+<p style="margin:0"><strong>读表：</strong>14 题里 Z1 直接承担 3 题（2024 一、2024 七、2025 二）并为另外 5 题供工具；Z2 与 Z3 各承担 2 题；Z5/Z6/Z7 各承担 2 题。没有"超纲"题——每道题都能在表里找到主专题与辅助专题。</p>
+</div>
+
+<h2 id="s04"><span class="no">04</span>开始前只要会这些（数学分析 + 实变函数）</h2>
+
+<ul>
+<li><strong>数学分析</strong>：极限与 \(\varepsilon\)-\(N\) 语言、数列与函数的收敛、一致收敛、连续与一致连续、Riemann 积分、Weierstrass 逼近定理、分部积分、三角不等式、上确界/下确界。</li>
+<li><strong>实变函数</strong>：测度与可测函数、Lebesgue 积分、Fatou 引理、控制收敛定理、\(L^p\) 空间（Hölder 与 Minkowski 不等式）、几乎处处收敛。</li>
+<li><strong>线性代数</strong>：向量空间、线性映射、基与维数、内积、矩阵、逆与核。</li>
+</ul>
+
+<p>自查：下面三题能在 1 分钟内说出思路就可以开始（答案折叠）。</p>
+<details class="ans"><summary>自查 1：\(\sup_{x\in[0,1]}|f_n(x)-f(x)|\to0\) 与「逐点收敛」差在哪？</summary>
+<p>一致收敛控制的是整个区间上的最大误差；逐点收敛只控制每个固定点的误差，误差可以随 \(n\) 跑到别处（如 \(x^n\) 在 \([0,1]\) 上逐点收敛不……实际上逐点收敛到 0 除 \(x=1\) 外，但 sup 恒为 1）。泛函分析里 \(C[0,1]\) 的范数就是 sup 范数，所以「在 \(C[0,1]\) 中收敛」= 一致收敛。</p></details>
+<details class="ans"><summary>自查 2：为什么 \(\mathbb Q\) 不完备？举一个 Cauchy 列。</summary>
+<p>取 \(\sqrt2\) 的十进制截断 \(1,1.4,1.41,1.414,\dots\)：在 \(\mathbb Q\) 中是 Cauchy 列，但极限 \(\sqrt2\notin\mathbb Q\)。完备 = 每个 Cauchy 列都收敛到空间内的点。</p></details>
+<details class="ans"><summary>自查 3：\(L^p[a,b]\) 中「几乎处处相等」的函数为什么算同一个元素？</summary>
+<p>因为积分对零测集不敏感：\(\int|f-g|=0\) 当且仅当 \(f=g\) a.e.。把 a.e. 相等的函数粘成一个等价类，范数才正定（\(\|f\|_p=0\Rightarrow f=0\)），才能叫赋范空间。</p></details>
+
+<h2 id="s05"><span class="no">05</span>每个专题怎么学：三遍法</h2>
+
+<ol>
+<li><strong>第一遍（认定义）</strong>：把专题页里的定义逐条读，每个定义配一个具体例子和一个反例（页里都给了）。合上页面，能自己说出"这个定义在排除什么"。</li>
+<li><strong>第二遍（过定理）</strong>：每个定理先看陈述的条件与结论，再看"要点"（证明的主干），最后看"用法"（它通常被用来干什么）。不要求背完整证明，要求能说出"条件少了哪条会崩"。</li>
+<li><strong>第三遍（做题）</strong>：做 §03 表里对应的真题（三块式：先自己写 → 卡住看草稿纸 → 对严谨解答）；再做专题页末尾的自测（L0 指认 → L1 补一步 → L2 整题）。</li>
+</ol>
+
+<table class="tb">
+<tr><th class="c" style="width:80px">天数</th><th>内容</th></tr>
+<tr><td class="c">D1–D2</td><td>Z1（地基，最花时间）→ 做 2024 一、2024 七、2025 二</td></tr>
+<tr><td class="c">D3</td><td>Z2 → 做 2024 二、2025 五、2024 三(1)</td></tr>
+<tr><td class="c">D4</td><td>Z3 → 做 2024 四、2025 一、2025 三</td></tr>
+<tr><td class="c">D5</td><td>Z4 + Z5 → 做 2024 六(1)(2)、2024 三、2025 六(1)</td></tr>
+<tr><td class="c">D6</td><td>Z6 + Z7 → 做 2025 四、2025 七、2024 五、2024 六(3)、2025 六(2)</td></tr>
+<tr><td class="c">D7</td><td>整卷限时（FA-R1 §03 的 14 题遮住解答重做）+ 错题归类</td></tr>
+</table>
+
+<h2 id="s06"><span class="no">06</span>配套入口</h2>
+
+<ul>
+<li><a href="零基础专题1-距离空间与Banach空间.html">FA-Z1 距离空间与 Banach 空间</a> —— 第一个专题（已上线）。</li>
+<li><a href="五大定理-内容用法与真题.html">FA-T1 五大定理</a> —— 一致有界 / 开映射 / 逆算子 / 闭图像 / Hahn–Banach 的工具卡（Z2、Z3、Z6 会反复回到这里）。</li>
+<li><a href="期末复习指南.html">FA-R1 期末复习指南</a> —— 真题 14 题三块式、12 类骨架、时间表；学完专题后用它做整卷验收。</li>
+<li><a href="正交投影与最佳逼近.html">FA-01 正交投影</a> · <a href="单位球-开闭集与完备性.html">FA-02 单位球与完备性</a> · <a href="算子范数与共轭空间.html">FA-03 算子范数与共轭空间</a> · <a href="谱与预解式.html">FA-04 谱与预解式</a> —— 交互实验台，学完对应专题后可去拖一拖。</li>
+</ul>
+
+<footer>
+<p>本页是零基础系列的入口（FA-Z0）。专题页统一六段式：本专题考什么 → 定义（带例子）→ 定理（陈述 + 要点 + 用法）→ 真题落点 → 自测 → 问答卡。</p>
+<p>版式「靛纸」沿用 FA 系列；本页无脚本、无 canvas，只依赖公式渲染。</p>
+</footer>
+
+<div class="pager">
+<a href="./index.html">← 返回泛函分析索引</a>
+<a href="零基础专题1-距离空间与Banach空间.html">FA-Z1 距离空间与 Banach 空间 →</a>
+</div>
+
+</div>
+</body>
+</html>

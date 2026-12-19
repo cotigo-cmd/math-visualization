@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 1 · 实验台：球、覆盖与列 · 泛函分析</title>
+<!--
+  维护说明：FA-Z1L（Z1 的配套实验台）。三个 3D（正交投影到 2D canvas）实验：
+    01 ε-球覆盖单位球：立方格点球心（间距 h=2ε/√3，覆盖半径 h√3/2=ε），读出色球心数、h、采样最大距离。
+    02 嵌套球 → Cauchy 列：x_j=x_{j−1}+(r_{j−1}/2)v_j，r_j=r_{j−1}/4 ⇒ d(x_j,x_{j−1})+r_j=3/4·r_{j−1}<r_{j−1}；
+       极限 x* 满足 ‖x_k−x*‖ ≤ (2/3)r_k < r_k。
+    03 Riesz 引理：M={z=0}，y=(0,0,1)，m0=(δ,0,0)，x=(y−m0)/‖y−m0‖，ρ=dist(x,M)=1/√(1+δ²)。
+  读数闸门：verify_readout_fa_z1l.js（vm + DOM 桩，独立重算，退出码 0 = 通过）。
+  约定：3D 用正交投影 e1=(cos az, sin az, 0)，e2=(−sin az sin el, cos az sin el, cos el)，e3=e1×e2（朝向观察者）。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:5px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+.lab{border:1px solid var(--line);border-radius:12px;background:var(--card);margin:22px 0;padding:16px 20px 18px}
+.lab-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:0 0 4px}
+.lab-head .no{font-family:var(--mono);font-size:12px;color:#fff;background:var(--ink);
+ border-radius:4px;padding:2px 8px;letter-spacing:.04em}
+.lab-head .t{font-size:15.5px;font-weight:680}
+.lab-sub{font-size:13px;color:var(--ink2);margin:0 0 10px}
+canvas{display:block;width:100%;height:auto;background:#fbfcff;border:1px solid var(--line);
+ border-radius:8px;touch-action:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0 2px}
+.ctrl{display:flex;align-items:center;gap:7px;font-size:13px}
+.ctrl label{color:var(--ink2);white-space:nowrap}
+.ctrl .nm{font-family:var(--mono);color:var(--ink);min-width:52px}
+input[type=range]{width:128px;accent-color:var(--indigo)}
+.readouts{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px;
+ display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2px 18px}
+.ro{display:flex;justify-content:space-between;gap:10px;font-size:12.8px;
+ border-bottom:1px dotted var(--grid);padding:3px 0}
+.ro .k{color:var(--ink2)}
+.ro .v{font-family:var(--mono);font-weight:600;text-align:right}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+@media(max-width:640px){.lab{padding:12px 12px 14px}.readouts{grid-template-columns:1fr}}
+@media print{h2{page-break-after:avoid}.lab{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a> / <a href="零基础专题1-距离空间与Banach空间.html">FA-Z1</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z1L</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">主题</p><p class="v">实验台：球、覆盖与列（三维）</p></div>
+ <div class="cell"><p class="k">配套</p><p class="v">FA-Z1 §04–§05</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>把"取球、取列"画出来</h1>
+<p class="lead">Z1 里三个最抽象的构造——<strong>用 ε-球盖住单位球</strong>（全有界）、<strong>嵌套球取出 Cauchy 列</strong>（Baire 证明）、<strong>离一个子空间尽量远</strong>（Riesz 引理）——都可以在 \(\mathbb R^3\) 里看见。下面三个实验都是三维球的<strong>正交投影</strong>：拖滑杆改半径 / 步数 / 距离，读数是脚本独立算出来的（不是画上去的）。</p>
+<p class="hint">读法：每个实验先自己猜数值会怎么变，再拖滑杆对读数。右下角均有实测对账（<span class="mono">verify_readout_fa_z1l.js</span>）。</p>
+
+<h2 id="lab1"><span class="no">01</span>ε-球盖住单位球：球心怎么取、要多少个</h2>
+
+<div class="lab">
+<div class="lab-head"><span class="no">实验 01</span><span class="t">立方格点球心：间距 \(h=2\varepsilon/\sqrt3\)，覆盖半径 \(h\sqrt3/2=\varepsilon\)</span></div>
+<p class="lab-sub">橙色点是球心（立方格点，\(\|c\|\le1+\varepsilon\)），淡橙圈是半径 \(\varepsilon\) 的球面轮廓，蓝点是单位球内采样的点。灰线是 \(\mathbb R^3\) 单位球的三个大圆。</p>
+<canvas id="cv-cover" width="600" height="420"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>半径 ε</label><input type="range" id="s-eps" min="0.55" max="1.35" step="0.05" value="0.85"><span class="nm" id="v-eps"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">球心数 N</span><span class="v" id="ro-cov-n">—</span></div>
+ <div class="ro"><span class="k">格点间距 h = 2ε/√3</span><span class="v" id="ro-cov-h">—</span></div>
+ <div class="ro"><span class="k">覆盖半径保证 h√3/2</span><span class="v" id="ro-cov-rad">—</span></div>
+ <div class="ro"><span class="k">采样点数（球内格点）</span><span class="v" id="ro-cov-m">—</span></div>
+ <div class="ro"><span class="k">采样点到最近球心的最大距离</span><span class="v" id="ro-cov-max">—</span></div>
+ <div class="ro"><span class="k">检验：最大距离 ≤ ε</span><span class="v" id="ro-cov-ok">—</span></div>
+</div>
+<p class="hint">对应 Z1 定理 4.2 的"全有界 ⇒ 相对列紧"：只要对每个 \(\varepsilon&gt;0\) 找到<em>有限个</em>半径 \(\varepsilon\) 的球盖住集合，就有 ε-网。为什么要 \(h=2\varepsilon/\sqrt3\)？因为一个边长为 \(h\) 的立方体里，任意点到最近顶点的最远距离是体对角线的一半 \(=\sqrt3\,h/2\)；令它等于 \(\varepsilon\) 正好。</p>
+</div>
+
+<div class="note b"><p style="margin:0"><strong>对比：无穷维为什么不行？</strong>在 \(\mathbb R^3\) 里，\(\varepsilon=0.55\) 时大约 50 个球就够了，且随 \(\varepsilon\) 变小只是变多（仍然有限）。到了 \(\ell^2\)，取正交基 \(\{e_n\}\)：两两距离 \(\sqrt2\)，所以 \(\varepsilon=1/2\) 时任意一个半径 \(\varepsilon\) 的球至多装一个 \(e_n\)——再多的有限个球也盖不住无穷多个（见 Z1 定理 4.4 Riesz 引理后的推论）。</p></div>
+
+<h2 id="lab2"><span class="no">02</span>嵌套球怎么"取出"一个 Cauchy 列</h2>
+
+<div class="lab">
+<div class="lab-head"><span class="no">实验 02</span><span class="t">Baire 证明里的取球：\(\bar B(x_{k+1},r_{k+1})\subset B(x_k,r_k)\)，\(r_{k+1}=r_k/4\)</span></div>
+<p class="lab-sub">每步球心走半径的一半：\(x_{k+1}=x_k+\frac{r_k}{2}v_{k+1}\)，半径缩成四分之一。灰圈是第 0 个球，紫外圈是当前第 k 个球，深色圈是中间的球；红点是球心列 \(x_0,\dots,x_k\)，蓝点是极限 \(x^*\)。k 一大，球就小得只剩一个点——右下角<strong>局部视图</strong>把当前球固定成 26 px，专门看 \(x_k\) 落在球内什么位置（离 \(x^*\) 恒不到 \(\tfrac23 r_k\)）。</p>
+<canvas id="cv-nest" width="600" height="420"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>步数 k</label><input type="range" id="s-k" min="1" max="8" step="1" value="3"><span class="nm" id="v-k"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">当前半径 r_k = 4^(−k)</span><span class="v" id="ro-nest-r">—</span></div>
+ <div class="ro"><span class="k">中心到极限 ‖x_k − x*‖</span><span class="v" id="ro-nest-d">—</span></div>
+ <div class="ro"><span class="k">比值 ‖x_k−x*‖ / r_k（≤ 2/3）</span><span class="v" id="ro-nest-ratio">—</span></div>
+ <div class="ro"><span class="k">嵌套检验 d(x_k,x_{k−1})+r_k ≤ r_{k−1}</span><span class="v" id="ro-nest-nest">—</span></div>
+ <div class="ro"><span class="k">尾部上界 Σ_{j&gt;k} d(x_{j+1},x_j) = (2/3)r_k</span><span class="v" id="ro-nest-tail">—</span></div>
+ <div class="ro"><span class="k">所以 m&gt;n 时 d(x_m,x_n) ≤ (2/3)r_n → 0</span><span class="v" id="ro-nest-cauchy">—</span></div>
+</div>
+<p class="hint">对应 Z1 定理 5.2（Baire）的证明骨架：第 n 步在"没被 \(F_n\) 盖住"的开集里取一个闭球，半径缩到 \(2^{-n}\) 以下；球心列两两距离受后面半径之和控制（几何级数）⇒ Cauchy ⇒ 完备性给极限 \(x\)；由于每个闭球都含极限（闭性），\(x\) 落在每个补集里。<strong>这里半径不是消失，是把"取极限"变成"无可逃避"</strong>：任意精度下都还有球，极限就被夹在所有的球里。</p>
+</div>
+
+<h2 id="lab3"><span class="no">03</span>离子空间尽量远：Riesz 引理的几何</h2>
+
+<div class="lab">
+<div class="lab-head"><span class="no">实验 03</span><span class="t">\(M=\{z=0\}\)，\(y=(0,0,1)\)，近邻点 \(m_0=(\delta,0,0)\)，\(x=\dfrac{y-m_0}{\|y-m_0\|}\)</span></div>
+<p class="lab-sub">灰格是子空间 \(M\)（平面 \(z=0\)），灰圈是单位球。黄点是 \(y\)，橙点是 \(m_0\)（\(M\) 中"近似最近点"，偏离垂足 \(\delta\)），蓝点 \(x\) 是 \(y-m_0\) 方向上的单位向量；蓝线段是 \(x\) 到 \(M\) 的距离 \(\rho\)。</p>
+<canvas id="cv-riesz" width="600" height="420"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>偏差 δ（m₀ 偏离垂足）</label><input type="range" id="s-del" min="0" max="0.9" step="0.05" value="0.35"><span class="nm" id="v-del"></span></div>
+ <div class="ctrl"><label>阈值参数 ε</label><input type="range" id="s-rie-eps" min="0.05" max="0.6" step="0.05" value="0.2"><span class="nm" id="v-rie-eps"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">d = dist(y, M)</span><span class="v" id="ro-rie-d">—</span></div>
+ <div class="ro"><span class="k">‖y − m₀‖ = √(1 + δ²)</span><span class="v" id="ro-rie-nm">—</span></div>
+ <div class="ro"><span class="k">ρ = dist(x, M) = 1/√(1 + δ²)</span><span class="v" id="ro-rie-rho">—</span></div>
+ <div class="ro"><span class="k">阈值 1 − ε</span><span class="v" id="ro-rie-th">—</span></div>
+ <div class="ro"><span class="k">检验 ρ &gt; 1 − ε（Riesz 结论）</span><span class="v" id="ro-rie-ok">—</span></div>
+</div>
+<p class="hint">对应 Z1 定理 4.4：只要 \(M\) 是真闭子空间，总能把 \(y-m_0\) 归一化成单位向量 \(x\)，使 \(\operatorname{dist}(x,M)=d/\|y-m_0\|\) 任意接近 1。这里 \(d=1\) 固定，\(\delta\) 就是"近似最近点选得有多准"：\(\delta\to0\) 时 \(\rho\to1\)；\(\delta\) 变大（最近点选得糙）\(\rho\) 就掉下来。用 \(\varepsilon\) 滑杆看阈值 \(1-\varepsilon\) 怎么卡住 \(\delta\) 的上限。</p>
+</div>
+
+<h2 id="how"><span class="no">04</span>怎么读这三张图（与 Z1 的对应）</h2>
+<table class="tb" style="width:100%;border-collapse:collapse;font-size:13.2px">
+<tr><th style="border:1px solid var(--line);padding:5px 8px;text-align:left;background:var(--card)">实验</th><th style="border:1px solid var(--line);padding:5px 8px;text-align:left;background:var(--card)">你看到的</th><th style="border:1px solid var(--line);padding:5px 8px;text-align:left;background:var(--card)">Z1 里的哪一步</th></tr>
+<tr><td style="border:1px solid var(--line);padding:5px 8px">01 覆盖</td><td style="border:1px solid var(--line);padding:5px 8px"><strong>球心是取出来的</strong>：按格点放；球半径决定格距；球心数有限</td><td style="border:1px solid var(--line);padding:5px 8px">定理 4.2 全有界 → 相对列紧；Riesz 引理说明无穷维失败</td></tr>
+<tr><td style="border:1px solid var(--line);padding:5px 8px">02 嵌套</td><td style="border:1px solid var(--line);padding:5px 8px"><strong>列是球心走出来的</strong>：每步进一半、半径缩 1/4，球套球</td><td style="border:1px solid var(--line);padding:5px 8px">定理 5.2 Baire 的取球；Cauchy 列 → 完备 → 极限</td></tr>
+<tr><td style="border:1px solid var(--line);padding:5px 8px">03 距离</td><td style="border:1px solid var(--line);padding:5px 8px"><strong>球心性质</strong>：单位向量到子空间的距离只由方向决定</td><td style="border:1px solid var(--line);padding:5px 8px">定理 4.4 Riesz；推论"无穷维单位球不列紧"</td></tr>
+</table>
+
+<div class="note a"><p style="margin:0"><strong>三句要记：</strong>① <em>有限维里球能盖住有界集</em>（球心可以取格点，个数有限）；② <em>嵌套球不是空题</em>——球套球 + 半径→0 就造出一个 Cauchy 列，极限被所有闭球夹住；③ <em>离得远靠"方向"不靠"长度"</em>——Riesz 引理里 ∥x∥ 被归一到 1，剩下的只是"选个角度"。</p></div>
+
+<footer>
+<p>FA-Z1L 配套实验台。三张图全部由页面内脚本实时计算（三维正交投影到 2D canvas）；读数由工作区脚本 <span class="mono">verify_readout_fa_z1l.js</span> 独立对账（vm + DOM 桩，退出码 0 = 通过）。公式经 <span class="mono">verify_formulas.js</span> 0 failed。</p>
+<p>版式「靛纸」沿用 FA 系列；页面零依赖、可离线打开（公式渲染需联网）。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题1-距离空间与Banach空间.html">← FA-Z1 距离空间与 Banach 空间</a>
+<a href="./index.html">泛函分析索引 →</a>
+</div>
+
+</div>
+<script>
+"use strict";
+const $ = function(id){ return document.getElementById(id); };
+function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+function fmt(x,d){ if(!isFinite(x)) return "∞"; d=(d===undefined)?3:d;
+  if(Math.abs(x)>=1e4||(Math.abs(x)<1e-4&&x!==0)) return x.toExponential(2);
+  return x.toFixed(d); }
+
+/* ---------- 3D 正交投影 ---------- */
+function makeCam(az, el){
+  const ca=Math.cos(az), sa=Math.sin(az), ce=Math.cos(el), se=Math.sin(el);
+  const e1=[ca, sa, 0], e2=[-sa*se, ca*se, ce], e3=[sa*ce, -ca*ce, se];
+  return function(p){
+    return { x: p[0]*e1[0]+p[1]*e1[1]+p[2]*e1[2],
+             y: p[0]*e2[0]+p[1]*e2[1]+p[2]*e2[2],
+             d: p[0]*e3[0]+p[1]*e3[1]+p[2]*e3[2] };
+  };
+}
+const AZ=0.72, EL=0.36, CX=300, CY=214, SC=128;
+const cam = makeCam(AZ, EL);
+function px(p){ const q=cam(p); return { x: CX+q.x*SC, y: CY-q.y*SC, d: q.d }; }
+function line3(ctx,p,q,color,w,dash){
+  const a=px(p), b=px(q);
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w||1.2; if(dash) ctx.setLineDash(dash);
+  ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke(); ctx.restore();
+}
+function dot3(ctx,p,color,r){
+  const a=px(p); ctx.save(); ctx.fillStyle=color;
+  ctx.beginPath(); ctx.arc(a.x,a.y,r||3,0,Math.PI*2); ctx.fill(); ctx.restore();
+}
+function sphereOutline(ctx, c, r, stroke, fill, w){
+  const a=px(c), rad=r*SC;
+  if(rad<=0.4) return;
+  ctx.save();
+  if(fill){ ctx.fillStyle=fill; ctx.beginPath(); ctx.arc(a.x,a.y,rad,0,Math.PI*2); ctx.fill(); }
+  if(stroke){ ctx.strokeStyle=stroke; ctx.lineWidth=w||1; ctx.beginPath(); ctx.arc(a.x,a.y,rad,0,Math.PI*2); ctx.stroke(); }
+  ctx.restore();
+}
+function greatCircle(ctx, plane, color, n){
+  const N=n||72; const pts=[];
+  for(let i=0;i<=N;i++){ const t=i/N*Math.PI*2; let p=[0,0,0];
+    if(plane===0){ p=[Math.cos(t),Math.sin(t),0]; }
+    else if(plane===1){ p=[0,Math.cos(t),Math.sin(t)]; }
+    else { p=[Math.cos(t),0,Math.sin(t)]; }
+    pts.push(px(p));
+  }
+  ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(pts[0].x,pts[0].y);
+  for(let i=1;i<pts.length;i++) ctx.lineTo(pts[i].x,pts[i].y);
+  ctx.stroke(); ctx.restore();
+}
+function label(ctx,txt,x,y,color,size,align){
+  ctx.save(); ctx.fillStyle=color||"#1e2440";
+  ctx.font=(size||11.5)+'px ui-monospace, Consolas, monospace';
+  ctx.textAlign=align||"left"; ctx.textBaseline="middle";
+  ctx.fillText(txt,x,y); ctx.restore();
+}
+
+/* ================== 实验 01 · ε-球覆盖 ================== */
+const C1 = { eps: 0.85 };
+const SAMPLES = (function(){          /* 单位球内采样格点（步长 0.22） */
+  const step=0.22, pts=[];
+  for(let i=-5;i<=5;i++) for(let j=-5;j<=5;j++) for(let k=-5;k<=5;k++){
+    const p=[i*step, j*step, k*step];
+    if(Math.hypot(p[0],p[1],p[2])<=1+1e-12) pts.push(p);
+  }
+  return pts;
+})();
+function centersFor(eps){
+  const h = 2*eps/Math.sqrt(3);
+  const R = 1+eps, n = Math.ceil(R/h), cs=[];
+  for(let i=-n;i<=n;i++) for(let j=-n;j<=n;j++) for(let k=-n;k<=n;k++){
+    const c=[i*h, j*h, k*h];
+    if(Math.hypot(c[0],c[1],c[2])<=R+1e-12) cs.push(c);
+  }
+  return {h: h, cs: cs};
+}
+function maxSampleDist(cs){
+  let mx=0;
+  for(let s=0;s<SAMPLES.length;s++){
+    const p=SAMPLES[s]; let best=Infinity;
+    for(let i=0;i<cs.length;i++){
+      const c=cs[i], dx=p[0]-c[0], dy=p[1]-c[1], dz=p[2]-c[2];
+      const d2=dx*dx+dy*dy+dz*dz; if(d2<best) best=d2;
+    }
+    const d=Math.sqrt(best); if(d>mx) mx=d;
+  }
+  return mx;
+}
+function drawCover(){
+  const ctx=$("cv-cover").getContext("2d");
+  const W=600, H=420;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="#fbfcff"; ctx.fillRect(0,0,W,H);
+  const eps=C1.eps, L=centersFor(eps), cs=L.cs;
+  /* 球面三条大圆 */
+  greatCircle(ctx,0,"#c8cfe6",80); greatCircle(ctx,1,"#c8cfe6",80); greatCircle(ctx,2,"#c8cfe6",80);
+  sphereOutline(ctx,[0,0,0],1,"#9aa6d0",null,1.4);
+  /* 每个球：轮廓 */
+  for(let i=0;i<cs.length;i++) sphereOutline(ctx, cs[i], eps, "rgba(200,110,40,.38)", "rgba(240,170,90,.05)", 1);
+  /* 采样点 */
+  ctx.save();
+  for(let s=0;s<SAMPLES.length;s++){ const a=px(SAMPLES[s]); ctx.fillStyle="rgba(61,79,163,.45)";
+    ctx.beginPath(); ctx.arc(a.x,a.y,1.1,0,Math.PI*2); ctx.fill(); }
+  ctx.restore();
+  /* 球心 */
+  for(let i=0;i<cs.length;i++) dot3(ctx, cs[i], "#c86428", 2.8);
+  label(ctx,"单位球 S²（r=1）", 14, 22, "#5a6078", 11.5);
+  label(ctx,"橙点：球心（格点）  橙圈：半径 ε 的球", 14, 40, "#9a6b1f", 11.5);
+  const mx=maxSampleDist(cs);
+  $("ro-cov-n").textContent = String(cs.length);
+  $("ro-cov-h").textContent = fmt(L.h,3);
+  $("ro-cov-rad").textContent = fmt(L.h*Math.sqrt(3)/2,3);
+  $("ro-cov-m").textContent = String(SAMPLES.length);
+  $("ro-cov-max").textContent = fmt(mx,4);
+  $("ro-cov-ok").textContent = (mx<=eps+1e-9 ? "✓ 是（" : "✗ 否（") + fmt(mx,3) + " ≤ " + fmt(eps,2) + "）";
+}
+$("s-eps").addEventListener("input", function(){ C1.eps=clamp(parseFloat(this.value),0.55,1.35); $("v-eps").textContent=fmt(C1.eps,2); drawCover(); });
+
+/* ================== 实验 02 · 嵌套球 → Cauchy 列 ================== */
+const VDIR = (function(){
+  const v=[];
+  for(let j=1;j<=26;j++){
+    const a=j*1.7, p=[Math.cos(a)*0.92, Math.sin(a)*0.92, 0.5*Math.cos(j*0.9)];
+    const n=Math.hypot(p[0],p[1],p[2]); v.push([p[0]/n,p[1]/n,p[2]/n]);
+  }
+  return v;
+})();
+function nestSeq(kmax){
+  const arr=[{x:[0,0,0], r:1}];
+  for(let j=1;j<=kmax;j++){
+    const prev=arr[j-1], v=VDIR[j-1];
+    const x=[prev.x[0]+prev.r/2*v[0], prev.x[1]+prev.r/2*v[1], prev.x[2]+prev.r/2*v[2]];
+    arr.push({x:x, r:prev.r/4});
+  }
+  return arr;
+}
+function nestLimit(){
+  let s=[0,0,0], r=1;
+  for(let j=1;j<=26;j++){
+    const v=VDIR[j-1]; s=[s[0]+r/2*v[0], s[1]+r/2*v[1], s[2]+r/2*v[2]]; r/=4;
+  }
+  return s;
+}
+const XLIM = nestLimit();
+const C2 = { k:3 };
+function dist3(a,b){ return Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]); }
+function drawNest(){
+  const ctx=$("cv-nest").getContext("2d");
+  ctx.clearRect(0,0,600,420); ctx.fillStyle="#fbfcff"; ctx.fillRect(0,0,600,420);
+  const k=C2.k, S=nestSeq(Math.max(k,3));
+  greatCircle(ctx,0,"#d8dcee",72); greatCircle(ctx,1,"#d8dcee",72); greatCircle(ctx,2,"#d8dcee",72);
+  sphereOutline(ctx,[0,0,0],1,"#c8cfe6",null,1);
+  for(let j=0;j<=k;j++){
+    const cur=(j===k);
+    sphereOutline(ctx, S[j].x, S[j].r, cur?"#3d4fa3":"rgba(122,79,163,.5)",
+      cur?"rgba(61,79,163,.10)":"rgba(122,79,163,.04)", cur?1.8:1);
+  }
+  /* 中心折线与点 */
+  for(let j=0;j<k;j++) line3(ctx, S[j].x, S[j+1].x, "#b04a2f", 1.4, [4,3]);
+  for(let j=0;j<=k;j++) dot3(ctx, S[j].x, "#b04a2f", j===k?3.4:2.6);
+  /* 极限 */
+  dot3(ctx, XLIM, "#3d4fa3", 4.2);
+  line3(ctx, S[k].x, XLIM, "rgba(61,79,163,.45)", 1.1, [2,3]);
+  label(ctx,"x*（极限）", px(XLIM).x+12, px(XLIM).y-13, "#3d4fa3", 11.5, "left");
+  label(ctx,"x_k", px(S[k].x).x-10, px(S[k].x).y+12, "#b04a2f", 11.5, "right");
+  label(ctx,"r_k="+fmt(S[k].r,4), 14, 22, "#3d4fa3", 11.5);
+  const d=dist3(S[k].x, XLIM), r=S[k].r;
+
+  /* —— 右下角局部视图：以 x* 为中心，把当前球恒放大到 26 px，看 x_k 在球内什么位置 —— */
+  (function(){
+    const bx=428, by=278, bw=164, bh=126, R=26;
+    const cx=bx+bw/2, cy=by+bh/2-2, kpx=R/S[k].r;   /* 视图里每单位 = R/r_k 像素 */
+    const q=function(p){
+      const t=cam([p[0]-XLIM[0], p[1]-XLIM[1], p[2]-XLIM[2]]);
+      return { x: cx + t.x*kpx, y: cy - t.y*kpx };
+    };
+    /* 主图里标出取景范围（很小，至少画成 6 px 的虚线圈）并连一条引线 */
+    const a=px(S[k].x), rr=Math.max(r*SC, 6);
+    ctx.save(); ctx.strokeStyle="rgba(122,79,163,.55)"; ctx.lineWidth=1; ctx.setLineDash([2,2]);
+    ctx.beginPath(); ctx.arc(a.x, a.y, rr, 0, Math.PI*2); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.strokeStyle="rgba(122,79,163,.28)"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.moveTo(a.x+rr, a.y+rr*0.6); ctx.lineTo(bx, by); ctx.stroke(); ctx.restore();
+    /* 视图框 */
+    ctx.save();
+    ctx.beginPath(); ctx.rect(bx, by, bw, bh); ctx.clip();
+    ctx.fillStyle="#ffffff"; ctx.fillRect(bx, by, bw, bh);
+    const c=q(S[k].x);
+    ctx.fillStyle="rgba(61,79,163,.08)"; ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, Math.PI*2); ctx.fill();
+    ctx.strokeStyle="#3d4fa3"; ctx.lineWidth=1.6; ctx.beginPath(); ctx.arc(c.x, c.y, R, 0, Math.PI*2); ctx.stroke();
+    ctx.strokeStyle="rgba(176,74,47,.6)"; ctx.lineWidth=1; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(q(XLIM).x, q(XLIM).y); ctx.stroke(); ctx.setLineDash([]);
+    const e=q(XLIM); ctx.fillStyle="#3d4fa3"; ctx.beginPath(); ctx.arc(e.x, e.y, 3.6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle="#b04a2f"; ctx.beginPath(); ctx.arc(c.x, c.y, 3.2, 0, Math.PI*2); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.strokeStyle="#c8cfe6"; ctx.lineWidth=1; ctx.strokeRect(bx+0.5, by+0.5, bw-1, bh-1);
+    ctx.restore();
+    label(ctx,"局部视图：x* 居中", bx+7, by+11, "#5a6078", 10);
+    label(ctx,"当前球恒 26px", bx+7, by+bh-10, "#3d4fa3", 10);
+    label(ctx,"x_k 离 x* = "+fmt(d/S[k].r,2)+" r_k", bx+7, by+bh-24, "#b04a2f", 10);
+  })();
+  const nestPrev = (k>=1) ? (dist3(S[k].x,S[k-1].x)+S[k].r <= S[k-1].r+1e-12) : true;
+  $("ro-nest-r").textContent = fmt(r,6);
+  $("ro-nest-d").textContent = fmt(d,6);
+  $("ro-nest-ratio").textContent = fmt(d/r,4);
+  $("ro-nest-nest").textContent = nestPrev ? "✓ 成立" : "✗ 不成立";
+  $("ro-nest-tail").textContent = fmt(2/3*r,6);
+  $("ro-nest-cauchy").textContent = "✓ 上界 " + fmt(2/3*r,4) + " → 0";
+}
+$("s-k").addEventListener("input", function(){ C2.k=Math.round(clamp(parseFloat(this.value),1,8)); $("v-k").textContent="k = "+C2.k; drawNest(); });
+
+/* ================== 实验 03 · Riesz 引理 ================== */
+const C3 = { del:0.35, eps:0.2 };
+function drawRiesz(){
+  const ctx=$("cv-riesz").getContext("2d");
+  ctx.clearRect(0,0,600,420); ctx.fillStyle="#fbfcff"; ctx.fillRect(0,0,600,420);
+  /* 平面 M: z=0 网格 */
+  for(let t=-1.2;t<=1.201;t+=0.4){
+    line3(ctx,[t,-1.2,0],[t,1.2,0],"#dbe0f0",1);
+    line3(ctx,[-1.2,t,0],[1.2,t,0],"#dbe0f0",1);
+  }
+  greatCircle(ctx,0,"#b9c0dd",80); greatCircle(ctx,1,"#c8cfe6",80); greatCircle(ctx,2,"#c8cfe6",80);
+  sphereOutline(ctx,[0,0,0],1,"#9aa6d0",null,1.3);
+  const dl=C3.del, eps=C3.eps;
+  const y=[0,0,1], m0=[dl,0,0], w=[y[0]-m0[0], y[1]-m0[1], y[2]-m0[2]];
+  const nw=Math.hypot(w[0],w[1],w[2]);
+  const x=[w[0]/nw, w[1]/nw, w[2]/nw];
+  const foot=[x[0], x[1], 0];
+  /* 线段 y→m0 与 y 到垂足 */
+  line3(ctx, y, m0, "rgba(154,107,31,.85)", 1.5, [5,3]);
+  line3(ctx, x, foot, "#3d4fa3", 2.2);
+  line3(ctx, [0,0,0], y, "rgba(120,130,160,.5)", 1, [2,3]);
+  dot3(ctx, y, "#c9a227", 4); dot3(ctx, m0, "#c86428", 4); dot3(ctx, x, "#3d4fa3", 4.2); dot3(ctx, foot, "#7a86b8", 3);
+  label(ctx,"y", px(y).x+8, px(y).y-6, "#9a6b1f", 11.5);
+  label(ctx,"m₀", px(m0).x-6, px(m0).y+12, "#9a6b1f", 11.5);
+  label(ctx,"x", px(x).x+8, px(x).y+8, "#3d4fa3", 11.5);
+  label(ctx,"M", 14, 22, "#5a6078", 11.5);
+  const d=1, nm=Math.sqrt(1+dl*dl), rho=1/nm, th=1-eps;
+  $("ro-rie-d").textContent = fmt(d,3);
+  $("ro-rie-nm").textContent = fmt(nm,4);
+  $("ro-rie-rho").textContent = fmt(rho,4);
+  $("ro-rie-th").textContent = fmt(th,3);
+  $("ro-rie-ok").textContent = (rho>th+1e-12 ? "✓ 成立（" : "✗ 不成立（") + fmt(rho,3) + " vs " + fmt(th,2) + "）";
+}
+$("s-del").addEventListener("input", function(){ C3.del=clamp(parseFloat(this.value),0,0.9); $("v-del").textContent=fmt(C3.del,2); drawRiesz(); });
+$("s-rie-eps").addEventListener("input", function(){ C3.eps=clamp(parseFloat(this.value),0.05,0.6); $("v-rie-eps").textContent=fmt(C3.eps,2); drawRiesz(); });
+
+/* ---------- 初始化 ---------- */
+$("v-eps").textContent = fmt(C1.eps,2);
+$("v-k").textContent = "k = " + C2.k;
+$("v-del").textContent = fmt(C3.del,2);
+$("v-rie-eps").textContent = fmt(C3.eps,2);
+drawCover(); drawNest(); drawRiesz();
+
+/* 暴露给闸门（浏览器里无副作用） */
+window.FAZ1L = {
+  cover: function(eps){ const L=centersFor(eps); return { h:L.h, n:L.cs.length, max:maxSampleDist(L.cs), m:SAMPLES.length }; },
+  nest: function(k){ const S=nestSeq(Math.max(k,3)); const d=dist3(S[k].x,XLIM);
+    return { r:S[k].r, d:d, nestOk:(dist3(S[k].x,S[k-1].x)+S[k].r)<=S[k-1].r+1e-12,
+             limitNorm:Math.hypot(XLIM[0],XLIM[1],XLIM[2]) }; },
+  riesz: function(dl){ return { nm:Math.sqrt(1+dl*dl), rho:1/Math.sqrt(1+dl*dl) }; }
+};
+</script>
+</body>
+</html>

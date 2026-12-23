@@ -133,6 +133,7 @@ footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:
 <a href="#s2">02 待定系数法</a>
 <a href="#s3">03 2025 Q2</a>
 <a href="#s3b">03.5 Gauss 型</a>
+<a href="#s3c">03.8 Simpson公式</a>
 <a href="#s4">04 复合梯形→Simpson</a>
 <a href="#s5">05 2025 Q5</a>
 <a href="#s_err">06 误差分析</a>
@@ -370,6 +371,54 @@ Gauss 型 =「\(n\) 个节点位置和 \(n\) 个权重一起选，把代数精�
 <p><b>追问：Simpson 权重 \(1,4,2,4,\dots,1\) 怎么来的？</b>单个面板（步长 H、节点 −H,0,H）由对称 + 对 1,x² 精确得端点权重 \(\frac H3\)、中点 \(\frac{4H}{3}\)，即 \(\frac H3(1,4,1)\)；复合拼接时总端点只算一次（1）、奇数点是面板中点（4）、内部偶点是相邻两面板接缝（1+1=2），于是 \(\frac H3(1,4,2,4,\dots,1)\)。4 不是随便配的，是中点基 \(\int(1-u^2/H^2)\,du=4H/3\) 与端点基 \(H/3\) 的比。</p>
 <p><b>追问：§04 的 \(4T_{2n}-T_n\) 是突然冒出来的吗？写错没有？</b>没写错，对任意 \(f\)（甚至不需连续）恒有 \(S(f)=\frac{4T_{2n}-T_n}{3}\)。由 \(T_{2n}=\frac12T_n+\frac h2\sum_{k=1}^nf(m_k)\) 移项即得 \(4T_{2n}-T_n=T_n+2h\sum f(m_k)\)，除以 3 后权重正好变成 \(\frac h6(1,4,2,4,\dots,1)\)。系数 4 的来源：\(T_{2n}\) 误差是 \(T_n\) 的 \(\frac14\)，取组合 \(\alpha T_n+\beta T_{2n}\) 消 \(h^2\) 项得 \(\alpha:\beta=-1:4\)，解出 \(\alpha=-\frac13,\ \beta=\frac43\)，即 \(\frac{4T_{2n}-T_n}{3}\)。见 §04「为什么偏偏是 \(4T_{2n}-T_n\)」框。</p>
 </details>
+
+<h2 id="s3c"><span class="no">03.8</span>先把 Simpson 公式说清楚：S 到底长什么样</h2>
+<p>前面一会儿 \(T_n\)、一会儿 \(S\)，但 \(S\) 的正式定义还没单独写过。补在这里：<b>Simpson 公式（辛普森公式，也叫抛物线公式）就是把被积函数换成过三个点的抛物线，再积这条抛物线。</b></p>
+
+<div class="def"><span class="lab">定义 · 单面板 Simpson 公式</span>
+在 \([a,b]\) 上取中点 \(m=\frac{a+b}{2}\)，用过 \((a,f(a))\)、\((m,f(m))\)、\((b,f(b))\) 三点的二次插值多项式 \(p_2\) 代替 \(f\) 并积分：
+$$S(f)=\int_a^b p_2(x)\,dx=\frac{b-a}{6}\bigl[f(a)+4f(m)+f(b)\bigr].$$
+若记半步长 \(H=\frac{b-a}{2}\)（\(b=a+2H\)），同一公式写成
+$$S(f)=\frac H3\bigl[f(a)+4f(a+H)+f(a+2H)\bigr].$$
+系数 \(1:4:1\) 来自三个基函数的积分（推导见 §04）。几何上：把 \([a,b]\) 上方那一块面积，换成过三个采样点的抛物线下的面积。
+</div>
+
+<p>它的两个关键性质（都是前面用到的）：</p>
+<ul>
+<li><b>代数精度 3 次</b>，不是二次。用二次插值本来只保证「≤2 次精确」，但 \((x-a)(x-m)(x-b)\) 是关于中点奇对称的，积分自动为 0，所以三次项也对——白白多赚一阶。</li>
+<li><b>误差</b>（\(f\in C^4\)）：\(I-S=-\frac{(b-a)^5}{2880}f^{(4)}(\eta)\)；\(x^4\) 上就是 \(-\frac1{2880}\cdot24=-\frac1{120}\)（§06 有完整推导）。</li>
+</ul>
+
+<div class="exam"><span class="lab">手算：\(f(x)=x^2\) 与 \(x^4\) 在 [0,1] 上</span>
+<p>\(f=x^2\)：</p>
+$$S=\frac16\Bigl[0+4\cdot\Bigl(\frac12\Bigr)^2+1\Bigr]=\frac16(1+1)=\frac13=\int_0^1x^2dx\qquad(\text{精确}).$$
+<p>\(f=x^4\)：\(S=\frac16\bigl[0+4\cdot\frac1{16}+1\bigr]=\frac16\cdot\frac54=\frac5{24}\)，比真值 \(\frac15\) 小 \(\frac1{120}\)——与误差公式 \(-\frac{1^5}{2880}\cdot24\) 一致。</p>
+</div>
+
+<h3>S 的复合版本：切成 n 个面板，每段套一次</h3>
+<p>把 \([a,b]\) 分成 \(n\) 个等宽面板 \([x_{k-1},x_k]\)，面板宽 \(h=\frac{b-a}{n}\)，中点记 \(m_k=x_{k-1}+\frac h2\)。每个面板用一次单面板 Simpson，然后相加：</p>
+$$S_n(f)=\sum_{k=1}^n\frac h6\bigl[f(x_{k-1})+4f(m_k)+f(x_k)\bigr]
+=\frac h6\Bigl[f(a)+f(b)+2\sum_{k=1}^{n-1}f(x_k)+4\sum_{k=1}^n f(m_k)\Bigr].$$
+<p>相邻面板的接缝 \(x_k\) 被左右两段各算一次 \(\Rightarrow 2\)；每段中点 \(\Rightarrow 4\)；总端点各出现一次 \(\Rightarrow 1\)。所以系数就是 \(1,4,2,4,2,\dots,4,1\)。</p>
+<p><b>另一种数法（同一个公式）：</b>把 \([a,b]\) 看成细分为 \(2n\) 个小区间、细步长 \(H=\frac{b-a}{2n}=\frac h2\)，节点 \(z_j=a+jH\)。奇数下标 \(z_{2j+1}=m_j\) 是中点，偶数下标是原分点：</p>
+$$S_{2n}=\frac H3\Bigl[f(a)+f(b)+4\sum_{\text{奇数 }j}f(z_j)+2\sum_{\text{偶数内 }j}f(z_j)\Bigr]
+=\frac h6(1,4,2,4,\dots,4,1)\text{ 加权和}.$$
+<div class="note"><b>和 \(T_n\) 的关系（§04 要证的）：</b>设 \(T_n\) 是 \(n\) 等分的复合梯形、\(T_{2n}\) 是 \(2n\) 等分的复合梯形，则
+$$S_n=\frac{4T_{2n}-T_n}{3}.$$
+也就是 2025 Q5 里的 \(S(f)=\frac{4T_{2n}(f)-T_n(f)}{3}\) 就是「\(n\) 个 Simpson 面板、\(2n\) 个小区间」的复合 Simpson 公式。这里 \(h=\frac{b-a}{n}\) 是面板宽（粗步长），复合误差是
+$$I-S_n=-\frac{(b-a)h^4}{2880}f^{(4)}(\eta)=O(h^4);$$
+若用细步长 \(H=h/2\) 写就是 \(-\frac{(b-a)H^4}{180}f^{(4)}(\eta)\)。名字对照：\(T\)=trapezoid（梯形），\(S\)=Simpson（抛物线/三点），\(M\)=midpoint（中点）。</div>
+
+<details class="qa">
+<summary>问题卡 · S / Simpson 公式到底是什么？单面板和复合怎么写？</summary>
+<p><b>问：</b>页面一直写 \(S=(4T_{2n}-T_n)/3\)，但 Simpson 公式本身是什么？</p>
+<p><b>答：</b>单面板（节点 \(a,m,b\)，\(H=\frac{b-a}{2}\)）：</p>
+$$S=\frac{b-a}{6}\bigl[f(a)+4f(m)+f(b)\bigr]=\frac H3\bigl[f(a)+4f(a+H)+f(a+2H)\bigr],$$
+<p>即「过三点的抛物线下的面积」；代数精度 3，误差 \(-\frac{(b-a)^5}{2880}f^{(4)}\)。复合（\(n\) 个面板，宽 \(h=\frac{b-a}{n}\)）：</p>
+$$S_n=\frac h6\Bigl[f_0+f_n+2\sum_{k=1}^{n-1}f_k+4\sum_{k=1}^{n}f(m_k)\Bigr]=\frac h6(1,4,2,4,\dots,1).$$
+<p>与梯形的关系 \(S_n=\frac{4T_{2n}-T_n}{3}\)，误差 \(-\frac{(b-a)h^4}{2880}f^{(4)}\)。手算 \(x^2\)：[0,1] 得 \(\frac13\) 精确；\(x^4\) 得 \(\frac5{24}\)，差 \(-\frac1{120}\)。</p>
+</details>
+
 
 <h2 id="s4"><span class="no">04</span>复合梯形与复合 Simpson：一个恒等式</h2>
 <p>把区间 \([a,b]\) 切成 \(n\) 等份，\(h=\frac{b-a}{n}\)，\(x_k=a+kh\)。在每个小区间 \([x_{k-1},x_k]\) 上用梯形面积近似，再求和，得到<b>复合梯形公式</b>：</p>

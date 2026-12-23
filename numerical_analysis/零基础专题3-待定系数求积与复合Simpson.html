@@ -87,6 +87,13 @@ details.check{margin:16px 0;border:1px solid #cfe2dc;border-radius:10px;backgrou
 details.check summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--accent);font-size:14px}
 details.check .ans{padding:2px 0 12px;border-top:1px dashed #cfe2dc;font-size:14.2px}
 details.check .ans p{margin:8px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:10px 0 6px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--blue);list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.2px;margin:5px 0;line-height:1.75}
 .box{border:1px solid var(--line);background:var(--sheet);border-radius:10px;padding:12px 16px;margin:14px 0}
 .box h3{margin:0 0 6px;font-size:15px}
 small.src{font-size:12.5px;color:var(--muted)}
@@ -124,6 +131,7 @@ footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:
 <a href="#s1">01 求积与代数精度</a>
 <a href="#s2">02 待定系数法</a>
 <a href="#s3">03 2025 Q2</a>
+<a href="#s3b">03.5 Gauss 型</a>
 <a href="#s4">04 复合梯形→Simpson</a>
 <a href="#s5">05 2025 Q5</a>
 <a href="#s6">06 自测</a>
@@ -188,6 +196,114 @@ $$P_2(2x-1)=\frac12\left[3(2x-1)^2-1\right]$$
 \(a=\dfrac12\)，\(\{x_0,x_1\}=\left\{\dfrac{1-\frac1{\sqrt3}}2,\ \dfrac{1+\frac1{\sqrt3}}2\right\}\)；最高代数精度 3；<b>是 Gauss 型</b>（两点 Gauss–Legendre 公式）。</div>
 <div class="def"><span class="lab">怎么一眼判断「是否 Gauss 型」</span>
 \(n\) 个节点的求积公式最多有 \(2n-1\) 次代数精度；达到 \(2n-1\) 次且权重为正时，节点必是区间上带权正交多项式的零点，这样的公式就叫 Gauss 型。所以答题两件事：① 说明节点是哪一个正交多项式的零点（本题是移位 Legendre \(P_2(2x-1)\)）；② 代 \(x^{2n}\)（本题 \(x^4\)）不精确，确认「最高」就是 \(2n-1\)。如果像热身例或模拟卷一那样，节点含端点 0 而该点不是正交多项式零点，就不要盲写 Gauss 型。</div>
+
+<h2 id="s3b"><span class="no">03.5</span>Gauss 型求积公式：到底是什么、为什么最多 2n−1 次、怎么造</h2>
+<p>2025 Q2 最后一问「此时是否是 Gauss 型求积公式」只有三个字，但判据牵涉一整套概念。这一节把「Gauss 型」从头讲清：定义 → 为什么上限是 \(2n-1\) → 怎么用正交多项式造出来 → 常见公式与判断流程。</p>
+
+<h3>① 一句话定义</h3>
+<div class="def"><span class="lab">定义 · 带权 Gauss 型求积公式</span>
+设 \(\rho(x)\) 是 \([a,b]\) 上的权函数（在 \((a,b)\) 内 \(\rho(x)&gt;0\)，积分存在）。用 \(n\) 个节点的求积公式
+$$Q[f]=\sum_{k=1}^{n}A_k f(x_k)\approx \int_a^b \rho(x)f(x)\,dx$$
+如果同时满足：<br>
+<b>(i)</b> 代数精度达到 \(2n-1\)（即对次数 \(\le 2n-1\) 的多项式全精确，对 \(x^{2n}\) 不精确）；<br>
+<b>(ii)</b> 节点 \(x_1,\dots,x_n\) 互异且都落在开区间 \((a,b)\) 内；<br>
+就称它是（关于权 \(\rho\) 的）<b>Gauss 型求积公式</b>。满足 (i) 时权重自动全为正数（证明见下），不用另验。<br>
+\(\rho\equiv1\)、\([a,b]=[-1,1]\) 时叫 <b>Gauss–Legendre 公式</b>（通常直接叫 Gauss 公式）；\([0,1]\)、\(\rho=1\) 时是它的移位版。
+</div>
+<p><b>和普通待定系数公式的区别在哪：</b>普通公式（如复合梯形、Simpson、Newton–Cotes）<b>节点先定死</b>，只有 \(n\) 个权重可调，通常只能精确到 \(n-1\) 次左右；Gauss 型把 \(n\) 个<b>节点位置也当未知数</b>，一共 \(n\) 个节点 \(+\) \(n\) 个权重 \(=2n\) 个自由量，于是能把精度顶到 \(2n-1\) 次——用同样 \(n\) 次函数求值，精度翻倍。例如同样用 2 个函数值：梯形公式只有 1 次代数精度，两点 Gauss 公式有 3 次。</p>
+
+<h3>② 为什么「最多」是 2n−1 次</h3>
+<p><b>数数（为什么是 2n−1）：</b>精确到 \(m\) 次，要满足 \(m+1\) 个矩方程</p>
+$$\sum_{k=1}^{n}A_k x_k^j=\int_a^b \rho(x)x^j\,dx,\qquad j=0,1,\dots,m.$$
+<p>\(2n\) 个未知量配 \(2n\) 个方程（\(j=0,\dots,2n-1\)）刚好，期望最高到 \(m=2n-1\)。</p>
+<p><b>严格上界（为什么不能再高）：</b>任意给定 \(n\) 个节点 \(x_1,\dots,x_n\)（不管权重怎么选），造多项式</p>
+$$p(x)=\prod_{i=1}^{n}(x-x_i)^2,$$
+<p>它的次数是 \(2n\)，并且在每个节点处 \(p(x_i)=0\)，所以对任何求积公式都有</p>
+$$Q[p]=\sum_{i=1}^{n}A_i p(x_i)=0.$$
+<p>但 \(p\) 在 \((a,b)\) 内不恒为零且 \(p\ge0\)，\(\rho&gt;0\)，所以 \(\int_a^b\rho(x)p(x)\,dx&gt;0\)。若公式能精确到 \(2n\) 次（特别地对 \(p\) 精确），就要求 \(Q[p]=\int\rho p&gt;0\)，与 \(Q[p]=0\) 矛盾。因此<b>任何 \(n\) 点公式的代数精度都不可能达到 \(2n\) 次</b>，上限就是 \(2n-1\)；Gauss 型正是把这个上限取到的那一种。</p>
+
+<h3>③ 怎么造：节点取「正交多项式的零点」，权重对基函数积分</h3>
+<p>关键工具是带权正交多项式。在 \([a,b]\) 上定义带权内积</p>
+$$\langle f,g\rangle_\rho=\int_a^b \rho(x)f(x)g(x)\,dx.$$
+<p>称首项系数为 1 的 \(n\) 次多项式 \(\pi_n(x)\) 为（关于 \(\rho\) 的）<b>首一正交多项式</b>，如果它与所有次数 \(&lt;n\) 的多项式正交：</p>
+$$\int_a^b \rho(x)\pi_n(x)\,q(x)\,dx=0,\qquad \forall q\in P_{n-1}.$$
+<p>这样的 \(\pi_n\) 存在唯一，并且它的 \(n\) 个零点都是位于 \((a,b)\) 内的互异单根。Gauss 构造法就三步：</p>
+<ol>
+<li>求出 \(\pi_n(x)\)；</li>
+<li><b>节点</b>取它的 \(n\) 个零点 \(x_1,\dots,x_n\)；</li>
+<li><b>权重</b>取 \(A_k=\int_a^b\rho(x)\ell_k(x)\,dx\)，其中 \(\ell_k(x)=\prod_{j\ne k}\frac{x-x_j}{x_k-x_j}\) 是这组节点上的 Lagrange 基（实际计算时等价于解前 \(n\) 个矩方程 \(A_1x_1^j+\dots+A_nx_n^j=\mu_j,\ j=0,\dots,n-1\)）。</li>
+</ol>
+<div class="def"><span class="lab">为什么这样造出来的公式精确到 2n−1 次（一段证明）</span>
+任取次数 \(\le 2n-1\) 的多项式 \(p\)。除以 \(\pi_n\)：\(p=\pi_n q+r\)，其中 \(\deg q\le n-1\)、\(\deg r\le n-1\)。由正交性 \(\int\rho\,\pi_n q=0\)，所以
+$$\int_a^b\rho\,p=\int_a^b\rho\,r.$$
+而在节点处 \(\pi_n(x_k)=0\)，所以 \(p(x_k)=r(x_k)\)，于是 \(Q[p]=Q[r]\)。又因为 \(r\) 次数 \(\le n-1\)，权重 \(A_k\) 正是按「对次数 \(\le n-1\) 的多项式精确」定的，所以 \(Q[r]=\int\rho\,r\)。合起来 \(\int\rho\,p=Q[p]\)，对一切 \(\deg p\le 2n-1\) 成立。<br>
+<b>权重为什么自动为正：</b>基函数平方 \(\ell_k^2\) 的次数是 \(2n-2\le 2n-1\)，公式对它精确，因此
+$$A_k=\sum_{j=1}^nA_j\ell_k(x_j)^2=Q[\ell_k^2]=\int_a^b\rho(x)\ell_k(x)^2\,dx&gt;0.$$
+</div>
+<p>再加上 ② 的上界，\(x^{2n}\) 一定不精确，所以这组节点和权重就是唯一的 Gauss 型公式。</p>
+
+<h3>④ 最常用的一套：Gauss–Legendre（\(\rho=1\)，\([-1,1]\)）</h3>
+<p>\(\rho=1\) 时首一正交多项式是 Legendre 多项式的首一化：</p>
+$$\pi_1=x,\qquad \pi_2=x^2-\frac13,\qquad \pi_3=x^3-\frac35x.$$
+<p>（验证 \(\pi_2\)：\(\int_{-1}^1(x^2-\frac13)dx=\frac23-\frac23=0\)；验证 \(\pi_3\)：\(\int_{-1}^1(x^3-\frac35x)\cdot1\,dx=0\)，\(\int_{-1}^1(x^3-\frac35x)x\,dx=\frac25-\frac35\cdot\frac23=0\)。）零点与权重如下表：</p>
+<div class="tw">
+<table class="grid">
+<caption>Gauss–Legendre 公式（区间 [-1,1]，权 ρ=1）：节点 = 首一 Legendre 多项式的零点</caption>
+<thead><tr><th>n（节点数）</th><th>首一正交多项式 πₙ(x)</th><th>节点 xₖ</th><th>权重 Aₖ</th><th>代数精度</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td class="c">x</td><td class="c">0</td><td class="c">2</td><td class="c">1</td></tr>
+<tr><td class="c">2</td><td class="c">x² − 1/3</td><td class="c">±1/√3</td><td class="c">1, 1</td><td class="c">3</td></tr>
+<tr><td class="c">3</td><td class="c">x³ − 3x/5</td><td class="c">0, ±√(3/5)</td><td class="c">8/9, 5/9, 5/9</td><td class="c">5</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>手算核对 n=2：</b>\(\int_{-1}^1f(x)dx\approx f(-\frac1{\sqrt3})+f(\frac1{\sqrt3})\)。对 \(f=1\)：左边 2，右边 2；对 \(f=x\)：两边 0；对 \(f=x^2\)：右边 \(\frac13+\frac13=\frac23\)，左边 \(\frac23\)；对 \(f=x^3\)：两边 0（都精确）；对 \(f=x^4\)：右边 \(\frac19+\frac19=\frac29\)，左边 \(\frac25\)，不等——最高就是 3 次。</p>
+<div class="exam"><span class="lab">换到一般区间 [a,b]（以及 2025 Q2 的 [0,1]）</span>
+在 \([a,b]\) 上做换元 \(x=\frac{a+b}{2}+\frac{b-a}{2}t\)（\(t\in[-1,1]\)）：节点和权重分别变成
+$$x_k=\frac{a+b}{2}+\frac{b-a}{2}t_k,\qquad A_k=\frac{b-a}{2}w_k,$$
+其中 \(t_k,w_k\) 是 \([-1,1]\) 上的 Gauss–Legendre 节点和权重。取 \([a,b]=[0,1]\)、\(n=2\)：
+$$x_k=\frac{1\pm1/\sqrt3}{2},\qquad A_1=A_2=\frac12,$$
+正是 2025 Q2 解出的公式——所以 Q2 的答案是 Gauss 型。</div>
+
+<h3>⑤ 带权的例子（2026 测试考过）：\([0,1]\) 上 \(\rho(x)=x\) 的两点 Gauss 公式</h3>
+<p>这时首一正交多项式 \(\pi_2(x)=x^2+ax+b\) 由两条正交条件定出：</p>
+$$\int_0^1 x\,\pi_2(x)\,dx=0,\qquad \int_0^1 x^2\,\pi_2(x)\,dx=0
+\quad\Longrightarrow\quad
+\frac14+\frac a3+\frac b2=0,\ \ \frac15+\frac a4+\frac b3=0,$$
+<p>解得 \(a=-\frac65,\ b=\frac3{10}\)，即 \(\pi_2(x)=x^2-\frac65x+\frac3{10}\)，两根为</p>
+$$x_{1,2}=\frac{6\mp\sqrt6}{10},$$
+<p>再由前两个矩方程 \(A_1+A_2=\frac12,\ A_1x_1+A_2x_2=\frac13\) 解出 \(A_1=\frac{9-\sqrt6}{36},\ A_2=\frac{9+\sqrt6}{36}\)（分别配 \(x_1,x_2\)）。它对 \(1,x,x^2,x^3\) 都精确，对 \(x^4\) 不精确，代数精度 \(3=2\cdot2-1\)，是带权 Gauss 型公式。这也是「权函数只是把正交多项式和矩换掉，流程完全一样」的示范。</p>
+<p><small class="src">其他常见 Gauss 族只作认识：Gauss–Chebyshev（权 \(1/\sqrt{1-x^2}\)，\([-1,1]\)）节点 \(\cos\frac{(2k-1)\pi}{2n}\)、权重全为 \(\frac\pi n\)；还有 Gauss–Laguerre（权 \(e^{-x}\)，\([0,\infty)\)）与 Gauss–Hermite（权 \(e^{-x^2}\)，\((-\infty,\infty)\)）。考试用到的只有 Legendre 与线性权 \(\rho=x\) 这两类。</small></p>
+
+<h3>⑥ 和 Newton–Cotes / 复合公式怎么区分</h3>
+<div class="tw">
+<table class="grid">
+<caption>三类求积公式对照（均指 n 个求积节点；等距公式常写成 n+1 个节点）</caption>
+<thead><tr><th>类型</th><th>节点</th><th>可调量</th><th>代数精度</th><th>权重符号 / 稳定性</th></tr></thead>
+<tbody>
+<tr><th scope="row">Newton–Cotes（等距）</th><td>等距固定（含端点）</td><td>只调权重</td><td>n+1 个节点约 n 次（Simpson 3 点 3 次）</td><td>高阶会出现负权重，不稳定</td></tr>
+<tr><th scope="row">Gauss 型</th><td>自由；取正交多项式零点，在开区间内</td><td>节点 + 权重共 2n 个</td><td>恰好 2n−1</td><td>全正，稳定</td></tr>
+<tr><th scope="row">复合梯形 / Simpson</th><td>等距、可加密</td><td>只调步长 h</td><td>固定低次（1 次 / 3 次）</td><td>权重正、可逐段加密、实现简单</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>⑦ 做题时的判断流程</h3>
+<ol>
+<li><b>数节点</b> \(n\)：Gauss 型的天花板是 \(2n-1\)。先看题目给的自由度（哪些节点/权重已知、哪些待定）够不够 \(2n\) 个。</li>
+<li><b>验到顶</b>：把 \(1,x,\dots,x^{2n-1}\) 代进去确认精确，再代 \(x^{2n}\) 确认不精确（2025 Q2 就是这么做的：解出 3 个未知量后还要多验 \(x^3\) 和 \(x^4\)）。</li>
+<li><b>认正交多项式</b>（可选但最稳）：若节点恰是某个与 \(\rho\) 正交的 \(n\) 次多项式的零点，就直接说它是 Gauss 型；[0,1] 不换元时用移位 Legendre（如 Q2 中的 \(P_2(2x-1)\)）。</li>
+<li><b>两个常见错</b>：① 节点含端点（如 0 或 1）却写 Gauss 型——正交多项式的零点都在开区间内，含端点的固定节点公式达不到 \(2n-1\) 次；② 只验了前 \(n\) 个方程就宣布精度为 \(n-1\)——那只是解出了权重，节点自由时可能自动多精确几阶，必须验到第一次失败为止。</li>
+</ol>
+
+<div class="keybox"><span class="lab">30 秒版</span>
+Gauss 型 =「\(n\) 个节点位置和 \(n\) 个权重一起选，把代数精度顶到天花板 \(2n-1\)」的求积公式。节点是带权首一正交多项式 \(\pi_n\) 的 \(n\) 个零点，权重全正（\(A_k=\int\rho\ell_k^2&gt;0\)）。无权的标准套是 Gauss–Legendre：\(n=2\) 时 \(\pm1/\sqrt3\) 配权重 1；\([0,1]\) 上就是 2025 Q2 的 \(\frac{1\pm1/\sqrt3}2\) 配权重 \(\frac12\)。</div>
+
+<details class="qa">
+<summary>问题卡 · 什么是 Gauss 型求积公式？2n−1 次从哪来？</summary>
+<p><b>问：</b>专题 3 里一直说「Gauss 型」，它到底是什么？为什么 2n−1 次就是上限？</p>
+<p><b>答：</b>\(n\) 个节点的带权求积公式，若代数精度达到 \(2n-1\) 且节点都在开区间内，就叫（关于权 \(\rho\) 的）Gauss 型；此时节点恰是首一正交多项式 \(\pi_n\) 的零点，权重 \(A_k=\int\rho\ell_k^2&gt;0\)。上限理由：取 \(p=\prod(x-x_i)^2\)（\(2n\) 次），任何公式都给 \(Q[p]=0\) 但 \(\int\rho p&gt;0\)，故不可能精确到 \(2n\) 次。Legendre 权 1 的标准值：\(n=2\) 节点 \(\pm1/\sqrt3\)、权重 1；\([0,1]\) 移位后节点 \(\frac{1\pm1/\sqrt3}{2}\)、权重 \(\frac12\)。</p>
+</details>
 
 <h2 id="s4"><span class="no">04</span>复合梯形与复合 Simpson：一个恒等式</h2>
 <p>把区间 \([a,b]\) 切成 \(n\) 等份，\(h=\frac{b-a}{n}\)，\(x_k=a+kh\)。在每个小区间 \([x_{k-1},x_k]\) 上用梯形面积近似，再求和，得到<b>复合梯形公式</b>：</p>

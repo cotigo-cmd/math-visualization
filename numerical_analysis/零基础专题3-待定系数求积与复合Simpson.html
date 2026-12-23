@@ -124,17 +124,19 @@ footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:
 
 <div id="mjx-offline">公式未能渲染（离线）。文字与例题答案不受影响。</div>
 
-<p class="lead">数值积分只做一件事：用有限个函数值的加权和 \(\sum A_kf(x_k)\) 代替定积分 \(\int_a^b f(x)\,dx\)。2025 卷在这里出了两道题：第 2 题考「选节点和权重，让公式对尽可能高次的多项式精确」，第 5 题考「把复合梯形公式组合成复合 Simpson 公式，并用梯形误差估计 Simpson 误差」。本页从「代数精度」定义开始，把两题完整算完。</p>
+<p class="lead">数值积分只做一件事：用有限个函数值的加权和 \(\sum A_kf(x_k)\) 代替定积分 \(\int_a^b f(x)\,dx\)。2025 卷在这里出了两道题：第 2 题考「选节点和权重，让公式对尽可能高次的多项式精确」，第 5 题考「把复合梯形公式组合成复合 Simpson 公式，并用梯形误差估计 Simpson 误差」。本页从「代数精度」定义开始，补上「先逼近再积分」的来路与误差分析，把两题完整算完。</p>
 <p class="meta">对应 2025 Q2（10 分）· Q5（15 分）· 只需要定积分与解线性方程组</p>
 
 <nav><div class="inner">
 <a href="#s1">01 求积与代数精度</a>
+<a href="#s1b">01.5 逼近想法</a>
 <a href="#s2">02 待定系数法</a>
 <a href="#s3">03 2025 Q2</a>
 <a href="#s3b">03.5 Gauss 型</a>
 <a href="#s4">04 复合梯形→Simpson</a>
 <a href="#s5">05 2025 Q5</a>
-<a href="#s6">06 自测</a>
+<a href="#s_err">06 误差分析</a>
+<a href="#s6">07 自测</a>
 </div></nav>
 
 <div class="prereq"><b>前置：</b>\(\int_a^b x^kdx=\frac{b^{k+1}-a^{k+1}}{k+1}\)；解 \(2\times2\)、\(3\times3\) 线性方程组；Taylor 公式（§04 误差用，先看懂结论也可以）。</div>
@@ -153,6 +155,50 @@ $$\sum_{k=0}^{n}A_k x_k^j=\int_a^b x^jdx=\frac{b^{j+1}-a^{j+1}}{j+1},\qquad j=0,
 <p>在 \([0,1]\) 上右端特别简单：\(\frac1{j+1}\)。所以 </p>
 $$j=0:\ \sum A_k=1;\qquad j=1:\ \sum A_k x_k=\frac12;\qquad j=2:\ \sum A_k x_k^2=\frac13;\ \dots$$
 <p>注意：若公式有 \(n+1\) 个节点，就有 \(n+1\) 个权重 \(A_k\) 可调，通常至少能实现 \(n\) 次代数精度（\(n+1\) 个方程解 \(n+1\) 个权重）。如果节点位置也允许自由选择（也当未知数），自由度更多，精度还能更高——这正是 Gauss 公式的来源。</p>
+
+<h2 id="s1b"><span class="no">01.5</span>逼近的想法：求积公式其实是「先逼近 \(f\)，再积分」</h2>
+<p>前面把求积公式当成「选权重、解方程」，那这些公式最初从哪来？一句话：<b>拿一个容易积分的函数（通常是多项式）去逼近 \(f\)，再把它的积分当作 \(\int f\)</b>。数值积分的所有方法都在这条线上。</p>
+
+<h3>(1) 用有限个采样点逼近一个线性泛函</h3>
+<p>记 \(I(f)=\int_a^b f(x)\,dx\)，\(Q(f)=\sum A_k f(x_k)\)。两者都是线性的：\(I(\alpha f+\beta g)=\alpha I(f)+\beta I(g)\)。目标是用只在有限个点取值的 \(Q\) 去近似 \(I\)。这不可能对所有连续函数同时精确（在两个节点之间把 \(f\) 改出一个尖峰，\(I\) 会变而 \(Q\) 不变），所以只能对「足够光滑」的函数保证越来越准。</p>
+
+<h3>(2) 插值型求积公式：公式的统一出生地</h3>
+<p>取节点 \(x_0,\dots,x_n\)，用 \(f\) 的 \(n\) 次插值多项式 \(p_n(x)=\sum_{k=0}^n f(x_k)\ell_k(x)\) 代替 \(f\)，两边积分：</p>
+$$I(f)\approx I(p_n)=\sum_{k=0}^n f(x_k)\int_a^b\ell_k(x)\,dx
+=:\sum_{k=0}^n A_k f(x_k),\qquad A_k=\int_a^b\ell_k(x)\,dx.$$
+<p>这样得到的公式叫<b>插值型求积公式</b>。它有两个立刻的推论：</p>
+<ul>
+<li>它对一切次数 \(\le n\) 的多项式精确（因为对这些多项式，\(p_n\) 就是它自己）——所以「至少 \(n\) 次代数精度」是白送的；</li>
+<li>误差直接把插值余项积分：
+$$I(f)-Q(f)=\int_a^b\bigl[f(x)-p_n(x)\bigr]\,dx
+=\int_a^b\frac{f^{(n+1)}(\xi_x)}{(n+1)!}\,\omega_{n+1}(x)\,dx,\qquad
+\omega_{n+1}(x)=\prod_{k=0}^n(x-x_k).$$
+这是所有单面板误差公式的总源头。若 \(\omega_{n+1}\) 在 \([a,b]\) 上不变号，可以把 \(f^{(n+1)}\) 换成某个中值点提到积分外，得到带常数的误差公式；若它变号但对称，还会多消掉一项，精度多出一阶（Simpson：2 次插值却精确到 3 次，就是这个原因）。</li>
+</ul>
+
+<h3>(3) 例：梯形、Simpson 从插值直接读出来</h3>
+<p>两个节点 \(a,b\)：\(\ell_a(x)=\frac{b-x}{b-a}\)、\(\ell_b(x)=\frac{x-a}{b-a}\)，积分各得 \(\frac{b-a}{2}\)，所以 \(Q=\frac{b-a}{2}[f(a)+f(b)]\) 是梯形公式。三个节点 \(a,m,b\)（\(m\) 中点）：积分 \(\ell\) 基得权重 \(\frac{b-a}{6}(1,4,1)\)，就是 Simpson 公式。等距节点的插值型公式叫 <b>Newton–Cotes 公式</b>；节点等距时阶数越高越可能出现负权重、误差失控（和 Z1 的 Runge 现象同源），所以实际常用「低次 + 复合」（§04）或「正交节点」（Gauss，§03.5）。</p>
+
+<h3>(4) 把「逼近」和「精度」接起来：误差 ≤ ((b−a)+σ)E_m(f)</h3>
+<p>插值只是逼近的一种，Z2 的最佳一致逼近、最佳平方逼近也能用来估计积分误差。下面这条界同时用到了「代数精度」和「逼近误差」，也是 2026 测试的原题：</p>
+<div class="def"><span class="lab">定理 · 代数精度 m 的求积误差界</span>
+设 \(Q[f]=\sum_{i=1}^n A_i f(x_i)\) 在 \([a,b]\) 上的代数精度至少为 \(m\)，记 \(\sigma(Q)=\sum_{i=1}^n|A_i|\)。则对任意 \(f\in C[a,b]\)，
+$$\bigl|I(f)-Q[f]\bigr|\le\bigl((b-a)+\sigma(Q)\bigr)\,E_m(f),\qquad
+E_m(f)=\inf_{p\in P_m}\|f-p\|_\infty.$$
+</div>
+<p><b>证明只有三行：</b>任取 \(p\in P_m\)，因 \(Q\) 对 \(p\) 精确，\(\int_a^b p=Q[p]\)，所以</p>
+$$\bigl|I(f)-Q[f]\bigr|\le\bigl|I(f-p)\bigr|+\bigl|Q[p]-Q[f]\bigr|
+\le (b-a)\|f-p\|_\infty+\sigma(Q)\|f-p\|_\infty.$$
+<p>右边对 \(p\in P_m\) 取下确界即得；区间长 \(b-a=1\) 时就是 \((1+\sigma(Q))E_m(f)\)。</p>
+<p><b>怎么读这条界：</b>\(E_m(f)\) 是「\(f\) 能被 \(m\) 次多项式逼得多好」，\(\sigma(Q)\) 是「公式对数据误差/函数偏差的放大倍数」。所以设计求积公式就是两件事：把 \(m\) 做高（精确更多多项式）、把 \(\sigma\) 做小（别放大误差）。注意它因 \(E_m\) 而可能很松（对光滑函数真实误差通常是 \(O(h^p)\)），它的价值在统一解释和给非光滑函数保底。</p>
+
+<h3>(5) 逼近视角下的三条设计原则</h3>
+<ul>
+<li><b>提高代数精度 = 让更多多项式被精确积分：</b>固定 \(n+1\) 个节点只调权重，最多到 \(n\) 次（有 \(n+1\) 个自由度）；节点也当未知数就变成 Gauss 型，可到 \(2n-1\) 次（§03.5）。</li>
+<li><b>\(\sigma(Q)=\sum|A_k|\) 是求积公式的条件数：</b>若函数值各带误差 \(\delta\)，则 \(|Q(\tilde f)-Q(f)|\le\sigma(Q)\delta\)。权重全正时 \(\sigma=\sum A_k=b-a\)（最稳）；出现负权重就会被放大（高阶 Newton–Cotes 的毛病）。</li>
+<li><b>别用高次全局插值硬刚：</b>节点等距时高次插值本身不稳定（Z1 的 \(\Lambda_n\) 指数增长），所以要么低次复合（§04）、要么换正交节点（Gauss）、要么用误差抵消外推（§06）。</li>
+</ul>
+
 
 <h2 id="s2"><span class="no">02</span>待定系数法：把「精确到几次」变成解方程</h2>
 <p>「确定参数使代数精度尽可能高」的标准流程只有四步：</p>
@@ -175,7 +221,7 @@ $$\int_0^1 f(x)\,dx\approx \frac12 f(x_0)+a f(x_1)$$
 <p><b>① 数未知量：</b>\(x_0,x_1,a\) 三个未知量（第一个权重 \(\frac12\) 已固定）。所以先让公式对 \(1,x,x^2\) 精确，解 3 个方程；然后必须验 \(x^3\)（以及 \(x^4\)）。</p>
 <p><b>② 列方程</b>（在 \([0,1]\) 上 \(\int_0^1x^jdx=\frac1{j+1}\)）：</p>
 $$f=1:\quad \frac12+a=1 \quad\Rightarrow\quad a=\frac12.$$
-$$f=x:/quad \frac12x_0+\frac12x_1=\frac12 \quad\Rightarrow\quad x_0+x_1=1.$$
+$$f=x:\quad \frac12x_0+\frac12x_1=\frac12 \quad\Rightarrow\quad x_0+x_1=1.$$
 $$f=x^2:\quad \frac12x_0^2+\frac12x_1^2=\frac13 \quad\Rightarrow\quad x_0^2+x_1^2=\frac23.$$
 <p><b>③ 解节点：</b>由 \(x_1=1-x_0\) 代入第三式：</p>
 $$x_0^2+(1-x_0)^2=\frac23
@@ -410,18 +456,157 @@ $$|I-S|\le\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty,$$
 (2) 恒等式 \(S=(4T_{2n}-T_n)/3\)（推导见上）。
 (3) \(|I-S|\le\frac43|I-T_{2n}|+\frac13|I-T_n|\le\frac23\varepsilon_n\)，其中 \(\varepsilon_n=\frac{(b-a)h^2}{12}\|f''\|_\infty\)（或用实际误差 \(\delta_n\) 写成 \(\frac23\delta_n\)）；进一步由 \(f\in C^5\) 可得 \(\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)。</div>
 
-<h2 id="s6"><span class="no">06</span>自测（答案折叠）</h2>
+<h2 id="s_err"><span class="no">06</span>误差分析：一条积分余项，管住全部公式</h2>
+<p>前面说某公式「几阶精度」都是结论，这一节补三件事：<b>误差公式怎么来的、常数是多少、拿到公式怎么估误差选步长</b>。主线只有两条：单面板把插值余项积分；复合公式把单面板误差相加。</p>
+
+<h3>6.1 单面板：误差符号先看几何，常数再积出来</h3>
+<p>记单面板宽 \(W=b-a\)。中点、梯形只精确到 1 次，误差从 \(f''\) 起、量级 \(W^3\)；Simpson 精确到 3 次，误差从 \(f^{(4)}\) 起、量级 \(W^5\)。符号可以用凸函数检查：\(f''&gt;0\) 时弦在曲线上方，梯形<b>高估</b>积分（\(I-T&lt;0\)）；中点矩形在曲线下方，<b>低估</b>积分（\(I-M&gt;0\)）。</p>
+<div class="tw">
+<table class="grid">
+<caption>单面板误差公式（W=b−a，m=(a+b)/2；中点/梯形要求 f∈C²，Simpson 要求 f∈C⁴）</caption>
+<thead><tr><th>方法</th><th>公式 Q</th><th>代数精度</th><th>误差 I−Q</th><th>凸 f 的符号</th></tr></thead>
+<tbody>
+<tr><th scope="row">中点</th><td>W·f(m)</td><td>1</td><td>+W³/24 · f''(ξ)</td><td>正（低估）</td></tr>
+<tr><th scope="row">梯形</th><td>W/2·[f(a)+f(b)]</td><td>1</td><td>−W³/12 · f''(ξ)</td><td>负（高估）</td></tr>
+<tr><th scope="row">Simpson</th><td>W/6·[f(a)+4f(m)+f(b)]</td><td>3</td><td>−W⁵/2880 · f⁗(η)</td><td>负（对 x⁴ 型凸）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="def"><span class="lab">推导 · 梯形误差：把线性插值余项积分</span>
+设 \(p_1\) 是过 \(a,b\) 的线性插值。插值余项在每点写成
+$$f(x)-p_1(x)=\frac{f''(\xi_x)}{2}(x-a)(x-b).$$
+右边 \((x-a)(x-b)&lt;0\) 在 \((a,b)\) 内不变号。两边积分并用积分中值定理（\(f''\) 连续）：
+$$I-T=\int_a^b\frac{f''(\xi_x)}{2}(x-a)(x-b)\,dx
+=\frac{f''(\xi)}{2}\int_a^b(x-a)(x-b)\,dx.$$
+而 \(\int_a^b(x-a)(x-b)\,dx=-\frac{(b-a)^3}{6}=-\frac{W^3}{6}\)，所以
+$$\boxed{\,I-T=-\frac{W^3}{12}f''(\xi)\,}.$$
+</div>
+
+<div class="def"><span class="lab">推导 · 中点误差：在 m 处 Taylor 展开</span>
+<p>以 \(m\) 为中心，Taylor 展开为</p>
+$$f(x)=f(m)+f'(m)(x-m)+\frac12f''(\xi_x)(x-m)^2.$$
+<p>奇函数项 \((x-m)\) 在对称区间积分为 0，且 \((x-m)^2\ge0\)：</p>
+$$I-M=\int_{-W/2}^{W/2}f(x)\,dx-Wf(m)
+=\frac12\int_{-W/2}^{W/2}f''(\xi_x)(x-m)^2\,dx
+=\frac{f''(\xi)}{2}\cdot\frac{W^3}{12}=\frac{W^3}{24}f''(\xi).$$
+</div>
+
+<div class="def"><span class="lab">推导 · Simpson 误差：取「中点二重」的 Hermite 三次插值</span>
+在 \([a,b]\) 上取三次 Hermite 插值 \(H_3\)，条件为 \(H_3(a)=f(a)\)、\(H_3(m)=f(m)\)、\(H_3(b)=f(b)\)、\(H_3'(m)=f'(m)\)（4 个条件定 4 个系数）。Hermite 余项为
+$$f(x)-H_3(x)=\frac{f^{(4)}(\xi_x)}{4!}(x-a)(x-m)^2(x-b).$$
+Simpson 公式对一切次数 \(\le3\) 的多项式精确，所以 \(I(H_3)=S(H_3)\)，从而
+$$I-S=\int_a^b\bigl[f(x)-H_3(x)\bigr]\,dx
+=\frac{f^{(4)}(\eta)}{4!}\int_a^b(x-a)(x-m)^2(x-b)\,dx.$$
+（因子 \((x-a)(x-b)\le0\)、\((x-m)^2\ge0\)，故被积函数不变号，可用积分中值定理。）令 \(W=2H\)、\(x=m+u\)，\(u\in[-H,H]\)，则
+$$(x-a)(x-b)=(u-H)(u+H)=u^2-H^2,$$
+$$(x-m)^2=u^2,$$
+$$\int_{-H}^{H}(u^2-H^2)u^2\,du=\frac{2H^5}{5}-H^2\frac{2H^3}{3}
+=2H^5\left(\frac15-\frac13\right)=-\frac{4H^5}{15}.$$
+再除以 \(4!=24\)：\(-\frac{4H^5}{15\cdot24}=-\frac{H^5}{90}\)。换成 \(W=2H\)：\(-\frac{W^5}{90\cdot32}=-\frac{W^5}{2880}\)。所以
+$$\boxed{\,I-S=-\frac{(b-a)^5}{2880}f^{(4)}(\eta)\,}.$$
+（这同时证明了 Simpson 对三次多项式精确：条件里用到 \(f^{(4)}\)，若 \(f\) 是三次多项式则余项为 0。）
+</div>
+
+<h3>6.2 复合公式：把误差逐段相加</h3>
+<p>把 \([a,b]\) 分成 \(n\) 等份，步长 \(h=\frac{b-a}{n}\)，节点 \(x_k=a+kh\)，每段中点 \(m_k=x_{k-1}+\frac h2\)。每小段用一次单面板公式，再把 \(n\) 个误差加起来；每段带一个中值点，最后用连续函数的中值性质合成一个 \(\xi\)（或 \(\eta\)）：</p>
+<div class="tw">
+<table class="grid">
+<caption>复合公式的误差（h=(b−a)/n 是粗步长；Simpson 用 h 时其内部细步长是 h/2）</caption>
+<thead><tr><th>公式</th><th>表达式</th><th>误差 I−Q</th><th>备注</th></tr></thead>
+<tbody>
+<tr><th scope="row">复合中点 Mₙ</th><td>h·Σ f(mₖ)</td><td>+(b−a)h²/24 · f''(ξ)</td><td>O(h²)</td></tr>
+<tr><th scope="row">复合梯形 Tₙ</th><td>h[½f₀+Σfₖ+½fₙ]</td><td>−(b−a)h²/12 · f''(ξ)</td><td>O(h²)，常数是 M 的 2 倍</td></tr>
+<tr><th scope="row">复合 Simpson Sₙ</th><td>h/6·[f₀+fₙ+2Σfₖ+4Σf(mₖ)]</td><td>−(b−a)h⁴/2880 · f⁗(η)</td><td>O(h⁴)；等价 −(b−a)H⁴/180·f⁗（H=h/2）</td></tr>
+</tbody>
+</table>
+</div>
+<p><b>怎么加：</b>以梯形为例，每段宽 \(h\) 的误差是 \(-\frac{h^3}{12}f''(\xi_k)\)，共 \(n\) 段相加：
+$$I-T_n=-\frac{h^3}{12}\sum_{k=1}^n f''(\xi_k)
+=-\frac{h^2}{12}\cdot nh\cdot\frac{f''(\xi_1)+\dots+f''(\xi_n)}{n}
+=-\frac{(b-a)h^2}{12}f''(\xi),$$
+最后一步用了 \(nh=b-a\) 和「连续函数的平均值仍在最小值与最大值之间，必等于某点函数值」。Simpson 同理：\(n\) 个宽 \(h\) 的 Simpson 面板，每段误差 \(-\frac{h^5}{2880}f^{(4)}(\eta_k)\)，相加得 \(-n\frac{h^5}{2880}f^{(4)}(\eta)=-\frac{(b-a)h^4}{2880}f^{(4)}(\eta)\)。</p>
+
+<h3>6.3 用 \(f(x)=x^4\) 把常数和阶数全部验一遍</h3>
+<p>取 \([0,1]\) 上 \(f(x)=x^4\)，真值 \(I=\frac15\)，\(f''=12x^2\)、\(f^{(4)}=24\)。所有误差都是有理数，能手算：</p>
+<div class="tw">
+<table class="grid">
+<caption>[0,1] 上 f=x⁴ 的精确误差（分母与比值一目了然）</caption>
+<thead><tr><th>近似值</th><th>公式值</th><th>误差 I−Q</th><th>与上一行比值</th></tr></thead>
+<tbody>
+<tr><th scope="row">中点 M₁</th><td>1/16</td><td>+11/80</td><td>—</td></tr>
+<tr><th scope="row">中点 M₂</th><td>41/256</td><td>+51/1280</td><td>≈3.45（趋 4）</td></tr>
+<tr><th scope="row">梯形 T₁</th><td>1/2</td><td>−3/10</td><td>—</td></tr>
+<tr><th scope="row">梯形 T₂</th><td>9/32</td><td>−13/160</td><td>—</td></tr>
+<tr><th scope="row">梯形 T₄</th><td>113/512</td><td>−53/2560</td><td>T₂/T₄ ≈ 3.92（趋 4）</td></tr>
+<tr><th scope="row">Simpson S₁（1 面板，h=1）</th><td>5/24</td><td>−1/120</td><td>—</td></tr>
+<tr><th scope="row">Simpson S₂（2 面板，h=1/2）</th><td>77/384</td><td>−1/1920</td><td>S₁/S₂ = 16</td></tr>
+</tbody>
+</table>
+</div>
+<p>验常数：\(T_2\) 的误差按公式应为 \(-\frac{h^2}{12}f''(\xi)=-\frac{1/4}{12}\cdot12\xi^2=-\frac{\xi^2}{4}=-\frac{13}{160}\)，得 \(\xi^2=\frac{13}{40}\)，\(\xi\approx0.57\in(0,1)\)，符号为负，与「梯形高估凸函数积分」一致。Simpson：\(-\frac1{2880}\cdot24=-\frac1{120}\)（S₁），\(-\frac{(1/2)^4}{2880}\cdot24=-\frac1{1920}\)（S₂），分毫不差。</p>
+
+<h3>6.4 Gauss 公式的误差：为什么从 \(f^{(2n)}\) 开始</h3>
+<p>用「每个节点取到一阶导数」的 Hermite 插值 \(H_{2n-1}\)（共 \(2n\) 个条件，次数 \(\le2n-1\)）。因为 \(Q\) 对次数 \(\le2n-1\) 精确，\(Q(H_{2n-1})=I(H_{2n-1})\)，所以误差只剩 \(f-H_{2n-1}\) 的积分。Hermite 余项为</p>
+$$f(x)-H_{2n-1}(x)=\frac{f^{(2n)}(\xi_x)}{(2n)!}\,\omega_n(x)^2,\qquad \omega_n(x)=\prod_{k=1}^n(x-x_k).$$
+<p>节点是带权正交多项式的零点，故 \(\omega_n=\pi_n\) 是首一正交多项式；对 \(f\in C^{2n}\)，因 \(\rho(x)\pi_n(x)^2\ge0\) 不变号，积分中值给出</p>
+$$\boxed{\,I(f)-Q(f)=\frac{f^{(2n)}(\eta)}{(2n)!}\int_a^b\rho(x)\pi_n(x)^2\,dx\,}.$$
+<p>特例 \(\rho=1,[a,b]=[-1,1]\)：\(n=1\) 时 \(\pi_1=x\)，误差 \(=\frac{f''(\eta)}{2}\int_{-1}^1x^2dx=\frac{f''(\eta)}{3}\)；\(n=2\) 时 \(\pi_2=x^2-\frac13\)，\(\int_{-1}^1\pi_2^2dx=\frac{8}{45}\)，除以 \(4!=24\) 得 \(\frac1{135}\)，即误差 \(=\frac{f^{(4)}(\eta)}{135}\)。用 \(f=x^4\) 验：\(I=\frac25\)，\(Q=2\cdot(\frac1{\sqrt3})^4=\frac29\)，差 \(\frac8{45}=\frac{24}{135}\)，吻合。</p>
+<p><b>与 Simpson 同台比：</b>两点 Gauss 与三点 Simpson 的代数精度同为 3，误差都含 \(f^{(4)}\)；但 Gauss 只用 2 个函数值（比 Simpson 少一个），在 \([-1,1]\) 上误差常数 \(\frac1{135}\) 也比 Simpson 的 \(\frac1{90}\) 小（\(\frac1{135}&lt;\frac1{90}\)）。这就是「节点自由」换来的效率。</p>
+
+<h3>6.5 拿到公式怎么用：选步长、估误差、外推</h3>
+<ul>
+<li><b>由目标精度定步长：</b>要求 \(|I-T_n|\le\varepsilon\)，只需 \(\frac{(b-a)h^2}{12}M_2\le\varepsilon\)，即
+$$h\le\sqrt{\frac{12\varepsilon}{(b-a)M_2}},\qquad n=\left\lceil\frac{b-a}{h}\right\rceil,$$
+其中 \(M_2=\max|f''|\)。Simpson 同理：\(\frac{(b-a)h^4}{2880}M_4\le\varepsilon\) 解出 \(h\)（四阶，步长可以大得多）。实际中导数界难求，于是用下面的「事后估计」。</li>
+<li><b>事后误差估计（看单步差）：</b>若误差首项是 \(ch^p\)，步长减半后，实际误差约为相邻两次计算差除以 \(2^p-1\)：
+$$I-T_n\approx\frac{1}{3}\bigl(T_n-T_{n/2}\bigr)\quad(\text{梯形}),\qquad
+I-S_n\approx\frac{1}{15}\bigl(S_n-S_{n/2}\bigr)\quad(\text{Simpson}).$$
+（这里 \(T_{n/2}\) 表示粗步长 \(h\) 的梯形，\(T_n\) 是细步长 \(h/2\)。）用 6.3 的数：\(n=2\) 时 \(\frac13(T_2-T_1)=\frac13(-\frac7{32})=-\frac7{96}\approx-0.0729\)，真误差 \(-\frac{13}{160}=-0.08125\)（量级对，因还有高阶项）；而 \(S_2\)：\(\frac1{15}(S_2-S_1)=\frac1{15}(-\frac1{128})=-\frac1{1920}\)，因为 \(x^4\) 的 Simpson 误差恰好只有 \(h^4\) 项，分毫不差。</li>
+<li><b>误差抵消 → Richardson/Romberg：</b>把 \(T_n\) 和 \(T_{2n}\) 线性组合消去 \(h^2\) 项就得到 \(S=(4T_{2n}-T_n)/3\)（§04）。继续用同样的想法消 \(h^4,h^6,\dots\)，得到 Romberg 表：以 \(R_{0,0}=T_1\) 开始逐行加密，列依次是梯形（\(O(h^2)\)）、Simpson（\(O(h^4)\)）、Simpson 的外推（\(O(h^6)\)）……
+$$R_{k,0}=T_{2^k},\qquad R_{k,j}=R_{k,j-1}+\frac{R_{k,j-1}-R_{k-1,j-1}}{4^{j-1}-1}.$$
+<b>前提是误差可以展开为 \(c_2h^2+c_4h^4+\cdots\)。</b>2026 测试里出现过带 \(h\ln h\) 的情形（对数奇性），标准 Romberg 的系数 4 会失效：若 \(I-Q_h=c_0h\ln h+c_2h^2+\cdots\)，必须解系数方程，用三点组合 \(R=Q_h-4Q_{h/2}+4Q_{h/4}\) 才能把 \(h\ln h\) 和 \(h\ln2\) 项同时消掉、达到 \(O(h^2)\)。</li>
+</ul>
+
+<h3>6.6 非光滑与奇性：误差公式失效时怎么办</h3>
+<p>上面所有误差公式都要求 \(f\in C^2\) 或 \(C^4\)；若端点有奇性（如 \(\int_0^1(\ln x)f(x)\,dx\)），\(f''\) 无界，误差阶估计直接失效，不能只靠加密步长「等它降下来」。常用处理：</p>
+<ul>
+<li><b>拆出奇性解析积分：</b>把 \(f\) 在 \(x=0\) 展开，减去前几项：\(\int_0^1x^j\ln x\,dx=-\frac1{(j+1)^2}\) 是精确值；剩下的 \(x^k\ln x\) 项光滑一些，再对余项用复合 Simpson/Gauss。<b>这是最稳、最常考的答法。</b></li>
+<li><b>把奇性吸进权函数：</b>把 \(\int_0^1(\ln x)f(x)\,dx\) 看成权 \(w=-\ln x\) 的带权积分（差一个负号），用带权正交多项式的 Gauss 公式；这样节点自然向 \(0\) 聚集，无需在端点取函数值。</li>
+<li><b>换元抹平：</b>对 \(x^\alpha\) 型奇性（\(\alpha\) 非整数）用 \(x=t^m\) 可把 \(t\) 上的指数抬成整数；但对 \(\ln x\) 单独换元仍留下 \(\ln t\)，所以要先拆主部或换权。</li>
+</ul>
+<p>这些与 2025 Q5 的「误差界」、Z2 的「最佳逼近误差」是互补的：光滑时用导数界/余项积分得具体阶数；不光滑时用 \(E_m(f)\) 的保底界或先处理奇性。</p>
+
+<div class="keybox"><span class="lab">误差分析 · 一页速记</span>
+① 单面板：中点 \(+\frac{W^3}{24}f''\)，梯形 \(-\frac{W^3}{12}f''\)，Simpson \(-\frac{W^5}{2880}f^{(4)}\)；Gauss（\(n\) 点）\(\frac{f^{(2n)}(\eta)}{(2n)!}\int\rho\pi_n^2\)。
+② 复合：把单面板误差乘段数——梯形 \(-\frac{(b-a)h^2}{12}f''\)，Simpson \(-\frac{(b-a)h^4}{2880}f^{(4)}\)（\(h\) 是粗步长，细步长 \(h/2\) 时写 \(H^4/180\)）。
+③ 用法：由界解 \(h\)；事后估计 \(\frac13(T_n-T_{n/2})\)、\(\frac1{15}(S_n-S_{n/2})\)；外推消项得 Romberg（误差展开必须只有 \(h\) 的整数幂）。
+④ 非光滑先拆奇性/换权，别只靠加密。
+</div>
+
+<details class="qa">
+<summary>问题卡 · 专题三的「逼近想法」和「误差分析」补了什么？</summary>
+<p><b>问：</b>专题 3 之前只讲待定系数和恒等式，逼近的思路与误差分析漏了很多。</p>
+<p><b>答：</b>已补两节：§01.5「先逼近 f 再积分」——插值型求积公式 \(A_k=\int\ell_k\)、余项积分、误差界 \(((b-a)+\sigma)E_m\)、\(\sigma\) 是条件数、为何高次 Newton–Cotes 不可靠；§06 误差分析——单面板中点/梯形/Simpson 误差推导（含 Simpson 用中点二重 Hermite 插值算常数 −W⁵/2880）、复合误差相加、\(x^4\) 全有理数验算表、Gauss 误差 \(\frac{f^{(2n)}}{(2n)!}\int\rho\pi_n^2\)（Legendre n=1: 1/3，n=2: 1/135）、步长选择、事后估计 \(\frac13/\frac1{15}\)、Romberg 与 \(h\ln h\) 失效、奇性处理。</p>
+</details>
+
+
+<h2 id="s6"><span class="no">07</span>自测（答案折叠）</h2>
 <ol>
 <li>确定 \(a,b,c\) 使 \(\int_0^1f(x)dx\approx a f(0)+b f(\frac12)+c f(1)\) 的代数精度尽可能高，求最高精度并判断是否 Gauss 型。</li>
 <li>若已知 \(|I-T_n|\le10^{-4}\) 且梯形误差按 \(h^2\) 衰减（步长减半误差约 \(1/4\)），估计 \(|I-S|\)（\(S\) 为 \(2n\) 等分 Simpson）。</li>
 <li>2025 Q2 中如果把第一个权重 \(\frac12\) 也改成未知 \(w_0\)（此时 \(w_0,a,x_0,x_1\) 四个未知量），会怎样？</li>
 <li>写出 2025 Q5 中 \(T_{2n}\) 与 \(T_n\) 的关系式，并说明为什么 \(S\) 的误差不是 \(h^2\) 阶。</li>
+<li>不积分，判断 \(f(x)=e^x\) 在 \([0,1]\) 上单面板梯形与中点的误差符号，并写出误差主项。</li>
+<li>对 \([0,1]\) 上 \(f(x)=x^4\)，用误差公式估 \(|I-S_2|\)（2 面板 Simpson），并验证 1 面板/2 面板的误差比。</li>
 </ol>
 <details class="check"><summary>查看答案</summary><div class="ans">
 <p><b>1.</b> 令对 \(1,x,x^2\) 精确：\(a+b+c=1\)，\(\frac12b+c=\frac12\)，\(\frac14b+c=\frac13\)。后两式相减 \(\frac14b=\frac16\Rightarrow b=\frac23\)，\(c=\frac12-\frac13=\frac16\)，\(a=1-\frac23-\frac16=\frac16\)。验 \(x^3\)：\(\frac16\cdot0+\frac23\cdot\frac18+\frac16\cdot1=\frac1{12}+\frac16=\frac14\) 精确；验 \(x^4\)：\(\frac23\cdot\frac1{16}+\frac16=\frac1{24}+\frac4{24}=\frac5{24}\ne\frac15\)，最高 3 次。不是 Gauss 型（3 点 Gauss 可到 5 次，节点为三次 Legendre 零点而非 \(0,\frac12,1\)）。</p>
 <p><b>2.</b> \(|I-S|\le\frac43\cdot\frac14\cdot10^{-4}+\frac13\cdot10^{-4}=\frac23\times10^{-4}\)。</p>
 <p><b>3.</b> 未知量变成 \(w_0,a,x_0,x_1\) 四个，可令对 \(1,x,x^2,x^3\) 精确（4 个方程），解出节点为 Gauss 节点 \((1\pm1/\sqrt3)/2\)，权重 \(w_0=a=\frac12\)。也就是说「自由权重多一个」就能把精度再提一阶到 3 次，仍然回到两点 Gauss 公式。</p>
 <p><b>4.</b> \(T_{2n}=\frac12T_n+\frac h2\sum_{k=1}^{n}f(m_k)\)（\(m_k=a+(k-\frac12)h\)）。因为梯形误差展开首项 \(c_2h^2\) 在组合 \(\frac{4T_{2n}-T_n}{3}\) 中被精确消去，所以 Simpson 误差主项是 \(h^4\) 阶（标准界 \(\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)）。</p>
+<p><b>5.</b> \(f''(x)=e^x&gt;0\)（凸）：梯形高估，\(I-T&lt;0\)，主项 \(-\frac{W^3}{12}e^{\xi}\)；中点低估，\(I-M&gt;0\)，主项 \(+\frac{W^3}{24}e^{\eta}\)（本题 \(W=1\)）。</p>
+<p><b>6.</b> \(h=\frac12\)（粗步长），\(f^{(4)}=24\)，故 \(|I-S_2|\le\frac{1\cdot(1/2)^4}{2880}\cdot24=\frac1{1920}\)，且因为 \(f^{(4)}\) 是常数，误差公式取等，实际正好 \(\frac1{1920}\)；\(|I-S_1|=\frac1{120}\)，比值 \(\frac{1/120}{1/1920}=16\)（\(h^4\) 阶，步长减半误差缩 16 倍）。</p>
 </div></details>
 
 <h2><span class="no">→</span>下一站</h2>
@@ -433,7 +618,7 @@ $$|I-S|\le\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty,$$
 
 
 <footer>
-<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>返回 <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · 下一站 <a href="./零基础专题4-样条弯曲能量最小.html">Z4 样条：弯曲能量最小</a> · <a href="./index.html">数值分析索引</a></p>
+<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code>、<code>verify_z3_gauss.js</code>、<code>verify_z3_identity.js</code>、<code>verify_z3_errors.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>返回 <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · 下一站 <a href="./零基础专题4-样条弯曲能量最小.html">Z4 样条：弯曲能量最小</a> · <a href="./index.html">数值分析索引</a></p>
 </footer>
 
 </div>

@@ -320,6 +320,7 @@ Gauss 型 =「\(n\) 个节点位置和 \(n\) 个权重一起选，把代数精�
 <p><b>答：</b>\(n\) 个节点的带权求积公式，若代数精度达到 \(2n-1\) 且节点都在开区间内，就叫（关于权 \(\rho\) 的）Gauss 型；此时节点恰是首一正交多项式 \(\pi_n\) 的零点，权重 \(A_k=\int\rho\ell_k^2&gt;0\)。上限理由：取 \(p=\prod(x-x_i)^2\)（\(2n\) 次），任何公式都给 \(Q[p]=0\) 但 \(\int\rho p&gt;0\)，故不可能精确到 \(2n\) 次。Legendre 权 1 的标准值：\(n=2\) 节点 \(\pm1/\sqrt3\)、权重 1；\([0,1]\) 移位后节点 \(\frac{1\pm1/\sqrt3}{2}\)、权重 \(\frac12\)。</p>
 <p><b>追问：2025 Q2 固定了第一个权重 \(\frac12\)，为什么仍然恰好是 Gauss 型？</b>因为 \(\frac12\) 正是真 Gauss 权重：\(f=1\) 迫使第二个权重也是 \(\frac12\)，两权重相等 + \(x_0+x_1=1\) 使公式关于中点对称，奇次中心矩自动为 0，所以 \(x^3\) 在 \(1,x,x^2\) 精确后自动精确（3 个方程的唯一解正是 Gauss 公式）。反例：固定成 \(\frac13\) 时解出权重 \(\frac13,\frac23\)、节点 \(\frac12-\frac1{\sqrt6},\frac12+\frac1{2\sqrt6}\)，\(x^3\) 差 \(-\frac1{24\sqrt6}\)，精度只有 2。见 §03.5 追问框。</p>
 <p><b>再追：所以 Gauss 权重就是 \(\frac12\) 吗？</b>只在这题（两点、\([0,1]\)、\(\rho=1\)，且对称）成立：权重和 = 区间长 1、两者相等 → 各 \(\frac12\)。\([-1,1]\) 两点是 \(1,1\)；\([0,1]\) 三点是 \(\frac49,\frac5{18},\frac5{18}\)；带权 \(\rho=x\) 两点是 \(\frac{9\mp\sqrt6}{36}\)。一般只有 \(\sum A_k=\int_a^b\rho\)，没有「权重 = 区间长的一半」这种通式。</p>
+<p><b>追问：§04 的 \(4T_{2n}-T_n\) 是突然冒出来的吗？写错没有？</b>没写错，对任意 \(f\)（甚至不需连续）恒有 \(S(f)=\frac{4T_{2n}-T_n}{3}\)。由 \(T_{2n}=\frac12T_n+\frac h2\sum_{k=1}^nf(m_k)\) 移项即得 \(4T_{2n}-T_n=T_n+2h\sum f(m_k)\)，除以 3 后权重正好变成 \(\frac h6(1,4,2,4,\dots,1)\)。系数 4 的来源：\(T_{2n}\) 误差是 \(T_n\) 的 \(\frac14\)，取组合 \(\alpha T_n+\beta T_{2n}\) 消 \(h^2\) 项得 \(\alpha:/beta=-1:4/)，解出 \(\alpha=-\frac13,\ \beta=\frac43\)，即 \(\frac{4T_{2n}-T_n}{3}\)。见 §04「为什么偏偏是 \(4T_{2n}-T_n\)」框。</p>
 </details>
 
 <h2 id="s4"><span class="no">04</span>复合梯形与复合 Simpson：一个恒等式</h2>
@@ -331,6 +332,16 @@ $$m_k=a+\left(k-\frac12\right)h,\qquad k=1,2,\dots,n.$$
 <p>此时 \(2n\) 等分的节点包含两部分：原节点 \(x_k\) 和新中点 \(m_k\)。把 \(T_{2n}\) 按这两类点拆开：</p>
 $$T_{2n}=\frac h2\left[\frac12f(a)+\sum_{k=1}^{n-1}f(x_k)+\sum_{k=1}^{n}f(m_k)+\frac12f(b)\right]
 =\frac12 T_n+\frac h2\sum_{k=1}^{n}f(m_k).$$
+<div class="exam"><span class="lab">为什么偏偏是 \(4T_{2n}-T_n\)，不是 \(2T_{2n}-T_n\)？——两个理由，不是凭空凑的</span>
+<p><b>① 从目标权重反推。</b>\(2n\) 等分的复合 Simpson（每段 \([x_{k-1},x_k]\) 再剖两半，步长 \(\frac h2\)）按顺序用了节点
+$$a,\ m_1,\ x_1,\ m_2,\ \dots,\ x_{n-1},\ m_n,\ b,$$
+权重模式是 \(\frac h6(1,4,2,4,2,\dots,4,1)\)（端点 1、半网点 4、老内点 2）。而 \(T_{2n}\) 在同一网格上的权重是 \(\frac h2(\frac12,1,1,\dots,1,\frac12)\)，\(T_n\) 只在老节点上有权重 \(h(\frac12,1,\dots,\frac12)\)。逐类对齐相减 \(4T_{2n}-T_n\)：</p>
+$$ \text{端点}:\ 4\cdot\frac h2\cdot\frac12-\frac h2=\frac h2,\qquad
+\text{老内点}:\ 4\cdot\frac h2-h=h,\qquad
+\text{半网点}:\ 4\cdot\frac h2-0=2h.$$
+<p>再除以 3：端点 \(\frac h6\)、老内点 \(\frac h3=2\cdot\frac h6\)、半网点 \(\frac{2h}3=4\cdot\frac h6\)——正好是 \(\frac h6(1,4,2,4,\dots,1)\)，就是 Simpson 权重。所以系数 4 和除数 3 是被目标权重唯一定出来的。</p>
+<p><b>② 从误差抵消看。</b>\(T_n\) 的误差首项是 \(c h^2\)（§05 会推），步长减半后 \(T_{2n}\) 的误差首项是 \(c(\frac h2)^2=\frac14ch^2\)。若取组合 \(\alpha T_n+\beta T_{2n}\)（要 \(\alpha+\beta=1\) 保证常数精确），其误差首项为 \(\left(\alpha+\frac\beta4\right)ch^2\)。令它为零得 \(\alpha=-\frac\beta4\)，配合 \(\alpha+\beta=1\) 解出 \(\alpha=-\frac13,\ \beta=\frac43\)，即 \(\frac{4T_{2n}-T_n}{3}\)。<b>4 就是步长减半后误差缩小的倍数 \((\frac{h}{h/2})^2=4\)。</b></p>
+</div>
 <p>移项：\(\frac h2\sum f(m_k)=T_{2n}-\frac12T_n\)。现在计算 \(4T_{2n}-T_n\)：</p>
 $$4T_{2n}-T_n=4\left(\frac12T_n+\frac h2\sum_{k=1}^nf(m_k)\right)-T_n
 =T_n+2h\sum_{k=1}^nf(m_k).$$

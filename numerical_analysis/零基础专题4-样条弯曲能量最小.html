@@ -87,6 +87,13 @@ details.check{margin:16px 0;border:1px solid #cfe2dc;border-radius:10px;backgrou
 details.check summary{cursor:pointer;padding:10px 0;font-weight:650;color:var(--accent);font-size:14px}
 details.check .ans{padding:2px 0 12px;border-top:1px dashed #cfe2dc;font-size:14.2px}
 details.check .ans p{margin:8px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:10px 0 6px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--blue);list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.2px;margin:5px 0;line-height:1.75}
 .box{border:1px solid var(--line);background:var(--sheet);border-radius:10px;padding:12px 16px;margin:14px 0}
 .box h3{margin:0 0 6px;font-size:15px}
 small.src{font-size:12.5px;color:var(--muted)}
@@ -153,15 +160,81 @@ $$S'(x)=\frac{M_1}{2h}x^2+A,\qquad S(x)=\frac{M_1}{6h}x^3+Ax+B.$$
 <p>用 \(S(0)=y_0\) 得 \(B=y_0\)；用 \(S(h)=y_1\) 得 \(\frac{M_1h^2}{6}+Ah+y_0=y_1\)，解得 \(A=\frac{y_1-y_0}{h}-\frac{M_1h}{6}\)。于是右端导数</p>
 $$S'(h^-)=\frac{M_1h}{2}+\frac{y_1-y_0}{h}-\frac{M_1h}{6}
 =\frac{y_1-y_0}{h}+\frac{M_1h}{3}.$$
-<p><b>再看 \([h,2h]\)：</b>\(S''(x)=\frac{M_1}{h}(2h-x)\)。同样积分（或把上一段左右镜像）可得左端导数</p>
+<p><b>再看 \([h,2h]\)：</b>这一段 \(S''(x)=\frac{M_1}{h}(2h-x)\)（从 \(x=h\) 的 \(M_1\) 线性降到 \(x=2h\) 的 0）。直接积分也能算，但用左右对称更快、更好记。</p>
+
+<h3>左右对称速记：\(S'(h^+)\) 怎么一眼写出来</h3>
+<div class="exam"><span class="lab">镜像法：把右段翻回左段</span>
+<p>在 \([h,2h]\) 上令 \(u=2h-x\in[0,h]\)，定义镜像函数 \(\widetilde S(u)=S(2h-u)\)。求导两次：</p>
+$$\widetilde S''(u)=S''(2h-u)=\frac{M_1}{h}u,$$
+<p>这和左段 \([0,h]\) 上的 \(S''(x)=\frac{M_1}{h}x\) 完全一样。端点值变成 \(\widetilde S(0)=S(2h)=y_2\)、\(\widetilde S(h)=S(h)=y_1\)。所以 \(\widetilde S\) 就是「左段公式里把 \(y_0\) 换成 \(y_2\)、\(y_1\) 保留」的同一个问题，直接把上面的 \(S'(h^-)\) 公式套过来：</p>
+$$\widetilde S'(h^-)=\frac{y_1-y_2}{h}+\frac{M_1h}{3}.$$
+<p>而链式法则给 \(\widetilde S'(u)=-S'(2h-u)\)，令 \(u=h\) 得 \(\widetilde S'(h^-)=-S'(h^+)\)，因此</p>
 $$S'(h^+)=\frac{y_2-y_1}{h}-\frac{M_1h}{3}.$$
+</div>
+<p><b>口诀（只记左段一条公式，右段由镜像得出）：</b>在区间 \([x_{i-1},x_i]\) 上（宽 \(h\)，割线斜率 \(\frac{y_i-y_{i-1}}h\)，两端弯矩 \(M_{i-1},M_i\)），</p>
+$$S'(x_{i-1}^+)=\frac{y_i-y_{i-1}}h-\frac h6\bigl(2M_{i-1}+M_i\bigr),\qquad
+S'(x_i^-)=\frac{y_i-y_{i-1}}h+\frac h6\bigl(M_{i-1}+2M_i\bigr).$$
+<p><b>怎么记：</b>「割线斜率 \(\pm\ \frac h6\times\)（靠近这一端自己的弯矩 \(\times2\) \(+\) 另一端弯矩 \(\times1\)）」；在区间<b>左端取负号</b>、<b>右端取正号</b>。两条式互为镜像：左右翻转时 y 差反号、M 项变号。在三节点例子里取 h=1、\(M_0=0\)，就是 \(\frac{y_1-y_0}{h}+\frac{M_1h}{3}\) 与 \(\frac{y_2-y_1}{h}-\frac{M_1h}{3}\)。</p>
+
 <p>因为 \(S\in C^2\) 特别连着 \(S'\) 在 \(x=h\) 连续，令两者相等：</p>
 $$\frac{y_1-y_0}{h}+\frac{M_1h}{3}=\frac{y_2-y_1}{h}-\frac{M_1h}{3}
 \Rightarrow \frac{2M_1h}{3}=\frac{y_0-2y_1+y_2}{h}
 \Rightarrow 4M_1=\frac{6}{h^2}(y_0-2y_1+y_2).$$
-<p>这就是三节点（自然边界）的三弯矩方程。一般 \(n+1\) 个节点时就是每条内部节点一条：</p>
-$$M_{i-1}+4M_i+M_{i+1}=\frac{6}{h^2}(y_{i-1}-2y_i+y_{i+1}),\qquad i=1,\dots,n-1,$$
-<p>再配两个边界条件（自然：\(M_0=M_n=0\)）；解出全部 \(M_i\) 后，每段的 \(S\) 由 \(S''\) 线性插值再积分两次得到。本题只有 \(M_1\) 一个未知量。</p>
+
+<h3>一般 \(n+1\) 个节点：三弯矩方程的完整推导</h3>
+<p>设节点 \(x_0&lt;x_1&lt;\cdots&lt;x_n\)，取等距步长 \(h=\frac{b-a}{n}\)，已知 \(y_i=f(x_i)\)，记 \(M_i=S''(x_i)\)（共 \(n+1\) 个未知量）。思路：<b>每段 \(S''\) 由两端弯矩线性插值 → 积分两次用 \(y_{i-1},y_i\) 定常数 → 在内部节点令左右两段的 \(S'\) 相等</b>。</p>
+
+<p><b>第 1 步：写每段的 \(S''\)。</b>在 \([x_{i-1},x_i]\) 上 \(S''\) 是一次函数，从 \(M_{i-1}\) 线性变到 \(M_i\)：</p>
+$$S''(x)=M_{i-1}\frac{x_i-x}{h}+M_i\frac{x-x_{i-1}}{h}.$$
+
+<p><b>第 2 步：积分两次，用端点函数值定常数。</b>令 \(t=x-x_{i-1}\in[0,h]\)，则 \(S''(x)=M_{i-1}+\frac{M_i-M_{i-1}}{h}t\)，逐次积分：</p>
+$$S'(x)=M_{i-1}t+\frac{M_i-M_{i-1}}{2h}t^2+B_i,$$
+$$S(x)=y_{i-1}+\frac{M_{i-1}}{2}t^2+\frac{M_i-M_{i-1}}{6h}t^3+B_i t.$$
+<p>（积分常数已用 \(S(x_{i-1})=y_{i-1}\) 定好，\(B_i\) 待定。）令 \(t=h\) 并要求 \(S(x_i)=y_i\)：</p>
+$$y_i-y_{i-1}=\frac{M_{i-1}h^2}{2}+\frac{(M_i-M_{i-1})h^2}{6}+B_i h
+=\frac{h^2}{6}\bigl(2M_{i-1}+M_i\bigr)+B_i h,$$
+$$\Rightarrow\quad B_i=\frac{y_i-y_{i-1}}{h}-\frac h6\bigl(2M_{i-1}+M_i\bigr).$$
+
+<p><b>第 3 步：取每段两端的导数。</b>在 \(S'(x)\) 中令 \(t=0\)（左端）和 \(t=h\)（右端）：</p>
+$$S'(x_{i-1}^+)=B_i=\frac{y_i-y_{i-1}}{h}-\frac h6\bigl(2M_{i-1}+M_i\bigr),$$
+$$S'(x_i^-)=B_i+\frac{M_{i-1}h}{2}+\frac{(M_i-M_{i-1})h}{2}
+=\frac{y_i-y_{i-1}}{h}+\frac h6\bigl(M_{i-1}+2M_i\bigr).$$
+<p>（第二个等号也可直接由镜像法得到，与上面的口诀一致。）</p>
+
+<p><b>第 4 步：内部节点处 \(S'\) 连续。</b>对 \(i=1,\dots,n-1\)，左段（区间 \(i\)）在右端 \(x_i^-\) 的导数 \(=\) 右段（区间 \(i+1\)）在左端 \(x_i^+\) 的导数：</p>
+$$\frac{y_i-y_{i-1}}{h}+\frac h6\bigl(M_{i-1}+2M_i\bigr)
+=\frac{y_{i+1}-y_i}{h}-\frac h6\bigl(2M_i+M_{i+1}\bigr).$$
+<p>把两个含 M 的项移到左边、y 项移到右边：</p>
+$$\frac h6\bigl(M_{i-1}+4M_i+M_{i+1}\bigr)
+=\frac{y_{i+1}-2y_i+y_{i-1}}{h},$$
+<p>两边乘 \(\frac6h\)：</p>
+$$\boxed{\,M_{i-1}+4M_i+M_{i+1}
+=\frac{6}{h^2}\bigl(y_{i-1}-2y_i+y_{i+1}\bigr),\qquad i=1,\dots,n-1\,}.$$
+
+<p><b>第 5 步：配边界条件，数一数方程个数。</b>未知量 \(M_0,\dots,M_n\) 共 \(n+1\) 个；方程有内部 \(n-1\) 条 \(+\) 两条边界 \(=n+1\) 条。两种常见边界：</p>
+<ul>
+<li><b>自然边界（第二型）：</b>\(M_0=M_n=0\)（本题 Q7 用这个）。代进方程后只剩 \(M_1,\dots,M_{n-1}\) 共 \(n-1\) 个未知量，矩阵是三对角：主对角线 4、次对角线 1。对 \(n=2\) 只剩 \(4M_1=\frac{6}{h^2}(y_0-2y_1+y_2)\)，就是上面的结果。</li>
+<li><b>给定端点一阶导（第一型）：</b>直接用第 3 步的端点导数公式：由 \(S'(x_0^+)=y_0'\) 与 \(S'(x_n^-)=y_n'\) 得
+$$2M_0+M_1=\frac6h\Bigl(\frac{y_1-y_0}{h}-y_0'\Bigr),\qquad
+M_{n-1}+2M_n=\frac6h\Bigl(y_n'-\frac{y_n-y_{n-1}}{h}\Bigr).$$
+和内部方程合起来，矩阵仍是三对角，只是首末行的对角线变成 2（2026 测试里"给端点函数值+一阶导、求三弯矩方程系数矩阵"考的就是这两条）。</li>
+</ul>
+<p><b>解出来之后：</b>每段的 \(S(x)\) 把解出的 \(M_{i-1},M_i\) 代回第 2 步的多项式即可，或用标准分段公式</p>
+$$S(x)=M_{i-1}\frac{(x_i-x)^3}{6h}+M_i\frac{(x-x_{i-1})^3}{6h}
++\Bigl(\frac{y_{i-1}}{h}-\frac{M_{i-1}h}{6}\Bigr)(x_i-x)+\Bigl(\frac{y_i}{h}-\frac{M_i h}{6}\Bigr)(x-x_{i-1}).$$
+<p><b>唯一性：</b>矩阵严格对角占优（对角 4 两侧绝对值之和 2；边界行对角 2 或 1 也占优），所以三弯矩方程组的解存在唯一，样条也就唯一。</p>
+
+<p><b>不等距节点（选读）：</b>若 \(h_i=x_i-x_{i-1}\) 不相等，同一套「每段积分两次 + 内部导数连续」给出</p>
+$$h_{i-1}M_{i-1}+2(h_{i-1}+h_i)M_i+h_iM_{i+1}
+=6\Bigl(\frac{y_{i+1}-y_i}{h_i}-\frac{y_i-y_{i-1}}{h_{i-1}}\Bigr),\qquad i=1,\dots,n-1.$$
+<p>令 \(h_{i-1}=h_i=h\) 就退回等距公式 \(h(M_{i-1}+4M_i+M_{i+1})=\frac6h(y_{i-1}-2y_i+y_{i+1})\)，两边除 h 即上面的式子。</p>
+
+<details class="qa">
+<summary>问题卡 · 怎么用左右对称记 S′(h⁺)？n+1 个节点的三弯矩方程怎么推？</summary>
+<p><b>问：</b>专题 4 里 \(S'(h^+)=\frac{y_2-y_1}h-\frac{M_1h}3\) 是怎么"左右镜像"一下得来的？\(n+1\) 个节点的三弯矩方程又是怎么推的？</p>
+<p><b>答：</b>在 \([h,2h]\) 上令 \(u=2h-x\)、\(\widetilde S(u)=S(2h-u)\)，则 \(\widetilde S''(u)=M_1u/h\)，与左段同形，端点从 \((y_0,y_1)\) 换成 \((y_2,y_1)\)；套左段公式得 \(\widetilde S'(h^-)=\frac{y_1-y_2}h+\frac{M_1h}3\)，而 \(S'(h^+)=-\widetilde S'(h^-)=\frac{y_2-y_1}h-\frac{M_1h}3\)。口诀：「割线斜率 ± h/6 ×(本端弯矩×2＋他端弯矩×1)，左端取−、右端取+」。一般 \(n+1\) 节点：每段 \(S''=M_{i-1}\frac{x_i-x}h+M_i\frac{x-x_{i-1}}h\)，积分两次用 \(y_{i-1},y_i\) 定常数得 \(B_i=\frac{y_i-y_{i-1}}h-\frac h6(2M_{i-1}+M_i)\)，从而 \(S'(x_{i-1}^+)=B_i\)、\(S'(x_i^-)=\frac{y_i-y_{i-1}}h+\frac h6(M_{i-1}+2M_i)\)；内部节点令两者相等即 \(M_{i-1}+4M_i+M_{i+1}=\frac6{h^2}(y_{i-1}-2y_i+y_{i+1})\)（i=1..n−1），配两条边界（自然 M0=Mn=0 或一阶导边界）。详见 §02 的两小节。</p>
+</details>
+
 <div class="box"><h3>例：写出 2025 Q7 的三次样条</h3>
 <p>节点 \(0,1,2\)，\(y_0=0,y_1=1,y_2=0\)，\(h=1\)。三弯矩方程：</p>
 $$4M_1=\frac{6}{1^2}(0-2\cdot1+0)=-12\Rightarrow M_1=-3,\qquad M_0=M_2=0.$$
@@ -169,7 +242,7 @@ $$4M_1=\frac{6}{1^2}(0-2\cdot1+0)=-12\Rightarrow M_1=-3,\qquad M_0=M_2=0.$$
 $$S(x)=-\frac12x^3+\frac32x.$$
 <p>在 \([1,2]\) 上 \(S''(x)=-3(x-2)\)（从 \(x=1\) 的 \(-3\) 线性到 \(x=2\) 的 0），同样积分或用对称性：</p>
 $$S(x)=-\frac12(2-x)^3+\frac32(2-x).$$
-<p>检查：\(S(0)=0,S(1)=1,S(2)=0\)；\(S''(0)=0,S''(2)=0\)；\(S''(1^-)=-3=S''(1^+)\)；\(S'(1^-)=\frac32=S'(1^+)\)。完全符合自然三次样条定义。</p></div>
+<p>检查：\(S(0)=0,S(1)=1,S(2)=0\)；\(S''(0)=0,S''(2)=0\)；\(S''(1^-)=-3=S''(1^+)\)；\(S'(1^-)=0=S'(1^+)\)。完全符合自然三次样条定义。</p></div>
 
 <h2 id="s3"><span class="no">03</span>「弯曲能量」是什么？为什么它重要</h2>
 <div class="def"><span class="lab">定义 · 弯曲能量</span>
@@ -268,7 +341,7 @@ J(S)=\int_0^{2h}(S'')^2dx=\frac{3\Delta^2}{2h^3}.$$
 
 
 <footer>
-<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>返回 <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · 下一站 <a href="./零基础专题5-Jacobi与Gauss-Seidel迭代.html">Z5 Jacobi 与 Gauss–Seidel 迭代</a> · <a href="./index.html">数值分析索引</a></p>
+<p>校验：本页的公式与数值结论由 <code>verify_na_zero.js</code>、<code>verify_z4_three_moment.js</code> 与 <code>verify_formulas.js</code> 核对；页面零依赖，公式渲染需联网。若公式未渲染，文字与折叠答案仍完整。</p><p>返回 <a href="./零基础专题0-2025八题学习路线.html">零基础路线</a> · 下一站 <a href="./零基础专题5-Jacobi与Gauss-Seidel迭代.html">Z5 Jacobi 与 Gauss–Seidel 迭代</a> · <a href="./index.html">数值分析索引</a></p>
 </footer>
 
 </div>

@@ -10,6 +10,7 @@
     02 嵌套球 → Cauchy 列：x_j=x_{j−1}+(r_{j−1}/2)v_j，r_j=r_{j−1}/4 ⇒ d(x_j,x_{j−1})+r_j=3/4·r_{j−1}<r_{j−1}；
        极限 x* 满足 ‖x_k−x*‖ ≤ (2/3)r_k < r_k。
     03 Riesz 引理：M={z=0}，y=(0,0,1)，m0=(δ,0,0)，x=(y−m0)/‖y−m0‖，ρ=dist(x,M)=1/√(1+δ²)。
+       主角是开球 B(x,1−ε)：ρ>1−ε ⇔ 整个开球与 M 不相交；点线圈是临界球 B(x,ρ)，左下截面图放大 ρ−(1−ε) 的间隙。
   读数闸门：verify_readout_fa_z1l.js（vm + DOM 桩，独立重算，退出码 0 = 通过）。
   约定：3D 用正交投影 e1=(cos az, sin az, 0)，e2=(−sin az sin el, cos az sin el, cos el)，e3=e1×e2（朝向观察者）。
 -->
@@ -150,20 +151,21 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <div class="lab">
 <div class="lab-head"><span class="no">实验 03</span><span class="t">\(M=\{z=0\}\)，\(y=(0,0,1)\)，近邻点 \(m_0=(\delta,0,0)\)，\(x=\dfrac{y-m_0}{\|y-m_0\|}\)</span></div>
-<p class="lab-sub">灰格是子空间 \(M\)（平面 \(z=0\)），灰圈是单位球。黄点是 \(y\)，橙点是 \(m_0\)（\(M\) 中"近似最近点"，偏离垂足 \(\delta\)），蓝点 \(x\) 是 \(y-m_0\) 方向上的单位向量；蓝线段是 \(x\) 到 \(M\) 的距离 \(\rho\)。</p>
+<p class="lab-sub">灰格是子空间 \(M\)（平面 \(z=0\)），灰圈是单位球。黄点 \(y\)，橙点 \(m_0\in M\)（偏离垂足 \(\delta\)），蓝点 \(x=\frac{y-m_0}{\|y-m_0\|}\) 在单位球面上。<strong>蓝球是开球 \(B(x,1-\varepsilon)\)</strong>（虚线边界 = 边界不算），琥珀点线圈是临界球 \(B(x,\rho)\)（\(\rho=\operatorname{dist}(x,M)\)，恰好与 \(M\) 相切）；左下角截面图把"球与 \(M\) 之间那条空隙"放大来看。</p>
 <canvas id="cv-riesz" width="600" height="420"></canvas>
 <div class="ctrls">
  <div class="ctrl"><label>偏差 δ（m₀ 偏离垂足）</label><input type="range" id="s-del" min="0" max="0.9" step="0.05" value="0.35"><span class="nm" id="v-del"></span></div>
- <div class="ctrl"><label>阈值参数 ε</label><input type="range" id="s-rie-eps" min="0.05" max="0.6" step="0.05" value="0.2"><span class="nm" id="v-rie-eps"></span></div>
+ <div class="ctrl"><label>阈值参数 ε（球半径 1−ε）</label><input type="range" id="s-rie-eps" min="0.05" max="0.6" step="0.05" value="0.2"><span class="nm" id="v-rie-eps"></span></div>
 </div>
 <div class="readouts">
  <div class="ro"><span class="k">d = dist(y, M)</span><span class="v" id="ro-rie-d">—</span></div>
  <div class="ro"><span class="k">‖y − m₀‖ = √(1 + δ²)</span><span class="v" id="ro-rie-nm">—</span></div>
  <div class="ro"><span class="k">ρ = dist(x, M) = 1/√(1 + δ²)</span><span class="v" id="ro-rie-rho">—</span></div>
- <div class="ro"><span class="k">阈值 1 − ε</span><span class="v" id="ro-rie-th">—</span></div>
+ <div class="ro"><span class="k">开球半径 r = 1 − ε</span><span class="v" id="ro-rie-th">—</span></div>
+ <div class="ro"><span class="k">空隙 ρ − r（&gt;0 ⇔ 球不碰 M）</span><span class="v" id="ro-rie-gap">—</span></div>
  <div class="ro"><span class="k">检验 ρ &gt; 1 − ε（Riesz 结论）</span><span class="v" id="ro-rie-ok">—</span></div>
 </div>
-<p class="hint">对应 Z1 定理 4.4：只要 \(M\) 是真闭子空间，总能把 \(y-m_0\) 归一化成单位向量 \(x\)，使 \(\operatorname{dist}(x,M)=d/\|y-m_0\|\) 任意接近 1。这里 \(d=1\) 固定，\(\delta\) 就是"近似最近点选得有多准"：\(\delta\to0\) 时 \(\rho\to1\)；\(\delta\) 变大（最近点选得糙）\(\rho\) 就掉下来。用 \(\varepsilon\) 滑杆看阈值 \(1-\varepsilon\) 怎么卡住 \(\delta\) 的上限。</p>
+<p class="hint">对应 Z1 定理 4.4（Riesz 引理）的<strong>开球版</strong>：结论 \(\operatorname{dist}(x,M)&gt;1-\varepsilon\) 就是说<em>存在单位向量 \(x\)，使开球 \(B(x,1-\varepsilon)\) 与 \(M\) 不相交</em>。这里 \(d=1\) 固定，\(\delta\) 是"近似最近点 \(m_0\) 选得有多准"：\(\delta\to0\) 时 \(\rho\to1\)，球能放到接近满半径；\(\delta\) 大（最近点选得糙）\(\rho\) 掉下来，球就放不下。\(\varepsilon\) 滑杆控制球半径 \(1-\varepsilon\)：\(\varepsilon\) 越小要求的球越大、越难与 \(M\) 不交；临界条件 \(\delta=\sqrt{1/(1-\varepsilon)^2-1}\)。</p>
 </div>
 
 <h2 id="how"><span class="no">04</span>怎么读这三张图（与 Z1 的对应）</h2>
@@ -171,10 +173,10 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <tr><th style="border:1px solid var(--line);padding:5px 8px;text-align:left;background:var(--card)">实验</th><th style="border:1px solid var(--line);padding:5px 8px;text-align:left;background:var(--card)">你看到的</th><th style="border:1px solid var(--line);padding:5px 8px;text-align:left;background:var(--card)">Z1 里的哪一步</th></tr>
 <tr><td style="border:1px solid var(--line);padding:5px 8px">01 覆盖</td><td style="border:1px solid var(--line);padding:5px 8px"><strong>球心是取出来的</strong>：按格点放；球半径决定格距；球心数有限</td><td style="border:1px solid var(--line);padding:5px 8px">定理 4.2 全有界 → 相对列紧；Riesz 引理说明无穷维失败</td></tr>
 <tr><td style="border:1px solid var(--line);padding:5px 8px">02 嵌套</td><td style="border:1px solid var(--line);padding:5px 8px"><strong>列是球心走出来的</strong>：每步进一半、半径缩 1/4，球套球</td><td style="border:1px solid var(--line);padding:5px 8px">定理 5.2 Baire 的取球；Cauchy 列 → 完备 → 极限</td></tr>
-<tr><td style="border:1px solid var(--line);padding:5px 8px">03 距离</td><td style="border:1px solid var(--line);padding:5px 8px"><strong>球心性质</strong>：单位向量到子空间的距离只由方向决定</td><td style="border:1px solid var(--line);padding:5px 8px">定理 4.4 Riesz；推论"无穷维单位球不列紧"</td></tr>
+<tr><td style="border:1px solid var(--line);padding:5px 8px">03 距离</td><td style="border:1px solid var(--line);padding:5px 8px"><strong>开球不碰 \(M\)</strong>：单位向量到子空间的距离只由方向决定；\(B(x,1-\varepsilon)\) 整个悬在 \(M\) 上方，点线圈 \(B(x,\rho)\) 恰好相切</td><td style="border:1px solid var(--line);padding:5px 8px">定理 4.4 Riesz（开球版）；推论"无穷维单位球不列紧"</td></tr>
 </table>
 
-<div class="note a"><p style="margin:0"><strong>三句要记：</strong>① <em>有限维里球能盖住有界集</em>（球心可以取格点，个数有限）；② <em>嵌套球不是空题</em>——球套球 + 半径→0 就造出一个 Cauchy 列，极限被所有闭球夹住；③ <em>离得远靠"方向"不靠"长度"</em>——Riesz 引理里 ∥x∥ 被归一到 1，剩下的只是"选个角度"。</p></div>
+<div class="note a"><p style="margin:0"><strong>三句要记：</strong>① <em>有限维里球能盖住有界集</em>（球心可以取格点，个数有限）；② <em>嵌套球不是空题</em>——球套球 + 半径→0 就造出一个 Cauchy 列，极限被所有闭球夹住；③ <em>离得远靠"方向"不靠"长度"</em>——Riesz 引理把 \(\|x\|\) 归一到 1 后，说的就是"单位球面上能放下一个半径为 \(1-\varepsilon\) 的开球，且整个球不碰 \(M\)"；\(\varepsilon\) 多小都行，只是 \(m_0\) 要选得更贴近垂足。</p></div>
 
 <div class="note b"><p style="margin:0"><strong>定理 4.3 的证明</strong>（对角线逐点抽子列 + 3ε 三明治）已并入 <a href="零基础专题1-距离空间与Banach空间.html#aa-lab">FA-Z1 页 §04 的实验台</a>。</p></div>
 
@@ -400,38 +402,161 @@ function drawNest(){
 }
 $("s-k").addEventListener("input", function(){ C2.k=Math.round(clamp(parseFloat(this.value),1,8)); $("v-k").textContent="k = "+C2.k; drawNest(); });
 
-/* ================== 实验 03 · Riesz 引理 ================== */
+/* ================== 实验 03 · Riesz 引理：开球 B(x,1−ε) 与 M 不交 ================== */
 const C3 = { del:0.35, eps:0.2 };
+/* 03 用低仰角独立相机：M（平面 z=0）几乎侧看，竖直方向就是到 M 的方向，
+   于是屏幕上"球底 → 垂足"的间隙就是真实余量 ρ−r，球是否碰 M 一眼可见 */
+const CAM3 = makeCam(0.62, 0.17);
+const CX3=300, CY3=270, SC3=118;
+function p3(p){ const q=CAM3(p); return { x:CX3+q.x*SC3, y:CY3-q.y*SC3, d:q.d }; }
+
 function drawRiesz(){
   const ctx=$("cv-riesz").getContext("2d");
   ctx.clearRect(0,0,600,420); ctx.fillStyle="#fbfcff"; ctx.fillRect(0,0,600,420);
-  /* 平面 M: z=0 网格 */
-  for(let t=-1.2;t<=1.201;t+=0.4){
-    line3(ctx,[t,-1.2,0],[t,1.2,0],"#dbe0f0",1);
-    line3(ctx,[-1.2,t,0],[1.2,t,0],"#dbe0f0",1);
+
+  /* --- 本题的 3D 小工具（相机 p3） --- */
+  function seg(a,b,color,w,dash){
+    const A=p3(a), B=p3(b);
+    ctx.save(); ctx.strokeStyle=color; ctx.lineWidth=w||1.2; if(dash) ctx.setLineDash(dash);
+    ctx.beginPath(); ctx.moveTo(A.x,A.y); ctx.lineTo(B.x,B.y); ctx.stroke(); ctx.restore();
   }
-  greatCircle(ctx,0,"#b9c0dd",80); greatCircle(ctx,1,"#c8cfe6",80); greatCircle(ctx,2,"#c8cfe6",80);
-  sphereOutline(ctx,[0,0,0],1,"#9aa6d0",null,1.3);
+  function dot(a,color,r){
+    const A=p3(a); ctx.save(); ctx.fillStyle=color;
+    ctx.beginPath(); ctx.arc(A.x,A.y,r||3,0,Math.PI*2); ctx.fill(); ctx.restore();
+  }
+  function ring(c,rad,color,w,dash,fill){
+    const A=p3(c), R=rad*SC3; if(R<=0.4) return;
+    ctx.save();
+    if(fill){ ctx.fillStyle=fill; ctx.beginPath(); ctx.arc(A.x,A.y,R,0,Math.PI*2); ctx.fill(); }
+    if(color){ ctx.strokeStyle=color; ctx.lineWidth=w||1; if(dash) ctx.setLineDash(dash);
+      ctx.beginPath(); ctx.arc(A.x,A.y,R,0,Math.PI*2); ctx.stroke(); }
+    ctx.restore();
+  }
+  function loop3(pts,color,w){
+    ctx.save(); ctx.beginPath();
+    for(let i=0;i<pts.length;i++){ const q=p3(pts[i]); if(i===0) ctx.moveTo(q.x,q.y); else ctx.lineTo(q.x,q.y); }
+    ctx.closePath(); ctx.strokeStyle=color; ctx.lineWidth=w||1; ctx.stroke(); ctx.restore();
+  }
+
+  /* 子空间 M: z=0 —— 网格 + 边框 */
+  for(let t=-1.2;t<=1.201;t+=0.4){
+    seg([t,-1.2,0],[t,1.2,0],"#e1e6f3",1);
+    seg([-1.2,t,0],[1.2,t,0],"#e1e6f3",1);
+  }
+  seg([-1.2,-1.2,0],[1.2,-1.2,0],"#b9c0dd",1.2);
+  seg([1.2,-1.2,0],[1.2,1.2,0],"#b9c0dd",1.2);
+  seg([1.2,1.2,0],[-1.2,1.2,0],"#b9c0dd",1.2);
+  seg([-1.2,1.2,0],[-1.2,-1.2,0],"#b9c0dd",1.2);
+
+  /* 单位球 S²：只画落在 M 上的大圆 + 轮廓（低仰角下竖大圆太抢眼） */
+  (function(){
+    const pts=[];
+    for(let i=0;i<72;i++){ const t=i/72*Math.PI*2; pts.push([Math.cos(t),Math.sin(t),0]); }
+    loop3(pts,"#cdd4e8",1);
+  })();
+  /* 单位球轮廓只画 z≥0 的上半（下半在 M 下方，画全圈反而喧宾夺主） */
+  (function(){
+    const C=p3([0,0,0]);
+    ctx.save(); ctx.strokeStyle="#9aa6d0"; ctx.lineWidth=1.3;
+    ctx.beginPath(); ctx.arc(C.x, C.y, SC3, Math.PI, Math.PI*2); ctx.stroke(); ctx.restore();
+  })();
+
   const dl=C3.del, eps=C3.eps;
-  const y=[0,0,1], m0=[dl,0,0], w=[y[0]-m0[0], y[1]-m0[1], y[2]-m0[2]];
-  const nw=Math.hypot(w[0],w[1],w[2]);
-  const x=[w[0]/nw, w[1]/nw, w[2]/nw];
-  const foot=[x[0], x[1], 0];
-  /* 线段 y→m0 与 y 到垂足 */
-  line3(ctx, y, m0, "rgba(154,107,31,.85)", 1.5, [5,3]);
-  line3(ctx, x, foot, "#3d4fa3", 2.2);
-  line3(ctx, [0,0,0], y, "rgba(120,130,160,.5)", 1, [2,3]);
-  dot3(ctx, y, "#c9a227", 4); dot3(ctx, m0, "#c86428", 4); dot3(ctx, x, "#3d4fa3", 4.2); dot3(ctx, foot, "#7a86b8", 3);
-  label(ctx,"y", px(y).x+8, px(y).y-6, "#9a6b1f", 11.5);
-  label(ctx,"m₀", px(m0).x-6, px(m0).y+12, "#9a6b1f", 11.5);
-  label(ctx,"x", px(x).x+8, px(x).y+8, "#3d4fa3", 11.5);
-  label(ctx,"M", 14, 22, "#5a6078", 11.5);
-  const d=1, nm=Math.sqrt(1+dl*dl), rho=1/nm, th=1-eps;
-  $("ro-rie-d").textContent = fmt(d,3);
-  $("ro-rie-nm").textContent = fmt(nm,4);
+  const y=[0,0,1], m0=[dl,0,0], w=[-dl,0,1];
+  const nw=Math.sqrt(1+dl*dl);
+  const x=[w[0]/nw, 0, w[2]/nw];          /* = (−δ,0,1)/√(1+δ²) ∈ S² */
+  const foot=[x[0],0,0];                  /* x 在 M 上的垂足 */
+  const rho=x[2];                         /* = 1/√(1+δ²) = dist(x,M) */
+  const r=1-eps;                          /* 开球半径 */
+  const gap=rho-r;                        /* 余量：>0 ⇔ 开球与 M 不相交 */
+  const clear=gap>1e-12;
+
+  /* 临界球 B(x,ρ)：点线圈，恰好与 M 相切（闭球只在垂足处触 M） */
+  ring(x, rho, "rgba(154,107,31,.6)", 1.1, [2,4]);
+  /* 开球 B(x,r)：虚线轮廓（开球边界不算）+ 半透明填充 */
+  ring(x, r, clear?"#3d4fa3":"#b04a2f", 1.9, [6,4], clear?"rgba(61,79,163,.15)":"rgba(176,74,47,.15)");
+  /* 水平赤道圈：给球一点立体感 */
+  (function(){
+    const pts=[];
+    for(let i=0;i<56;i++){ const t=i/56*Math.PI*2; pts.push([x[0]+r*Math.cos(t), r*Math.sin(t), x[2]]); }
+    loop3(pts, clear?"rgba(61,79,163,.48)":"rgba(176,74,47,.48)", 1.1);
+  })();
+
+  /* 球底、垂足、余量段 */
+  const bot=[x[0],0,x[2]-r];
+  seg(x, bot, "rgba(61,79,163,.62)", 1.3, [3,3]);          /* 半径段 x → 球底 */
+  seg(bot, foot, clear?"#9a6b1f":"#b04a2f", 2.6);           /* 余量段 球底 → M */
+  seg(y, m0, "rgba(154,107,31,.85)", 1.5, [5,3]);           /* 向量 y−m0 */
+  seg([0,0,0], y, "rgba(120,130,160,.5)", 1, [2,3]);        /* 半径 Oy */
+
+  dot(y,"#c9a227",4.2); dot(m0,"#c86428",4); dot(x,"#3d4fa3",4.4);
+  dot(foot,"#7a86b8",3); dot(bot, clear?"#9a6b1f":"#b04a2f", 2.8);
+
+  /* 标注 */
+  const Py=p3(y), Pm=p3(m0), Px=p3(x), Pf=p3(foot);
+  label(ctx,"y", Py.x+8, Py.y-8, "#9a6b1f", 11.5);
+  label(ctx,"m₀", Pm.x-2, Pm.y+14, "#9a6b1f", 11.5, "center");
+  label(ctx,"x", Px.x-12, Px.y-4, "#3d4fa3", 11.5, "right");
+  label(ctx,"垂足", Pf.x+8, Pf.y+10, "#5f6b96", 10.5);
+  label(ctx,(clear? "空隙 ρ−r = " : "球底沉入 M ")+fmt(Math.abs(gap),3), 14, 40, clear?"#9a6b1f":"#b04a2f", 10.5);
+
+  label(ctx,"M = {z = 0}（闭子空间）", 14, 22, "#5a6078", 11.5);
+  label(ctx,"开球 B(x, 1−ε)", 402, 22, clear?"#3d4fa3":"#b04a2f", 12);
+  label(ctx, clear? "✓ 整个球与 M 不相交" : "✗ 球穿过 M", 402, 41, clear?"#3d4fa3":"#b04a2f", 11.5);
+  label(ctx,"点线圈：临界球 B(x, ρ)", 402, 59, "#9a6b1f", 10.5);
+
+  /* —— 左下角截面图（过 x 与法向的平面 u–z）：精确看球与 M 的间隙 —— */
+  (function(){
+    const bx=14, by=272, bw=196, bh=136;
+    ctx.save();
+    ctx.fillStyle="#ffffff"; ctx.fillRect(bx,by,bw,bh);
+    ctx.beginPath(); ctx.rect(bx,by,bw,bh); ctx.clip();
+    const ox=bx+104, oy=by+112, k=42;                 /* 单位长度 42px；M 是水平线 z=0 */
+    const P2=function(u,v){ return { x:ox+u*k, y:oy-v*k }; };
+    function dot2(p,color,rd){ ctx.save(); ctx.fillStyle=color; ctx.beginPath(); ctx.arc(p.x,p.y,rd,0,Math.PI*2); ctx.fill(); ctx.restore(); }
+    /* M 直线 */
+    ctx.save(); ctx.strokeStyle="#9aa6d0"; ctx.lineWidth=1.3;
+    ctx.beginPath(); ctx.moveTo(bx,oy); ctx.lineTo(bx+bw,oy); ctx.stroke(); ctx.restore();
+    /* 单位圆（截面里单位球就是单位圆；只画 M 上方的上半） */
+    ctx.save(); ctx.strokeStyle="#cdd4e8"; ctx.lineWidth=1;
+    ctx.beginPath(); ctx.arc(ox,oy,k,Math.PI,Math.PI*2); ctx.stroke(); ctx.restore();
+    const Y2=P2(0,1), M2=P2(dl,0), X2=P2(x[0],x[2]), F2=P2(x[0],0);
+    /* 临界球（点线） */
+    ctx.save(); ctx.strokeStyle="rgba(154,107,31,.6)"; ctx.lineWidth=1; ctx.setLineDash([2,3]);
+    ctx.beginPath(); ctx.arc(X2.x,X2.y,rho*k,0,Math.PI*2); ctx.stroke(); ctx.restore();
+    /* 开球（虚线 + 填充） */
+    ctx.save();
+    ctx.beginPath(); ctx.arc(X2.x,X2.y,Math.max(r*k,0.5),0,Math.PI*2);
+    ctx.fillStyle=clear?"rgba(61,79,163,.16)":"rgba(176,74,47,.16)"; ctx.fill();
+    ctx.strokeStyle=clear?"#3d4fa3":"#b04a2f"; ctx.lineWidth=1.7; ctx.setLineDash([5,3]); ctx.stroke();
+    ctx.restore();
+    /* 线段：y→m0、O→y、x→球底（半径段）、球底→M（余量段） */
+    ctx.save(); ctx.strokeStyle="rgba(154,107,31,.85)"; ctx.lineWidth=1.3; ctx.setLineDash([4,3]);
+    ctx.beginPath(); ctx.moveTo(Y2.x,Y2.y); ctx.lineTo(M2.x,M2.y); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.strokeStyle="rgba(120,130,160,.5)"; ctx.lineWidth=1; ctx.setLineDash([2,3]);
+    ctx.beginPath(); ctx.moveTo(ox,oy); ctx.lineTo(Y2.x,Y2.y); ctx.stroke(); ctx.restore();
+    const B2={ x:X2.x, y:X2.y + r*k };
+    ctx.save(); ctx.strokeStyle="rgba(61,79,163,.65)"; ctx.lineWidth=1.2; ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(X2.x,X2.y); ctx.lineTo(B2.x,B2.y); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.strokeStyle=clear?"#9a6b1f":"#b04a2f"; ctx.lineWidth=2.4;
+    ctx.beginPath(); ctx.moveTo(F2.x,F2.y); ctx.lineTo(B2.x,B2.y); ctx.stroke(); ctx.restore();
+    /* 点 + 小标签 */
+    dot2(Y2,"#c9a227",3.2); dot2(M2,"#c86428",3.0); dot2(X2,"#3d4fa3",3.4);
+    dot2(F2,"#7a86b8",2.6); dot2(B2, clear?"#9a6b1f":"#b04a2f", 2.6);
+    label(ctx,"y", Y2.x+5, Y2.y-6, "#9a6b1f", 10);
+    label(ctx,"m₀", M2.x+6, M2.y-6, "#9a6b1f", 10);
+    label(ctx,"x", X2.x-6, X2.y-5, "#3d4fa3", 10, "right");
+    ctx.restore();
+    ctx.save(); ctx.strokeStyle="#c8cfe6"; ctx.lineWidth=1; ctx.strokeRect(bx+0.5,by+0.5,bw-1,bh-1); ctx.restore();
+    label(ctx,"截面：球与 M 的间隙", bx+6, by+11, "#5a6078", 10);
+  })();
+
+  $("ro-rie-d").textContent = fmt(1,3);
+  $("ro-rie-nm").textContent = fmt(nw,4);
   $("ro-rie-rho").textContent = fmt(rho,4);
-  $("ro-rie-th").textContent = fmt(th,3);
-  $("ro-rie-ok").textContent = (rho>th+1e-12 ? "✓ 成立（" : "✗ 不成立（") + fmt(rho,3) + " vs " + fmt(th,2) + "）";
+  $("ro-rie-th").textContent = fmt(r,3);
+  $("ro-rie-gap").textContent = fmt(gap,4);
+  $("ro-rie-ok").textContent = (clear ? "✓ 成立（" : "✗ 不成立（") + fmt(rho,3) + " vs " + fmt(r,2) + "）";
 }
 $("s-del").addEventListener("input", function(){ C3.del=clamp(parseFloat(this.value),0,0.9); $("v-del").textContent=fmt(C3.del,2); drawRiesz(); });
 $("s-rie-eps").addEventListener("input", function(){ C3.eps=clamp(parseFloat(this.value),0.05,0.6); $("v-rie-eps").textContent=fmt(C3.eps,2); drawRiesz(); });

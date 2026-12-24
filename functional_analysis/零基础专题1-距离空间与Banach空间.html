@@ -183,7 +183,7 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 
 <div class="note b"><p style="margin:0"><strong>证明要求（哪些要会写）：</strong>本页每条定理卡都给了完整证明，<em>都要能自己写一遍</em>，没有"不考"的。与真题直接挂钩的是：命题 2.2（闭集序列刻画，处处在用）、定理 4.3（2024 一(2) 用它）、定理 5.2（2024 七、2025 二 是它的直接应用）、定理 4.4（2024 一(3) 反例的标准来源）。3.2 / 3.3 / 4.2 / 6.2 这两卷没直接考"请证明"，但属于"被问到就得会"的一档，6.2 的结论还在多题里当工具用。Z2–Z7 里以"要点"形式给的较长证明（投影定理、Riesz 表示、谱半径公式、谱定理与函数演算、Hahn–Banach 的 Zorn 论证）要求能复述主干，不要求逐字默写。</p></div>
 
-<div class="note a"><p style="margin:0"><strong>三个抽象构造可以看：</strong>定理 4.2 的"ε-球盖住单位球、球心怎么取"、定理 5.2 Baire 证明里的"嵌套球取出 Cauchy 列"、定理 4.4 Riesz 引理的"离子空间尽量远"，做成了三维正交投影实验台 → <a href="零基础专题1-实验台-球覆盖与列.html">FA-Z1L 实验台：把"取球、取列"画出来</a>。先自己猜数值怎么变，再拖滑杆对读数。定理 4.3（Arzelà–Ascoli）的证明——对角线逐点抽子列 + 3ε 三明治——已做成实验台放进本页 §04（<a href="#aa-lab">跳到实验台</a>）。</p></div>
+<div class="note a"><p style="margin:0"><strong>三个抽象构造可以看：</strong>定理 4.2 的"ε-球盖住单位球、球心怎么取"、定理 5.2 Baire 证明里的"嵌套球取出 Cauchy 列"、定理 4.4 Riesz 引理的"在单位球面上放一个与 \(M\) 不交的开球 \(B(x,1-\varepsilon)\)"，做成了三维正交投影实验台 → <a href="零基础专题1-实验台-球覆盖与列.html">FA-Z1L 实验台：把"取球、取列"画出来</a>（Riesz 开球直接看 <a href="零基础专题1-实验台-球覆盖与列.html#lab3">实验 03</a>）。先自己猜数值怎么变，再拖滑杆对读数。定理 4.3（Arzelà–Ascoli）的证明——对角线逐点抽子列 + 3ε 三明治——已做成实验台放进本页 §04（<a href="#aa-lab">跳到实验台</a>）。</p></div>
 
 <h2 id="s01"><span class="no">01</span>从绝对值到距离：什么是距离空间</h2>
 
@@ -450,6 +450,7 @@ $$x=\frac{y-m_0}{\|y-m_0\|},\qquad\|x\|=1$$
 $$\begin{aligned}\|x-m\|&=\frac{\|y-m_0-\|y-m_0\|m\|}{\|y-m_0\|}\\&\ge\frac{d}{\|y-m_0\|}&gt;1-\varepsilon\end{aligned}$$</p>
 <p class="pf">最后一步即 \(\|y-m_0\|&lt;d/(1-\varepsilon)\) ⟺ \(d/\|y-m_0\|&gt;1-\varepsilon\)。对任意 \(m\in M\) 都有这个下界，取 inf 即得 \(\operatorname{dist}(x,M)&gt;1-\varepsilon\)。</p>
 <p class="pf"><b>易错点</b>结论是 \(&gt;1-\varepsilon\)，取 \(m_0\) 时就必须配 \(\dfrac{d}{1-\varepsilon}\)；若误写成 \(\|y-m_0\|&lt;d/\varepsilon\)，只能推出 \(&gt;\varepsilon\)——当 \(\varepsilon&lt;1/2\) 时 \(&gt;\varepsilon\) 比 \(&gt;1-\varepsilon\) 更弱，证不出结论。有的书把结论写成 \(\ge1-\varepsilon\)（把严格不等号换成 \(\le\) 取 \(m_0\) 即可），或改设 \(\theta\in(0,1)\) 写成 \(&gt;\theta\)，都是同一件事，别和 \(\varepsilon\) 混用。</p>
+<p class="pf"><b>开球版（几何说法）</b>\(\operatorname{dist}(x,M)&gt;1-\varepsilon\) 等价于：以 \(x\) 为心、半径 \(1-\varepsilon\) 的<em>开球</em> \(B(x,1-\varepsilon)\) 与 \(M\) 不相交。所以 Riesz 引理真正的结论是"单位球面上总能放一个半径 \(1-\varepsilon\) 的开球，整个球悬在 \(M\) 之外"；\(\varepsilon\to0\) 就是"任意接近满半径"。一图看全：<a href="零基础专题1-实验台-球覆盖与列.html#lab3">FA-Z1L 实验 03（蓝球 = \(B(x,1-\varepsilon)\)，点线圈 = 临界球 \(B(x,\rho)\)）</a>。</p>
 <p class="pf"><b>用法</b>取 \(\varepsilon=1/2\)：从单位球里逐次挑出 \(x_n\)，使 \(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;1/2\)，于是两两距离 \(&gt;1/2\)——没有 Cauchy 子列。由此得<strong>无穷维赋范空间的单位球不列紧</strong>，也是 2024 一(3) 的"标准反例"来源。</p>
 </div>
 

@@ -171,7 +171,7 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 
 
 
-<p>问题：无穷维里单位球有界但不列紧（\(\ell^2\) 的 \(\{e_n\}\) 两两距离 \(\sqrt2\)），所以要另定义一个「良态」算子类：把有界集映成相对紧集（像「看起来像有限维的」）。等价刻画有三条：有界集像相对紧；有界列必有子列使 \(Tx_{n_k}\) 收敛；\(X\) 完备时，是有限秩算子在范数下的闭包（截断 \(\|T-P_NT\|\to0\)）。例子：有限秩；\(\ell^2\) 上 \(\operatorname{diag}(1/n)\)（尾项范数 \(1/(N+1)\to0\)）；核连续的积分算子；恒等算子不紧（\(e_n\) 两两 \(\sqrt2\)）。</p>
+<p>问题：无穷维里单位球有界但不列紧（\(\ell^2\) 的 \(\{e_n\}\) 两两距离 \(\sqrt2\)），所以要另定义一个「良态」算子类：把有界集映成相对紧集（像「看起来像有限维的」）。等价刻画有三条：有界集像相对紧；有界列必有子列使 \(Tx_{n_k}\) 收敛；充分判据「存在有限秩 \(T_n\) 使 \(\|T-T_n\|\to0\Rightarrow T\) 紧」（在 \(\ell^2\)、\(C(K)\) 等具体空间上，紧算子总可用有限秩截断按范数逼近；一般 Banach 空间不要求把这条当必要条件）。例子：有限秩；\(\ell^2\) 上 \(\operatorname{diag}(1/n)\)（尾项范数 \(1/(N+1)\to0\)）；核连续的积分算子；恒等算子不紧（\(e_n\) 两两 \(\sqrt2\)）。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 1.1</span><span class="t">紧算子</span></div>
@@ -362,7 +362,7 @@ window.FAZ6 = { lam:lam };
 
 <h2 id="wrap">本专题收束：一条问题链</h2>
 <ol>
-<li><strong>定义与判据</strong>：紧 \(\Leftrightarrow\) 有界集像相对紧 \(\Leftrightarrow\) 有界列有子列使 \(Tx\) 收敛 \(\Leftrightarrow\) 有限秩逼近 \(\|T-P_NT\|\to0\)（\(X\) 完备）。恒等算子不紧；\(\operatorname{diag}(1/n)\) 紧；加权移位紧（\(\|T-P_NT\|\le1/N\)）。</li>
+<li><strong>定义与判据</strong>：紧 \(\Leftrightarrow\) 有界集像相对紧 \(\Leftrightarrow\) 有界列有子列使 \(Tx\) 收敛；充分判据：有限秩逼近 \(\|T-P_NT\|\to0\)（在 \(\ell^2\)、\(C(K)\) 上也可作紧的必要判据）。恒等算子不紧；\(\operatorname{diag}(1/n)\) 紧；加权移位紧（\(\|T-P_NT\|\le1/N\)）。</li>
 <li><strong>性质</strong>：紧算子构成 \(L(X,Y)\) 的闭线性子空间，复合仍紧；紧 \(\Rightarrow\) 弱收敛升强收敛；\(\dim X=\infty\) 时紧算子不可能下有界（\(\|Tx\|\ge c\|x\|\) 与紧矛盾）。</li>
 <li><strong>谱/Fredholm</strong>：非零谱点 = 特征值；特征空间有限维；非零谱点不聚；0 唯一可能不是特征值的谱点；\(\lambda\ne0\) 时两择一。</li>
 <li><strong>2025 七 的刻画</strong>：\(\ker T\) 有限维且 \(R(T)\) 闭 \(\Leftrightarrow\exists K\) 紧，\(\|(T+K)x\|\ge c\|x\|\)；常用「Riesz 引理造列」证否定方向。</li>

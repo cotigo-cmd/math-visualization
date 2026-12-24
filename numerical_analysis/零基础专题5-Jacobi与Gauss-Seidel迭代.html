@@ -190,7 +190,7 @@ $$B_{GS}=\begin{pmatrix}
 0&\frac18&\frac14
 \end{pmatrix},\qquad
 f_{GS}=\begin{pmatrix}0\\[2pt]-\frac12\\[2pt]-\frac14\end{pmatrix}.$$
-<p><b>矩阵形式推导：</b>GS 把「已经更新的分量」放在左边：$(D-L)x^{(k+1)}=Ux^{(k)}+b$（这里 \(D-L\) 是下三角部分），所以</p>
+<p><b>矩阵形式推导：</b>GS 把「已经更新的分量」放在左边：\((D-L)x^{(k+1)}=Ux^{(k)}+b\)（这里 \(D-L\) 是下三角部分），所以</p>
 $$x^{(k+1)}=\underbrace{(D-L)^{-1}U}_{B_{GS}}x^{(k)}+\underbrace{(D-L)^{-1}b}_{f_{GS}}.$$
 <p>做答时直接把分量格式写清楚、再整理成矩阵，最后代一行具体数字检查一下即可（例如令 \(x^{(k)}=(0,0,0)^T\)，Jacobi 得到 \((0,-\frac12,0)^T\)，GS 先得 \(x_1=0,x_2=-\frac12,x_3=-\frac14\)，与上面的 \(f\) 一致）。</p>
 

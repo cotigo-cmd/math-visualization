@@ -159,6 +159,15 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <p class="kp"><b>真题权重</b><span>★★★ 覆盖 5 小问（2024 一(1)(2)(3)、2024 七、2025 二）</span></p>
 <p class="hint">读法：每个「定义」先看例子再看条文；每个「定理」先记陈述条件，再读要点，最后看用法。全部读完做 §08 自测。</p>
 
+<div class="note a"><p style="margin:0 0 4px"><strong>本专题要解决什么（先要图景，再看定义）</strong></p>
+<ol>
+<li><strong>距离是什么？</strong> 把实数里的 \(|x-y|\)、\(\mathbb R^n\) 里的欧氏距离抽象成三条公理，为什么「极限、开集、连续、收敛」这些数学分析语言就能一字不改地搬过来？</li>
+<li><strong>「完备」在补什么洞？</strong> \(\mathbb Q\) 里 \(\sqrt2\) 的近似列「应该收敛」却掉出空间；完备性就是「每个 Cauchy 列都在空间里收敛」。为什么后面所有「取极限」的定理都要先检查它？</li>
+<li><strong>有界集什么时候能取出收敛子列？</strong> \(\ell^2\) 的单位球有界却「挤不出」收敛子列；列紧、ε-网、Arzelà–Ascoli、Riesz 引理分别在说什么？</li>
+<li><strong>完备空间怎么可能「不能太瘦」？</strong> Baire 纲定理把「完备」变成一条覆盖面/稠密性的结论——2024 七、2025 二都是它。</li>
+</ol>
+<p style="margin:4px 0 0">主线一句话：<strong>度量公理 → 开闭/闭包/稠密/可分 → 完备（取极限的合法性）→ 列紧（抽子列）→ Baire（完备的整体后果）→ 加线性结构得范数与 Banach 空间</strong>。每个定义都是为了让下一步的某句话能说出口。</p></div>
+
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
 
 <table class="tb">
@@ -177,6 +186,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <div class="note a"><p style="margin:0"><strong>三个抽象构造可以看：</strong>定理 4.2 的"ε-球盖住单位球、球心怎么取"、定理 5.2 Baire 证明里的"嵌套球取出 Cauchy 列"、定理 4.4 Riesz 引理的"离子空间尽量远"，做成了三维正交投影实验台 → <a href="零基础专题1-实验台-球覆盖与列.html">FA-Z1L 实验台：把"取球、取列"画出来</a>。先自己猜数值怎么变，再拖滑杆对读数。定理 4.3（Arzelà–Ascoli）的证明——对角线逐点抽子列 + 3ε 三明治——已做成实验台放进本页 §04（<a href="#aa-lab">跳到实验台</a>）。</p></div>
 
 <h2 id="s01"><span class="no">01</span>从绝对值到距离：什么是距离空间</h2>
+
+
+
+<p>数学分析里写 \(x_n\to x\) 用的是 \(|x_n-x|\to0\)。把 \(|x_n-x|\) 换成任意一个「量远近」的函数 \(d(x_n,x)\)，只要它满足三条最朴素的公理（正定、对称、三角不等式），\(\varepsilon\)-\(N\) 的语言就照搬。这一节只做一件事：说清距离的三条公理各自在什么地方用、以及为什么极限唯一。</p>
 
 <p>数学分析里说 \(x_n\to x\)，用的是 \(|x_n-x|\to0\)。把 \(|x_n-x|\) 换成任意一个"量远近"的函数 \(d(x_n,x)\)，只要它满足三条最朴素的公理，\(\varepsilon\)-\(N\) 的整套语言就照搬。</p>
 
@@ -219,6 +232,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 
 <h2 id="s02"><span class="no">02</span>开集、闭集、闭包、稠密、可分</h2>
 
+
+
+<p>有了距离就能谈「靠近」：开球 \(B(x,r)\) 是「离 \(x\) 不到 \(r\) 的点」，把开球并起来得到开集，补集叫闭集；闭包是「能用一个点列逼近的点」。开集、闭集、闭包、稠密、可分五个词，在距离空间里全部能用<strong>序列</strong>来写（命题 2.2）——这是把拓扑语言翻译成 \(\varepsilon\)-\(N\) 语言的字典。</p>
+
 <p>这一组定义全是把"距离"翻译成"集合"，为后面的连续、列紧、稠密做准备。</p>
 
 <div class="box def">
@@ -258,6 +275,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </div>
 
 <h2 id="s03"><span class="no">03</span>完备性：把"洞"补掉</h2>
+
+
+
+<p>问题：取极限时，Cauchy 列「彼此越来越近」，理应有一个极限；但 \(\mathbb Q\) 里逼近 \(\sqrt2\) 的列在 \(\mathbb Q\) 中没有极限——空间有洞。完备性 = 没有洞 = 每个 Cauchy 列都收敛。它是后面所有「取极限」定理（压缩映射、Baire、闭图像、Neumann 级数）的共同前提；这一节还要会证一个空间完备（三步模板）和用压缩映射原理。</p>
 
 <p>数学分析里最核心的定理——单调有界收敛、闭区间套、Cauchy 收敛准则——在 \(\mathbb R\) 里成立，在 \(\mathbb Q\) 里不成立。泛函分析把"每个 Cauchy 列都收敛"抽象成完备性，它是整个课程的<strong>地基</strong>：Baire、开映射、闭图像、谱半径公式全都要它。</p>
 
@@ -308,6 +329,10 @@ $$\begin{aligned}d(x_m,x_n)&\le\sum_{k=n}^{m-1}d(x_{k+1},x_k)\le\sum_{k=n}^{m-1}
 </div>
 
 <h2 id="s04"><span class="no">04</span>列紧与 Arzelà–Ascoli：什么时候能取出收敛子列</h2>
+
+
+
+<p>问题：有界集不一定能「抽出收敛子列」（\(\ell^2\) 里的 \(\{e_n\}\) 两两距离 \(\sqrt2\)）。列紧 = 任何列都有收敛子列，它比有界强得多：在 \(\mathbb R^n\) 里有界闭 \(\Leftrightarrow\) 列紧（Bolzano–Weierstrass），到了无穷维就失效。Arzelà–Ascoli 给出函数空间里最常用的一组充分条件（一致有界 + 等度连续）；Riesz 引理说明无穷维单位球永远不列紧（后面紧算子用它）。</p>
 
 <p>\(\mathbb R^n\) 的有界闭集紧（Heine–Borel）；无穷维空间不再如此。把"紧"翻译成序列语言就是<strong>列紧</strong>——它对证明题最好用：要证存在性，就造一列，再取收敛子列。</p>
 
@@ -430,6 +455,10 @@ $$\begin{aligned}\|x-m\|&=\frac{\|y-m_0-\|y-m_0\|m\|}{\|y-m_0\|}\\&\ge\frac{d}{\
 
 <h2 id="s05"><span class="no">05</span>Baire 纲定理：完备空间的"不能太瘦"</h2>
 
+
+
+<p>问题：完备空间「有多大」？Baire 纲定理说它不被可数个无内点闭集盖住（不能太瘦）。使用套路总是反证：若结论不成立，就把空间写成一列无处稠密集的并，与 Baire 矛盾。2024 七（\(\{\limsup\|T_nx\|&lt;\infty\}\) 要么第一纲要么全空间）与 2025 二（\(\ell^p\) 是 \(\ell^q\) 中第一纲集）都是这一招。</p>
+
 <div class="box def">
 <div class="h"><span class="n">定义 5.1</span><span class="t">无处稠密、第一纲、第二纲</span></div>
 <p>\(A\) <strong>无处稠密</strong>：\(\bar A\) 无内点（每个开球都含不含 \(A\) 的点）。</p>
@@ -459,6 +488,10 @@ $$\bar B(x_1,r_1)\subset B(x_0,r_0)\setminus F_1$$
 
 <h2 id="s06"><span class="no">06</span>范数与 Banach 空间</h2>
 
+
+
+<p>问题：距离空间上再加线性结构（加法、数乘），并让距离由范数给出 \(d(x,y)=\|x-y\|\)，就得到赋范空间 / Banach 空间——这是泛函分析的舞台。这一节分清两件事：范数比距离多了「平移不变 + 齐性」，所以有限维里「范数等价、完备、单位球列紧」；无穷维里范数不再等价、单位球不再列紧。</p>
+
 <div class="box def">
 <div class="h"><span class="n">定义 6.1</span><span class="t">范数、赋范空间、Banach 空间</span></div>
 <p>\(X\) 是线性空间，\(\|\cdot\|:X\to[0,\infty)\) 叫<strong>范数</strong>，若：</p>
@@ -483,6 +516,17 @@ $$\bar B(x_1,r_1)\subset B(x_0,r_0)\setminus F_1$$
 <p class="pf"><b>证明（无穷维）</b>用 Riesz 引理（\(\varepsilon=1/2\)）逐次取 \(\|x_n\|=1\) 使 \(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;1/2\)，则 \(n&gt;m\) 时 \(\|x_n-x_m\|&gt;1/2\)，没有 Cauchy 子列。故单位球不列紧。</p>
 <p class="pf"><b>用法</b>证"某空间是 Banach"只能走 §03 的三步模板；证"单位球不列紧"直接引 Riesz 引理或举正交基。</p>
 </div>
+
+<h2 id="wrap">本专题收束：一条问题链</h2>
+<ol>
+<li><strong>度量</strong>：三条公理 \(\to\) 极限唯一、开球、开集、闭集、闭包；距离空间里的闭集 = 对序列封闭。</li>
+<li><strong>可分</strong>：存在可数稠密子集；证法 = 先造一个「可数的骨架」（有理系数多项式 / 有限支撑有理列）再证稠密。</li>
+<li><strong>完备</strong>：Cauchy 列必收敛（\(\mathbb R^n\)、\(\ell^p\)、\(C[0,1]\) 完备；\(\mathbb Q\)、有限区间上的多项式空间按一致范数不完备）；三步模板：取 Cauchy 列 → 逐坐标/逐点取极限 → 证极限在空间内且距离收敛。</li>
+<li><strong>列紧</strong>：任意列有收敛子列；度量空间里 \(\Leftrightarrow\) 全有界 + 完备（定理 4.2）；Arzelà–Ascoli：一致有界 + 等度连续 \(\Rightarrow\) 列紧；Riesz 引理：\(\operatorname{dist}(x,M)\to1\) 造出两两距离 \(>1/2\) 的列。</li>
+<li><strong>Baire</strong>：完备空间是第二纲；等价形式「可数个稠密开集之交仍稠密」；应用套路 = 把坏集写成可数个闭的无内点集之并。</li>
+<li><strong>范数与 Banach</strong>：范数 = 距离 + 平移不变 + 齐性；有限维上范数等价、完备、单位球列紧；无穷维上全失效（Riesz 引理）。</li>
+</ol>
+<p><strong>回头对四问自检</strong>：能不能不看书写出「距离三公理 → 开闭 → 完备 → 列紧 → Baire → 范数」这条链？每个定理各解决哪一问？想不起来就回到该节开头的「问题」段，再读定理的<b>要点/证明</b>。<br><b>易错四条</b>：有界 \(\ne\) 列紧；完备 \(\ne\) 列紧；可分 \(\ne\) 可数；「闭集 = 对序列封闭」只在距离空间里当然成立（一般拓扑要另定义）。</p>
 
 <h2 id="s07"><span class="no">07</span>真题落点：这些知识怎么被考</h2>
 

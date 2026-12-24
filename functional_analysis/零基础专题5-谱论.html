@@ -149,6 +149,15 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <p class="kp"><b>真题权重</b><span>★★★★★ 4/25 小问 · 约 35 分（2024 三 20 分；2025 六 15 分）</span></p>
 <p class="hint">约定：本章 \(X\) 是复 Banach 空间，\(T\in L(X)\)。</p>
 
+<div class="note a"><p style="margin:0 0 4px"><strong>本专题要解决什么（先要图景，再看定义）</strong></p>
+<ol>
+<li><strong>无穷维里「\(\lambda I-T\) 不可逆」有哪几种花样？</strong> 有限维只可能是「有特征向量」；无穷维还有「单射、值域稠密、不可逆」和「单射、值域不稠密」。所以不能只看特征值，要定义谱。</li>
+<li><strong>谱在哪里、有多大？</strong> 谱半径公式 \(r(T)=\lim_n\|T^n\|^{1/n}\) 把「谱」和「幂的范数」连起来——常常只需算 \(\|T^n\|\)。</li>
+<li><strong>具体算子的谱怎么算？</strong> 加权移位、单侧移位、乘法算子、对角算子——各有各的解法（解特征方程、构造逆、谱映射）。</li>
+<li><strong>紧算子的谱为什么几乎全是特征值？</strong> 这里先埋下问题，Z6 回答。</li>
+</ol>
+<p style="margin:4px 0 0">主线一句话：<strong>不可逆的 λ → 预解集/预解式/谱 → 谱半径公式把谱与 \(\|T^n\|\) 相连 → 谱的三分（点/连续/剩余）→ 具体算子与真题</strong>。</p></div>
+
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
 <table class="tb">
 <tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
@@ -157,6 +166,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </table>
 
 <h2 id="s01"><span class="no">01</span>预解集、预解式、谱</h2>
+
+
+
+<p>问题：有限维矩阵 \(T\) 可逆 \(\Leftrightarrow \det(\lambda I-T)\ne0\Leftrightarrow \lambda\) 不是特征值；到了无穷维，单射、满射、逆有界是三件独立的事（单侧移位 \(S\) 单射不满、\(S^*\) 满射不单、\(S^*\) 的特征向量 \((1,\lambda,\lambda^2,\dots)\) 只在 \(|\lambda|&lt;1\) 时属于 \(\ell^2\)）。于是不能只看特征值，定义<strong>谱</strong> \(\sigma(T)=\{\lambda:/lambda I-T\ \text{不可逆}\}\)，补集叫预解集 \(\rho(T)\)，\(R(\lambda)=(\lambda I-T)^{-1}\) 叫预解式。定理 1.2 给四条基本性质：\(\rho\) 开、\(\sigma\) 紧、\(\sigma\subset\{|\lambda|\le\|T\|\}\)、\(R\) 的解析性与预解恒等式——证明工具就是 Neumann 级数（Z2）。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 1.1</span><span class="t">预解集与谱</span></div>
@@ -181,6 +194,10 @@ $$R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)$$</li>
 
 <h2 id="s02"><span class="no">02</span>谱半径公式</h2>
 
+
+
+<p>问题：谱可能很难直接算，但「幂的范数」\(\|T^n\|\) 往往好算（算矩阵乘或找取等向量）。谱半径公式说：\(r(T)=\sup_{\lambda\in\sigma(T)}|\lambda|=\lim_n\|T^n\|^{1/n}\)（极限存在）。理解只能靠一句话：「\(\lambda\) 大于 \(\|T\|\) 时 Neumann 级数 \(\sum \lambda^{-k-1}T^k\) 收敛并给出逆」，所以 \(|λ|>r\) 时必在预解集，把谱圈住；反过来在 \(|\lambda|>\limsup\|T^n\|^{1/n}\) 处同理。用它：只需让 \(\|T^n\|^{1/n}\to0\) 就证 \(\sigma(T)\subset\{0\}\)——2024 三 的加权移位 \(\|T^n\|=1/n!\) 正是这样。</p>
+
 <div class="box thm">
 <div class="h"><span class="n">定理 2.1</span><span class="t">谱半径公式</span></div>
 <p>定义<strong>谱半径</strong> \(r(T)=\sup_{\lambda\in\sigma(T)}|\lambda|\)。则
@@ -200,6 +217,10 @@ $$r(T)=\lim_{n\to\infty}\|T^n\|^{1/n}$$</p>
 </div>
 
 <h2 id="s03"><span class="no">03</span>点谱、连续谱、剩余谱</h2>
+
+
+
+<p>问题：谱里「不可逆」的方式不同，要分开：<strong>点谱</strong> \(\sigma_p\)（\(\lambda I-T\) 不单射，即存在特征向量）、<strong>连续谱</strong> \(\sigma_c\)（单射、值域稠密但不可逆）、<strong>剩余谱</strong> \(\sigma_r\)（单射但值域不稠密）。有限维里 \(\sigma=\sigma_p\)；无穷维才出现后两块（单侧移位：\(\sigma_p\)=开单位圆盘、\(\sigma_c\)=单位圆周、\(\sigma_r=\varnothing\)；加权移位 \(Tx=(0,x_1,x_2/2,\dots)\)：\(\sigma_p=\varnothing\)、\(\sigma=\{0\}\)）。判断流程：先解特征方程定 \(\sigma_p\)，再问值域稠不稠密、闭不闭、逆是否有界。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 3.1</span><span class="t">谱的三分</span></div>
@@ -321,6 +342,15 @@ upd();
 window.FAZ5 = { sig:sig, yn:yn };
 })();
 </script>
+
+<h2 id="wrap">本专题收束：一条问题链</h2>
+<ol>
+<li><strong>预解集/谱</strong>：\(\rho(T)=\{\lambda:/lambda I-T\text{ 可逆（逆有界）}\}\)，\(\sigma(T)\) 是补集；\(\rho\) 开、\(\sigma\) 紧（有界闭）、\(\sigma\subset\{|\lambda|\le\|T\|\}\)；\(R(\lambda)-R(\mu)=(\mu-\lambda)R(\lambda)R(\mu)\)（验证第一条用：乘 \((\lambda I-T)(\mu I-T)\) 展开）。</li>
+<li><strong>谱半径</strong>：\(r(T)=\sup_{\lambda\in\sigma}|\lambda|=\lim_n\|T^n\|^{1/n}\le\|T\|\)；用法：算出 \(\|T^n\|\) 取 \(n\) 次根。</li>
+<li><strong>谱三分</strong>：点谱 = 有特征向量；连续谱 = 单射、值域稠密、不可逆；剩余谱 = 单射、值域不稠密；有限维只有点谱；单侧移位：\(\sigma_p=\mathbb D\)、\(\sigma_c=\mathbb T\)、\(\sigma_r=\varnothing\)。</li>
+<li><strong>具体算子</strong>：加权移位 \(Tx=(0,x_1,x_2/2,\dots)\)：\(\sigma_p=\varnothing\)、\(\|T^n\|=1/n!\)、\(r(T)=0\)、\(e_1\notin R(T)\)（不满射）\(\Rightarrow\sigma=\{0\}\)（2024 三）。</li>
+</ol>
+<p><strong>回头对四问自检</strong>：为什么不能只看特征值？\(r(T)\) 的两条不等式分别从哪来？三类谱的判别各差哪一件事？加权移位为什么 \(0\in\sigma\)？<br><b>易错</b>：\(r(T)\le\|T\|\) 一般不取等（非正规）；\(|\lambda|>r(T)\) 才一定在预解集；\(\sigma_p=\varnothing\) 不代表 \(\sigma=\varnothing\)；「谱非空」在 Banach 空间上成立，但无穷维才有 \(\sigma_c,\sigma_r\)。</p>
 
 <h2 id="s04"><span class="no">04</span>真题落点</h2>
 <ul>

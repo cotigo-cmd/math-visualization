@@ -149,6 +149,15 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <p class="kp"><b>真题权重</b><span>★★★★★ 2 小问 · 27 分（2024 六 12 分；2025 六 15 分）</span></p>
 <p class="hint">约定：\(H\) 是复 Hilbert 空间，\(T\in L(H)\)。</p>
 
+<div class="note a"><p style="margin:0 0 4px"><strong>本专题要解决什么（先要图景，再看定义）</strong></p>
+<ol>
+<li><strong>自伴算子 \(T^*=T\) 特殊在哪？</strong> 谱全在实轴；不同特征值的特征向量正交（2024 六）；它是实对称矩阵/量子力学可观测量的无穷维推广。</li>
+<li><strong>正规算子比自伴多多少？</strong> 只要求 \(T^*T=TT^*\)（可交换）；等价于 \(\|Tx\|=\|T^*x\|\)；酉、等距、自伴都是正规。正规算子在谱上可「对角化」（谱定理）。</li>
+<li><strong>正算子是什么？</strong> \((Tx,x)\ge0\)（能量非负）；\(\Leftrightarrow\) 自伴且 \(\sigma(T)\subset[0,\infty)\)；严格正（\(x\ne0\Rightarrow(Tx,x)>0\)）不蕴含可逆，坑是 0 可能是连续谱的聚点。</li>
+<li><strong>什么时候 \(T\) 双射？</strong> 下有界/严格正的判断（2025 六(2)：\(TT^*-\varepsilon I\ge0\) 或 \(T^*T-\varepsilon I\ge0\) \(\Rightarrow\) 可逆）。</li>
+</ol>
+<p style="margin:4px 0 0">主线一句话：<strong>伴随 \(T^*\) → 自伴（实谱、正交）→ 正规（\(\|Tx\|=\|T^*x\|\)、对角化）→ 正（二次型 ⇔ 谱非负）→ 谱定理/函数演算 → 双射判据</strong>。</p></div>
+
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
 <table class="tb">
 <tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
@@ -157,6 +166,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </table>
 
 <h2 id="s01"><span class="no">01</span>自伴算子</h2>
+
+
+
+<p>问题：Hilbert 空间上「与自己的伴随相等」的算子（\(T^*=T\)）有什么特别？两条核心性质：① 谱全在实轴上——若 \(Tx=\lambda x\)，则 \(\lambda(x,x)=(Tx,x)=(x,Tx)=\overline\lambda(x,x)\)，故 \(\lambda=\overline\lambda\)；谱点用近似特征向量同样处理。② 不同特征值的特征向量正交：\((\lambda-\mu)(x,y)=(Tx,y)-(x,Ty)=0\)。2024 六 正是用 \(\|Tx\|=\|T^*x\|\) 造出正规性、极化恒等式，再推出正交/酉结构。可以把自伴理解成「实对称矩阵」的无穷维版。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 1.1</span><span class="t">自伴</span></div>
@@ -176,6 +189,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 
 <h2 id="s02"><span class="no">02</span>正规算子</h2>
 
+
+
+<p>问题：把「自伴」放宽为「与伴随交换」\(T^*T=TT^*\) 会得到什么？正规算子。最有用的一条等价：\(\|Tx\|=\|T^*x\|\)（把 \(\|Tx\|^2=(Tx,Tx)=(T^*Tx,x)\) 与 \(\|T^*x\|^2=(TT^*x,x)\) 相减，用内积的对称性）；再配合极化恒等式可证正规算子的谱定理（在谱测度下对角化）。正规的收益：特征向量正交、不同特征值正交；但正规的特征值不必实（酉的特征值在单位圆周），所以“谱实”是自伴多的那一点。特例：自伴、酉 \(T^*=T^{-1}\)、等距 \(T^*T=I\) 都是正规。</p>
+
 <div class="box def">
 <div class="h"><span class="n">定义 2.1</span><span class="t">正规</span></div>
 <p>\(T^*T=TT^*\)。等价刻画：\(\|Tx\|=\|T^*x\|\) 对一切 \(x\in H\)（证明见 2024 六(1)：平方 → 内积 → 极化）。</p>
@@ -193,6 +210,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </div>
 
 <h2 id="s03"><span class="no">03</span>正算子</h2>
+
+
+
+<p>问题：把「正定矩阵」搬成算子：\(T\) 正 \(\Leftrightarrow (Tx,x)\ge0\) 对一切 \(x\)。定理 3.2：\(T\) 正 \(\Leftrightarrow T\) 自伴且 \(\sigma(T)\subset[0,\infty)\)。为什么：自伴给谱实；若谱中有 \(\lambda&lt;0\)，用谱点=近似特征值（\(\|(T-\lambda I)x_n\|\to0\)，\(\|x_n\|=1\)）得 \((Tx_n,x_n)\to\lambda&lt;0\) 与正性矛盾；反向用谱定理或算子积分。注意坑：严格正（\(x\ne0\Rightarrow(Tx,x)>0\)）<strong>不</strong>蕴含可逆——可能没有正下界（谱含 0 但 0 不是点谱，例如 \(\operatorname{diag}(1/n)\)），这就是定理 3.3。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 3.1</span><span class="t">正、严格正</span></div>
@@ -213,6 +234,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 
 <h2 id="s04"><span class="no">04</span>双射判据（2025 六(2)）</h2>
 
+
+
+<p>问题：怎么判断 \(T\) 双射（或逆有界）？道路一：下有界 \(\|Tx\|\ge c\|x\|\) 给单射与闭值域，再补满射（逆算子定理）。道路二（2025 六(2)）：对正/自伴算子，条件 \(TT^*-\varepsilon I\ge0\)（或 \(T^*T-\varepsilon I\ge0\)）等价于 \(\|T^*x\|^2\ge\varepsilon\|x\|^2\)，于是 \(T^*\)（或 \(T\)）下有界、像闭，再用正性得核为零，配合开映射得双射。关键动作：把 \(\langle(TT^*-\varepsilon I)x,x\rangle\) 展开成范数不等式，用极化/展开即可。</p>
+
 <div class="box thm">
 <div class="h"><span class="n">定理 4.1</span><span class="t">\(T\) 双射 \(\Leftrightarrow\) \(TT^*-\varepsilon I\)、\(T^*T-\varepsilon I\) 严格正</span></div>
 <p>\(T\in L(H)\) 双射 \(\Leftrightarrow\) 存在 \(\varepsilon&gt;0\) 使 \(TT^*-\varepsilon I\) 与 \(T^*T-\varepsilon I\) 都严格正。</p>
@@ -221,6 +246,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </div>
 
 <h2 id="s05"><span class="no">05</span>谱定理与函数演算（会用即可）</h2>
+
+
+
+<p>要知道哪些：谱定理的两种形态——自伴/正规算子的谱积分 \(T=\int\lambda\,dE(\lambda)\)，以及紧自伴算子的特征展开 \(Tx=\sum_n\lambda_n(x,e_n)e_n\)（\(\lambda_n\to0\)）；函数演算 \(f(T)\) 把谱映成 \(f(\sigma(T))\)：正规算子 \(\|f(T)\|=\sup_{\lambda\in\sigma(T)}|f(\lambda)|\)，判正用 \(f(\lambda)=\lambda\) 非负、求逆用 \(1/\lambda\) 在谱上连续有界。要求会用这些结论（尤其紧自伴展开、正性判据、双射判据），不要求逐字默写证明。</p>
 
 <div class="box thm">
 <div class="h"><span class="n">定理 5.1</span><span class="t">谱定理的三种形态</span></div>
@@ -334,6 +363,15 @@ upd();
 window.FAZ7 = { eig:eig };
 })();
 </script>
+
+<h2 id="wrap">本专题收束：一条问题链</h2>
+<ol>
+<li><strong>自伴</strong>：\(T^*=T\)；谱实；不同特征值特征向量正交；\(\|Tx\|=\|T^*x\|\Leftrightarrow\) 正规（用于 2024 六 推 \(T^*=UT\)、等距）。</li>
+<li><strong>正规</strong>：\(T^*T=TT^*\)；\(\|Tx\|=\|T^*x\|\)；特征向量正交；酉/等距/自伴都是正规；谱定理可对角化。</li>
+<li><strong>正</strong>：\((Tx,x)\ge0\Leftrightarrow\) 自伴且 \(\sigma(T)\subset[0,\infty)\)；严格正 \(\ne\) 可逆；0 可能是近似特征值。</li>
+<li><strong>双射判据</strong>：有界下有界 + 单射满射（逆算子定理）；\(TT^*-\varepsilon I\ge0\) 或 \(T^*T-\varepsilon I\ge0\) \(\Rightarrow\) 可逆（2025 六(2)）；注意 \(TT^*\) 与 \(T^*T\) 的核相同、谱相同，别混。</li>
+</ol>
+<p><strong>回头对四问自检</strong>：自伴谱为什么是实的（两行）？\(\|Tx\|=\|T^*x\|\) 怎么用内积差展开？正 ⇔ 谱非负的正向/反向各用什么工具？严格正为什么推不出可逆？<br><b>易错</b>：自伴不是「对称矩阵」的逐项对称（是共轭内积意义）；正规的特征值不必实；严格正不蕴含下有界；紧自伴的特征向量构成完备正交组、特征值只能聚于 0。</p>
 
 <h2 id="s06"><span class="no">06</span>真题落点</h2>
 <ul>

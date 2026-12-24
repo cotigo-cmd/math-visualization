@@ -149,6 +149,15 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <p class="kp"><b>真题权重</b><span>★★★★ 覆盖 5 小问（2024 四；2025 一、三、五）</span></p>
 <p class="hint">读法同 Z1。</p>
 
+<div class="note a"><p style="margin:0 0 4px"><strong>本专题要解决什么（先要图景，再看定义）</strong></p>
+<ol>
+<li><strong>怎么「看见」一个无穷维空间？</strong> 直接看 \(X\) 太难，改看它上面的连续线性泛函全体 \(X'\)（对偶空间）——每个 \(\varphi\in X'\) 像一台「测量仪」。</li>
+<li><strong>只在子空间上给的泛函，能不能延拓到全空间还不增大范数？</strong> Hahn–Banach：能（值域是 \(\mathbb R\) 或 \(\mathbb C\) 时）。它的推论「泛函分离点、能取到范数」几乎处处在用。</li>
+<li><strong>什么叫自反？</strong> 把 \(X\) 自然嵌入 \(X^{**}\)，若正好填满就自反；回报是单位球弱紧、有界列有弱收敛子列。</li>
+<li><strong>为什么需要「弱收敛」？</strong> \(\ell^2\) 的 \(e_n\) 按范数不收敛，但对每个泛函都趋于 0——弱收敛正是为此设计；怎么造弱收敛不强收敛的列？2025 三 20 分。</li>
+</ol>
+<p style="margin:4px 0 0">主线一句话：<strong>把泛函当坐标 → Hahn–Banach 保证坐标够多（能分离点、能取到范数）→ 二次对偶与自反 → 用全体坐标定义更弱的收敛（弱收敛）</strong>。</p></div>
+
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
 <table class="tb">
 <tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
@@ -159,6 +168,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </table>
 
 <h2 id="s01"><span class="no">01</span>共轭空间 \(X'\)</h2>
+
+
+
+<p>问题：无穷维空间本身很难画，但它上面的连续线性泛函全体 \(X'\) 可以当「坐标系统」：每个 \(\varphi\in X'\) 把 \(x\) 变成一个数。这一节先给出 \(X'\) 的范数 \(\|\varphi\|=\sup_{\|x\|\le1}|\varphi(x)|\)，再算出几个最常用空间的共轭：\((\ell^p)'=\ell^q\)（\(\frac1p+\frac1q=1\)）、\(c_0'=\ell^1\)、\(C[0,1]'=\) 有限测度（Riesz 表示）——后面 HB 与弱收敛都在这块地基上。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 1.1</span><span class="t">共轭空间（对偶空间）</span></div>
@@ -178,6 +191,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <p class="hint">这些等距同构的证明是"验证线性 + 用 Hölder 证 \(\|\varphi\|\le\|y\|_q\) + 取特殊 \(x\) 取等"，本专题不证，但要知道结果——考场上写"由 \((\ell^p)'=\ell^q\)"是允许的。</p>
 
 <h2 id="s02"><span class="no">02</span>Hahn–Banach 延拓定理</h2>
+
+
+
+<p>问题：只在子空间 \(M\) 上定义的泛函 \(f\)，能不能延拓到整个 \(X\)，保持线性且范数不增大？Hahn–Banach 延拓定理说可以（数域是 \(\mathbb R\) 或 \(\mathbb C\) 时）。思想是 Zorn 引理：取「被控制函数 \(p\) 控制的延拓」中的极大元，证明极大定义域必是全空间（否则还能再延拓一维，矛盾）。最重要的推论是<strong>分离点</strong>：\(x\ne0\) 时存在 \(\varphi\in X'\) 使 \(\varphi(x)\ne0\)，且可要求 \(\|\varphi\|=1,\ \varphi(x)=\|x\|\)——2024 四、2025 五都靠它。注意 HB 给的是「存在」，延拓一般不唯一。</p>
 
 <div class="box thm">
 <div class="h"><span class="n">定理 2.1</span><span class="t">Hahn–Banach（延拓形式）</span></div>
@@ -206,6 +223,10 @@ $$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p>
 
 <h2 id="s03"><span class="no">03</span>二次对偶与自反</h2>
 
+
+
+<p>问题：对 \(X'\) 再做一次对偶得到 \(X^{**}\)。每个 \(x\in X\) 通过「评价」自然嵌进 \(X^{**}\)：\(\hat x(\varphi)=\varphi(x)\)，而且 \(\|\hat x\|=\|x\|\)（这是 HB 取到范数的推论）。若 \(\hat X=X^{**}\) 就称 \(X\) 自反。回报：\(X\) 自反 \(\Leftrightarrow\) 闭单位球弱紧（Banach–Alaoglu + Goldstine），从而任何有界列有弱收敛子列（Eberlein–Šmulian）——2024 五（自反 + 紧算子）就靠这一步。不是所有空间都自反：\(c_0\) 不自反（\(\tau(c_0)\) 不稠密）。</p>
+
 <div class="box def">
 <div class="h"><span class="n">定义 3.1</span><span class="t">二次对偶、自反</span></div>
 <p>对 \(x\in X\)，定义 \(\tau(x)\in X''\)：\(\tau(x)(\varphi)=\varphi(x)\)。由推论 2.2，\(\|\tau(x)\|=\|x\|\)，\(\tau:X\to X''\) 是等距嵌入。</p>
@@ -227,6 +248,10 @@ $$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p>
 </div>
 
 <h2 id="s04"><span class="no">04</span>弱收敛</h2>
+
+
+
+<p>问题：范数（强）收敛太强，\(\ell^2\) 的 \(e_n\) 有界却不收敛；但它「对每个坐标（泛函）都趋于 0」。于是定义弱收敛 \(x_n\rightharpoonup x\)：对每个 \(\varphi\in X'\) 有 \(\varphi(x_n)\to\varphi(x)\)。这一节要会：强收敛 \(\Rightarrow\) 弱收敛（反之不然，例 \(e_n\)、\(e^{2\pi ins}\)）；弱极限唯一；<strong>弱收敛列必有界</strong>（一致有界原理）；\(L^p\) 的可操作判据：有界 + 区间积分收敛（2025 三）。下面的弱收敛实验台把 \(\ell^2\) 的情形画出来。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 4.1</span><span class="t">弱收敛</span></div>
@@ -352,6 +377,10 @@ window.FAZWEAK = { calc: calc };
 </script>
 
 <h2 id="s05"><span class="no">05</span>用法汇总：什么时候想起本专题</h2>
+
+
+<p>前面是零件，这一节是「什么时候想起它」的装配清单。</p>
+
 <ul>
 <li>要证 \(x=y\)：改证 \(\forall\varphi,\ \varphi(x)=\varphi(y)\)，再分离点（2025 五）。</li>
 <li>子空间上有泛函、要搬到全空间：Hahn–Banach（2024 四）。</li>
@@ -448,6 +477,15 @@ upd();
 window.FAZ3 = { F:F, maxRatio:maxRatio, norm:function(al){ return Math.max(1, Math.abs(al)); } };
 })();
 </script>
+
+<h2 id="wrap">本专题收束：一条问题链</h2>
+<ol>
+<li><strong>对偶空间</strong>：\(X'=L(X,\mathbb R)\)（或 \(\mathbb C\)）；范数 \(\|\varphi\|=\sup_{\|x\|\le1}|\varphi(x)|\)；记 \((\ell^p)'=\ell^q\)、\(c_0'=\ell^1\)。</li>
+<li><strong>Hahn–Banach</strong>：\(M\subset X\) 子空间、\(f\in M'\) \(\Rightarrow\) 存在 \(F\in X'\) 延拓 \(f\) 且 \(\|F\|=\|f\|\)；推论：分离点、\(\|\varphi\|=1\) 且 \(\varphi(x)=\|x\|\)、\(X'\) 分离 \(X\) 中的点。证明靠 Zorn 引理（知道骨架即可）。</li>
+<li><strong>二次对偶/自反</strong>：\(\hat x(\varphi)=\varphi(x)\)、保范；自反 \(\Leftrightarrow\) 单位球弱紧 \(\Rightarrow\) 有界列有弱收敛子列；\(c_0\) 不自反。</li>
+<li><strong>弱收敛</strong>：定义是「对所有 \(\varphi\) 收敛」；强 \(\Rightarrow\) 弱 \(\not\Rightarrow\) 强；弱极限唯一；弱收敛列有界（UBP）；\(L^p\) 判据（2025 三）。</li>
+</ol>
+<p><strong>回头对四问自检</strong>：能不能用一句话说出 HB 解决什么、为什么需要 Zorn、分离点在 2024 四/2025 五各用在哪、\(e_n\) 为什么弱收敛？<br><b>易错</b>：\((\ell^p)'=\ell^q\) 的 \(q\) 是共轭指数（别写成 \(p\)）；HB 延拓不唯一、也不保证端点取到；「弱收敛列必有界」用一致有界原理，不能反过来；弱收敛不等于范数收敛。</p>
 
 <h2 id="s06"><span class="no">06</span>真题落点</h2>
 <ul>

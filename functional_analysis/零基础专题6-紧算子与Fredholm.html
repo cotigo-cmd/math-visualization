@@ -150,6 +150,15 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <p class="kp"><b>真题权重</b><span>★★★★★ 7/25 小问 · 约 40 分（2024 三、五、一(2)(3)；2025 四、七）</span></p>
 <p class="hint">约定：\(X,Y\) 是 Banach 空间；\(B_X\) 是闭单位球。</p>
 
+<div class="note a"><p style="margin:0 0 4px"><strong>本专题要解决什么（先要图景，再看定义）</strong></p>
+<ol>
+<li><strong>什么样的算子是紧的？</strong> 有界集映成相对紧集——无穷维里单位球不列紧（Riesz 引理），紧算子恰好是「把无穷维压得像有限维」的那一类（有限秩算子按范数逼近）。</li>
+<li><strong>紧算子好在哪？</strong> 两条黄金性质：把弱收敛列升成强收敛列；谱里除了 0 全是特征值，特征空间有限维。</li>
+<li><strong>具体算子怎么证紧？</strong> 有限秩逼近：\(\|T-P_NT\|\to0\)（加权移位、对角 \(1/n\)、核好的积分算子）。</li>
+<li><strong>紧扰动下方程的共识是什么？</strong> Fredholm 两择一：\(\lambda\ne0\) 时 \((\lambda I-T)x=y\) 要么唯一可解，要么齐次有有限维解空间且伴随方程有障碍；2025 七 把它改写成「\(N(T)\) 有限维且 \(R(T)\) 闭 \(\Leftrightarrow\) 下有界」。</li>
+</ol>
+<p style="margin:4px 0 0">主线一句话：<strong>定义（有界集像相对紧）→ 例子（有限秩/对角/积分，恒等不紧）→ 基本性质（弱升强、下有界必不紧）→ 谱与 Fredholm → 紧扰动刻画（2025 七）</strong>。</p></div>
+
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
 <table class="tb">
 <tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
@@ -159,6 +168,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </table>
 
 <h2 id="s01"><span class="no">01</span>定义与例子</h2>
+
+
+
+<p>问题：无穷维里单位球有界但不列紧（\(\ell^2\) 的 \(\{e_n\}\) 两两距离 \(\sqrt2\)），所以要另定义一个「良态」算子类：把有界集映成相对紧集（像「看起来像有限维的」）。等价刻画有三条：有界集像相对紧；有界列必有子列使 \(Tx_{n_k}\) 收敛；\(X\) 完备时，是有限秩算子在范数下的闭包（截断 \(\|T-P_NT\|\to0\)）。例子：有限秩；\(\ell^2\) 上 \(\operatorname{diag}(1/n)\)（尾项范数 \(1/(N+1)\to0\)）；核连续的积分算子；恒等算子不紧（\(e_n\) 两两 \(\sqrt2\)）。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 1.1</span><span class="t">紧算子</span></div>
@@ -176,6 +189,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </table>
 
 <h2 id="s02"><span class="no">02</span>基本性质</h2>
+
+
+
+<p>问题：紧算子类有多「稳」？两个结构性结论：① 紧算子是线性空间、对闭、复合（一侧紧就够）；② 「弱收敛 \(\Rightarrow\) 强收敛」的升格器：若 \(x_n\rightharpoonup x\)，则 \(Tx_n\to Tx\)。它还带来一个常用反证工具：无穷维空间上<strong>下有界</strong>（\(\|Tx\|\ge c\|x\|\)）的算子一定不紧——用 Riesz 引理造出 \(\|x_n\|=1\) 且 \(Tx_n\to0\) 的列（与下有界矛盾）。证明主线：有界列 + 对角/子列论证 + 弱收敛的泛函刻画。</p>
 
 <div class="box thm">
 <div class="h"><span class="n">定理 2.1</span><span class="t">紧算子的四条性质</span></div>
@@ -204,6 +221,10 @@ $$\begin{aligned}\|T(x_k-x_l)\|&\le\|T-T_n\|\,\|x_k-x_l\|\\&\quad+\|T_n(x_k-x_l)
 
 <h2 id="s03"><span class="no">03</span>紧算子的谱与 Fredholm 两择一</h2>
 
+
+
+<p>问题：紧算子的谱为什么比一般算子好？定理 3.1：非零谱点全是特征值；每个非零特征值的特征空间有限维；谱点除 0 外没有聚点（若谱无限则只能聚于 0）；0 是否在谱里看值域闭不闭。思想：\(\lambda\ne0\) 不是特征值时 \(\lambda I-T\) 单射；若还没有下界，就能构造单位球上的列被紧性压出收敛子列，矛盾——所以它有下界、值域闭，由逆算子定理可逆。Fredholm 两择一（Riesz–Schauder）把方程的解集结构讲完：对 \(\lambda\ne0\)，要么 \((\lambda I-T)x=y\) 对每个 \(y\) 唯一可解，要么齐次方程有非零解、且解空间有限维、伴随方程有对应的可解性障碍。</p>
+
 <div class="box thm">
 <div class="h"><span class="n">定理 3.1</span><span class="t">紧算子的谱</span></div>
 <p>\(T\) 紧。则：</p>
@@ -228,6 +249,10 @@ $$\begin{aligned}\|T(x_k-x_l)\|&\le\|T-T_n\|\,\|x_k-x_l\|\\&\quad+\|T_n(x_k-x_l)
 </div>
 
 <h2 id="s04"><span class="no">04</span>Fredholm 型刻画（2025 七）</h2>
+
+
+
+<p>问题（2025 七）：不直接假设 \(T\) 紧，而是问「什么时候 \(T\) 加上某个紧扰动后会有下界」。定理 4.1：\(\ker T\) 有限维且 \(R(T)\) 闭 \(\Leftrightarrow\) 存在紧算子 \(K\) 使 \(\|(T+K)x\|\ge c\|x\|\)（\(c>0\)）。思想：正向——\(T\) 把商空间 \(X/\ker T\) 有界双射到 \(R(T)\)，由开映射（逆算子定理）它是同构；在 \(\ker T\) 上加一个有界项，用 Riesz 引理处理「近似核方向」，构造紧扰动使整体下有界（反证：若不下界，则用 Riesz 引理造出近似零的列，其像因紧而有收敛子列，与下界矛盾）；反向——若下有界，由 Riesz 引理立刻得核有限维，再证值域闭。这道题考的是 Riesz 引理 + 紧性 + 开映射的综合，不是定义默写。</p>
 
 <div class="box thm">
 <div class="h"><span class="n">定理 4.1</span><span class="t">核有限维 + 值域闭 \(\Leftrightarrow\) 紧扰动下有下界</span></div>
@@ -334,6 +359,15 @@ upd();
 window.FAZ6 = { lam:lam };
 })();
 </script>
+
+<h2 id="wrap">本专题收束：一条问题链</h2>
+<ol>
+<li><strong>定义与判据</strong>：紧 \(\Leftrightarrow\) 有界集像相对紧 \(\Leftrightarrow\) 有界列有子列使 \(Tx\) 收敛 \(\Leftrightarrow\) 有限秩逼近 \(\|T-P_NT\|\to0\)（\(X\) 完备）。恒等算子不紧；\(\operatorname{diag}(1/n)\) 紧；加权移位紧（\(\|T-P_NT\|\le1/N\)）。</li>
+<li><strong>性质</strong>：紧算子构成 \(L(X,Y)\) 的闭线性子空间，复合仍紧；紧 \(\Rightarrow\) 弱收敛升强收敛；\(\dim X=\infty\) 时紧算子不可能下有界（\(\|Tx\|\ge c\|x\|\) 与紧矛盾）。</li>
+<li><strong>谱/Fredholm</strong>：非零谱点 = 特征值；特征空间有限维；非零谱点不聚；0 唯一可能不是特征值的谱点；\(\lambda\ne0\) 时两择一。</li>
+<li><strong>2025 七 的刻画</strong>：\(\ker T\) 有限维且 \(R(T)\) 闭 \(\Leftrightarrow\exists K\) 紧，\(\|(T+K)x\|\ge c\|x\|\)；常用「Riesz 引理造列」证否定方向。</li>
+</ol>
+<p><strong>回头对四问自检</strong>：紧算子为什么能「压成有限维」？弱收敛升强收敛怎么证？为什么非零谱点必是特征值？2025 七 的「下有界」和「紧」是什么关系？<br><b>易错</b>：无穷维恒等算子不紧；紧算子不一定可逆、也不一定下有界；\(\ker T\) 有限维不自动 \(R(T)\) 闭——两个条件缺一不可；「\(Te_n\to0\)」只是紧的必要条件之一。</p>
 
 <h2 id="s05"><span class="no">05</span>真题落点</h2>
 <ul>

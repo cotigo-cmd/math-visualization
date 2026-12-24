@@ -149,6 +149,15 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <p class="kp"><b>真题权重</b><span>★★★★ 覆盖 3 小问（2024 六；2025 四(1)、六）</span></p>
 <p class="hint">约定：内积对<strong>第一变量线性</strong>、第二变量共轭线性：\((ax+by,z)=a(x,z)+b(y,z)\)，\((x,cy)=\bar c(x,y)\)。这是本站全系列统一约定。</p>
 
+<div class="note a"><p style="margin:0 0 4px"><strong>本专题要解决什么（先要图景，再看定义）</strong></p>
+<ol>
+<li><strong>内积比范数多给了什么？</strong> 角度、正交、极化恒等式；什么范数来自内积（平行四边形恒等式），\(L^p\) 里只有 \(p=2\)。</li>
+<li><strong>子空间外一点，最近点一定存在唯一吗？</strong> 投影定理：Hilbert 空间里对闭凸集（特别闭子空间）有唯一最优逼近，误差与子空间正交。</li>
+<li><strong>Hilbert 空间上的连续线性泛函长什么样？</strong> Riesz 表示：\(\varphi(x)=(x,y)\)，\(H'\cong H\)——它是所有对偶结论的源头。</li>
+<li><strong>伴随 \(T^*\) 是什么？为什么存在？</strong> 把 \((Tx,y)\) 写成 \((x,T^*y)\)；后面自伴、正规、正算子、谱定理都从它出发（预告 Z7）。</li>
+</ol>
+<p style="margin:4px 0 0">主线一句话：<strong>内积 → 正交与投影（最近点）→ Bessel/Parseval（能量分解）→ Riesz 表示（\(H'=H\)）→ 伴随 \(T^*\) → 特殊算子分类</strong>。</p></div>
+
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
 <table class="tb">
 <tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
@@ -157,6 +166,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 </table>
 
 <h2 id="s01"><span class="no">01</span>内积与范数</h2>
+
+
+
+<p>问题：如果在范数之外再给一个内积 \((x,y)\)，能定义角度与正交，并把范数规定为 \(\|x\|=\sqrt{(x,x)}\)。内积是「双线性、对称（共轭对称）、正定」；Cauchy–Schwarz 不等式保证这个范数满足三角不等式；反过来，平行四边形恒等式刻画了「范数能否写成 \(\sqrt{(x,x)}\)」（\(\ell^p\) 只有 \(p=2\) 时成立）。三条恒等式——平行四边形、勾股、极化——是这一专题几乎所有证明的工具。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 1.1</span><span class="t">内积空间、Hilbert 空间</span></div>
@@ -188,6 +201,10 @@ $$(x,y)=\frac14\sum_{k=0}^3 i^k\,\|x+i^ky\|^2$$</li>
 </div>
 
 <h2 id="s02"><span class="no">02</span>正交、投影定理、Bessel</h2>
+
+
+
+<p>问题：给定闭子空间 \(M\) 与向量 \(x\)，能不能在 \(M\) 里找到离 \(x\) 最近的点？投影定理说：Hilbert 空间里存在唯一 \(Px\in M\) 使 \(\|x-Px\|=\operatorname{dist}(x,M)\)，且误差 \(x-Px\perp M\)。证明是「变分法」的模板：取逼近列 → 用平行四边形恒等式证它是 Cauchy（«严格凸»）→ 完备性给极限 → 唯一性。投影定理推出正交分解 \(H=M\oplus M^\perp\) 与 Bessel 不等式 \(\sum|(x,e_n)|^2\le\|x\|^2\)（能量按正交基分块，余量 ≥0）；Parseval 是完备时的等号。下面的投影实验台与 Bessel 实验台分别看这两个结论。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 2.1</span><span class="t">正交、正交补、正交规范集</span></div>
@@ -293,6 +310,10 @@ window.FAZBESSEL = { calc: calc };
 
 <h2 id="s03"><span class="no">03</span>Riesz 表示定理</h2>
 
+
+
+<p>问题：Hilbert 空间上的连续线性泛函，是不是都长成「和某个 \(y\) 作内积」？Riesz 表示定理回答：对每个 \(\varphi\in H'\)，存在唯一 \(y\in H\) 使 \(\varphi(x)=(x,y)\) 对一切 \(x\) 成立，且 \(\|\varphi\|=\|y\|\)，所以 \(H'\cong H\)（复空间是共轭线性同构）。证明的工具正是投影定理：在 \(\ker\varphi\) 的正交补（一维）里选 \(z\)，\(\varphi(z)\ne0\)，令 \(y=\overline{\varphi(z)}z/\|z\|^2\) 即可。</p>
+
 <div class="box thm">
 <div class="h"><span class="n">定理 3.1</span><span class="t">Riesz 表示</span></div>
 <p>\(H\) 是 Hilbert 空间。对每个 \(\varphi\in H'\)，存在唯一 \(y\in H\) 使
@@ -303,6 +324,10 @@ $$\varphi(x)=(x,y)\qquad(x\in H)$$
 </div>
 
 <h2 id="s04"><span class="no">04</span>伴随算子</h2>
+
+
+
+<p>问题：已知 \(T\in L(H)\)，能不能找一个算子 \(T^*\) 使 \((Tx,y)=(x,T^*y)\) 对一切 \(x,y\) 成立？固定 \(y\)，映射 \(x\mapsto(Tx,y)\) 是有界线性泛函，由 Riesz 表示它是「与唯一向量作内积」，把这个向量记作 \(T^*y\)——这就是伴随：存在、唯一、线性，且 \(\|T^*\|=\|T\|\)。把自伴 \(T^*=T\)、正规 \(T^*T=TT^*\)、酉 \(T^*=T^{-1}\)、正 \((Tx,x)\ge0\) 放在一起，就是下一专题 Z7 的主线。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 4.1</span><span class="t">伴随 \(T^*\)</span></div>
@@ -323,6 +348,10 @@ $$(Tx,y)=(x,T^*y)\qquad(x,y\in H)$$
 </div>
 
 <h2 id="s05"><span class="no">05</span>几类特殊算子（预告 Z7）</h2>
+
+
+<p>有了内积与伴随，就可以按 \(T^*\) 与 \(T\) 的关系给算子分类（自伴、正规、等距、酉、正）。这里先记住判别准则与 Z7 的预告；证明题的套路是「极化恒等式 + 投影 + Riesz 表示」三件套。</p>
+
 <table class="tb">
 <tr><th style="width:120px">名称</th><th style="width:170px">定义</th><th>一句话性质</th></tr>
 <tr><td>自伴</td><td>\(T=T^*\)</td><td>\((Tx,x)\) 实；谱实；\(\|T\|=\sup_{\|x\|=1}|(Tx,x)|\)</td></tr>
@@ -454,6 +483,16 @@ upd();
 window.FAZ4 = { dot:dot3, pr:pr };
 })();
 </script>
+
+<h2 id="wrap">本专题收束：一条问题链</h2>
+<ol>
+<li><strong>内积与范数</strong>：\((x,x)\ge0\)、Cauchy–Schwarz、平行四边形恒等式、极化恒等式（实/复两版）、\(\|x+y\|^2+\|x-y\|^2=2\|x\|^2+2\|y\|^2\)。</li>
+<li><strong>正交与投影</strong>：\(M\) 闭子空间 \(\Rightarrow H=M\oplus M^\perp\)；\(Px\) 是唯一最优逼近；\(x\in M^\perp\Leftrightarrow(x,y)=0\ \forall y\in M\)；勾股 \(\|x\|^2=\|Px\|^2+\|x-Px\|^2\)。</li>
+<li><strong>Bessel/Parseval</strong>：\(\{e_n\}\) 正交规范 \(\Rightarrow \sum|(x,e_n)|^2\le\|x\|^2\)，等号当且仅当 \(\{e_n\}\) 完备；推论 \((x,e_n)\to0\)，即 \(e_n\rightharpoonup0\)（2025 四(1)）。</li>
+<li><strong>Riesz 表示</strong>：\(H'\cong H\)，\(\varphi(x)=(x,y)\)，\(\|\varphi\|=\|y\|\)；用来把对偶问题变回向量问题。</li>
+<li><strong>伴随</strong>：\((Tx,y)=(x,T^*y)\)，\(\|T^*\|=\|T\|\)，\((aT+U)^*=aT^*+U^*\)，\((TU)^*=U^*T^*\)，\(T^{**}=T\)；\(\ker T^*=(\operatorname{ran}T)^\perp\)。</li>
+</ol>
+<p><strong>回头对四问自检</strong>：平行四边形恒等式怎么用？投影定理的证明里「完备性」和「严格凸」各负责什么？Riesz 表示为什么是「表示」？\(T^*\) 的存在性靠什么？<br><b>易错</b>：投影要求 \(M\) 闭（否则最近点不存在）；Bessel 只需正交规范，Parseval 才要完备；复空间里 Riesz 表示是共轭线性的；\(T^*\) 定义式中 \(x,y\) 的位置别写反。</p>
 
 <h2 id="s06"><span class="no">06</span>真题落点</h2>
 <ul>

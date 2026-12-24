@@ -149,6 +149,15 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 <p class="kp"><b>真题权重</b><span>★★★★ 覆盖 3 小问（2024 二、2024 三(1)、2025 五）</span></p>
 <p class="hint">读法同 Z1：定义看例子，定理看条件与要点，用法看"什么时候想起它"。</p>
 
+<div class="note a"><p style="margin:0 0 4px"><strong>本专题要解决什么（先要图景，再看定义）</strong></p>
+<ol>
+<li><strong>怎么用一个数衡量线性映射的"大小"？</strong> 有限维时就是矩阵的最大奇异值；无穷维时"最大值"可能取不到，但"最坏放大倍数"仍是确定的非负数——这就是算子范数 \(\|T\|\)。</li>
+<li><strong>怎么判断一个线性映射"不会把有界的输入炸成无界输出"？</strong> 对线性映射，有界 \(\Leftrightarrow\) 连续；\(\varepsilon\)-\(\delta\) 可以压成一个统一的常数 \(C\)：\(\|Tx\|\le C\|x\|\)。</li>
+<li><strong>不直接估 \(\|Tx\|\)，只验证"图形闭"够不够？</strong> 不够（微分算子图形闭但无界）；但若 \(X,Y\) 都 Banach 且 \(T\) 处处定义，就够——这是闭图像定理，证明靠 Baire 纲（开映射）。</li>
+<li><strong>怎么把"可逆"变成可以检查的范数条件？</strong> \(\|T\|&lt;1\) 时 \(I-T\) 可逆，逆就是几何级数 \(\sum_{k\ge0}T^k\)（Neumann 级数）。</li>
+</ol>
+<p style="margin:4px 0 0">主线一句话：<strong>把算子当点 → 全体有界算子组成赋范空间 \(L(X,Y)\) → 有界就是连续 → 闭图像用"图形闭"顶替"有界" → Neumann 用范数解方程</strong>。下面每个定义、定理都在回答这四问之一，读完可以回到这张清单打勾。</p></div>
+
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
 <table class="tb">
 <tr><th class="c" style="width:74px">真题</th><th class="c" style="width:44px">分</th><th>用本专题的什么</th></tr>
@@ -160,6 +169,10 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 
 <h2 id="s01"><span class="no">01</span>有界线性算子与算子范数</h2>
 
+<p>先把问题摆出来。\(X=\mathbb R^n\)、\(Y=\mathbb R^m\) 时，线性映射就是矩阵，"大小"就是最大奇异值 \(\sigma_1\)：它把单位圆（球）拉到最远的距离。到了无穷维，两件事变坏：第一，有些线性映射根本没有上限——微分算子 \(Df=f'\) 把高频函数放大得任意厉害；第二，即使有上界，"最大值"也未必被某个 \(x\) 取到（只能被逼近）。所以我们退一步，只对"良态"的线性映射定义一个数——<strong>最坏放大倍数</strong>，并要求它满足范数三公理（齐性、三角不等式、正定），这样它才能当"长度"用来取极限。</p>
+
+<p>下面的定义先写清"良态"（有界）是什么意思，再给出范数的三个等价写法，最后说明它好在哪里（最小常数、与连续等价）。</p>
+
 <div class="box def">
 <div class="h"><span class="n">定义 1.1</span><span class="t">线性算子、有界、算子范数</span></div>
 <p>\(X,Y\) 是赋范空间（同一数域 \(\mathbb R\) 或 \(\mathbb C\)）。映射 \(T:X\to Y\) 叫<strong>线性算子</strong>：\(T(ax+by)=aTx+bTy\)。</p>
@@ -168,6 +181,14 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 $$\|T\|=\sup_{\|x\|\le1}\|Tx\|=\sup_{x\ne0}\frac{\|Tx\|}{\|x\|}$$</p>
 <p>于是 \(\|Tx\|\le\|T\|\,\|x\|\)，且 \(\|T\|\) 是使此式成立的最小常数。全体有界线性算子记 \(L(X,Y)\)，\(L(X)=L(X,X)\)。</p>
 </div>
+
+
+<div class="note"><p style="margin:0 0 4px"><strong>定义读三遍（三个容易含糊的点）</strong></p>
+<ul>
+<li><strong>"有界"不是"\(\|Tx\|\) 有界"</strong>：那个太弱。要求是<em>同一个常数 \(C\) 同时管住所有 \(x\)</em>：\(\|Tx\|\le C\|x\|\)；不能对不同的 \(x\) 用不同的 \(C\)。</li>
+<li><strong>三个 \(\sup\) 为什么相等</strong>：由齐性 \(\|T(ax)\|=|a|\|Tx\|\)，只需看单位球面 \(\|x\|=1\)；\(\sup_{\|x\|\le1}=\sup_{\|x\|=1}=\sup_{x\ne0}\|Tx\|/\|x\|\)。把 \(\sup\) 换成 \(\max\) 一般不行（可能取不到），所以写 \(\sup\) 是必要的谨慎。</li>
+<li><strong>三公理的来源</strong>：\(\|aT\|=|a|\|T\|\)、\(\|S+T\|\le\|S\|+\|T\|\)、\(\|T\|=0\Rightarrow T=0\) 都直接来自右边 \(\|\cdot\|_Y\) 的范数公理 + \(\sup\) 的性质；所以 \(L(X,Y)\) 上的 \(\|\cdot\|\) 是一个真正的范数（§02 定理 2.1）。</li>
+</ul></div>
 
 <p><strong>例子</strong>（算子范数怎么算）：</p>
 <ul>
@@ -180,6 +201,7 @@ $$\|T\|=\sup_{\|x\|\le1}\|Tx\|=\sup_{x\ne0}\frac{\|Tx\|}{\|x\|}$$</p>
 
 <div class="box thm">
 <div class="h"><span class="n">定理 1.2</span><span class="t">有界 \(\Leftrightarrow\) 连续</span></div>
+<p class="pf"><b>为什么是这四条</b>「连续」是局部的、逐点的（每个 \(x\) 每个 \(\varepsilon\) 配一个 \(\delta\)）；「有界」是一个全局的常数 \(C\)。对<strong>线性</strong>映射，这两种描述恰好等价：线性把"处处连续"压成"在 \(0\) 连续"（只差平移），再把"在 \(0\) 连续"压成"单位球被同一个 \(C\) 控制"（只差缩放）。所以证有界 ⇔ 连续，只需在三句话之间来回翻译。</p>
 <p>设 \(T:X\to Y\) 线性。下列等价：① \(T\) 有界；② \(T\) 在 \(X\) 上连续；③ \(T\) 在 \(x=0\) 处连续；④ \(T\) 在某个球上有界。</p>
 <p class="pf"><b>要点</b>①\(\Rightarrow\)②：\(\|Tx_n-Tx\|\le\|T\|\|x_n-x\|\to0\)。②\(\Rightarrow\)③ 显然。③\(\Rightarrow\)①：若 \(\|Tx_n\|/\|x_n\|\to\infty\)，令 \(y_n=x_n/\|Tx_n\|\)，则 \(y_n\to0\) 但 \(\|Ty_n\|=1\)，与在 0 连续矛盾。④\(\Rightarrow\)①：平移 + 齐性放大。</p>
 </div>
@@ -193,6 +215,8 @@ $$\|T\|=\sup_{\|x\|\le1}\|Tx\|=\sup_{x\ne0}\frac{\|Tx\|}{\|x\|}$$</p>
 </div>
 
 <h2 id="s02"><span class="no">02</span>算子空间 \(L(X,Y)\) 与共轭算子</h2>
+
+<p>§01 研究的是<em>一个</em>算子 \(T\) 的范数。但真正好用的看法是把<strong>所有</strong>有界线性算子放在一起：\(L(X,Y)\) 是线性空间（\((S+T)x=Sx+Tx\)，\((aT)x=a(Tx)\)），\(\|S-T\|\) 是两个算子之间的"距离"。于是才谈得上算子列 \(T_n\to T\)、级数 \(\sum T^k\)、一族算子一致有界——2024 七 / 2025 二的一致有界原理、§04 的 Neumann 级数全是这个空间里的论证。这一节先回答"\(L(X,Y)\) 完不完备"（定理 2.1），再把"对偶"搬到算子上（共轭算子 \(T^*\)）。</p>
 
 <div class="box thm">
 <div class="h"><span class="n">定理 2.1</span><span class="t">\(L(X,Y)\) 是赋范空间；\(Y\) 完备则它完备</span></div>
@@ -294,6 +318,7 @@ window.FAZ2Q = { calc: calc };
 })();
 </script>
 
+<p>为什么要定义 \(T^*\)：\(T\) 把 \(X\) 送到 \(Y\)，对偶空间的方向相反——把 \(Y\) 上的泛函 \(\varphi\) 与 \(T\) 复合，就得到 \(X\) 上的泛函 \(x\mapsto\varphi(Tx)\)。把这一动作打包成算子 \(T^*:Y'\to X'\)，就能用对偶来研究 \(T\)：2024 四（延拓写 \(F=f\circ T\)）、2025 五（\(T\) 连续 \(\Leftrightarrow\) 每个 \(\varphi\circ T\) 连续）都靠这一步；\(\|T^*\|=\|T\|\) 说明"取共轭"不改变大小。</p>
 <div class="box def">
 <div class="h"><span class="n">定义 2.2</span><span class="t">共轭算子（伴随）</span></div>
 <p>\(T\in L(X,Y)\)。对 \(\varphi\in Y'\)，定义 \(T^*\varphi\in X'\)：\((T^*\varphi)(x)=\varphi(Tx)\)。称 \(T^*:Y'\to X'\) 为<strong>共轭算子</strong>。</p>
@@ -301,6 +326,8 @@ window.FAZ2Q = { calc: calc };
 </div>
 
 <h2 id="s03"><span class="no">03</span>闭算子与闭图像定理</h2>
+
+<p>问题：§01 说"有界 ⇔ 连续"，但在真题（2024 二、2025 五）里，直接估 \(\|Tx\|\le C\|x\|\) 往往不知从何下手，而验证下面这件事很容易：只要 \(x_n\to x\) 且 \(Tx_n\to y\)，就必须 \(y=Tx\)。这个条件叫<strong>图形闭</strong>——几何上就是 \(T\) 的图形 \(G(T)=\{(x,Tx)\}\) 在 \(X\times Y\) 里闭。它比连续弱：微分算子 \(D\) 图形闭但无界。那么它什么时候能顶替"有界"？答案是：<strong>\(X,Y\) 都 Banach 且 \(T\) 处处定义</strong>（闭图像定理）。证明的思想是把图形变成 Banach 空间，再用开映射定理把投影的逆变成有界算子——Baire 纲定理在这里出力。</p>
 
 <div class="box def">
 <div class="h"><span class="n">定义 3.1</span><span class="t">闭算子</span></div>
@@ -314,6 +341,8 @@ window.FAZ2Q = { calc: calc };
 $$T\ \text{闭}\ \Longleftrightarrow\ T\ \text{有界}$$</p>
 <p class="pf"><b>要点</b>「\(\Leftarrow\)」有界 \(\Rightarrow\) 连续 \(\Rightarrow\) 图形闭。「\(\Rightarrow\)」\(G(T)\) 是 Banach 空间，投影 \(p:G(T)\to X\) 连续双射，由开映射定理 \(p^{-1}\) 有界 \(\Rightarrow\|Tx\|\le C\|x\|\)。</p>
 <p class="pf"><b>用法</b>不好直接估 \(\|Tx\|\) 时，改证「\(x_n\to x\)，\(Tx_n\to y\) \(\Rightarrow y=Tx\)」。2024 二、2025 五都是这一招。注意：两边都要 Banach，且 \(T\) 要处处定义。</p>
+<p class="pf"><b>证明的两个条件缺一不可</b>① 两边都 Banach：开映射定理/逆算子定理要求 Baire 纲（完备），少一边就失效；② \(T\) 处处定义（\(D(T)=X\)）：闭算子允许 \(D(T)\subsetneq X\)，这正是微分算子"闭但无界"的藏身之处。</p>
+
 </div>
 
 <div class="box thm">
@@ -327,6 +356,8 @@ $$T\ \text{闭}\ \Longleftrightarrow\ T\ \text{有界}$$</p>
 </div>
 
 <h2 id="s04"><span class="no">04</span>Neumann 级数：\(\|T\|&lt;1\) 时可逆</h2>
+
+<p>问题：怎么判断 \(I-T\) 可逆、逆长什么样？如果 \(\|T\|&lt;1\)，\(\sum_n\|T\|^n\) 收敛，模仿实数恒等式 \(\frac1{1-a}=1+a+a^2+\cdots\) 截断：令 \(S_N=I+T+\cdots+T^N\)，则 \((I-T)S_N=I-T^{N+1}\)。当 \(\|T\|&lt;1\) 时 \(\|T^{N+1}\|\le\|T\|^{N+1}\to0\)，而 \(L(X)\) 在 \(Y=X\) 完备时是 Banach（定理 2.1），所以 \(S_N\) 有极限 \(S\)；两边取极限得 \((I-T)S=I= S(I-T)\)，即 \(S=(I-T)^{-1}\)。范数界 \(\sum\|T\|^k=1/(1-\|T\|)\) 同时给出逆的大小——这让"可逆"变成可以计算的判定。</p>
 
 <div class="box thm">
 <div class="h"><span class="n">定理 4.1</span><span class="t">Neumann 级数</span></div>
@@ -434,6 +465,16 @@ upd();
 window.FAZ2 = { s2:S2, smin:Smin, samp:samp, n1:function(a,b,c,d){return Math.max(Math.abs(a)+Math.abs(c),Math.abs(b)+Math.abs(d));}, ni:function(a,b,c,d){return Math.max(Math.abs(a)+Math.abs(b),Math.abs(c)+Math.abs(d));} };
 })();
 </script>
+
+<h2 id="wrap">本专题收束：五步问题链</h2>
+<ol>
+<li><strong>范数</strong>：\(\|T\|=\sup_{\|x\|\le1}\|Tx\|\) 是"最坏放大倍数"，也是使 \(\|Tx\|\le C\|x\|\) 成立的最小常数；取 \(\sup\) 是因为最坏方向可能取不到，只能逼近（“取等向量/列”就是"逼近到"的证书）。</li>
+<li><strong>等价</strong>：有界 \(\Leftrightarrow\) 连续 \(\Leftrightarrow\) 在 0 连续 \(\Leftrightarrow\) 单位球像有界；这四条把"拓扑条件"翻译成"常数估计"。</li>
+<li><strong>空间</strong>：\(L(X,Y)\) 把全体有界算子变成赋范空间（\(Y\) 完备则完备）；因此可以取极限、写级数。范数收敛 \(\Rightarrow\) 逐点收敛，反之不然（\(Q_n\) 实验台：每个 \(x\) 看到 \(Q_nx\to0\)，但 \(\|Q_n\|=1\)）。</li>
+<li><strong>闭图像</strong>：Banach + 处处定义时"图形闭"这个容易验证的条件 ⇔ 有界；证明把图形 \(G(T)\) 变成 Banach 空间再用开映射。</li>
+<li><strong>Neumann</strong>：\(\|T\|&lt;1\Rightarrow I-T\) 可逆且 \((I-T)^{-1}=\sum T^k\)、\(\|(I-T)^{-1}\|\le\frac1{1-\|T\|}\)；由此 \(|\lambda|&gt;\|T\|\) 时 \(\lambda\in\rho(T)\)，这是谱半径上界 \(r(T)\le\|T\|\) 的起点。</li>
+</ol>
+<p><strong>回头对 §00 的四问自检</strong>：能不能不看书画出"定义→范数→有界⇔连续→闭图像→Neumann"这条链？能用一句话说出每个定理"解决什么、思想是什么"？想不起来就回到对应小节开头的"问题"段，再看一遍定理的<b>要点/证明在做什么</b>。</p>
 
 <h2 id="s05"><span class="no">05</span>真题落点</h2>
 <ul>

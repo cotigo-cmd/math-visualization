@@ -146,6 +146,7 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 
 <h1>看不见的空间：用泛函把点"测"出来</h1>
 <p class="lead">\(X'\) 是 \(X\) 上全体有界线性泛函。它干两件事：<strong>把点分开</strong>（Hahn–Banach 分离点）、<strong>定义更弱的收敛</strong>（弱收敛）。2024 四的延拓、2025 一的核余维 1、2025 三的弱收敛判据、2025 五的最后一步都在这里。</p>
+<p class="kp"><b>真题权重</b><span>★★★★ 覆盖 5 小问（2024 四；2025 一、三、五）</span></p>
 <p class="hint">读法同 Z1。</p>
 
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
@@ -258,6 +259,97 @@ $$F|_M=f,\qquad \|F\|_{X'}=\|f\|_{M'}$$</p>
 <p>\(x_n\rightharpoonup x\) \(\Leftrightarrow\) (a) \(\sup_n\|x_n\|_p&lt;\infty\)；(b) 对每个 \(t\in[a,b]\)，\(\int_a^t x_n\to\int_a^t x\)。</p>
 <p class="pf"><b>要点</b>必要性：UBP 给 (a)；取 \(g=\mathbf{1}_{[a,t]}\in L^q\) 给 (b)。充分性：阶梯函数在 \(L^q\) 稠密（\(q&lt;\infty\)），把一般 \(g\) 换成阶梯 \(h\)，误差项 \(\le(M+\|x\|_p)\varepsilon\) 与 \(n\) 无关。</p>
 </div>
+
+<h3 id="vizw">实验台：\(e_n\rightharpoonup0\) 但 \(\|e_n\|=1\)（\(\ell^2\) 里的弱收敛）</h3>
+<p>取 \(X=\ell^2\)，\(x_n=e_n\)，测试向量取几何列 \(y_k=\sqrt{1-r^2}\,r^{k-1}\)（\(\|y\|_2=1\)）。对每个这样的 \(y\)，内积 \(\langle e_n,y\rangle=y_n=\sqrt{1-r^2}\,r^{n-1}\to0\)；但 \(\|e_n\|_2=1\) 永远不变——这就是"弱收敛不强收敛"的最小模型（2025 三、2025 四(1) 的原型）。</p>
+<div class="lab">
+<div class="lab-head"><span class="no">实验</span><span class="t">内积 \(\langle e_n,y\rangle\to0\) 掉下去，范数 \(\|e_n\|=1\) 纹丝不动</span></div>
+<p class="lab-sub">左：测试向量 \(y\) 的坐标柱（第 \(n\) 根高亮）。右（对数纵轴）：蓝线 \(|\langle e_n,y\rangle|\)、橙虚线尾部上界 \(r^{n-1}\)、紫线 \(\|e_n\|=1\)。拖 \(n\) 与 \(r\) 看读数。</p>
+<canvas id="cv-weak" width="600" height="300"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>n</label><input type="range" id="s-weak-n" min="1" max="20" step="1" value="4"><span class="nm" id="v-weak-n"></span></div>
+ <div class="ctrl"><label>衰减比 r</label><input type="range" id="s-weak-r" min="0" max="0.9" step="0.05" value="0.6"><span class="nm" id="v-weak-r"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">‖x_n‖₂ = ‖e_n‖₂</span><span class="v" id="ro-weak-norm">—</span></div>
+ <div class="ro"><span class="k">⟨x_n, y⟩ = y_n = √(1−r²)·r^(n−1)</span><span class="v" id="ro-weak-in">—</span></div>
+ <div class="ro"><span class="k">‖y‖₂（几何列归一化）</span><span class="v" id="ro-weak-yn">—</span></div>
+ <div class="ro"><span class="k">尾部上界 √(Σ_{k&gt;n} y_k²) = r^n</span><span class="v" id="ro-weak-tail">—</span></div>
+ <div class="ro"><span class="k">supₙ |⟨e_n,y⟩| = √(1−r²)（在 n=1）</span><span class="v" id="ro-weak-sup">—</span></div>
+ <div class="ro"><span class="k">检验：|y_n| ≤ r^(n−1) 且 ‖y‖₂ = 1</span><span class="v" id="ro-weak-ok">—</span></div>
+</div>
+<p class="hint">① 拖 \(n\)：蓝线掉下去（内积 → 0），紫线不动（范数 = 1）——弱收敛不是强收敛。② 拖 \(r\to0.9\)：尾部变长、内积掉得慢，但对每个固定的 \(y\) 仍趋 0；"弱收敛列有界"（一致有界原理）正是机制。③ 2025 三的 \(L^p\) 版本是 \(x_n(s)=e^{2\pi ins}\)：把"坐标 \(y_n\)"换成"\(\int_0^1 x_n g\)"。</p>
+</div>
+<script>
+(function(){
+'use strict';
+/* FAZWEAK：弱收敛实验台（Z3 与 R1 q25-3 共用同一段，按页面各自运行） */
+function el(id){ return document.getElementById(id); }
+var NMAX = 20;
+function calc(n, r){
+  var s = Math.sqrt(Math.max(0, 1 - r*r));
+  var yn = s * Math.pow(r, n - 1);
+  var tail = Math.pow(r, n);
+  return { norm: 1, yn: yn, ynorm: 1, tail: tail, sup: s, ok: (yn <= Math.pow(r, n - 1) + 1e-12) };
+}
+function f4(x){ return (Math.abs(x) < 1e-12 ? 0 : x).toFixed(4); }
+function f6(x){ if (x === 0) return '0'; return Math.abs(x) < 1e-4 ? x.toExponential(2) : x.toFixed(4); }
+function draw(n, r){
+  var cv = el('cv-weak'), ctx = cv.getContext('2d'), W = 600, H = 300;
+  ctx.clearRect(0, 0, W, H);
+  var L0 = 46, L1 = 268, base = 250, top = 34, s = Math.sqrt(Math.max(0, 1 - r*r));
+  var bw = (L1 - L0) / NMAX;
+  ctx.strokeStyle = '#1e2440'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(L0, base); ctx.lineTo(L1, base); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(L0, top); ctx.lineTo(L0, base); ctx.stroke();
+  ctx.fillStyle = '#5a6078'; ctx.font = '11px ui-monospace,Consolas,monospace';
+  ctx.fillText('y_k = √(1−r²) r^(k−1)', L0, 18);
+  for (var k = 1; k <= NMAX; k++){
+    var yk = s * Math.pow(r, k - 1), h = Math.max(0, Math.min(1, yk)) * (base - top);
+    ctx.fillStyle = (k === n) ? '#3d4fa3' : 'rgba(61,79,163,.28)';
+    ctx.fillRect(L0 + (k - 1) * bw + 2, base - h, bw - 4, h);
+  }
+  var R0 = 322, R1 = 576, RT = 34, RB = 250, Y0 = -4, Y1 = 0;
+  function X(k){ return R0 + (k - 1) / (NMAX - 1) * (R1 - R0); }
+  function Y(v){ var lv = Math.log(Math.max(v, 1e-4)) / Math.LN10; return RB - (lv - Y0) / (Y1 - Y0) * (RB - RT); }
+  ctx.font = '11px ui-monospace,Consolas,monospace';
+  for (var e = 0; e >= -4; e--){
+    var yy = RB - (e - Y0) / (Y1 - Y0) * (RB - RT);
+    ctx.strokeStyle = '#e7eaf4'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(R0, yy); ctx.lineTo(R1, yy); ctx.stroke();
+    ctx.fillStyle = '#9aa0b8'; ctx.fillText('1e' + e, R0 - 30, yy + 4);
+  }
+  ctx.fillStyle = '#5a6078'; ctx.fillText('n →', R1 - 20, RB + 18);
+  ctx.strokeStyle = '#3d4fa3'; ctx.lineWidth = 2; ctx.beginPath();
+  for (k = 1; k <= NMAX; k++){ var v = s * Math.pow(r, k - 1), px = X(k), py = Y(v); if (k === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.stroke();
+  ctx.strokeStyle = '#9a6b1f'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); ctx.beginPath();
+  for (k = 1; k <= NMAX; k++){ var v2 = Math.pow(r, k - 1), px2 = X(k), py2 = Y(v2); if (k === 1) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2); }
+  ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = '#7a4fa3'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(R0, Y(1)); ctx.lineTo(R1, Y(1)); ctx.stroke();
+  ctx.fillStyle = '#b04a2f'; ctx.beginPath(); ctx.arc(X(n), Y(s * Math.pow(r, n - 1)), 4, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#3d4fa3'; ctx.fillText('|⟨e_n,y⟩|', R0 + 4, 18);
+  ctx.fillStyle = '#9a6b1f'; ctx.fillText('r^(n−1)', R0 + 86, 18);
+  ctx.fillStyle = '#7a4fa3'; ctx.fillText('‖e_n‖=1', R0 + 150, 18);
+}
+function upd(){
+  var n = Math.round(parseFloat(el('s-weak-n').value) || 1), r = parseFloat(el('s-weak-r').value) || 0;
+  el('v-weak-n').textContent = 'n = ' + n;
+  el('v-weak-r').textContent = r.toFixed(2);
+  var c = calc(n, r);
+  el('ro-weak-norm').textContent = '1';
+  el('ro-weak-in').textContent = f6(c.yn);
+  el('ro-weak-yn').textContent = '1';
+  el('ro-weak-tail').textContent = f6(c.tail);
+  el('ro-weak-sup').textContent = f4(c.sup);
+  el('ro-weak-ok').textContent = (c.ok ? '✓ 成立' : '✗ 不成立');
+  draw(n, r);
+}
+['s-weak-n', 's-weak-r'].forEach(function(id){ el(id).addEventListener('input', upd); });
+upd();
+window.FAZWEAK = { calc: calc };
+})();
+</script>
 
 <h2 id="s05"><span class="no">05</span>用法汇总：什么时候想起本专题</h2>
 <ul>

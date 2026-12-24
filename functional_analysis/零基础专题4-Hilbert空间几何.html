@@ -146,6 +146,7 @@ table.dg td.d{background:var(--indigo-soft);color:var(--indigo);font-weight:700}
 
 <h1>有角度的空间：内积、正交、投影</h1>
 <p class="lead">Hilbert 空间 = 完备的内积空间。多出来的"内积"给了我们三件新武器：<strong>正交</strong>（Bessel、正交分解）、<strong>投影定理</strong>（最近点存在唯一）、<strong>Riesz 表示</strong>（\(H'\cong H\)）。2024 六（正规算子）与 2025 四(1)（\(e_n\rightharpoonup0\)）都靠这一层。</p>
+<p class="kp"><b>真题权重</b><span>★★★★ 覆盖 3 小问（2024 六；2025 四(1)、六）</span></p>
 <p class="hint">约定：内积对<strong>第一变量线性</strong>、第二变量共轭线性：\((ax+by,z)=a(x,z)+b(y,z)\)，\((x,cy)=\bar c(x,y)\)。这是本站全系列统一约定。</p>
 
 <h2 id="s00"><span class="no">00</span>本专题在考什么</h2>
@@ -209,6 +210,86 @@ $$\sum_n|(x,e_n)|^2\le\|x\|^2$$
 $$\Bigl\|x-\sum_{n\le N}(x,e_n)e_n\Bigr\|^2=\|x\|^2-\sum_{n\le N}|(x,e_n)|^2$$
 右端 \(\ge0\)，令 \(N\to\infty\) 即得。推论：\((x,e_n)\to0\)，即 \(e_n\rightharpoonup0\)（2025 四(1) 的关键一句）。</p>
 </div>
+
+<h3 id="vizb">实验台：Bessel 余量 \(\|x\|^2-\sum_{k\le N}|(x,e_k)|^2=r^{2N}\to0\)</h3>
+<p>取 \(x_k=\sqrt{1-r^2}\,r^{k-1}\)（\(\|x\|_2=1\)），对标准正交基 \(\{e_k\}\)：部分和 \(\sum_{k=1}^N|(x,e_k)|^2=1-r^{2N}\)，余量 \(r^{2N}\)，投影误差 \(\|x-P_Nx\|_2=r^N\)。Bessel 不等式说余量永远 \(\ge0\)——它最终趋于 0 就是 Parseval（2025 四(1) 用 \((x,e_k)\to0\) 推出 \(e_k\rightharpoonup0\)）。</p>
+<div class="lab">
+<div class="lab-head"><span class="no">实验</span><span class="t">Bessel / Parseval：前 \(N\) 项能量 \(1-r^{2N}\) 贴着 \(\|x\|^2=1\) 走，余量 \(r^{2N}\) 单调掉到 0</span></div>
+<p class="lab-sub">左：各坐标能量 \(|x_k|^2\)（前 \(N\) 根高亮）。右：累积和 \(\sum_{k=1}^n|x_k|^2\) 随 \(n\) 上升，紫虚线是 \(\|x\|^2=1\)；两线之间的缺口就是 Bessel 余量 \(r^{2n}\ge0\)。拖 \(N\)、\(r\) 看读数。</p>
+<canvas id="cv-bes" width="600" height="300"></canvas>
+<div class="ctrls">
+ <div class="ctrl"><label>N（截断项数）</label><input type="range" id="s-bes-n" min="1" max="12" step="1" value="4"><span class="nm" id="v-bes-n"></span></div>
+ <div class="ctrl"><label>衰减比 r</label><input type="range" id="s-bes-r" min="0" max="0.9" step="0.05" value="0.6"><span class="nm" id="v-bes-r"></span></div>
+</div>
+<div class="readouts">
+ <div class="ro"><span class="k">‖x‖₂²</span><span class="v" id="ro-bes-norm2">—</span></div>
+ <div class="ro"><span class="k">Σ_{k=1}^N |(x,e_k)|² = 1 − r^(2N)</span><span class="v" id="ro-bes-part">—</span></div>
+ <div class="ro"><span class="k">Bessel 余量 ‖x‖² − Σ = r^(2N)</span><span class="v" id="ro-bes-gap">—</span></div>
+ <div class="ro"><span class="k">投影误差 ‖x − P_N x‖₂ = r^N</span><span class="v" id="ro-bes-err">—</span></div>
+ <div class="ro"><span class="k">检验：部分和 + 余量 = 1 且余量 ≥ 0</span><span class="v" id="ro-bes-ok">—</span></div>
+ <div class="ro"><span class="k">Parseval（r → 0.9 时 N 需要多大）</span><span class="v" id="ro-bes-note">—</span></div>
+</div>
+<p class="hint">① 余量 \(r^{2N}\) 恒 ≥ 0：这就是 Bessel。② \(r\to0.9\) 时收敛变慢（需要更大的 \(N\) 才能让余量小于 1e−2），但 \(r&lt;1\) 时终会到 0：Orthonormal 列即使不完备，Bessel 仍成立；完备时余量对每个 \(x\) 都为 0，就是 Parseval。③ 2025 四(1) 只用到了推论 \(|(x,e_k)|^2\le r^{2(k-1)}\to0\)，即 \((x,e_k)\to0\)。</p>
+</div>
+<script>
+(function(){
+'use strict';
+/* FAZBESSEL：Bessel / Parseval 实验台（Z4 与 R1 q25-4 共用同一段） */
+var KMAX = 12;
+function el(id){ return document.getElementById(id); }
+function calc(N, r){
+  var tail = Math.pow(r, 2 * N);
+  return { norm2: 1, partial: 1 - tail, gap: tail, err: Math.pow(r, N), ok: tail >= 0 };
+}
+function f4(x){ return (Math.abs(x) < 1e-12 ? 0 : x).toFixed(4); }
+function f6(x){ if (x === 0) return '0'; return Math.abs(x) < 1e-4 ? x.toExponential(2) : x.toFixed(4); }
+function draw(N, r){
+  var cv = el('cv-bes'), ctx = cv.getContext('2d'), W = 600, H = 300;
+  ctx.clearRect(0, 0, W, H);
+  var L0 = 46, L1 = 268, base = 250, top = 34, bw = (L1 - L0) / KMAX;
+  ctx.font = '11px ui-monospace,Consolas,monospace';
+  ctx.strokeStyle = '#1e2440'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(L0, base); ctx.lineTo(L1, base); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(L0, top); ctx.lineTo(L0, base); ctx.stroke();
+  ctx.fillStyle = '#5a6078'; ctx.fillText('|x_k|² = (1−r²) r^(2k−2)', L0, 18);
+  for (var k = 1; k <= KMAX; k++){
+    var e = (1 - r * r) * Math.pow(r, 2 * (k - 1)), h = Math.max(0, Math.min(1, e)) * (base - top);
+    ctx.fillStyle = (k <= N) ? '#3d4fa3' : 'rgba(61,79,163,.22)';
+    ctx.fillRect(L0 + (k - 1) * bw + 3, base - h, bw - 6, h);
+  }
+  var R0 = 322, R1 = 576, RT = 40, RB = 244;
+  function X(n){ return R0 + (n - 1) / (KMAX - 1) * (R1 - R0); }
+  function Y(v){ return RB - v / 1.06 * (RB - RT); }
+  ctx.strokeStyle = '#e7eaf4'; ctx.lineWidth = 1;
+  for (var g = 0; g <= 5; g++){ var vv = g / 5; ctx.beginPath(); ctx.moveTo(R0, Y(vv)); ctx.lineTo(R1, Y(vv)); ctx.stroke(); ctx.fillStyle = '#9aa0b8'; ctx.fillText(vv.toFixed(1), R0 - 26, Y(vv) + 4); }
+  ctx.fillStyle = '#5a6078'; ctx.fillText('n →', R1 - 20, RB + 18);
+  ctx.strokeStyle = '#7a4fa3'; ctx.lineWidth = 1.4; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(R0, Y(1)); ctx.lineTo(R1, Y(1)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle = '#3d4fa3'; ctx.lineWidth = 2; ctx.beginPath();
+  for (k = 1; k <= KMAX; k++){ var s = 1 - Math.pow(r, 2 * k), px = X(k), py = Y(s); if (k === 1) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
+  ctx.stroke();
+  ctx.fillStyle = '#b04a2f'; ctx.beginPath(); ctx.arc(X(N), Y(1 - Math.pow(r, 2 * N)), 4, 0, 6.2832); ctx.fill();
+  ctx.fillStyle = '#7a4fa3'; ctx.fillText('‖x‖²=1', R1 - 66, Y(1) - 7);
+  ctx.fillStyle = '#3d4fa3'; ctx.fillText('Σ_{k≤n} |(x,e_k)|²', R0 + 4, 18);
+}
+function upd(){
+  var N = Math.round(parseFloat(el('s-bes-n').value) || 1), r = parseFloat(el('s-bes-r').value) || 0;
+  el('v-bes-n').textContent = 'N = ' + N;
+  el('v-bes-r').textContent = r.toFixed(2);
+  var c = calc(N, r);
+  el('ro-bes-norm2').textContent = '1';
+  el('ro-bes-part').textContent = f6(c.partial);
+  el('ro-bes-gap').textContent = f6(c.gap);
+  el('ro-bes-err').textContent = f6(c.err);
+  el('ro-bes-ok').textContent = (Math.abs(c.partial + c.gap - 1) < 1e-12 && c.gap >= 0) ? '✓ 成立' : '✗ 不成立';
+  var nn = 0; while (nn < 80 && Math.pow(r, 2 * nn) > 1e-2) nn++;
+  el('ro-bes-note').textContent = (r === 0) ? '余量恒 0' : ('余量<1e−2 需 N ≥ ' + nn);
+  draw(N, r);
+}
+['s-bes-n', 's-bes-r'].forEach(function(id){ el(id).addEventListener('input', upd); });
+upd();
+window.FAZBESSEL = { calc: calc };
+})();
+</script>
 
 <h2 id="s03"><span class="no">03</span>Riesz 表示定理</h2>
 

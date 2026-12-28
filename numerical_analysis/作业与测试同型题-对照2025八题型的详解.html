@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作业与测试同型题：对照 2025 八题型的 20 题详解 · 数值分析 NA-R5</title>
+<!--
+  维护说明：
+  1. 复习件（NA-R5）：把 2026 六次作业（HW1–HW6）与四次单元测试（T1–T4）里「和 2025 A 卷八题型同型、最可能再考」的题挑出来，按 2025 的八个题型归档，逐题给详细解答。
+  2. 每题标明来源（HW几 Q几 / T几 Q几）与对应 2025 题型；数值结论由 verify_na_r5.js 核对，公式由 verify_formulas.js 编译检查。
+  3. 与 NA-R4 的分工：R4 是从 2026 测试里选的 12 道新题型训练卷（偏检测）；本页按 2025 题型归档，重点补作业题（HW2–HW6）。
+  4. 站点内不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#faf7f1; --sheet:#fffdf8; --ink:#23201a; --muted:#6d665a;
+  --line:#e3dccd; --orange:#c2531f; --orange-soft:#fbeee5;
+  --teal:#0d6b5d; --teal-soft:#e7f3ef; --indigo:#39417e;
+  --red:#a32b1e; --red-soft:#fbeae7;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/28px 100%,
+    var(--paper);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(13,107,93,.3)}
+a:hover{border-bottom-color:var(--teal)}
+h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:21px;margin:60px 0 14px;font-weight:650;display:flex;align-items:baseline;gap:12px;
+   border-top:1px solid var(--line);padding-top:22px}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--indigo);
+  border:1px solid rgba(57,65,126,.32);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:16.5px;margin:26px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:22px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.5px;color:#4a4438;max-width:78ch}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(250,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:920px;margin:0 auto;padding:9px 22px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav a{border:0;color:var(--muted);font-family:var(--mono);font-size:12px}
+nav a:hover{color:var(--orange)}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+.cards div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.cards .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--indigo);margin:0}
+.cards .n{font-size:21px;font-weight:650;line-height:1.25;margin:4px 0 2px}
+.cards .q{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:620px;border-collapse:collapse;font-size:13.4px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);
+  padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f4efe4;font-size:12.4px;color:#5c5548;font-weight:600;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:600;color:#2c2418}
+table.grid tr.foot th,table.grid tr.foot td{background:#f4efe4;font-weight:600;border-bottom:0}
+table.grid td.num,table.grid th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+table.grid td.mono{font-family:var(--mono);font-size:12.4px;color:#4a4438}
+.up{color:var(--orange);font-weight:600}
+.down{color:var(--teal);font-weight:600}
+.note{background:var(--teal-soft);border:1px solid #c9e0d8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn{background:var(--red-soft);border:1px solid #e8c4bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn b{color:var(--red)}
+.sol{border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:10px;
+  background:var(--sheet);padding:14px 18px;margin:18px 0}
+.sol h3{margin:0 0 6px;font-size:16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.sol h3 .pt{font-family:var(--mono);font-size:11.5px;color:var(--indigo);
+  background:#eef0f8;border-radius:99px;padding:2px 8px;font-weight:500}
+.sol h3 .ck{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.sol .qbox{font-size:14px;background:#f7f2e8;border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin:8px 0 12px}
+.sol .qbox b{font-family:var(--mono);font-size:11.5px;color:var(--orange);letter-spacing:.05em;margin-right:6px}
+.sol .key{background:#f2f8f5;border:1px solid #cfe3da;border-radius:8px;padding:9px 13px;margin:12px 0;font-size:14px}
+.sol .var{font-size:13.4px;color:#4a4438;border-top:1px dashed var(--line);padding-top:9px;margin-top:12px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.tagrow span{font-family:var(--mono);font-size:11.3px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
+ol.qs{padding-left:26px}
+ol.qs li{margin:12px 0}
+.mjx{font-size:1em}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+
+.keybox{background:#fdf6ec;border:1px solid #e8d5b5;border-left:4px solid var(--orange);border-radius:10px;padding:14px 18px;margin:16px 0;font-size:14px}
+.keybox .lab,.def .lab{display:inline-block;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--indigo);background:#eef0f8;border-radius:99px;padding:1px 10px;margin:0 0 8px}
+.def{border:1px solid var(--line);border-left:3px solid var(--teal);border-radius:10px;background:var(--sheet);padding:13px 18px;margin:14px 0;font-size:14px}
+.box{border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:10px;background:var(--sheet);padding:14px 18px 10px;margin:20px 0}
+.box h3{margin:0 0 6px;font-size:16px}
+details.check{margin:10px 0 4px;border:1px solid #cfe3da;border-radius:8px;background:#f5faf7;padding:0 13px}
+details.check summary{cursor:pointer;padding:8px 0;font-weight:650;color:var(--teal);font-size:13.8px}
+details.check .ans{padding:2px 0 10px;border-top:1px dashed #cfe3da;font-size:14px}
+details.check .ans p{margin:10px 0}
+details.check .ans .boxed{font-family:var(--mono);font-size:12.6px}
+
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:10px 0 6px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.2px;margin:5px 0;line-height:1.75}
+.rel{font-size:13px;color:var(--muted);margin:6px 0 4px}
+.sol .qbox .src{float:right;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./2025真题全解-题型对比与复习计划.html">2025 真题全解</a> · <a href="./2026四次测试与作业对比-题型修订与12题训练卷.html">2026 测试作业对比</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-R5 · 作业 × 测试 × 2025 八题型 · 复习件（非教学页）</p>
+<h1>作业与测试同型题：对照 2025 八题型的清单与 20 题详解</h1>
+<p class="lead">2025 A 卷只考 8 个题型，而 2026 的六次作业和四次单元测试里，凡是<b>和这 8 个题型同型</b>的题，就是最可能换个数字、换个区间再考的题。本页把这批题从作业与测试里挑出来，按 <b>2025 的八个题型</b>归档，每题给出题面、来源、详细步骤与最终答案；已经出现在 NA-R4 训练卷里的少数题不重复，只给入口。另有低频但同型的三类证明题（T3 Q5、HW5 Q8、HW6 Q2）也一并收进来。</p>
+<div class="cards">
+<div><p class="k">题量</p><p class="n">20 题</p><p class="q">作业 10 题 + 测试 10 题（含 2 道作业与测试重复命中）</p></div>
+<div><p class="k">题型</p><p class="n">8 类</p><p class="q">与 2025 A 卷 8 题一一对应，覆盖 100 分</p></div>
+<div><p class="k">来源</p><p class="n">HW2–HW6 + T1–T4</p><p class="q">HW1（误差与稳定性）不在 2025 卷面，未收</p></div>
+<div><p class="k">判读</p><p class="n">8/8 保留</p><p class="q">8 个题型在 2026 平时题里全部出现，且都有升级变式</p></div>
+</div>
+<p class="meta">NA-R5 · 依据：2025 A 卷 · 2026 四次测试 T1–T4 · 2026 六次作业 HW2–HW6 · 数值核对 verify_na_r5.js · 公式编译 verify_formulas.js</p>
+
+<nav><div class="inner">
+<a href="#s0">00 用法</a>
+<a href="#s1">01 总表</a>
+<a href="#t1">02 插值稳定</a>
+<a href="#t2">03 求积与Gauss</a>
+<a href="#t3">04 Hermite</a>
+<a href="#t4">05 最佳一致</a>
+<a href="#t5">06 复合与误差</a>
+<a href="#t6">07 最佳平方</a>
+<a href="#t7">08 样条</a>
+<a href="#t8">09 迭代</a>
+<a href="#s10">10 怎么用</a>
+</div></nav>
+
+<h2 id="s0"><span class="no">00</span>先看怎么用：三类标记与做题顺序</h2>
+<p>每题左上角是来源标签（<b>HW2 Q3</b> 表示第二次作业第 3 题；<b>T1 Q2</b> 表示第一次测试第 2 题），右上角是它在 2025 卷上对应的题型。每题都分三块：<b>题</b>（原题条件的简写，数字与原题一致）→ <b>解</b>（一步一步，不跳）→ <b>答案</b>（可以直接背的最终形式与检查点）。</p>
+<div class="keybox"><span class="lab">建议顺序</span>
+① 先闭卷做 NA-R2 的 2025 八题原题；② 再做本页 20 题（按题型顺序，一题 10–15 分钟）；③ 回 NA-R4 做 12 题新题型训练卷与三套模拟卷 NA-R3。如果时间只剩一晚：只做每一类里标 <b>“2025 同型”</b> 的 10 题（HW2 Q3、HW5 Q6、T4 Q2、T1 Q2、T2 Q4、HW4 Q1、T3 Q5、HW4 Q5、T1 Q5、T4 Q5）。</div>
+<div class="note"><b>“同型”怎么判定：</b>看 2025 题目的<b>问法</b>，不看它用了哪个数字。例如 2025 Q6 是连续最小二乘 <span style="white-space:nowrap">\( \int_0^1(x-a-be^x)^2 dx \)</span>，那么 HW4 Q5（\(\ln x\) 在 \(\mathrm{span}\{1,x\}\) 中最佳平方）、HW4 Q6（离散最小二乘）、T4 Q3（\(\sin x\) 在 \(P_1\)）都同型——只是换目标函数或换基。<b>证明题若在 2026 作业里只出现一次、且 2025 没单独考</b>，则编号为“低频”，但本页仍给出完整解答。</div>
+
+<h2 id="s1"><span class="no">01</span>总表：8 个题型 × 作业/测试命中 × 本页编号</h2>
+<div class="tw">
+<table class="grid">
+<caption>“2025 原题”列只写问法；详细原题与解答见 NA-R2。带 ★ 的是两处重复命中的题。</caption>
+<thead><tr><th>2025 题</th><th>2025 问法</th><th>作业命中（01–06 次）</th><th>测试命中（T1–T4）</th><th>本页题号</th></tr></thead>
+<tbody>
+<tr><th scope="row">Q1（10）</th><td>等距 Lagrange 插值是否稳定</td><td>HW2 Q1、Q2、Q3</td><td>T1 Q1（基础恒等式）</td><td>1.1、1.2</td></tr>
+<tr><th scope="row">Q2（10）</th><td>待定节点/权使代数精度最高，是否 Gauss</td><td>HW5 Q1、HW5 Q6</td><td>T3 Q1 = T4 Q2；T3 Q2（= HW5 Q6）</td><td>2.1、2.2、2.3</td></tr>
+<tr><th scope="row">Q3（10）</th><td>Hermite 型插值并估余项</td><td>HW3 Q1；HW2 Q5</td><td>T1 Q2；T4 Q1</td><td>3.1、3.2</td></tr>
+<tr><th scope="row">Q4（10）</th><td>最佳一致逼近（Chebyshev 换元）</td><td>HW4 Q1、Q2</td><td>T2 Q3、Q4</td><td>4.1、4.2、4.3</td></tr>
+<tr><th scope="row">Q5（15）</th><td>复合梯形→Simpson 恒等式与误差</td><td>HW5 Q3、Q4、Q8</td><td>T3 Q3–Q6</td><td>5.1、5.2</td></tr>
+<tr><th scope="row">Q6（15）</th><td>连续型最小二乘（法方程）</td><td>HW4 Q5、Q6、Q10</td><td>T2 Q1、Q2、Q8；T4 Q3</td><td>6.1、6.2、6.3</td></tr>
+<tr><th scope="row">Q7（15）</th><td>自然样条极小能量（构造+等号）</td><td>HW3 Q5、Q6</td><td>T1 Q3、Q5</td><td>7.1、7.2、7.3</td></tr>
+<tr><th scope="row">Q8（15）</th><td>Jacobi 与 GS 敛散性（谱半径）</td><td>HW6 Q1、Q2、Q3</td><td>T4 Q5；T4 Q6</td><td>8.1、8.2</td></tr>
+</tbody>
+</table>
+</div>
+<p class="rel">表外低频但同型的三道证明材料（本页也解了）：<a href="#q5-1">T3 Q5</a>、<a href="#q5-2">HW5 Q8</a>、<a href="#q8-2">HW6 Q2</a>。仅在作业出现、本页未展开的题：HW2 Q1/Q6、HW3 Q2–Q4/Q6、HW4 Q2–Q4/Q7/Q8、HW5 Q2–Q5/Q9–Q10、HW6 Q1/Q3/Q4——它们的考点已在总表标注，需要时可从对应零基础专题或 NA-R4 找来练。</p>
+
+<!-- ============ T1 ============ -->
+<h2 id="t1"><span class="no">02</span>题型 1 · 插值稳定性与 Lagrange 恒等式（2025 Q1）</h2>
+<p><b>2025 骨架：</b>插值算子 \(L_n f=\sum_{k=0}^n f(x_k)l_k(x)\) 的范数是 Lebesgue 常数 \( \Lambda_n=\max_{[a,b]}\sum_k|l_k(x)| \)，数据带误差 \(|\varepsilon_k|\le\varepsilon\) 时 \( \|L_n\tilde f-L_nf\|_\infty\le\Lambda_n\varepsilon \)。等距节点 \( \Lambda_n \) 随 \( n \) 指数增长（\( \Lambda_{10}\approx 30 \)，\( \Lambda_{30}\approx 10^7 \) 量级），故不稳定；Chebyshev 节点只有 \( O(\ln n) \)，分段线性 \( \Lambda=1 \)。完整原题与证明见 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> §02 第 1 题，计算细节见 <a href="./零基础专题1-插值与Hermite.html">Z1 · §05–06</a>。</p>
+
+<div class="sol">
+<h3><span class="pt">HW2 Q3</span>三点 Lebesgue 常数 \( \Lambda_2(X) \)：中点取到 \( 5/4 \)，节点靠端点时发散 <span class="src">2025 Q1 同型</span></h3>
+<div class="qbox"><b>题</b>节点 \( a=x_0&lt;x_1&lt;x_2=b \)，对三点 Lagrange 插值定义
+$$\Lambda_2(X)=\max_{x\in[a,b]}\bigl(|l_0(x)|+|l_1(x)|+|l_2(x)|\bigr).$$
+(1) 若 \( x_1=\frac{a+b}{2} \)，求 \( \Lambda_2(X) \)；(2) 证明 \( \lim_{x_1\to a}\Lambda_2(X)=\infty \)，\( \lim_{x_1\to b}\Lambda_2(X)=\infty \)。</div>
+<p><b>解.</b> Lebesgue 常数在仿射变换 \( x\mapsto \alpha x+\beta \) 下不变，把 \( [a,b] \) 化为 \( [0,2] \)，三点为 \( 0,1,2 \)。</p>
+<p>(1) 三个基函数是</p>
+$$l_0(x)=\frac{(x-1)(x-2)}{2},\qquad l_1(x)=-x(x-2),\qquad l_2(x)=\frac{x(x-1)}{2}.$$
+<p>在 \( [0,1] \) 上：\( l_0\ge0,\ l_1\ge0,\ l_2\le0 \)，所以</p>
+$$\sum_{k=0}^2|l_k(x)|=l_0+l_1-l_2=\frac{x^2-3x+2}{2}+(-x^2+2x)-\frac{x^2-x}{2}=-x^2+x+1.$$
+<p>它在 \( x=\frac12 \) 取最大值 \( \frac54 \)。由对称性（令 \( x\mapsto 2-x \)），在 \( [1,2] \) 上也是 \( \frac54 \)。所以 \( \Lambda_2(X)=\frac54 \)。</p>
+<p>(2) 取 \( x=\frac{a+b}{2} \)，则 \( \bigl(\frac{a+b}{2}-a\bigr)\bigl(\frac{a+b}{2}-b\bigr)=-\frac{(b-a)^2}{4} \)，故</p>
+$$|l_1(x)|=\frac{\frac{(b-a)^2}{4}}{(x_1-a)(b-x_1)}=\frac{(b-a)^2}{4(x_1-a)(b-x_1)}.$$
+<p>分母趋于 \( 0 \)，所以 \( |l_1(x)|\to\infty \)，从而 \( \Lambda_2(X)\ge|l_1(x)|\to\infty \)：无论 \( x_1\to a \) 还是 \( x_1\to b \) 都发散。</p>
+<p class="key"><b>答案</b> (1) \( \Lambda_2=\frac54 \)；(2) 取中点即得下界 \( \frac{(b-a)^2}{4(x_1-a)(b-x_1)}\to\infty \)。</p>
+<p class="rel">对应：Z1 §05（Lebesgue 常数）、NA-R2 第 1 题。同页还给出 \( \Lambda_2=\frac54 \) 的扰动达到 \( \frac54\varepsilon \) 的例子。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">T1 Q1</span>Lagrange 基的两个恒等式（插值算子复制低次多项式）<span class="src">2025 Q1 基础</span></h3>
+<div class="qbox"><b>题</b>设 \( l_k(x)\ (k=0,\dots,n) \) 是以互异节点 \( x_0,\dots,x_n \) 为节点的 Lagrange 基函数。证明：(1) \( \sum_{k=0}^n x_k^m l_k(x)\equiv x^m \)，\( m=0,1,\dots,n \)；(2) \( \sum_{k=0}^n(x_k-x)^m l_k(x)\equiv0 \)，\( m=1,2,\dots,n \)。</div>
+<p><b>解.</b> 插值多项式的唯一性给出：若 \( g\in P_n \)（次数不超过 \( n \)），则它在节点 \( x_0,\dots,x_n \) 上的 \( n \) 次插值多项式 \( L_n g=\sum_{k=0}^n g(x_k)l_k(x) \) 就等于 \( g \) 本身——因为 \( g \) 自己就是满足这 \( n+1 \) 个插值条件的多项式，而条件数等于未知系数个数，解唯一。</p>
+<p>(1) 取 \( g(x)=x^m \)。\( m\le n\Rightarrow g\in P_n \)，故</p>
+$$\sum_{k=0}^n g(x_k)l_k(x)=\sum_{k=0}^n x_k^m l_k(x)\equiv x^m.$$
+<p>(2) 固定 \( x \)，把 \( t \) 看作变量，取 \( g(t)=(t-x)^m \)，\( 1\le m\le n\Rightarrow g\in P_n \)。在节点 \( x_k \) 上插值：</p>
+$$\sum_{k=0}^n(x_k-x)^m l_k(t)\equiv (t-x)^m.$$
+<p>令 \( t=x \)：右边 \( =(x-x)^m=0 \)（因 \( m\ge1 \)），左边 \( =\sum_{k=0}^n(x_k-x)^m l_k(x) \)。</p>
+<p class="key"><b>答案</b> (1) 是“插值算子复制 \( P_n \)”（也是单位分解 \( \sum l_k\equiv1 \) 的 \( m=1 \) 推广）；(2) 是把 \( (t-x)^m \) 看作 \( t \) 的多项式再令 \( t=x \)。</p>
+<div class="warn"><b>易错：</b>(2) 中 \( l_k \) 是 \( t \) 的基函数，令 \( t=x \) 后才变成 \( l_k(x) \)；不要在恒等式里先把 \( l_k(t) \) 换成 \( l_k(x) \)。</div>
+</div>
+
+<details class="qa"><summary>问题卡 · 题型 1（2025 Q1）：等距为什么不稳定？怎么一句话写卷面？</summary>
+<p>暂无提问记录。可先问：由 \( \Lambda_n \) 推出不稳定的完整一行怎么写？\( \Lambda_{10}\approx30 \) 是实测还是公式？为什么 Chebyshev 节点就稳了？</p>
+</details>
+
+<!-- ============ T2 ============ -->
+<h2 id="t2"><span class="no">03</span>题型 2 · 待定系数求积与 Gauss 判定（2025 Q2）</h2>
+<p><b>2025 骨架：</b>求积公式 \( Q[f]=\sum_{i=1}^n A_if(x_i) \)，代数精度 \( m \) 指对所有 \( p\in P_m \) 有 \( Q[p]=\int_a^b\rho p \)。做法固定：① 数自由度（节点+权重）；② 按 \( f=1,x,x^2,\dots \) 列矩条件解出；③ 再验下一阶确认“最高”；④ 若 \( n \) 个节点达到 \( 2n-1 \) 次（或节点是正交多项式的根），才是 Gauss 型。两点 Gauss 的标准答案：\( \int : \frac12\bigl(f(\frac{1-1/\sqrt3}{2})+f(\frac{1+1/\sqrt3}{2})\bigr) \)。详见 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> 第 2 题与 <a href="./零基础专题3-待定系数求积与复合Simpson.html">Z3 · §03–05</a>。</p>
+
+<div class="sol">
+<h3><span class="pt">HW5 Q1</span>带导数项的求积：\( \int_a^b f\approx c_1f(x_0)+c_2[f'(b)-f'(a)] \)<span class="src">2025 Q2 变式</span></h3>
+<div class="qbox"><b>题</b>设 \( f\in C^1[a,b] \)。求 \( x_0,c_1,c_2 \) 使求积公式 \( \int_a^b f(x)\,dx\approx c_1f(x_0)+c_2[f'(b)-f'(a)] \) 的代数精度尽可能高，并求能达到的最高阶数。</div>
+<p><b>解.</b> 令公式为 \( Q[f] \)。</p>
+<p>① \( f=1 \)：\( f'(b)-f'(a)=0 \)，故 \( c_1=\int_a^b1\,dx=b-a \)。</p>
+<p>② \( f=x \)：\( f'(b)-f'(a)=1-1=0 \)，故 \( c_1x_0=\int_a^b x\,dx=\frac{b^2-a^2}{2} \)，得</p>
+$$x_0=\frac{a+b}{2}.$$
+<p>③ \( f=x^2 \)：\( f'(b)-f'(a)=2b-2a=2(b-a) \)，故</p>
+$$c_1x_0^2+2c_2(b-a)=\frac{b^3-a^3}{3}=(b-a)\frac{a^2+ab+b^2}{3}.$$
+<p>而 \( c_1x_0^2=(b-a)\frac{(a+b)^2}{4} \)。两式相减：</p>
+$$2c_2(b-a)=(b-a)\left(\frac{a^2+ab+b^2}{3}-\frac{a^2+2ab+b^2}{4}\right)=(b-a)\frac{(b-a)^2}{12},$$
+<p>所以 \( c_2=\frac{(b-a)^2}{24} \)。</p>
+<p>④ 看 \( f=x^3 \)。\( f'(b)-f'(a)=3(b^2-a^2) \)，于是</p>
+$$Q[x^3]=(b-a)\frac{(a+b)^3}{8}+\frac{(b-a)^2}{24}\cdot3(b^2-a^2)=(b-a)(a+b)\frac{(a+b)^2+(b-a)^2}{8}=\frac{b^4-a^4}{4},$$
+<p>三次也精确。再看 \( f=x^4 \)：取 \( [a,b]=[0,1] \)，\( Q[x^4]=\frac{1}{16}+\frac{1}{24}\cdot4=\frac{11}{48} \), 而 \( \int_0^1x^4dx=\frac15 \)，\( \frac{11}{48}\ne\frac15 \)，所以四次不精确。(公式在仿射变换下保持代数精度，故在一般区间也失败。)</p>
+<p class="key"><b>答案</b> \( c_1=b-a,\ x_0=\frac{a+b}{2},\ c_2=\frac{(b-a)^2}{24} \)；最高代数精度为 3。特别地 \( [0,1] \) 上</p>
+$$ \int_0^1 f(x)\,dx\approx f\!\left(\tfrac12\right)+\frac{1}{24}\bigl[f'(1)-f'(0)\bigr]. $$
+<p class="rel">为什么三次仍精确？因为导数差补上了中点公式误差主项；这和 Simpson 用中点值把精度从 1 次抬到 3 次同源（Z3 §06）。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">HW5 Q6 = T3 Q2</span>固定权重 \( \frac13,\frac23,1 \)、固定 \( x_0=-1 \)，求 \( x_1,x_2 \)（代数精度最高）<span class="src">2025 Q2 同型 · 作业与测试重复</span></h3>
+<div class="qbox"><b>题</b>求 \( x_1,x_2 \)，使 \( \int_{-1}^1 f(x)\,dx\approx \frac13 f(-1)+\frac23 f(x_1)+f(x_2) \)（即 \( \frac13[f(-1)+2f(x_1)+3f(x_2)] \)）的代数精度尽可能高。问最高是几次？是否是 Gauss 型公式？</div>
+<p><b>解.</b> ① \( f=1 \)：左边 \( 2 \)，右边 \( \frac13+\frac23+1=2 \)，自动成立。</p>
+<p>② \( f=x \)：\( -\frac13+\frac23x_1+x_2=0 \)，乘 3 得 \( -1+2x_1+3x_2=0 \)，即</p>
+$$2x_1+3x_2=1.\tag{A}$$
+<p>③ \( f=x^2 \)：\( \frac13+\frac23x_1^2+x_2^2=\frac23 \)，乘 3 得 \( 1+2x_1^2+3x_2^2=2 \)，即</p>
+$$2x_1^2+3x_2^2=1.\tag{B}$$
+<p>由 (A) \( x_2=\frac{1-2x_1}{3} \)。代入 (B) 并乘 3：\( 6x_1^2+(1-2x_1)^2=3 \)，即</p>
+$$10x_1^2-4x_1-2=0\iff5x_1^2-2x_1-1=0,$$
+<p>所以 \( x_1=\frac{1\pm\sqrt6}{5} \)，代回得 \( x_2=\frac{3\mp2\sqrt6}{15} \)。两组解：</p>
+<table class="grid" style="min-width:0;font-size:13px">
+<thead><tr><th></th><th>x₁</th><th>x₂</th></tr></thead>
+<tbody>
+<tr><td>第一组</td><td>\(\frac{1+\sqrt6}{5}\approx0.6899\)</td><td>\(\frac{3-2\sqrt6}{15}\approx-0.1266\)</td></tr>
+<tr><td>第二组</td><td>\(\frac{1-\sqrt6}{5}\approx-0.2899\)</td><td>\(\frac{3+2\sqrt6}{15}\approx0.5266\)</td></tr>
+</tbody></table>
+<p>④ 检验三次。记 \( s=\sqrt6 \)。第一组代入得</p>
+$$Q[x^3]=-\frac13+\frac23\left(\frac{1+s}{5}\right)^3+\left(\frac{3-2s}{15}\right)^3=\frac{4(s-9)}{225}\approx-0.1165\ne0,$$
+<p>第二组为 \( -\frac{4(9+s)}{225}\approx-0.2035\ne0 \)。所以两组都只能精确到二次，最高代数精度是 <b>2</b>。</p>
+<p><b>是 Gauss 型吗？不是。</b> 三个节点的 Gauss 公式应精确到 \( 2\cdot3-1=5 \) 次；这里权重被预先固定（只留 \( x_1,x_2 \) 两个自由度），达不到。Gauss 型也要求节点是正交多项式的零点，这里两个解都不满足。</p>
+<p class="key"><b>答案</b> 两组解均可：\( (x_1,x_2)=\bigl(\frac{1\pm\sqrt6}{5},\frac{3\mp2\sqrt6}{15}\bigr) \)；最高代数精度 2；不是 Gauss 型。</p>
+<p class="rel">对应：Z3 §04（2025 Q2 原题）、Z3 §05（Gauss 判定）。这道题同时出现在 HW5 Q6 与 T3 Q2，是“作业原题进测试”的直接证据。</p>
+</div>
+
+<div class="sol" id="q2-3">
+<h3><span class="pt">T4 Q2 = T3 Q1</span>权 \( \rho(x)=x \) 在 \( [0,1] \) 上的两点 Gauss 公式<span class="src">2025 Q2 同型 · 测试重复命中</span></h3>
+<div class="qbox"><b>题</b>试确定积分 \( \int_0^1 x f(x)\,dx \) 的两点 Gauss 型求积公式，其中被积函数中的 \( x \) 是权函数。</div>
+<p><b>解.</b> 两点 Gauss 公式的节点应取 \( [0,1] \) 上关于权 \( x \) 的二次正交多项式（首一）\( \pi_2(x)=x^2+px+q \) 的两个零点。正交条件：</p>
+$$\int_0^1 x\,\pi_2(x)\,dx=0,\qquad \int_0^1 x^2\pi_2(x)\,dx=0.$$
+<p>算积分：\( \int_0^1x^3dx=\frac14 \)，\( \int_0^1x^2dx=\frac13 \)，\( \int_0^1x\,dx=\frac12 \)；\( \int_0^1x^4dx=\frac15 \)。即</p>
+$$\begin{cases}\dfrac14+\dfrac p3+\dfrac q2=0,\\[6pt] \dfrac15+\dfrac p4+\dfrac q3=0.\end{cases}$$
+<p>第一式乘 12：\( 3+4p+6q=0 \)；第二式乘 60：\( 12+15p+20q=0 \)。由第一式 \( p=\frac{-3-6q}{4} \)，代入第二式：</p>
+$$12+\frac{15(-3-6q)}{4}+20q=0\Rightarrow48-45-90q+80q=0\Rightarrow q=\frac{3}{10},\qquad p=-\frac65.$$
+$$\pi_2(x)=x^2-\frac65x+\frac3{10},\qquad x^2-\frac65x+\frac3{10}=0\Rightarrow x=\frac{6\pm\sqrt6}{10}.$$
+<p>记 \( x_1=\frac{6-\sqrt6}{10}\approx0.3551 \)，\( x_2=\frac{6+\sqrt6}{10}\approx0.8449 \)。权重由 \( f=1 \) 与 \( f=x \) 的精确性定：</p>
+$$\begin{cases}A_1+A_2=\int_0^1x\,dx=\frac12,\\[4pt] A_1x_1+A_2x_2=\int_0^1x^2\,dx=\frac13.\end{cases}$$
+<p>解二元一次方程组（代入 \( x_1=\frac{6-s}{10},x_2=\frac{6+s}{10},s=\sqrt6 \)）：</p>
+$$A_1=\frac{9-\sqrt6}{36},\qquad A_2=\frac{9+\sqrt6}{36}.$$
+<p>验算 \( A_1+A_2=\frac{18}{36}=\frac12 \)，且</p>
+$$A_1x_1+A_2x_2=\frac{(9-s)(6-s)+(9+s)(6+s)}{360}=\frac{120}{360}=\frac13.$$
+<p>由正交多项式构造保证 \( f=x^2,x^3 \) 也精确；\( f=x^4 \)：</p>
+$$Q[x^4]=A_1x_1^4+A_2x_2^4=\frac{33}{200},\qquad \int_0^1x\cdot x^4dx=\frac16=\frac{33}{198},\qquad \frac{33}{200}-\frac16=-\frac1{600}\ne0,$$
+<p>所以恰好精确到 3 次（\( =2\cdot2-1 \)），是 Gauss 型。</p>
+<p class="key"><b>答案</b></p>
+$$ \int_0^1 x f(x)\,dx\approx \frac{9-\sqrt6}{36}\,f\!\left(\frac{6-\sqrt6}{10}\right)+\frac{9+\sqrt6}{36}\,f\!\left(\frac{6+\sqrt6}{10}\right), $$
+<p>权重 \( \frac{9\mp\sqrt6}{36} \)，节点 \( \frac{6\mp\sqrt6}{10} \)；代数精度 3。</p>
+<p class="rel">对应：Z3 §05（含 \( \rho=x \) 的推导表）、NA-R4 训练 2。先代 \( f(x)=1,x,x^2,x^3 \) 四个矩方程验算，再写答案。</p>
+</div>
+
+<details class="qa"><summary>问题卡 · 题型 2（2025 Q2）：固定权重/固定节点时自由度怎么数？为什么权重不是恒为 1/2？</summary>
+<p>暂无提问记录。可先问：为什么固定一个权重后仍可能是 Gauss 型？权重什么时候相等？\( \sigma(Q) \) 是什么？</p>
+</details>
+
+<!-- ============ T3 ============ -->
+<h2 id="t3"><span class="no">04</span>题型 3 · Hermite 插值与重节点差商（2025 Q3）</h2>
+<p><b>2025 骨架：</b>把 \( x=0 \) 看作二重节点、\( x=1 \) 看作一重节点，共 \( N=3 \) 个条件；余项 \( f(x)-p(x)=\frac{f^{(3)}(\xi_x)}{3!}x^2(x-1) \)，\( \|f-p\|_\infty\le\frac{2}{81}\|f^{(3)}\|_\infty \)。一般规则：节点 \( x_k \) 给到 \( m_k-1 \) 阶导数，总条件数 \( N=\sum m_k \)，余项 \( \frac{f^{(N)}(\xi_x)}{N!}\omega_N(x) \)，\( \omega_N(x)=\prod(x-x_k)^{m_k} \)。详见 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> 第 3 题、<a href="./零基础专题1-插值与Hermite.html">Z1 §07</a>。</p>
+
+<div class="sol">
+<h3><span class="pt">T1 Q2</span>0 为一重、1 与 2 为二重：构造 \( H_4 \) 并估 \( C^5 \) 余项<span class="src">2025 Q3 升级</span></h3>
+<div class="qbox"><b>题</b>(1) 构造次数不高于 4 的多项式 \( H_4(x) \)，满足 \( H_4(0)=f(0)=1 \)，\( H_4(1)=f(1)=2 \)，\( H_4'(1)=f'(1)=0 \)，\( H_4(2)=f(2)=1 \)，\( H_4'(2)=f'(2)=-1 \)。(2) 若 \( f\in C^5[0,2] \)，估计 \( |f(x)-H_4(x)| \)。</div>
+<p><b>解.</b> 条件共 5 个：\( x=0 \) 一重，\( x=1 \) 二重，\( x=2 \) 二重，正好定一个四次多项式。用重节点 Newton 差商：节点序列 \( 0,1,1,2,2 \)，一阶差商与导数如下：</p>
+$$\begin{aligned}
+&f[0,1]=\frac{2-1}{1-0}=1,\qquad f[1,1]=f'(1)=0,\qquad f[1,2]=\frac{1-2}{2-1}=-1,\qquad f[2,2]=f'(2)=-1,\\
+&f[0,1,1]=\frac{f[1,1]-f[0,1]}{1-0}=\frac{0-1}{1}=-1,\\
+&f[1,1,2]=\frac{f[1,2]-f[1,1]}{2-1}=\frac{-1-0}{1}=-1,\\
+&f[1,2,2]=\frac{f[2,2]-f[1,2]}{2-1}=\frac{-1-(-1)}{1}=0,\\
+&f[0,1,1,2]=\frac{f[1,1,2]-f[0,1,1]}{2-0}=\frac{-1-(-1)}{2}=0,\\
+&f[1,1,2,2]=\frac{f[1,2,2]-f[1,1,2]}{2-1}=\frac{0-(-1)}{1}=1,\\
+&f[0,1,1,2,2]=\frac{f[1,1,2,2]-f[0,1,1,2]}{2-0}=\frac{1-0}{2}=\frac12.
+\end{aligned}$$
+<p>Newton 形式（注意重复节点处 \( (x-1)^2 \)）：</p>
+$$H_4(x)=1+x-x(x-1)+0\cdot x(x-1)^2+\frac12x(x-1)^2(x-2).$$
+<p>展开：</p>
+$$\frac12x(x-1)^2(x-2)=\frac12x(x^3-4x^2+5x-2)=\frac12x^4-2x^3+\frac52x^2-x,$$
+<p>所以</p>
+$$H_4(x)=\frac12x^4-2x^3+\frac32x^2+x+1.$$
+<p>检验：\( H_4(0)=1 \)，\( H_4(1)=\frac12-2+\frac32+1+1=2 \)，\( H_4(2)=8-16+6+2+1=1 \)，\( H_4'(x)=2x^3-6x^2+3x+1 \)，\( H_4'(1)=2-6+3+1=0 \)，\( H_4'(2)=16-24+6+1=-1 \)，五个条件全对。</p>
+<p>(2) 余项因子 \( \omega_5(x)=x(x-1)^2(x-2)^2 \)，\( N=5 \)：</p>
+$$f(x)-H_4(x)=\frac{f^{(5)}(\xi_x)}{5!}\omega_5(x),\qquad \xi_x\in(0,2).$$
+<p>对 \( x\in[0,2] \)：\( |x(x-2)|\le1 \)（最大值在 \( x=1 \) 处为 1），\( (x-1)^2\le1 \)，故 \( |\omega_5|\le1 \)。因此</p>
+$$|f(x)-H_4(x)|\le\frac{1}{120}\max_{[0,2]}|f^{(5)}|.$$
+<p class="key"><b>答案</b> \( H_4(x)=\frac12x^4-2x^3+\frac32x^2+x+1 \)，\( |f-H_4|\le\frac1{120}\max|f^{(5)}| \)（严格最大值 \( \max|\omega_5|\approx0.4311 \)，卷面写 \( \frac1{120}M_5 \) 即可）。</p>
+<div class="warn"><b>易错：</b>重复节点作差商时，\( f[1,1] \) 用导数值 \( f'(1) \) 而不是 \( (f(1)-f(1))/0 \)；分母是节点差 \( z_{i+j}-z_i \)，括号内写成连乘 \( (x-0)(x-1)(x-1)(x-2)(x-2) \)。</div>
+</div>
+
+<div class="sol">
+<h3><span class="pt">HW3 Q1</span>重节点 Newton 差商表（4 位小数）<span class="src">2025 Q3 同型</span></h3>
+<div class="qbox"><b>题</b>已知 \( f(1.0)=0.5000 \)，\( f(2.0)=2.5000 \)，\( f'(2.0)=2.5000 \)，\( f(3.5)=0.3000 \)，\( f'(3.5)=0.3000 \)，\( f''(3.5)=0.3000 \)。构造重节点 Newton 差商表（保留 4 位小数）。</div>
+<p><b>解.</b> 取节点序列 \( z=(1.0,\,2.0,\,2.0,\,3.5,\,3.5,\,3.5) \)。规则：重节点处一阶差商用导数 \( f'(z_i) \)；三个相同节点处二阶差商用 \( f''(z_i)/2! \)。</p>
+<p>关键一步：\( f[3.5,3.5,3.5]=\frac{f''(3.5)}{2!}=\frac{0.3}{2}=0.1500 \)。其余照常做递推 \( f[z_i,\dots,z_{i+j}]=\frac{f[z_{i+1},\dots,z_{i+j}]-f[z_i,\dots,z_{i+j-1}]}{z_{i+j}-z_i} \)。例如 \( f[2.0,3.5]=\frac{0.3-2.5}{3.5-2.0}=-1.4667 \)，再</p>
+$$f[2.0,2.0,3.5]=\frac{-1.4667-2.5000}{3.5-2.0}=-2.6444.$$
+<div class="tw">
+<table class="grid" style="min-width:520px">
+<caption>重节点牛顿差商表（每列右对齐）</caption>
+<thead><tr><th>xᵢ</th><th>f(xᵢ)</th><th>Df</th><th>D²f</th><th>D³f</th><th>D⁴f</th><th>D⁵f</th></tr></thead>
+<tbody>
+<tr><td>1.0</td><td>0.5000</td><td>2.0000</td><td>0.5000</td><td>−1.2578</td><td>1.5224</td><td>−1.4712</td></tr>
+<tr><td>2.0</td><td>2.5000</td><td>2.5000</td><td>−2.6444</td><td>2.5481</td><td>−2.1556</td><td></td></tr>
+<tr><td>2.0</td><td>2.5000</td><td>−1.4667</td><td>1.1778</td><td>−0.6852</td><td></td><td></td></tr>
+<tr><td>3.5</td><td>0.3000</td><td>0.3000</td><td>0.1500</td><td></td><td></td><td></td></tr>
+<tr><td>3.5</td><td>0.3000</td><td>0.3000</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>3.5</td><td>0.3000</td><td></td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+<p>由表第一行读出 Newton 插值多项式（系数取表中近似值）：</p>
+$$H_5(x)=0.5000+2.0000(x-1)+0.5000(x-1)(x-2)-1.2578(x-1)(x-2)^2+1.5224(x-1)(x-2)^2(x-3.5)-1.4712(x-1)(x-2)^2(x-3.5)^2.$$
+<p>代回 \( x=1,2,3.5 \) 分别得 \( 0.5000,2.5000,0.3000 \)，\( H_5'(2)\approx2.5000 \)，\( H_5'(3.5)\approx0.3000 \)，\( H_5''(3.5)\approx0.3000 \)（舍入误差在 \( 10^{-4} \) 内）。</p>
+<p class="key"><b>答案</b> 表见上；读法与常差商表相同：每行首项是系数，横向相邻是更高阶差商。</p>
+</div>
+
+<details class="qa"><summary>问题卡 · 题型 3（2025 Q3）：条件数怎么数？重节点差商表为什么用导数？</summary>
+<p>暂无提问记录。可先问：为什么重复节点一阶差商填 \( f' \)？\( f''/2! \) 的 \( 2! \) 从哪来？T4 Q1 与本题有什么区别？</p>
+</details>
+
+<!-- ============ T4 ============ -->
+<h2 id="t4"><span class="no">05</span>题型 4 · 最佳一致逼近与 Chebyshev（2025 Q4）</h2>
+<p><b>2025 骨架：</b>在 \( [-1,1] \) 上，若 \( f\in P_{n+1} \) 首项系数为 \( a_{n+1} \)，则 \( P_n \) 中的最佳一致逼近是 \( p^*=f-\frac{a_{n+1}}{2^n}T_{n+1} \)，误差 \( \min\|f-p\|_\infty=\frac{|a_{n+1}|}{2^n} \)。区间换成 \( [a,b] \) 先作 \( x=\frac{a+b}{2}+\frac{b-a}{2}t \) 化到 \( [-1,1] \)。2025 原题：\( 3x^3+x\to\frac{13}{4}x \)，误差 \( \frac34 \)。详见 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> 第 4 题与 <a href="./零基础专题2-最佳一致与最佳平方.html">Z2 §01</a>。</p>
+
+<div class="sol">
+<h3><span class="pt">T2 Q4</span>\( 3x^3+x+1 \) 在 \( [0,2] \) 上 \( P_2 \) 的最佳一致逼近<span class="src">2025 Q4 区间换元版</span></h3>
+<div class="qbox"><b>题</b>在二次多项式空间 \( P_2 \) 中寻找 \( 3x^3+x+1 \) 在 \( [0,2] \) 上的最佳一致逼近多项式。</div>
+<p><b>解.</b> 令 \( t=x-1\in[-1,1] \)，即 \( x=t+1 \)。代入：</p>
+$$3(t+1)^3+(t+1)+1=3t^3+9t^2+10t+5.$$
+<p>在 \( t \) 变量下仍是三次多项式，首项系数 \( a_3=3 \)。Chebyshev 首项系数法：最佳二次逼近为</p>
+$$\tilde p_2(t)=f(t)-\frac{a_3}{2^2}T_3(t)=3t^3+9t^2+10t+5-\frac34(4t^3-3t)=9t^2+\frac{49}{4}t+5.$$
+<p>余项 \( f(t)-\tilde p_2(t)=\frac34T_3(t)=\frac34(4t^3-3t) \)，在 \( [-1,1] \) 上 \( |T_3|\le1 \)，故最大误差为 \( \frac34 \)，在 \( T_3(t)=\pm1 \) 的四个点</p>
+$$t=\cos\frac{k\pi}{3}\ (k=0,1,2,3):\quad 1,\ \frac12,\ -\frac12,\ -1$$
+<p>处等幅交替取 \( \pm\frac34 \)；四个交错点（\( n+2=4 \)）由交错定理保证这就是唯一最佳逼近。</p>
+<p>换回 \( x=t+1 \)：</p>
+$$p^*(x)=9(x-1)^2+\frac{49}{4}(x-1)+5=9x^2-\frac{23}{4}x+\frac74.$$
+<p>验算 \( f(x)-p^*(x)=\frac34T_3(x-1) \)，交错点为 \( x=2,\frac32,\frac12,0 \)，值依次 \( \frac34,-\frac34,\frac34,-\frac34 \)。</p>
+<p class="key"><b>答案</b> \( p^*(x)=9x^2-\frac{23}{4}x+\frac74 \)，\( \min_{p\in P_2}\|3x^3+x+1-p\|_\infty=\frac34 \)。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">HW4 Q1</span>\( |x| \) 在 \( [-2,3] \) 上的最佳一次一致逼近<span class="src">2025 Q4 同型</span></h3>
+<div class="qbox"><b>题</b>在一致范数意义下，求函数 \( f(x)=|x| \) 在区间 \( [-2,3] \) 上的最佳一次逼近多项式。</div>
+<p><b>解.</b> 设 \( p(x)=ax+b \)，余项 \( r(x)=|x|-ax-b \)。</p>
+<p><b>第一步：下界（线性组合法）。</b> 取三个点 \( x=-2,0,3 \)，记 \( r(-2)=2+2a-b \)，\( r(0)=-b \)，\( r(3)=3-3a-b \)。为了消掉 \( a,b \)，找 \( \alpha r(-2)+\beta r(0)+\gamma r(3) \)，要求 \( a,b \) 的系数为零：</p>
+$$\begin{cases}2\alpha-3\gamma=0,\\ \alpha+\beta+\gamma=0.\end{cases}$$
+<p>取 \( \gamma=2 \)，则 \( \alpha=3 \)，\( \beta=-5 \)。于是恒有</p>
+$$3r(-2)-5r(0)+2r(3)=3\cdot2+2\cdot3=12.$$
+<p>因此</p>
+$$12\le3|r(-2)|+5|r(0)|+2|r(3)|\le(3+5+2)\|r\|_\infty=10\|r\|_\infty,$$
+<p>即</p>
+$$\|r\|_\infty\ge\frac{12}{10}=\frac65.$$
+<p><b>第二步：取到等号。</b> 要在三点等幅且符号交替 \( +,-,+ \)：令</p>
+$$r(-2)=\frac65,\qquad r(0)=-\frac65,\qquad r(3)=\frac65.$$
+<p>由 \( r(0)=-b=-\frac65 \) 得 \( b=\frac65 \)。由 \( r(-2)=2+2a-\frac65=\frac65 \) 得 \( 2a=\frac65-2+\frac65=\frac25 \)，\( a=\frac15 \)。验证 \( r(3)=3-\frac35-\frac65=\frac65 \)。</p>
+<p><b>第三步：全区间检查。</b> 当 \( x\in[-2,0] \)，\( r(x)=-x-\frac15x-\frac65=-\frac65x-\frac65 \)，从 \( \frac65 \) 线性降到 \( -\frac65 \)；当 \( x\in[0,3] \)，\( r(x)=x-\frac15x-\frac65=\frac45x-\frac65 \)，从 \( -\frac65 \) 线性升到 \( \frac65 \)。所以整段 \( |r(x)|\le\frac65 \)，最大误差恰为 \( \frac65 \)。</p>
+<p>唯一性：若还有 \( \tilde p \) 也达到 \( \frac65 \)，则 \( p-\tilde p \) 是次数不超过 1 的多项式，且在三个点上两函数取同样的值 \( r \) 的符号与大小（等号条件迫使三点余项为 \( \frac65,-\frac65,\frac65 \)），差在三点为零 → 线性函数三个零点 → 恒零。</p>
+<p class="key"><b>答案</b> \( p^*(x)=\frac15x+\frac65 \)，最小最大误差 \( \frac65 \)，交错点 \( x=-2,0,3 \)。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">T2 Q3</span>\( \min_c\max_{[a,b]}|1-c(x-a)| \) 的最小值不唯一<span class="src">2025 Q4 陷阱题</span></h3>
+<div class="qbox"><b>题</b>讨论使 \( \max_{a\le x\le b}|1-c(x-a)| \) 取最小值的 \( c \) 是否唯一。</div>
+<p><b>解.</b> 令 \( L=b-a&gt;0 \)，\( t=x-a\in[0,L] \)。函数 \( g(t)=1-ct \) 是线性的，在 \( t=0 \) 处 \( g(0)=1 \)，所以对任何 \( c \) 都有</p>
+$$\max_{t\in[0,L]}|1-ct|\ge|g(0)|=1.$$
+<p>何时等号成立？只需区间另一端的值 \( g(L)=1-cL \) 满足 \( |1-cL|\le1 \)，即 \( 0\le cL\le2 \)，也就是</p>
+$$0\le c\le\frac2{b-a}.$$
+<p>在这个区间里，\( g \) 从 \( 1 \) 走到 \( 1-cL\in[-1,1] \)，线性变化，整段绝对值 \( \le1 \)，所以最大值恰好是 1。若 \( c&lt;0 \) 或 \( c&gt;2/L \)，则 \( |g(L)|=1-cL&gt;1 \)（或 \( g(L)&gt;1 \)），最大值 \( &gt;1 \)。</p>
+<p class="key"><b>答案</b> 最小值是 \( 1 \)，在 \( c\in[0,\frac{2}{b-a}] \) 上都能取到，<b>不唯一</b>。最常见的错答是“\( c=0 \) 唯一”或“\( c=\frac1{b-a} \) 唯一”。</p>
+</div>
+
+<details class="qa"><summary>问题卡 · 题型 4（2025 Q4）：换区间时误差为什么要乘缩放因子的三次方？</summary>
+<p>暂无提问记录。可先问：T2 Q4 交错点为什么取 \( \cos(k\pi/3) \)？HW4 Q1 的 \( 3,5,2 \) 系数怎么想到？</p>
+</details>
+
+<!-- ============ T5 ============ -->
+<h2 id="t5"><span class="no">06</span>题型 5 · 复合公式、Simpson 恒等式与求积误差（2025 Q5）</h2>
+<p><b>2025 骨架：</b>\( T_n \) 为步长 \( h=(b-a)/n \) 的复合梯形；\( T_{2n}=\frac12T_n+\frac h2\sum f(m_k) \)，故 \( S_n=\frac{4T_{2n}-T_n}{3} \)；误差 \( |I-T_n|\le\frac{(b-a)h^2}{12}\|f''\|_\infty \)，由此 \( |I-S_n|\le\frac23\varepsilon_n \)（\( \varepsilon_n=\frac{(b-a)h^2}{12}\|f''\|_\infty \)）；更细的标准界是 \( |I-S_n|\le\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty \)（这里 \( h \) 是子区间长）。完整证明见 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> 第 5 题与 <a href="./零基础专题3-待定系数求积与复合Simpson.html">Z3 §06–08</a>。</p>
+
+<div class="sol">
+<h3><span class="pt">T3 Q5</span>代数精度 \( \ge m \) 的求积公式误差界：\( |I-Q|\le\bigl((b-a)+\sigma(Q)\bigr)E_m(f) \)<span class="src">2025 Q5 同型 · 误差分析</span></h3>
+<div class="qbox"><b>题</b>设 \( f\in C[a,b] \)，\( P_m \) 为次数不超过 \( m \) 的多项式空间，\( E_m(f)=\inf_{p\in P_m}\|f-p\|_\infty \)。设 \( Q[f]=\sum_{i=1}^nA_if(x_i) \) 是 \( [a,b] \) 上求积公式，\( \sigma(Q)=\sum_{i=1}^n|A_i| \)。证明：若 \( Q \) 的代数精度至少为 \( m \)，则对任意 \( f\in C[a,b] \) 有
+$$|I(f)-Q[f]|\le\bigl((b-a)+\sigma(Q)\bigr)E_m(f),\qquad I(f)=\int_a^bf(x)\,dx.$$
+</div>
+<p><b>解.</b> 取 \( p^*\in P_m \) 使 \( \|f-p^*\|_\infty=E_m(f) \)（\( P_m \) 有限维，最佳一致逼近存在；无限维时取下确界序列也可）。记 \( E=E_m(f) \)，则对一切 \( x\in[a,b] \) 有 \( |f(x)-p^*(x)|\le E \)。</p>
+<p>关键一步：<b>\( Q \) 在 \( P_m \) 上精确</b>，即 \( Q[p^*]=I(p^*) \)。把 \( I(f)-Q[f] \) 拆成三段：</p>
+$$\begin{aligned}I(f)-Q[f]&=\bigl(I(f)-I(p^*)\bigr)+\bigl(I(p^*)-Q[p^*]\bigr)+\bigl(Q[p^*]-Q[f]\bigr)\\&=\int_a^b\bigl(f(x)-p^*(x)\bigr)\,dx+\sum_{i=1}^nA_i\bigl(p^*(x_i)-f(x_i)\bigr).\end{aligned}$$
+<p>取绝对值，第一项用 \( |f-p^*|\le E \)：</p>
+$$\left|\int_a^b(f-p^*)\,dx\right|\le\int_a^bE\,dx=(b-a)E;$$
+<p>第二项用三角不等式与 \( \sigma(Q)=\sum|A_i| \)：</p>
+$$\left|\sum_iA_i(p^*(x_i)-f(x_i))\right|\le\sum_i|A_i|\cdot E=\sigma(Q)E.$$
+<p>相加得 \( |I(f)-Q[f]|\le\bigl((b-a)+\sigma(Q)\bigr)E \)。</p>
+<p class="key"><b>答案</b> 系数是 \( (b-a)+\sigma(Q) \)，<b>不是</b> \( 1+\sigma(Q) \)：长度 \( b-a \) 来自积分项，\( \sigma(Q) \) 来自求积项；两者量纲相同（都是“长度”），可以直接相加。若题目把区间取为 \( [0,1] \) 或把 \( I \) 归一化，才出现 \( 1+\sigma \)。</p>
+<div class="warn"><b>易错：</b>不要写“\( Q(p^*)-Q(f) \) 也 \( =(b-a)E \)”——\( Q \) 不是积分，只能估成 \( \sigma(Q)E \)；也不要用 \( |Q(f)|\le\sigma\|f\| \) 把两件事混在一起。</div>
+</div>
+
+<div class="sol" id="q5-2">
+<h3><span class="pt">HW5 Q8</span>两点三次 Hermite 求积公式与复合化误差<span class="src">2025 Q5 同型 · 低频证明</span></h3>
+<div class="qbox"><b>题</b>(1) 用 \( f \) 在两个节点 \( x_0,x_1=x_0+h \) 的三次 Hermite 插值多项式导出求积公式
+$$\int_{x_0}^{x_1}f(x)\,dx\approx\frac h2\bigl(f(x_0)+f(x_1)\bigr)+\frac{h^2}{12}\bigl(f'(x_0)-f'(x_1)\bigr).$$
+(2) 利用 (1) 构造 \( f \) 在 \( [a,b] \) 上等距节点的复合求积公式，并给出误差估计。</div>
+<p><b>解.</b> (1) 设 \( H_3 \) 是 \( f \) 在 \( x_0,x_1 \) 处的三次 Hermite 插值多项式（满足 \( H_3(x_i)=f(x_i) \)，\( H_3'(x_i)=f'(x_i) \)）。记 \( u=x-x_0\in[0,h] \)。两边对 \( f \) 都是线性的，只需在基 \( 1,u,u^2,u^3 \) 上验证公式 \( Q[f]=\int_{x_0}^{x_1}H_3\,dx \) 的右端形式：</p>
+$$\begin{aligned}
+Q[1]&=\frac h2(1+1)=h,\\
+Q[u]&=\frac h2(0+h)+\frac{h^2}{12}(1-1)=\frac{h^2}{2},\\
+Q[u^2]&=\frac h2(0+h^2)+\frac{h^2}{12}(0-2h)=\frac{h^3}{2}-\frac{h^3}{6}=\frac{h^3}{3},\\
+Q[u^3]&=\frac h2(0+h^3)+\frac{h^2}{12}(0-3h^2)=\frac{h^4}{2}-\frac{h^4}{4}=\frac{h^4}{4}.
+\end{aligned}$$
+<p>这些正好等于 \( 1,u,u^2,u^3 \) 在 \( [0,h] \) 上的积分：\( h,\frac{h^2}{2},\frac{h^3}{3},\frac{h^4}{4} \)。所以 \( Q[f]=\int_{x_0}^{x_1}H_3(x)\,dx \) 对所有 \( f \) 成立。</p>
+<p>(2) 把 \( [a,b] \) 作 \( n \) 等分：\( x_k=a+kh \)，\( h=\frac{b-a}{n} \)。在每段用 (1) 相加，内点的一阶导数项 \( f'(x_k) \) 一正一负抵消：</p>
+$$\int_a^bf\,dx\approx Q_n[f]=\frac h2\left[f(x_0)+2\sum_{k=1}^{n-1}f(x_k)+f(x_n)\right]+\frac{h^2}{12}\bigl[f'(x_0)-f'(x_n)\bigr].$$
+<p>误差：Hermite 余项</p>
+$$f(x)-H_3(x)=\frac{f^{(4)}(\xi_x)}{4!}(x-x_0)^2(x-x_1)^2.$$
+<p>在一段上积分，\( \int_0^h u^2(u-h)^2du=\frac{h^5}{30} \)，故单段误差 \( =\frac{f^{(4)}(\eta_k)}{24}\cdot\frac{h^5}{30}=\frac{h^5}{720}f^{(4)}(\eta_k) \)。对 \( n \) 段求和（\( f^{(4)} \) 连续，用介值定理把平均值收成一个 \( \eta \)）：</p>
+$$\left|I(f)-Q_n[f]\right|\le\frac{(b-a)h^4}{720}\left\|f^{(4)}\right\|_\infty,\qquad h=\frac{b-a}{n}.$$
+<p class="key"><b>答案</b> 公式（称为带导数修正的梯形公式 / Hermite 求积）见上；复合误差 \( \le\frac{(b-a)h^4}{720}\|f^{(4)}\|_\infty \)。</p>
+<p class="rel">与 2025 Q5 的联系：复合梯形 \( T_n \) 的误差是 \( -\frac{(b-a)h^2}{12}f'' \)，而本题用端点导数把二阶项消掉，精度从 2 阶提到 4 阶；这就是 Richardson 外推“用 \( T_n \) 组合出高阶公式”的同一个思想（Z3 §07–08）。</p>
+</div>
+
+<details class="qa"><summary>问题卡 · 题型 5（2025 Q5）：h 与分母 2880 怎么对应？T3 Q5 常数是什么？</summary>
+<p>暂无提问记录。可先问：复合 Simpson 的 \( h \) 是 \( (b-a)/n \) 还是 \( (b-a)/(2n) \)？\( E_m \) 为什么能把积分和求积一起控住？“代数精度至少为 m”在证明里用在哪一步？</p>
+</details>
+
+<!-- ============ T6 ============ -->
+<h2 id="t6"><span class="no">07</span>题型 6 · 最佳平方逼近与最小二乘（2025 Q6）</h2>
+<p><b>2025 骨架：</b>连续最小二乘 \( \min_{a,b}\int_0^1(x-a-be^x)^2dx \)：对参数求偏导得 Gram 法方程 \( \begin{pmatrix}\langle1,1\rangle&\langle1,e^x\rangle\\\langle e^x,1\rangle&\langle e^x,e^x\rangle\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}\langle x,1\rangle\\\langle x,e^x\rangle\end{pmatrix} \)，解出 \( a=-\frac12,\ b=\frac{1}{e-1} \)，残差与基正交。离散版同型：列 \( A^{\mathsf T}A \) 与 \( A^{\mathsf T}b \)。详见 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> 第 6 题与 <a href="./零基础专题2-最佳一致与最佳平方.html">Z2 §02</a>。</p>
+
+<div class="sol">
+<h3><span class="pt">HW4 Q5</span>\( \ln x \) 在 \( \mathrm{span}\{1,x\} \) 中的最佳平方逼近（\( x\in[1,2] \)）<span class="src">2025 Q6 同型</span></h3>
+<div class="qbox"><b>题</b>求函数 \( f(x)=\ln x \) 在 \( M=\mathrm{span}\{1,x\} \) 中关于内积 \( \langle f,g\rangle=\int_1^2f(x)g(x)\,dx \) 的最佳平方逼近多项式 \( p^*(x)=a+bx \)。</div>
+<p><b>解.</b> 法方程（Gram 方程组）为</p>
+$$\begin{pmatrix}\int_1^2 1\,dx & \int_1^2x\,dx\\[4pt]\int_1^2x\,dx & \int_1^2x^2\,dx\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}\int_1^2\ln x\,dx\\[4pt]\int_1^2x\ln x\,dx\end{pmatrix}.$$
+<p>逐项积分（记 \( L=\ln2 \)）：</p>
+$$\int_1^2 1\,dx=1,\quad \int_1^2x\,dx=\frac32,\quad \int_1^2x^2\,dx=\frac73,$$
+$$\int_1^2\ln x\,dx=\bigl[x\ln x-x\bigr]_1^2=2L-1,$$
+$$\int_1^2x\ln x\,dx=\Bigl[\frac{x^2}{2}\ln x-\frac{x^2}{4}\Bigr]_1^2=2L-1+\frac14=2L-\frac34.$$
+<p>法方程：</p>
+$$\begin{cases}a+\dfrac32b=2L-1,\\[6pt]\dfrac32a+\dfrac73b=2L-\dfrac34.\end{cases}$$
+<p>由第一式 \( a=2L-1-\frac32b \)，代入第二式：</p>
+$$\frac32(2L-1)-\frac94b+\frac73b=2L-\frac34\Rightarrow\Bigl(-\frac{27}{12}+\frac{28}{12}\Bigr)b=-\ln2+\frac34\Rightarrow\frac1{12}b=\frac34-L,$$
+<p>所以 \( b=9-12L \)，回代</p>
+$$a=2L-1-\frac32(9-12L)=2L-1-\frac{27}{2}+18L=20L-\frac{29}{2}.$$
+<p>数值：\( L\approx0.693147 \)，\( b\approx0.682234 \)，\( a\approx-0.637056 \)，\( p^*(x)\approx-0.6371+0.6822x \)。</p>
+<p>验算：残差 \( r=\ln x-a-bx \) 满足 \( \int_1^2r\,dx=0 \)，\( \int_1^2xr\,dx=0 \)（正交性）。最小平方误差</p>
+$$\|r\|_2^2=\int_1^2(\ln x)^2dx-\bigl(a\int_1^2\ln x\,dx+b\int_1^2x\ln x\,dx\bigr)=18L-14L^2-\frac{23}{4}\approx0.000307,$$
+<p>其中</p>
+$$\int_1^2(\ln x)^2dx=2(L-1)^2=2L^2-4L+2.$$
+<p class="key"><b>答案</b> \( a=20\ln2-\frac{29}{2} \)，\( b=9-12\ln2 \)；\( p^*(x)=20\ln2-\frac{29}{2}+(9-12\ln2)x \)。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">HW4 Q6</span>离散最小二乘：5×3 矛盾方程组的法方程解<span class="src">2025 Q6 离散版</span></h3>
+<div class="qbox"><b>题</b>在 2 范数意义下求解矛盾方程组</div>
+$$\begin{cases}2x_1+x_2-x_3=1,\\2x_1+x_2-x_3=2,\\x_1+x_2-x_3=\frac12,\\2x_1+2x_2-2x_3=\frac32,\\x_1+x_2-2x_3=1.\end{cases}$$
+<p><b>解.</b> 写成 \( \min_x\|Ax-b\|_2 \)，其中</p>
+$$A=\begin{pmatrix}2&1&-1\\2&1&-1\\1&1&-1\\2&2&-2\\1&1&-2\end{pmatrix},\qquad b=\begin{pmatrix}1\\2\\\frac12\\\frac32\\1\end{pmatrix}.$$
+<p>法方程 \( A^{\mathsf T}Ax=A^{\mathsf T}b \)。逐列内积：</p>
+$$A^{\mathsf T}A=\begin{pmatrix}14&10&-11\\10&8&-9\\-11&-9&11\end{pmatrix},\qquad A^{\mathsf T}b=\begin{pmatrix}\frac{21}{2}\\[2pt]\frac{15}{2}\\[2pt]-\frac{17}{2}\end{pmatrix}.$$
+<p>（例如第一列 \( (2,2,1,2,1)^{\mathsf T} \) 的平方和 \( 4+4+1+4+1=14 \)；第一列与第二列内积 \( 2+2+1+4+1=10 \)；第一列与第三列 \( -2-2-1-4-2=-11 \)。）</p>
+<p>解线性方程组（高斯消元或直接验证）：\( x_1=\frac45,\ x_2=-\frac25,\ x_3=-\frac{3}{10} \)。验证第一行：</p>
+$$14\cdot\frac45+10\Bigl(-\frac25\Bigr)-11\Bigl(-\frac3{10}\Bigr)=\frac{56}{5}-4+\frac{33}{10}=\frac{105}{10}=\frac{21}{2}.$$
+<p>残差 \( r=b-Ax \)：</p>
+$$r=\Bigl(-\frac12,\ \frac12,\ -\frac15,\ \frac1{10},\ 0\Bigr)^{\mathsf T},\qquad A^{\mathsf T}r=0,$$
+<p>且 \( \|r\|_2^2=\frac14+\frac14+\frac1{25}+\frac1{100}=\frac{11}{20} \)。</p>
+<p class="key"><b>答案</b> \( x^*=\bigl(\frac45,-\frac25,-\frac3{10}\bigr)^{\mathsf T} \)，最小残差平方和 \( \|Ax^*-b\|_2^2=\frac{11}{20} \)。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">T4 Q3</span>\( \sin x \) 在 \( [0,\pi/2] \) 上 \( P_1 \) 的 \( L^2 \) 最小二乘解<span class="src">2025 Q6 同型 · 换目标函数</span></h3>
+<div class="qbox"><b>题</b>在 \( P_1 \) 中寻找 \( f(x)=\sin x \)、\( x\in[0,\frac\pi2] \) 在 2 范数 \( \|g\|_2=\bigl(\int_0^{\pi/2}g^2dx\bigr)^{1/2} \) 意义下的最小二乘解。</div>
+<p><b>解.</b> 设 \( p(x)=a+bx \)。法方程：</p>
+$$\begin{pmatrix}\int_0^{\pi/2}1\,dx&\int_0^{\pi/2}x\,dx\\[4pt]\int_0^{\pi/2}x\,dx&\int_0^{\pi/2}x^2\,dx\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix}=\begin{pmatrix}\int_0^{\pi/2}\sin x\,dx\\[4pt]\int_0^{\pi/2}x\sin x\,dx\end{pmatrix}.$$
+<p>记 \( L=\frac\pi2 \)。各项：</p>
+$$\int_0^L1\,dx=L,\quad\int_0^Lx\,dx=\frac{L^2}{2},\quad\int_0^Lx^2\,dx=\frac{L^3}{3},$$
+$$\int_0^L\sin x\,dx=\bigl[-\cos x\bigr]_0^L=1,\qquad\int_0^Lx\sin x\,dx=\bigl[-x\cos x+\sin x\bigr]_0^L=1.$$
+<p>法方程：</p>
+$$\begin{cases}La+\dfrac{L^2}{2}b=1,\\[6pt]\dfrac{L^2}{2}a+\dfrac{L^3}{3}b=1.\end{cases}$$
+<p>由第一式 \( a=\frac1L-\frac L2b \)。代入第二式：</p>
+$$\frac L2-\frac{L^3}{4}b+\frac{L^3}{3}b=1\Rightarrow\frac{L^3}{12}b=1-\frac L2\Rightarrow b=\frac{12}{L^3}-\frac6{L^2},$$
+<p>回代：</p>
+$$a=\frac1L-\frac L2\Bigl(\frac{12}{L^3}-\frac6{L^2}\Bigr)=\frac1L-\frac6{L^2}+\frac3L=\frac4L-\frac6{L^2}.$$
+<p>换回 \( \pi \)：\( L=\pi/2 \)，\( \frac1L=\frac2\pi \)，\( \frac1{L^2}=\frac4{\pi^2} \)，\( \frac1{L^3}=\frac8{\pi^3} \)，所以</p>
+$$a=\frac8\pi-\frac{24}{\pi^2},\qquad b=\frac{96}{\pi^3}-\frac{24}{\pi^2}.$$
+<p>数值：\( a\approx0.11477 \)，\( b\approx0.66444 \)，\( p^*(x)\approx0.1148+0.6644x \)。可验 \( \int_0^L(\sin x-a-bx)\,dx=0 \) 与 \( \int_0^Lx(\sin x-a-bx)\,dx=0 \)。</p>
+<p class="key"><b>答案</b> \( p^*(x)=\frac8\pi-\frac{24}{\pi^2}+\Bigl(\frac{96}{\pi^3}-\frac{24}{\pi^2}\Bigr)x \)。</p>
+</div>
+
+<details class="qa"><summary>问题卡 · 题型 6（2025 Q6）：法方程为什么长这样？残差正交怎么用于验算？</summary>
+<p>暂无提问记录。可先问：Gram 矩阵为什么对称正定？离散最小二乘与连续最小二乘的对应？最小平方误差怎么算？</p>
+</details>
+
+<!-- ============ T7 ============ -->
+<h2 id="t7"><span class="no">08</span>题型 7 · 三次样条、三弯矩与弯曲能量（2025 Q7）</h2>
+<p><b>2025 骨架：</b>自然三次样条 \( S \) 满足 \( S(x_i)=y_i \)、\( S\in C^2 \)、\( S''(a)=S''(b)=0 \)。三弯矩方程（等距 \( h \)）：\( M_{i-1}+4M_i+M_{i+1}=\frac6{h^2}(y_{i-1}-2y_i+y_{i+1}) \)，端点 \( 2M_0+M_1=\frac6h(f[x_0,x_1]-y_0') \) 等；分段 \( S''(x)=M_{i-1}\frac{x_i-x}h+M_i\frac{x-x_{i-1}}h \)。极小性质：对任意满足插值条件的 \( f\in C^2 \)，\( \int_a^b(f'')^2\ge\int_a^b(S'')^2 \)，等号 \( \iff f=S \)。详见 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> 第 7 题与 <a href="./零基础专题4-样条弯曲能量最小.html">Z4 §02–04</a>。</p>
+
+<div class="sol">
+<h3><span class="pt">T1 Q5</span>\( f(0)=0,\ f(\tfrac12)=f(1)=1 \)：自然样条极小能量（存在唯一 + 求 \( S \)）<span class="src">2025 Q7 同型 · 构造+等号证明</span></h3>
+<div class="qbox"><b>题</b>证明 \( C^2[0,1] \) 中存在唯一一个插值函数 \( f(x) \)：\( f(0)=0 \)，\( f(\frac12)=f(1)=1 \)，使 \( \int_0^1[f''(x)]^2dx \) 达到极小，并求出此插值函数。</div>
+<p><b>解.</b> 节点 \( x_0=0,x_1=\frac12,x_2=1 \)，\( h_0=h_1=\frac12 \)，\( y=(0,1,1) \)。</p>
+<p><b>第一步：求自然样条。</b> 自然边界 \( M_0=S''(0)=0 \)，\( M_2=S''(1)=0 \)。内点 \( x_1 \) 的三弯矩方程（\( h=\frac12 \)）：</p>
+$$\frac h2M_0+2hM_1+\frac h2M_2=3\Bigl[\frac{y_2-y_1}{h}-\frac{y_1-y_0}{h}\Bigr],$$
+<p>即 \( \frac12M_0+M_1+\frac12M_2=3(0-2)=-6 \)，故 \( M_1=-6 \)。</p>
+<p>在 \( [0,\frac12] \) 上 \( S''(x)=M_0\frac{x_1-x}{h}+M_1\frac{x-x_0}{h}=-12x \)，积分两次得 \( S(x)=-2x^3+Cx+D \)。由 \( S(0)=0 \) 得 \( D=0 \)；再由 \( S(\frac12)=1 \) 得 \( -2\cdot\frac18+\frac12C=1 \)，即 \( C=\frac52 \)。所以</p>
+$$S(x)=-2x^3+\frac52x,\qquad 0\le x\le\frac12.$$
+<p>在 \( [\frac12,1] \) 上 \( S''(x)=M_1\frac{x_2-x}{h}=-12(1-x) \)，积分两次得 \( S(x)=-2(1-x)^3+C_1x+D_1 \)。由 \( S(1)=1\Rightarrow D_1=1-C_1 \)，再由 \( S(\frac12)=1 \)：</p>
+$$-2\cdot\frac18+\frac12C_1+1-C_1=1\Rightarrow -\frac14-\frac12C_1=0\Rightarrow C_1=-\frac12,\ D_1=\frac32.$$
+<p>所以</p>
+$$S(x)=-2(1-x)^3-\frac12x+\frac32=-2(1-x)^3+\frac52(1-x)+2\Bigl(x-\frac12\Bigr),\qquad \frac12\le x\le1.$$
+<p>核对：\( S(0)=0 \)，\( S(\frac12)=1 \)，\( S(1)=1 \)；\( S''(0)=0 \)，\( S''(1)=0 \)，\( S''(\frac12^-)=-6=S''(\frac12^+) \)（\( C^2 \)）。</p>
+<p><b>第二步：能量值。</b></p>
+$$\int_0^1(S'')^2dx=\int_0^{1/2}144x^2dx+\int_{1/2}^1 144(1-x)^2dx=144\cdot\frac{(1/2)^3}{3}+144\cdot\frac{(1/2)^3}{3}=6+6=12.$$
+<p><b>第三步：极小性与唯一性。</b> 任取 \( f\in C^2[0,1] \) 满足同样的插值条件，令 \( g=f-S \)。则 \( g\in C^2 \) 且 \( g(0)=g(\frac12)=g(1)=0 \)。分部积分（分段）：</p>
+$$\int_0^1S''g''dx=\Bigl[S''g'\Bigr]_0^{1/2}+\Bigl[S''g'\Bigr]_{1/2}^1-\int_0^1S^{(3)}g'\,dx.$$
+<p>因 \( S''(0)=S''(1)=0 \)，且 \( S'' \) 在 \( \frac12 \) 连续、\( g' \) 在 \( \frac12 \) 连续，两个内点边界项相消；在每个子区间上 \( S^{(3)} \) 是常数，而 \( \int_{x_i}^{x_{i+1}}g' =g(x_{i+1})-g(x_i)=0 \)，故积分项也为 0。于是交叉项为 0：</p>
+$$\int_0^1(f'')^2dx=\int_0^1(S'')^2dx+2\int_0^1S''g''dx+\int_0^1(g'')^2dx=12+\int_0^1(g'')^2dx\ge12.$$
+<p>等号成立 \( \iff\int_0^1(g'')^2=0\iff g''\equiv0 \)（\( g'' \) 连续）\(\iff g\) 是线性函数；又 \( g(0)=g(\frac12)=0\Rightarrow g\equiv0 \)。所以极小函数存在且唯一，就是上面的 \( S \)。</p>
+<p class="key"><b>答案</b> 极小函数（唯一）为</p>
+$$S(x)=\begin{cases}-2x^3+\frac52x,&0\le x\le\frac12,\\[2pt]-2(1-x)^3+\frac52(1-x)+2(x-\frac12),&\frac12\le x\le1,\end{cases}$$
+<p>最小弯曲能量 \( \int_0^1(S'')^2dx=12 \)。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">HW3 Q5</span>三弯矩法：由 \( M_i \) 写出每段系数 \( a_i,b_i,c_i,d_i \)<span class="src">2025 Q7 同型 · 通法</span></h3>
+<div class="qbox"><b>题</b>设 \( S_3(x) \) 是建立在互异节点 \( a=x_0&lt;x_1&lt;\cdots&lt;x_n=b \) 上的三次自然样条，且在每段上
+$$S_3(x)\big|_{[x_i,x_{i+1}]}=a_i(x-x_i)^3+b_i(x-x_i)^2+c_i(x-x_i)+d_i,\qquad i=0,\dots,n-1.$$
+请用三弯矩法给出计算 \( a_i,b_i,c_i,d_i \) 的方法。</div>
+<p><b>解.</b> 记 \( h_i=x_{i+1}-x_i \)，\( M_i=S''(x_i) \)，\( y_i=S(x_i) \)。</p>
+<p><b>第一步：列三弯矩方程。</b> 在 \( [x_i,x_{i+1}] \) 上 \( S''(x)=M_i\frac{x_{i+1}-x}{h_i}+M_{i+1}\frac{x-x_i}{h_i} \)（线性，两端值 \( M_i,M_{i+1} \)）。积分两次并利用 \( S(x_i)=y_i,S(x_{i+1})=y_{i+1} \) 得</p>
+$$S(x)=M_i\frac{(x_{i+1}-x)^3}{6h_i}+M_{i+1}\frac{(x-x_i)^3}{6h_i}+\Bigl(y_i-\frac{M_ih_i^2}{6}\Bigr)\frac{x_{i+1}-x}{h_i}+\Bigl(y_{i+1}-\frac{M_{i+1}h_i^2}{6}\Bigr)\frac{x-x_i}{h_i}.$$
+<p>对 \( x \) 求导并令内节点 \( x_i \) 处左右导数相等（\( S' \) 连续），得内部方程（\( i=1,\dots,n-1 \)）：</p>
+$$h_{i-1}M_{i-1}+2(h_{i-1}+h_i)M_i+h_iM_{i+1}=6\Bigl(\frac{y_{i+1}-y_i}{h_i}-\frac{y_i-y_{i-1}}{h_{i-1}}\Bigr).$$
+<p>边界条件：自然样条 \( M_0=M_n=0 \)；若给端点一阶导（夹持边界）则</p>
+$$2M_0+M_1=\frac{6}{h_0}\Bigl(\frac{y_1-y_0}{h_0}-y_0'\Bigr),\qquad M_{n-1}+2M_n=\frac{6}{h_{n-1}}\Bigl(y_n'-\frac{y_n-y_{n-1}}{h_{n-1}}\Bigr).$$
+<p>这是关于 \( M_0,\dots,M_n \) 的三对角线性方程组，系数矩阵严格对角占优（内部行 \( 2(h_{i-1}+h_i)&gt;h_{i-1}+h_i \)），解存在唯一，可用追赶法。</p>
+<p><b>第二步：由 \( M_i \) 还原系数。</b> 把上面 \( S(x) \) 在 \( [x_i,x_{i+1}] \) 上按 \( (x-x_i) \) 展开。令 \( u=x-x_i \)：</p>
+$$\begin{aligned}
+S(x)&=\frac{M_{i+1}-M_i}{6h_i}u^3+\frac{M_i}{2}u^2+\Bigl(\frac{y_{i+1}-y_i}{h_i}-\frac{h_i(2M_i+M_{i+1})}{6}\Bigr)u+y_i.
+\end{aligned}$$
+<p>与 \( a_iu^3+b_iu^2+c_iu+d_i \) 比较：</p>
+$$\boxed{a_i=\frac{M_{i+1}-M_i}{6h_i},\quad b_i=\frac{M_i}{2},\quad c_i=\frac{y_{i+1}-y_i}{h_i}-\frac{h_i(2M_i+M_{i+1})}{6},\quad d_i=y_i.}$$
+<p>（等距 \( h_i=h \) 时就是 \( a_i=\frac{M_{i+1}-M_i}{6h} \)，\( c_i=\frac{\Delta y_i}{h}-\frac h6(2M_i+M_{i+1}) \)。）</p>
+<p class="key"><b>答案</b> 先解三对角三弯矩方程求 \( M_i \)，再按上式回代出每段四个系数；\( d_i=y_i \) 是常数项，\( b_i=M_i/2 \) 来自 \( S''(x_i)=2b_i=M_i \)。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">T1 Q3</span>三弯矩方程的系数矩阵与右端（给函数值 + 端点导数）<span class="src">2025 Q7 同型 · 列矩阵</span></h3>
+<div class="qbox"><b>题</b>已知一型三次样条 \( s_3(x) \) 满足 \( s_3(1)=8 \)，\( s_3(2)=6 \)，\( s_3(3)=5 \)，\( s_3(4)=7 \)，\( s_3'(1)=-1 \)，\( s_3'(4)=2 \)，请确定三弯矩方程 \( AM=d \) 的系数矩阵 \( A \) 与右端 \( d \)。</div>
+<p><b>解.</b> 节点 \( 1,2,3,4 \)，\( h=1 \)。差商：</p>
+$$d_0=\frac{6-8}{1}=-2,\qquad d_1=\frac{5-6}{1}=-1,\qquad d_2=\frac{7-5}{1}=2.$$
+<p>四个方程：</p>
+$$\begin{aligned}
+\text{左边界：}&\quad 2M_0+M_1=6(d_0-y_0')=6(-2-(-1))=-6;\\
+\text{内点 }j=1:&\quad \tfrac12M_0+2M_1+\tfrac12M_2=3(d_1-d_0)=3(-1+2)=3;\\
+\text{内点 }j=2:&\quad \tfrac12M_1+2M_2+\tfrac12M_3=3(d_2-d_1)=3(2+1)=9;\\
+\text{右边界：}&\quad M_2+2M_3=6(y_3'-d_2)=6(2-2)=0.
+\end{aligned}$$
+<p>所以</p>
+$$A=\begin{pmatrix}2&1&0&0\\[2pt]\frac12&2&\frac12&0\\[2pt]0&\frac12&2&\frac12\\[2pt]0&0&1&2\end{pmatrix},\qquad d=\begin{pmatrix}-6\\3\\9\\0\end{pmatrix}.$$
+<p class="key"><b>答案</b> 见上。检验：第一行 \( 2M_0+M_1=-6 \)，最后一行 \( M_2+2M_3=0 \)；内部行系数之和 \( \frac12+2+\frac12=3 \)。</p>
+</div>
+
+<details class="qa"><summary>问题卡 · 题型 7（2025 Q7）：极小能量的交叉项为什么是 0？三弯矩方程怎么推？</summary>
+<p>暂无提问记录。可先问：为什么自然样条是能量最小的？\( S'' \) 连续用在哪一步？\( \int g'=0 \) 为什么不等于 \( g'\equiv0 \)？</p>
+</details>
+
+<!-- ============ T8 ============ -->
+<h2 id="t8"><span class="no">09</span>题型 8 · Jacobi 与 Gauss–Seidel 迭代（2025 Q8）</h2>
+<p><b>2025 骨架：</b>把 \( A \) 分裂为 \( A=D-L-U \)（\( D \) 对角部分，\( -L \) 严格下三角，\( -U \) 严格上三角）。Jacobi：\( B_J=D^{-1}(L+U)=I-D^{-1}A \)；Gauss–Seidel：\( B_{GS}=(D-L)^{-1}U \)。迭代 \( x^{(k+1)}=Bx^{(k)}+f \) 对任意初值收敛 \( \iff\rho(B)&lt;1 \)。2025 原题：\( \rho(B_J)=1/\sqrt2 \)，\( \rho(B_{GS})=1/2 \)，都收敛且 GS 更快。详见 <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> 第 8 题与 <a href="./零基础专题5-Jacobi与Gauss-Seidel迭代.html">Z5</a>。</p>
+
+<div class="sol">
+<h3><span class="pt">T4 Q5</span>3×3 方程组：Jacobi 收敛（\( \rho=0 \)）而 GS 发散（\( \rho=2 \)）<span class="src">2025 Q8 同型 · 反转</span></h3>
+<div class="qbox"><b>题</b>设线性方程组 \( Ax=b \)，其中</div>
+$$A=\begin{pmatrix}1&-1&-2\\-2&1&4\\-1&-1&1\end{pmatrix}.$$
+<p>判断解此方程组的 Jacobi 迭代和 GS（Gauss–Seidel）迭代的敛散性。</p>
+<p><b>解.</b> 对角矩阵 \( D=\mathrm{diag}(1,1,1)=I \)，故 \( D^{-1}=I \)。</p>
+<p><b>(1) Jacobi。</b> \( B_J=I-D^{-1}A=I-A \)：</p>
+$$B_J=\begin{pmatrix}0&1&2\\2&0&-4\\1&1&0\end{pmatrix}.$$
+<p>求特征多项式：迹 \( =0 \)；三个二阶主子式：\( \det\begin{pmatrix}0&1\\2&0\end{pmatrix}=-2 \)，\( \det\begin{pmatrix}0&2\\1&0\end{pmatrix}=-2 \)，\( \det\begin{pmatrix}0&-4\\1&0\end{pmatrix}=4 \)，和为 0；按第一行展开
+$$\det B_J=0\cdot(0-4)-1\cdot(2\cdot0-(-4)\cdot1)+2\cdot(2\cdot1-0)=-4+4=0.$$
+所以 \( \det(\lambda I-B_J)=\lambda^3 \)，特征值 \( 0,0,0 \)，\( \rho(B_J)=0&lt;1 \)，Jacobi 迭代收敛（且由 Cayley–Hamilton \( B_J^3=0 \)，至多 3 步到精确解）。</p>
+<p><b>(2) Gauss–Seidel。</b> 写 \( A=D-L-U \)，其中</p>
+$$L=\begin{pmatrix}0&0&0\\2&0&0\\1&1&0\end{pmatrix},\qquad U=\begin{pmatrix}0&1&2\\0&0&-4\\0&0&0\end{pmatrix},\qquad D-L=\begin{pmatrix}1&0&0\\-2&1&0\\-1&-1&1\end{pmatrix}.$$
+<p>验证：\( D-L=A+U \)，即 \( A=(D-L)-U \)。解 \( (D-L)B_{GS}=U \)（逐列前代）：</p>
+$$\begin{aligned}
+\text{第1列：}&\ (D-L)b_1=(0,0,0)^{\mathsf T}\Rightarrow b_1=(0,0,0)^{\mathsf T};\\
+\text{第2列：}&\ (D-L)b_2=(1,0,0)^{\mathsf T}\Rightarrow b_2=(1,2,3)^{\mathsf T};\\
+\text{第3列：}&\ (D-L)b_3=(2,-4,0)^{\mathsf T}\Rightarrow b_3=(2,0,2)^{\mathsf T}.
+\end{aligned}$$
+<p>所以</p>
+$$B_{GS}=\begin{pmatrix}0&1&2\\0&2&0\\0&3&2\end{pmatrix}.$$
+<p>特征多项式：\( B_{GS} \) 的第一列全为 0，按第一列展开得</p>
+$$\det(\lambda I-B_{GS})=\lambda\det\begin{pmatrix}\lambda-2&0\\-3&\lambda-2\end{pmatrix}=\lambda(\lambda-2)^2.$$
+<p>特征值 \( 0,2,2 \)，\( \rho(B_{GS})=2&gt;1 \)，GS 迭代发散。</p>
+<p><b>结论：</b>Jacobi 收敛，Gauss–Seidel 发散。这直接推翻“GS 总比 Jacobi 快/总收敛”的错觉：本题 \( A \) 不是对角占优，迭代矩阵的谱半径才是唯一判据。</p>
+<p class="key"><b>答案</b> \( B_J=\begin{pmatrix}0&1&2\\2&0&-4\\1&1&0\end{pmatrix} \)，\( \lambda^3=0 \)，\( \rho_J=0&lt;1 \) 收敛；\( B_{GS}=\begin{pmatrix}0&1&2\\0&2&0\\0&3&2\end{pmatrix} \)，\( \lambda(\lambda-2)^2=0 \)，\( \rho_{GS}=2&gt;1 \) 发散。</p>
+<p class="rel">对照：2025 Q8 的矩阵是 \( \rho_J=1/\sqrt2,\ \rho_{GS}=1/2 \)（GS 更快）；本题反着来。结论只能靠谱半径，不能靠“GS 用了新值所以更好”的口诀。</p>
+</div>
+
+<div class="sol" id="q8-2">
+<h3><span class="pt">HW6 Q2</span>三对角 Toeplitz 矩阵 \( \mathrm{tridiag}(-1,\alpha,-1) \) 的特征值、特征向量与正定性<span class="src">2025 Q8 同型 · 低频</span></h3>
+<div class="qbox"><b>题</b>计算实三对角矩阵 \( A=\mathrm{tridiag}(-1,\alpha,-1) \)（\( n \) 阶，主对角 \( \alpha \)，次对角 \( -1 \)）的特征值和特征向量，判断 \( \alpha \) 取何值时矩阵正定。</div>
+<p><b>解.</b> 设特征向量 \( v=(v_1,\dots,v_n)^{\mathsf T} \)，约定 \( v_0=v_{n+1}=0 \)。方程 \( Av=\lambda v \) 的第 \( j \) 个分量为</p>
+$$-v_{j-1}+\alpha v_j-v_{j+1}=\lambda v_j,\qquad j=1,\dots,n.$$
+<p>取 \( v_j=\sin(j\theta) \)。由和差化积
+$$\sin((j-1)\theta)+\sin((j+1)\theta)=2\cos\theta\sin(j\theta),$$
+所以</p>
+$$-v_{j-1}+\alpha v_j-v_{j+1}=(\alpha-2\cos\theta)\sin(j\theta)=(\alpha-2\cos\theta)v_j.$$
+<p>故 \( \lambda=\alpha-2\cos\theta \)。边界 \( v_0=0 \) 自动满足；\( v_{n+1}=\sin((n+1)\theta)=0 \) 要求 \( (n+1)\theta=k\pi \)，\( k=1,2,\dots,n \)。于是</p>
+$$\lambda_k=\alpha-2\cos\frac{k\pi}{n+1},\qquad v^{(k)}_j=\sin\frac{jk\pi}{n+1},\qquad k,j=1,\dots,n.$$
+<p>（\( \theta_k=\frac{k\pi}{n+1} \) 互不相同，\( \cos\theta_k \) 严格递减，故 \( \lambda_k \) 互异；对称矩阵不同特征值的特征向量线性无关，所以这 \( n \) 个向量是一组基。）</p>
+<p><b>正定性：</b>\( A \) 对称，正定 \( \iff \) 所有 \( \lambda_k&gt;0 \)。\( \cos\frac{k\pi}{n+1} \) 随 \( k \) 增大而减小，故最大的余弦在 \( k=1 \)：</p>
+$$\min_k\lambda_k=\alpha-2\cos\frac{\pi}{n+1}.$$
+<p>因此 \( A \) 正定 \( \iff \)</p>
+$$\boxed{\alpha&gt;2\cos\frac{\pi}{n+1}}.$$
+<p>若 \( \alpha=2\cos\frac{\pi}{n+1} \)，最小特征值为 0，半正定但非正定。特例：\( n=3 \) 时 \( \alpha&gt;\sqrt2 \)；\( n=5 \) 时 \( \alpha&gt;\sqrt3 \)。</p>
+<p class="key"><b>答案</b> \( \lambda_k=\alpha-2\cos\frac{k\pi}{n+1} \)，\( v^{(k)}_j=\sin\frac{jk\pi}{n+1} \)（\( k=1,\dots,n \)）；正定 \( \iff\alpha&gt;2\cos\frac{\pi}{n+1} \)。</p>
+</div>
+
+<details class="qa"><summary>问题卡 · 题型 8（2025 Q8）：迭代矩阵的符号约定与谱半径判据</summary>
+<p>暂无提问记录。可先问：\( A=D-L-U \) 的 \( L \) 为什么带负号？\( B_{GS}=(D-L)^{-1}U \) 怎么解出来？非对角占优就必不收敛吗？</p>
+</details>
+
+<h2 id="s10"><span class="no">10</span>怎么排进最后复习：按题型的优先级</h2>
+<div class="tw">
+<table class="grid">
+<caption>时间紧时的顺序：先“高”，后“中”，低频证明可只看思路</caption>
+<thead><tr><th>优先级</th><th>题目</th><th>一句话理由</th></tr></thead>
+<tbody>
+<tr><td class="up">高</td><td>HW2 Q3 · HW5 Q6 · T4 Q2 · T1 Q2 · T2 Q4 · HW4 Q1 · HW4 Q5 · HW4 Q6 · T4 Q3 · T1 Q5 · T4 Q5</td><td>2025 八题的直接同型；多道在作业与测试重复出现（T4 Q2=T3 Q1，T3 Q2=HW5 Q6）</td></tr>
+<tr><td>中</td><td>HW5 Q1 · T1 Q1 · HW3 Q1 · HW3 Q5 · T1 Q3</td><td>同一考点的换问法：换条件、列矩阵、读表</td></tr>
+<tr><td class="down">低频</td><td>T3 Q5 · HW5 Q8 · HW6 Q2</td><td>证明/公式推导，2025 没单独考；会写关键步骤即可</td></tr>
+</tbody>
+</table>
+</div>
+<div class="note"><b>用完本页去哪：</b>① <a href="./2025真题全解-题型对比与复习计划.html">NA-R2</a> 的 2025 八题原题（闭卷）→ ② 本页按题型刷一遍 → ③ <a href="./2026四次测试与作业对比-题型修订与12题训练卷.html">NA-R4</a> 的 12 题训练卷 → ④ <a href="./模拟卷三套-按2025题型.html">NA-R3</a> 三套模拟卷限时。概念缺口回 <a href="./零基础专题0-2025八题学习路线.html">Z0 路线</a> 找 Z1–Z5。</div>
+
+<footer>
+<p><b>本页数值与公式核对：</b><code>verify_na_r5.js</code>（20 题答案数值核验）· <code>verify_formulas.js</code>（公式编译）· <code>audit_layout.py</code>（窄屏溢出）。本页是复习件（NA-R5），不是教学页；新题优先回 <code>作业与测试同型题</code> 与 NA-R2。</p>
+<p>← <a href="./index.html">返回数值分析</a> · <a href="./2025真题全解-题型对比与复习计划.html">NA-R2 八题全解</a></p>
+</footer>
+</div>
+</body>
+</html>

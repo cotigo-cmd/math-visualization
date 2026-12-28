@@ -226,6 +226,26 @@ $$
 <p><b>问：</b>等距节点的拉格朗日常数（Lebesgue 常数）指数增长，怎么推出来的？要掌握到什么程度？</p>
 <p><b>答：</b>初等推法三步：取第一段中点 \(x_*=\frac1{2n}\)，算出 \(k=0\) 时 \(|l_0(x_*)|=\frac{\binom{2n}{n}}{4^n}\)，\(k\ge1\) 时 \(|l_k(x_*)|=\frac{\binom{2n}{n}\binom nk}{4^n(2k-1)}\)；用 \(2k-1&lt;2n\) 放大并二项式求和，再用 \(\binom{2n}{n}\ge\frac{4^n}{2n+1}\)，得 \(\Lambda_n\ge\frac{2^n-1}{(2n+1)\,2n}\)（分母仅 \(n^2\) 量级，分子 \(2^n\)）。掌握要求：必会写「定义 + 误差放大 \(\le\Lambda_n\varepsilon\) + 指数增长结论 + 换 Chebyshev/分段」；建议会复述下界思路与三个关键式；不用会 Stirling 渐近式 \(\frac{2^{n+1}}{e\,n\ln n}\) 的系数推导，知道“比任何多项式快”即可。详见零基础专题1 §05。</p>
 </details>
+<div class="note"><b>教材 vs 课件：Lagrange 插值稳定性各自怎么讲（2026-12-28 补）</b>
+<p>两边结论一致：<b>等距节点高次 Lagrange 插值不稳定、不收敛</b>。但论证路线不同——教材用「一个基函数被放大 + Runge 例子」，课件用「Lebesgue 常数 \(\Lambda_n\) + 最坏扰动 + 数值演示」。</p>
+<p><b>教材（§2.3、§2.5）：先算一个基函数，再给 Runge 现象，最后下结论。</b> §2.3 取对称等距节点 \(x_{-n}&lt;\cdots&lt;x_0&lt;\cdots&lt;x_n\)、步长 \(h\)，在端点附近挑一点 \(x_*\)，用连乘算出该处基函数值并借 Stirling 公式说明它随 \(n\) 增大无界；再设只有节点值 \(y_0\) 被扰动 \(\varepsilon_0\)，插值多项式之差恰为 \(\varepsilon_0\,l_0(x_*)\)，被放大到任意大，所以高次 Lagrange 插值不稳定、实际计算中极少使用。§2.5.1 给 Runge 现象：\(R(x)=\frac{1}{1+x^2}\) 在 \([-5,5]\) 上取等距节点，\(n\) 增大时两端误差迅速增大；原因是复平面上的奇点 \(z=\pm i\)（并配 \(n=10\) 的图）。§2.5 末尾补一句：高次 Newton 形式与 Lagrange 形式的数值稳定性都很差，舍入误差会迅速扩大，七、八次以上不可取，故改用分段低次。</p>
+<p><b>课件（第 2.1 讲后半）：先 Runge 定量化，再讲收敛性定理，最后系统做稳定性。</b> ① Runge 部分：对 \(f(x)=1/(1+x^2)\) 在 \([-a,a]\) 上等距插值，由 \(|x-x_j||x-x_{j+1}|\le h^2/4\) 得</p>
+$$|\omega_{n+1}(x)|\le\frac{h^{n+1}n!}{4},\qquad |R_n(x)|\le\frac{h^{n+1}}{4(n+1)}\max|f^{(n+1)}|;$$
+<p>再用 Stirling 公式（\(n+1\) 为偶、\(2a&gt;e\) 时）得误差界按 \(\sqrt{\frac{a^2\pi}{2}}\,\frac{(2a/e)^n}{\sqrt n}\) 增长，趋于 \(+\infty\)：节点越加密，误差界反而越大。② 收敛性：Faber 定理（任意给定的节点三角阵，总存在连续函数使其插值多项式不一致收敛）；Marcinkiewicz 定理（对任意连续函数，总存在特殊节点阵使其插值多项式一致收敛）。③ 稳定性：设扰动节点值 \(\tilde y_i=y_i+\varepsilon_i\)、\(\max|\varepsilon_i|\le\varepsilon\)，则</p>
+$$\|\tilde P_n-P_n\|_\infty\le \Lambda_n(X)\,\varepsilon,\qquad \Lambda_n(X)=\max_{a\le x\le b}\sum_{i=0}^n|l_i(x)|.$$
+<p>课件还给：任意节点都有下界 \(\Lambda_n(X)&gt;\frac{\ln(n+1)}{8\sqrt\pi}\)（\([−1,1]\) 上）；等距节点 \(\Lambda_n(X)\approx\frac{2^{n+1}}{e\,n\ln n}\)。取 \(x_*\) 使 \(\Lambda_n\) 最大、取最坏扰动 \(\varepsilon_i=\varepsilon\,\mathrm{sgn}\,l_i(x_*)\)，则 \(\|\tilde P_n-P_n\|_\infty=\varepsilon\Lambda_n(X)\)——上界是紧的。\(\Lambda_n\to\infty\) ⇒ 不稳定。④ 数值演示：\(f(x)=\sin(2\pi x)\)、20 个等距节点、扰动量 \(\delta=10^{-3}\)，扰动前后的插值曲线相差巨大。最后一页结论：高阶 Lagrange 插值是不稳定的。</p>
+<div class="tw" style="margin:8px 0 4px"><table class="grid" style="min-width:500px;font-size:12.6px">
+<caption>两种讲法对照（考场上按课件那套写最稳）</caption>
+<thead><tr><th>对比点</th><th>教材 §2.3 / §2.5</th><th>课件 第 2.1 讲</th></tr></thead>
+<tbody>
+<tr><td>不稳定的证据</td><td>单个基函数 l₀(x*) 无界（Stirling）；只扰动 ε₀ 时误差为 ε₀l₀(x*)</td><td>Lebesgue 常数 Λn(X)；最坏扰动达到 ε·Λn(X)</td></tr>
+<tr><td>发散例子</td><td>Runge 1/(1+x²) on [−5,5]，奇点 ±i</td><td>Runge 余项定量（Stirling → ∞）；sin(2πx) 扰动演示</td></tr>
+<tr><td>一般节点理论</td><td>未展开</td><td>Faber 定理、Marcinkiewicz 定理；任意节点 Λn&gt;ln(n+1)/(8√π)</td></tr>
+<tr><td>补救方向</td><td>七、八次以上不用；改分段低次</td><td>Λn→∞ ⇒ 不稳定；配 Chebyshev 节点/分段低次（后续讲）</td></tr>
+</tbody>
+</table></div>
+<p><b>2025 Q1 卷面怎么写：</b>按课件那套最稳——写 \(\Lambda_n\) 的定义 → 误差放大 \(\le\Lambda_n\varepsilon\) → 等距节点 \(\Lambda_n\approx2^{n+1}/(e\,n\ln n)\to\infty\) → 不稳定，补 Runge 例子 / 换 Chebyshev 节点或分段线性。教材的「单个基函数被放大」可作补充说明。两边都没有给出渐近式常数 \(1/e\) 的完整推导（那是 Stirling 公式的活），考试只需结论、放大机制和补救方案；初等下界见零基础专题1 §05。</p>
+</div>
 </div>
 
 <div class="sol" id="q2">

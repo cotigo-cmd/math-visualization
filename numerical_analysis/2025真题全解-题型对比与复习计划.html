@@ -105,6 +105,13 @@ mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;ov
 mjx-container[jax="SVG"][display="true"]{min-width:0!important}
 footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
 footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:12px 0 4px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.2px;margin:5px 0;line-height:1.75;max-width:none}
 </style>
 </head>
 <body>
@@ -214,6 +221,11 @@ $$
 <p>（只需记住“指数增长、无界”这一量级；作为对照，Chebyshev 节点只有 \(\Lambda_n=O(\ln n)\)）。因此：① 数据的小扰动可被放大 \(O(2^n)\) 倍；② 插值算子不一致有界，存在连续函数使其等距节点插值多项式发散——Runge 现象 \(f(x)=\dfrac{1}{1+25x^2}\) 在 \([-1,1]\) 上、\(n\to\infty\) 时端点附近震荡发散就是标准例。</p>
 <p><b>一句话卷面：</b>等距节点上 \(\Lambda_n\) 指数增长，所以不稳定；改 Chebyshev 节点（\(\Lambda_n=O(\ln n)\)）或改用分段低次插值（分段线性 \(\Lambda=1\)）。</p>
 <div class="var"><b>变式：</b>可能让你写 \(\|L_n\tilde f-L_nf\|_\infty\le\Lambda_n\varepsilon\) 的推导；或比较等距/Chebyshev/分段线性的 Lebesgue 常数。见模拟卷一 Q1、卷二 Q1、卷三 Q1。</div>
+<details class="qa">
+<summary>问题卡 · 第1题：Λ_n 指数增长怎么推？要掌握到什么程度？</summary>
+<p><b>问：</b>等距节点的拉格朗日常数（Lebesgue 常数）指数增长，怎么推出来的？要掌握到什么程度？</p>
+<p><b>答：</b>初等推法三步：取第一段中点 \(x_*=\frac1{2n}\)，算出 \(k=0\) 时 \(|l_0(x_*)|=\frac{\binom{2n}{n}}{4^n}\)，\(k\ge1\) 时 \(|l_k(x_*)|=\frac{\binom{2n}{n}\binom nk}{4^n(2k-1)}\)；用 \(2k-1&lt;2n\) 放大并二项式求和，再用 \(\binom{2n}{n}\ge\frac{4^n}{2n+1}\)，得 \(\Lambda_n\ge\frac{2^n-1}{(2n+1)\,2n}\)（分母仅 \(n^2\) 量级，分子 \(2^n\)）。掌握要求：必会写「定义 + 误差放大 \(\le\Lambda_n\varepsilon\) + 指数增长结论 + 换 Chebyshev/分段」；建议会复述下界思路与三个关键式；不用会 Stirling 渐近式 \(\frac{2^{n+1}}{e\,n\ln n}\) 的系数推导，知道“比任何多项式快”即可。详见零基础专题1 §05。</p>
+</details>
 </div>
 
 <div class="sol" id="q2">
@@ -245,6 +257,11 @@ $$
 <p><b>第三步：是否 Gauss 型。</b><b>是。</b>该公式就是两点 Gauss–Legendre 公式：节点是区间 \([0,1]\) 上二次正交多项式（移位 Legendre 多项式）\(P_2(2x-1)=\tfrac12[3(2x-1)^2-1]\) 的两个零点，权重均为 \(\frac12\)；2 个节点达到 \(2n-1=3\) 次代数精度，且权重为正。</p>
 <div class="key"><b>答案：</b>\(a=\frac12\)，\(x_0,x_1=\frac{1\mp 1/\sqrt3}{2}\)；最高代数精度 3；<b>是 Gauss 型</b>（两点 Gauss–Legendre）。</div>
 <div class="var"><b>易混：</b>只验证到 \(x^2\) 就停笔会漏掉“最高”的论证——本题 \(x^3\) 仍精确，必须验到 \(x^4\) 不成立。若固定一个节点或一个权重（模拟卷一 Q2），自由度少一个，通常不到 Gauss 阶。</div>
+<details class="qa">
+<summary>问题卡 · 第2题：固定一个权重为何还能是 Gauss 型？权重一定是 1/2 吗？</summary>
+<p><b>问：</b>为什么固定了一个权重依然恰好是 Gauss 型公式？所以 Gauss 权重就是二分之一吗？</p>
+<p><b>答：</b>本题固定权重 \(1/2\) 后仍有三个未知数 \(x_0,x_1,a\)，自由度够把代数精度顶到 3 次；解得 \(a=1/2\)、\(x_0+x_1=1\)，两权重相等、节点关于 \(1/2\) 对称，\(1/2\) 正好是 \([0,1]\) 上两点 Gauss–Legendre 的真实权重，所以仍是 Gauss 型。但「权重 \(=1/2\)」只是本题（\([0,1]\) 上权 1、两点）的特例：\([-1,1]\) 上两点权重是 \(1,1\)；\([0,1]\) 上权 \(\rho=x\) 时权重是 \(\frac{9\mp\sqrt6}{36}\)；一般 \([a,b]\) 上是 \(\frac{b-a}{2}\)。Gauss 的定义是 \(n\) 个节点精确到 \(2n-1\) 次（节点取正交多项式零点、权重为正），不是“权重都等于 \(1/2\)”。</p>
+</details>
 </div>
 
 <div class="sol" id="q3">
@@ -273,6 +290,11 @@ $$
 $$
 <div class="key"><b>答案：</b>\(p_2(x)=x^2\)，\(\|f-p_2\|_\infty\le \frac{2}{81}\|f'''\|_\infty\)。取 \(f(x)=x^3\)（满足全部条件，\(f'''\equiv6\)）时误差为 \(x^2(x-1)\)，最大值恰为 \(\frac{4}{27}=\frac{2}{81}\cdot6\)，界是紧的。</div>
 <div class="var"><b>变式：</b>结点改到右端点（\(f(1),f'(1)\)，模拟卷一 Q3）→ 因子变成 \(x(x-1)^2\)，最大值仍是 \(\frac{4}{27}\)；四个条件（两个端点各给函数值+导数）→ 三次 Hermite，因子 \(x^2(x-1)^2\)，最大值 \(\frac1{16}\)，界 \(\frac{1}{384}\|f^{(4)}\|_\infty\)（模拟卷二 Q3）。</div>
+<details class="qa">
+<summary>问题卡 · 第3题：Hermite 插值能像 Lagrange 那样逐项构造吗？</summary>
+<p><b>问：</b>Hermite 插值能不能像 Lagrange 插值那样直接逐项构造？重节点带来的 \(0/0\) 怎么办？导数值用在哪？</p>
+<p><b>答：</b>能。对节点 \(x_k\) 给重数 \(m_k\)，先造 \(\varphi_k(x)=\prod_{j\ne k}\bigl(\frac{x-x_j}{x_k-x_j}\bigr)^{m_j}\)（在 \(x_k\) 取 1、其余节点为零，且因重数足够，低阶导数也在其余节点消失），再乘一次线性修正因子去调 \(x_k\) 处的导数：\(h_{k,0}=\varphi_k[1-\varphi_k'(x_k)(x-x_k)]\)，\(h_{k,1}=\varphi_k(x)(x-x_k)\)。最简单 \(m_k=2\) 时就是 \(H_k=[1-2l_k'(x_k)(x-x_k)]l_k^2\)、\(K_k=(x-x_k)l_k^2\)；\(l_k^2\) 自带重根，避开了 \(0/0\)。详见零基础专题1 §07.4。</p>
+</details>
 </div>
 
 <div class="sol" id="q4">
@@ -337,6 +359,18 @@ $$
 $$
 <div class="key"><b>答案：</b>\(|I-S|\le\frac23\varepsilon_n\)，其中 \(\varepsilon_n=\frac{(b-a)h^2}{12}\|f''\|_\infty\)；若题目直接给实际误差 \(\delta_n=|I-T_n|\) 并默认 \(O(h^2)\) 的 \(1/4\) 衰减，则写 \(|I-S|\le\frac23\delta_n\)。更细地，\(f\in C^5\) 时梯形误差主项是 \(h^2\)，组合 \(4T_{2n}-T_n\) 恰好消去 \(h^2\) 项，且可给标准界 \(|I-S|\le\frac{(b-a)h^4}{2880}\|f^{(4)}\|_\infty\)（\(S\) 的步长是 \(h/2\)，分母 \(180\cdot16=2880\)）。</div>
 <div class="var"><b>注意：</b>\(T_{2n}\) 的步长是 \(h/2\)，不是 \(h\)；写 \(T_{2n}=\frac12T_n+\dots\) 时别丢 \(\frac12\)。这是本题最常见扣分点。</div>
+<details class="qa">
+<summary>问题卡 · 第5题：S 是什么、为什么是 4T₂ₙ−Tₙ、误差界为何没有 n？</summary>
+<p><b>问：</b>Simpson 公式是什么？权重 \(1:4:1\) 怎么来的？</p>
+<p><b>答：</b>单面板 \([a,a+2H]\) 上</p>
+$$S=\frac H3\bigl[f(a)+4f(a+H)+f(a+2H)\bigr]=\frac{b-a}{6}\Bigl[f(a)+4f\Bigl(\frac{a+b}{2}\Bigr)+f(b)\Bigr].$$
+<p>三个权重由「精确到 \(x^2\)」定：\(2w_0+w_1=2H\)、\(2w_0H^2=2H^3/3\)，解得 \(w_0=w_2=H/3\)，\(w_1=4H/3\)，即 \(1:4:1\)。复合时在 \(2n\) 等分（步长 \(h/2\)）上写</p>
+$$S_n=\frac h6\Bigl[f_0+f_n+2\sum_{k=1}^{n-1}f(x_k)+4\sum_{k=1}^{n}f(m_k)\Bigr].$$
+<p><b>问：</b>\(4T_{2n}-T_n\) 怎么突然出现？\(T_{2n}\) 展开不是该等于 \(\frac14T_n\) 吗？</p>
+<p><b>答：</b>不是 \(\frac14T_n\)：步长减半后旧节点权重减半，另一半由新中点补，故 \(T_{2n}=\frac12T_n+\frac h2\sum f(m_k)\)（\(f\equiv1\) 时 \(T_n=T_{2n}=1\) 可自检）。于是 \(4T_{2n}-T_n=T_n+2h\sum f(m_k)\)，除以 3 后端点权重 1、奇数内部点 4、偶数内部点 2，恰是复合 Simpson。\(\frac14\) 只出现在误差 \(I-T_{2n}\approx\frac14(I-T_n)\)（梯形误差主项 \(\propto h^2\)），这正是系数 4 的动机。</p>
+<p><b>问：</b>\(|I-T_n|\) 的界为什么看不到 \(n\)？</p>
+<p><b>答：</b>\(n\) 被 \(b-a=nh\) 吸收掉了：单段误差 \(-\frac{h^3}{12}f''(\xi_k)\)，\(n\) 段相加得 \(-\frac{nh^3}{12}\overline{f''}=-\frac{h^2}{12}\,nh\cdot\overline{f''}=-\frac{(b-a)h^2}{12}f''(\xi)\)。若代 \(h=\frac{b-a}{n}\)，就是 \(-\frac{(b-a)^3}{12n^2}f''(\xi)\)，\(n\) 在分母；取上界把 \(|f''(\xi)|\) 放大成 \(\|f''\|_\infty\) 才得到 \(\le\frac{(b-a)h^2}{12}\|f''\|_\infty=\varepsilon_n\)。</p>
+</details>
 </div>
 
 <div class="sol" id="q6">
@@ -428,6 +462,11 @@ $$S(x)=-\frac12x^3+\frac32x\quad(0\le x\le1),$$
 $$S(x)=-\frac12(2-x)^3+\frac32(2-x)\quad(1\le x\le2).$$
 </div>
 <div class="var"><b>变式：</b>换三个节点值、换区间长度（\(h\ne1\)）或换到 4 个节点（模拟卷一 Q7、卷二 Q7、卷三 Q7）：步骤不变——先由三弯矩方程求 \(M_i\)、算 \(E(S)=\int(S'')^2\)，再对 \(g=f-S\) 分部积分。注意此处的等式情形就是“自然三次样条是弯曲能量最小的插值曲线”。</div>
+<details class="qa">
+<summary>问题卡 · 第7题：每段 ∫g′ 还是 ∫g 为零？交叉项为何相加为 0？三点能固定 g 吗？</summary>
+<p><b>问：</b>Q7 里 \(g\) 的积分不一定每段为 0 吧？为什么每段 \(\int g'\) 为 0？三个零点能固定 \(g\) 吗？</p>
+<p><b>答：</b>每段为 0 的是 \(\int_{x_i}^{x_{i+1}}g'(x)\,dx=g(x_{i+1})-g(x_i)=0\)（牛顿–莱布尼茨，因节点处 \(g=0\)），不是 \(\int g=0\)；这也 <b>不</b> 意味着 \(g'\equiv0\)（例：\(g=x(x-1)(x-2)\)，\(g(0)=g(1)=g(2)=0\) 但 \(g'\) 不恒为零）。三个零点也不能固定 \(g\)：可任意加 \(c\,x(x-1)(x-2)\)。另外每段 \(\int S''g''\) 未必为 0：对本题的 \(S\)，\(\int_0^1S''g''=-3g'(1)\)、\(\int_1^2S''g''=+3g'(1)\)，两段相加才抵消（靠 \(S''(1^-)=S''(1^+)\)、\(g'\) 连续与 \(S''(0)=S''(2)=0\)），不需要 \(g\) 对称。等号成立需 \(\int(g'')^2=0\Rightarrow g''\equiv0\)，即 \(g\) 分段线性，再用三个节点值才得 \(g\equiv0\)。</p>
+</details>
 </div>
 
 <div class="sol" id="q8">

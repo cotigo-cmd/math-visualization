@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2025 真题 1 插值稳定性：变式预测专题 · 数值分析 NA-P1</title>
+<!--
+  维护说明：
+  1. 预测专题（NA-P1）：针对 2025 Q1（插值稳定性）这一「最难猜改法」的题型，汇总真题、2026 作业 HW2/HW3、测试 T1、课件第 2.1 讲后半、三套模拟卷 Q1 与教材，给出 11 道预测题（A/B/C 三级）与详解。
+  2. 所有数值结论由 verify_na_p1.js 核对，公式由 verify_formulas.js 编译检查。
+  3. 站点内不写素材来路与教师/学校信息。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "global" },
+  options: { enableMenu: false },
+  startup: { pageReady: function(){ document.body.classList.add("mjx-ready"); return MathJax.startup.defaultPageReady(); } }
+};
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<style>
+:root{
+  --paper:#faf7f1; --sheet:#fffdf8; --ink:#23201a; --muted:#6d665a;
+  --line:#e3dccd; --orange:#c2531f; --orange-soft:#fbeee5;
+  --teal:#0d6b5d; --teal-soft:#e7f3ef; --indigo:#39417e;
+  --red:#a32b1e; --red-soft:#fbeae7;
+  --mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --ghost:rgba(160,148,124,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);
+  background:
+    linear-gradient(var(--ghost) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,var(--ghost) 1px,transparent 1px) 0 0/28px 100%,
+    var(--paper);
+  font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:0 22px 90px}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(13,107,93,.3)}
+a:hover{border-bottom-color:var(--teal)}
+h1{font-size:29px;line-height:1.3;margin:0 0 10px;font-weight:650;letter-spacing:-.01em}
+h2{font-size:21px;margin:60px 0 14px;font-weight:650;display:flex;align-items:baseline;gap:12px;
+   border-top:1px solid var(--line);padding-top:22px}
+h2 .no{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--indigo);
+  border:1px solid rgba(57,65,126,.32);border-radius:999px;padding:2px 9px;font-weight:500;white-space:nowrap}
+h3{font-size:16.5px;margin:26px 0 8px;font-weight:650}
+p{margin:12px 0;max-width:78ch}
+ul,ol{margin:12px 0;padding-left:22px;max-width:78ch}
+li{margin:6px 0}
+.kicker{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.hero{padding:48px 0 4px}
+.hero p.lead{font-size:16.5px;color:#4a4438;max-width:78ch}
+#mjx-offline{display:none;margin:12px 0;padding:9px 16px;background:#fff4d6;border:1px solid #e8cf92;
+  border-radius:8px;font-size:13.5px;color:#6b5417}
+body:not(.mjx-ready) #mjx-offline{display:block}
+nav{position:sticky;top:0;z-index:20;margin:24px 0 0;
+  background:rgba(250,247,241,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:920px;margin:0 auto;padding:9px 22px;display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
+nav a{border:0;color:var(--muted);font-family:var(--mono);font-size:12px}
+nav a:hover{color:var(--orange)}
+.crumb{font-size:13px;margin:0 0 14px}
+.crumb a{border:0;color:var(--muted)}
+.meta{font-size:13px;color:var(--muted);font-family:var(--mono);letter-spacing:.02em}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px}
+@media(max-width:760px){.cards{grid-template-columns:repeat(2,1fr)}}
+.cards div{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.cards .k{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--indigo);margin:0}
+.cards .n{font-size:21px;font-weight:650;line-height:1.25;margin:4px 0 2px}
+.cards .q{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.tw{overflow-x:auto;margin:16px 0 8px}
+table.grid{width:100%;min-width:620px;border-collapse:collapse;font-size:13.4px;
+  background:var(--sheet);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table.grid caption{caption-side:top;text-align:left;font-size:12.6px;color:var(--muted);
+  padding:0 0 7px;font-family:var(--mono)}
+table.grid th,table.grid td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+table.grid thead th{background:#f4efe4;font-size:12.4px;color:#5c5548;font-weight:600;font-family:var(--mono)}
+table.grid tbody th[scope=row]{font-weight:600;color:#2c2418}
+table.grid tr.foot th,table.grid tr.foot td{background:#f4efe4;font-weight:600;border-bottom:0}
+table.grid td.num,table.grid th.num{text-align:right;font-family:var(--mono);white-space:nowrap}
+table.grid td.mono{font-family:var(--mono);font-size:12.4px;color:#4a4438}
+.up{color:var(--orange);font-weight:600}
+.down{color:var(--teal);font-weight:600}
+.note{background:var(--teal-soft);border:1px solid #c9e0d8;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn{background:var(--red-soft);border:1px solid #e8c4bc;border-radius:10px;padding:12px 16px;margin:16px 0;font-size:13.8px}
+.warn b{color:var(--red)}
+.sol{border:1px solid var(--line);border-left:3px solid var(--indigo);border-radius:10px;
+  background:var(--sheet);padding:14px 18px;margin:18px 0}
+.sol h3{margin:0 0 6px;font-size:16px;display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.sol h3 .pt{font-family:var(--mono);font-size:11.5px;color:var(--indigo);
+  background:#eef0f8;border-radius:99px;padding:2px 8px;font-weight:500}
+.sol h3 .ck{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.sol .qbox{font-size:14px;background:#f7f2e8;border:1px solid var(--line);border-radius:8px;padding:9px 13px;margin:8px 0 12px}
+.sol .qbox b{font-family:var(--mono);font-size:11.5px;color:var(--orange);letter-spacing:.05em;margin-right:6px}
+.sol .key{background:#f2f8f5;border:1px solid #cfe3da;border-radius:8px;padding:9px 13px;margin:12px 0;font-size:14px}
+.sol .var{font-size:13.4px;color:#4a4438;border-top:1px dashed var(--line);padding-top:9px;margin-top:12px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 2px}
+.tagrow span{font-family:var(--mono);font-size:11.3px;border-radius:999px;padding:1px 8px;border:1px solid var(--line);color:var(--muted)}
+ol.qs{padding-left:26px}
+ol.qs li{margin:12px 0}
+.mjx{font-size:1em}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important;max-width:100%;overflow-x:auto;overflow-y:hidden}
+mjx-container[jax="SVG"][display="true"]{min-width:0!important}
+footer{margin-top:64px;border-top:1px solid var(--line);padding-top:16px;font-size:12.8px;color:var(--muted)}
+footer code{font-family:var(--mono);font-size:12.2px;background:#f2ece0;padding:1px 5px;border-radius:4px}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:12px 0 4px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa[open]{padding-bottom:8px}
+details.qa p{font-size:13.2px;margin:5px 0;line-height:1.75;max-width:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="crumb"><a href="./index.html">← 数值分析</a> · <a href="./2025真题全解-题型对比与复习计划.html">2025 真题全解</a> · <a href="./零基础专题1-插值与Hermite.html">Z1 插值与 Hermite</a> · <a href="../index.html">全部学科</a></p>
+<p class="kicker">NA-P1 · 2025 Q1 插值稳定性 · 变式预测专题（复习件）</p>
+<h1>2025 真题 1「插值稳定性」：变式预测专题</h1>
+<p class="lead">第 1 题是八题里最不像「计算题」的：它不让你算某个数，只问「稳不稳定、给理由」。于是它可以被改成判断、证明、计算、比较或辨析，节点、误差源、插值形式也都能换。本页把手上所有线索——<b>2025 真题 Q1、2026 作业 HW2/HW3、测试 T1、课件第 2.1 讲后半、三套模拟卷 Q1、教材 §2.3/§2.5</b>——放在一张证据表里，归纳命题轴，再给出 <b>11 道预测题</b>（A 类高概率 5 道、B 类中概率 4 道、C 类低频 2 道）及详细解答。</p>
+<div class="cards">
+<div><p class="k">证据</p><p class="n">6 类</p><p class="q">真题 · 作业 · 测试 · 课件 · 模拟卷 · 教材</p></div>
+<div><p class="k">预测题</p><p class="n">11 道</p><p class="q">A 类 5 · B 类 4 · C 类 2，附详细解答</p></div>
+<div><p class="k">最高频</p><p class="n">3 个方向</p><p class="q">原题复现 · Λ₂ 计算 · 三种节点/方法比较</p></div>
+<div><p class="k">一条主线</p><p class="n">Λ + 扰动</p><p class="q">定义 → 放大 → 等距指数增长 → 换节点/分段</p></div>
+</div>
+<p class="meta">NA-P1 · 依据：2025 A 卷 Q1 · 2026 HW2 Q1–Q3、HW3 Q2–Q3、T1 Q1 · 课件第 2.1 讲后半 · NA-R3 三套模拟 Q1 · 教材 §2.3、§2.5 · 数值核对 verify_na_p1.js</p>
+
+<nav><div class="inner">
+<a href="#s0">00 先看结论</a>
+<a href="#s1">01 六类证据</a>
+<a href="#s2">02 命题轴</a>
+<a href="#s3">03 预测题与详解</a>
+<a href="#s4">04 考前清单</a>
+<a href="#s5">05 链接</a>
+</div></nav>
+
+<h2 id="s0"><span class="no">00</span>先看结论：最可能怎么考</h2>
+<div class="note"><b>三句话预测</b><br>
+<b>① 高概率（A 类，优先背）：</b>原题复现或等价换皮（「是否稳定？理由」）、三点节点 \(\Lambda_2\) 的计算 + 一句话判稳、等距 Lagrange 与 Chebyshev / 分段线性的稳定性比较。它们分别对应真题原题、HW2 Q3、模拟卷三套 Q1。<br>
+<b>② 中概率（B 类，必须会写）：</b>证明扰动误差界 \(\|P_n-\tilde P_n\|_\infty\le\Lambda_n(X)\varepsilon\) 且最坏扰动可取等号；证明等距 \(\Lambda_n\) 指数下界；Runge 现象解释 + 为什么 Chebyshev 节点能救；分段线性插值稳定（\(\Lambda=1\)）与误差 \(O(h^2)\)。对应课件第 2.1 讲与 HW3 Q2。<br>
+<b>③ 低频（C 类，只需知道）：</b>课件里的「任意节点 \(\Lambda_n(X)>\frac{\ln(n+1)}{8\sqrt{\pi}}\)」与 Faber / Marcinkiewicz 定理（只作复述，不要求证明）；概念辨析（余项小 ≠ 数据误差小、重心公式稳定 ≠ 插值稳定、Newton 形式也救不了）。</div>
+<p><b>为什么它「最难预测」？</b>因为第 1 题考的是<b>性质</b>而不是<b>算法</b>：题目可以只换一句话、一个节点、一种误差类型就变成新题，但核心答案永远只有三条链——① \(\Lambda_n\) 的定义与扰动放大；② 等距节点 \(\Lambda_n\) 指数增长（或 Runge 现象）；③ 补救：Chebyshev 节点（\(O(\ln n)\)）或分段低次（\(\Lambda=1\)）。下面的预测题全部能归到这三条链上。</p>
+
+<h2 id="s1"><span class="no">01</span>六类证据：老师已经把「可能怎么考」写在平时材料里</h2>
+<div class="tw">
+<table class="grid">
+<caption>逐条对应：这条材料透露了什么、最可能被改成哪道题</caption>
+<thead><tr><th>来源</th><th>内容</th><th>透露的命题信号</th></tr></thead>
+<tbody>
+<tr><th scope="row">2025 Q1（10 分）</th><td>问在等距节点上的 Lagrange 插值是否稳定？请给出理由。</td><td>只问「是否 + 理由」：得分点是 Λₙ 定义、误差放大 ≤Λₙε、等距指数增长；只写「Runge 现象」拿不到一半分。</td></tr>
+<tr><th scope="row">HW2 Q1</th><td>f∈C²[a,b]，f(a)=f(b)=0，用 Lagrange 插值证 max|f| ≤ (b−a)²/8 · max|f″|。</td><td>训练「余项因子取最大 + f″ 上界」；可作为证明题的辅助不等式，也可能被借来考「余项 vs 数据误差」。</td></tr>
+<tr><th scope="row">HW2 Q2</th><td>在 [0,1] 取三个等距节点插值 eˣ，使误差 &lt;10⁻⁷，问如何取。</td><td>练「误差界反推节点/步长」。注意：三点等距只能取 0, 1/2, 1，误差上界 e/(72√3)≈0.0218 &gt; 10⁻⁷，<b>三点根本做不到</b>；若考变式会改成「至少几个节点/改成 n 等分」。</td></tr>
+<tr><th scope="row">HW2 Q3</th><td>三点节点 a=x₀&lt;x₁&lt;x₂=b 的 Lebesgue 常数 Λ₂(X)：x₁=(a+b)/2 求值；证 x₁→a,b 时发散。</td><td><b>最像计算/证明变式</b>：直接考 Λ₂=5/4、端点发散；也可加一问「按最坏扰动取误差」。</td></tr>
+<tr><th scope="row">T1 Q1</th><td>Σ xₖᵐ lₖ(x) ≡ xᵐ、Σ(xₖ−x)ᵐ lₖ(x) ≡ 0。</td><td>Lagrange 基的基本恒等式（含 Σlₖ ≡ 1），是证明扰动界、单位分解、分段稳定性的工具。</td></tr>
+<tr><th scope="row">HW3 Q2(1)</th><td>证明分片线性插值对节点值扰动 δᵢf 稳定。</td><td>对应「换分段线性为什么稳」：Λ=1，可作比较题或证明题。</td></tr>
+<tr><th scope="row">HW3 Q3</th><td>Runge 函数 f=1/(1+x²) 在 [−5,5]、节点 xᵢ=5i/m，证存在 ξ 使插值在 (−ξ,ξ) 逐点收敛。</td><td>Runge 可能以「为什么会发散 / 哪里收敛」出现；完整证明低频，结论（奇点 ±i 限制收敛区间）要会。</td></tr>
+<tr><th scope="row">课件第 2.1 讲后半</th><td>Runge 余项定量（|ωₙ₊₁| ≤ hⁿ⁺¹n!/4，Stirling → √(a²π/2)·(2a/e)ⁿ/√n）；Faber / Marcinkiewicz 定理；扰动 ‖Pₙ−P̃ₙ‖∞ ≤ Λₙ(X)ε；任意节点下界 Λₙ(X) &gt; ln(n+1)/(8√π)；等距 Λₙ ≈ 2ⁿ⁺¹/(e·n ln n)；最坏扰动取等号；f=sin(2πx)、20 节点、δ=10⁻³ 演示；结论「高阶 Lagrange 插值不稳定」。</td><td>命题语言的「标准答案」基本照这里；尤其「定义 → 扰动界 → 最坏扰动 → 等距增长 → 结论」五步链。</td></tr>
+<tr><th scope="row">模拟卷 Q1（三套）</th><td>卷一：原题复现；卷二：证 ‖Pₙ−P̃ₙ‖∞ ≤ Λₙε 并说明稳定；卷三：比较等距 Lagrange 与分段线性的稳定性。</td><td>三个方向就是最可能的三种改法：<b>复现 / 证界 / 比较</b>。</td></tr>
+<tr><th scope="row">教材 §2.3、§2.5</th><td>单个基函数在 x* 处被放大，单点扰动 ε₀l₀(x*)；Runge 例 [−5,5]；高次 Newton / Lagrange 都不稳，七、八次以上不用，转分段低次。</td><td>提供「为什么」和「补救」的措辞；「重心公式稳定」也不改变插值问题病态（常见辨析陷阱）。</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="s2"><span class="no">02</span>命题轴：老师只能在 5 个旋钮上改题</h2>
+<div class="tw">
+<table class="grid">
+<caption>任何一个「新题」都是下列 5 个轴各取一个选项的组合</caption>
+<thead><tr><th>轴</th><th>可换的选项</th><th>落到本页哪道预测</th></tr></thead>
+<tbody>
+<tr><th scope="row">问法</th><td>是否稳定 + 理由 / 证明扰动界 / 求 Λₙ 或 Λ₂ / 比较两种方法 / 辨析改错</td><td>A1、A2、A3、A5、C1</td></tr>
+<tr><th scope="row">节点</th><td>等距 / 三点任意（中点或偏端点）/ Chebyshev 零点 / 分段线性节点</td><td>A3、A5、B3、C2</td></tr>
+<tr><th scope="row">误差源</th><td>节点值观测误差 εᵢ / 截断余项 Rₙ / 舍入 / 最坏符号扰动</td><td>A2、A4、C1</td></tr>
+<tr><th scope="row">插值形式</th><td>Lagrange / Newton / 重心 Lagrange / 分段线性</td><td>A5、B3、C1</td></tr>
+<tr><th scope="row">载体</th><td>抽象 f / Runge 1/(1+x²) / sin(2πx) 扰动演示 / 具体三点数值</td><td>A4、A3、B2、B4</td></tr>
+</tbody>
+</table>
+</div>
+<div class="warn"><b>不管怎么改，答题只做三件事：</b>① 写出 \(\Lambda_n(X)=\max_x\sum_i|l_i(x)|\) 与 \(\|P_n-\tilde P_n\|_\infty\le\Lambda_n(X)\varepsilon\)；② 说出所选节点下 \(\Lambda_n\) 的量级（等距指数增长 / Chebyshev 对数 / 分段线性 1）；③ 下结论并给补救（Chebyshev 或分段低次）。<b>如果题目给了具体节点/具体数</b>，再加上「先算基函数 → 再加权和」的具体步骤。</div>
+
+<h2 id="s3"><span class="no">03</span>预测题 11 道（A 高概率 · B 中概率 · C 低频）</h2>
+
+<div class="sol">
+<h3><span class="pt">预测 A1</span>原题复现：等距节点 Lagrange 插值是否稳定？<span class="ck">★★★★★ · 依据 2025 Q1</span></h3>
+<div class="qbox"><b>预测题面</b>问：在等距节点上的 Lagrange 插值是否稳定？请给出理由。</div>
+<p><b>答（按课件五步链写）：</b><b>不稳定。</b>设节点为等距节点 \(x_k=a+k\frac{b-a}{n}\)，\(l_k\) 为 Lagrange 基函数，定义 Lebesgue 常数</p>
+$$\Lambda_n=\max_{a\le x\le b}\sum_{k=0}^n|l_k(x)|.$$
+<p>若节点值带误差 \(\tilde y_k=y_k+\varepsilon_k,\ |\varepsilon_k|\le\varepsilon\)，则</p>
+$$\|\tilde P_n-P_n\|_\infty=\max_x\Bigl|\sum_{k=0}^n\varepsilon_k l_k(x)\Bigr|\le\varepsilon\max_x\sum_{k=0}^n|l_k(x)|=\Lambda_n\varepsilon.$$
+<p>对等距节点，\(\Lambda_n\) 随 \(n\) 指数增长：</p>
+$$\Lambda_n\sim\frac{2^{\,n+1}}{e\,n\ln n}\to\infty\qquad(n\to\infty).$$
+<p>因此数据的小扰动可被放大成 \(O(2^n)\) 倍，且存在连续函数使等距节点插值多项式发散（Runge 现象 \(f=\frac1{1+25x^2}\) 在 \([-1,1]\) 上就是标准例）。</p>
+<p class="key"><b>得分点：</b>定义 \(\Lambda_n\) → 误差放大 \(\le\Lambda_n\varepsilon\) → 等距 \(\Lambda_n\) 指数增长 → 不稳定。最后补一句补救：改 Chebyshev 节点（\(\Lambda_n=O(\ln n)\)）或分段低次插值（分段线性 \(\Lambda=1\)）。<b>只写「Runge 现象」最多一半分。</b></p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 A2</span>证明扰动不等式，并证明最坏扰动可取到等号<span class="ck">★★★★☆ · 依据课件 / 模拟卷二 Q1</span></h3>
+<div class="qbox"><b>预测题面</b>设 \(P_n\) 是节点值 \(y_i\) 的 Lagrange 插值多项式，节点值受扰为 \(\tilde y_i=y_i+\varepsilon_i\)，\(\max_i|\varepsilon_i|\le\varepsilon\)。记 \(\tilde P_n\) 为受扰后插值多项式，\(\Lambda_n(X)=\max_{a\le x\le b}\sum_{i=0}^n|l_i(x)|\)。(1) 证明 \(\|\tilde P_n-P_n\|_\infty\le\Lambda_n(X)\varepsilon\)；(2) 证明存在满足 \(|\varepsilon_i|\le\varepsilon\) 的扰动使等号成立；(3) 由此说明稳定性由什么决定。</div>
+<p><b>解.</b> (1) 由 \(P_n(x)=\sum y_i l_i(x)\)，\(\tilde P_n(x)=\sum(y_i+\varepsilon_i)l_i(x)\)，相减得</p>
+$$\tilde P_n(x)-P_n(x)=\sum_{i=0}^n\varepsilon_i l_i(x).$$
+<p>取绝对值并用 \(|\varepsilon_i|\le\varepsilon\)：</p>
+$$|\tilde P_n(x)-P_n(x)|\le\sum_i\varepsilon|l_i(x)|\le\varepsilon\Lambda_n(X).$$
+<p>对 \(x\in[a,b]\) 取最大得 \(\|\tilde P_n-P_n\|_\infty\le\Lambda_n(X)\varepsilon\)。</p>
+<p>(2) 取 \(x_*\) 使 \(\sum_i|l_i(x_*)|=\Lambda_n(X)\)（有限个连续函数之和在闭区间上取最大值，存在）。令</p>
+$$\varepsilon_i=\varepsilon\,\operatorname{sgn} l_i(x_*),\qquad i=0,\dots,n,$$
+<p>则 \(|\varepsilon_i|\le\varepsilon\)，且</p>
+$$\tilde P_n(x_*)-P_n(x_*)=\varepsilon\sum_i|l_i(x_*)|=\varepsilon\Lambda_n(X),$$
+<p>所以上界被取到，\(\|\tilde P_n-P_n\|_\infty=\varepsilon\Lambda_n(X)\)。</p>
+<p>(3) 稳定性完全由 \(\Lambda_n(X)\) 是否有界决定：\(\sup_n\Lambda_n(X)&lt;\infty\) 才稳定。等距节点 \(\Lambda_n\to\infty\)（指数级），所以不稳定；Chebyshev 节点 \(\Lambda_n=O(\ln n)\)，分段线性 \(\Lambda=1\)。</p>
+<p class="key"><b>答案：</b>见上；关键是符号扰动 \(\varepsilon_i=\varepsilon\operatorname{sgn}l_i(x_*)\) 让每一项同号相加。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 A3</span>三点节点的 \(\Lambda_2(X)\)：中点 \(5/4\)、偏端点发散，及最坏扰动<span class="ck">★★★★☆ · 依据 HW2 Q3 + 课件最坏扰动</span></h3>
+<div class="qbox"><b>预测题面</b>设 \(x_0=0,\ x_1=\frac12,\ x_2=1\)。(1) 求 \(\Lambda_2(X)=\max_{[0,1]}(|l_0|+|l_1|+|l_2|)\)；(2) 在 \(x_*=\frac14\) 处求 \(l_0,l_1,l_2\)，并分别求「只扰动 \(y_0\) 为 \(y_0+\varepsilon\)」「只扰动 \(y_1\)」「按 \((\varepsilon,\varepsilon,-\varepsilon)\) 扰动」时该点的插值误差；(3) 若节点改为 \(a=x_0&lt;x_1&lt;x_2=b\)，证明 \(x_1\to a\) 或 \(b\) 时 \(\Lambda_2(X)\to\infty\)。</div>
+<p><b>解.</b> (1) 三个基函数</p>
+$$l_0=\frac{(x-\frac12)(x-1)}{(\frac12)(1)}=2\Bigl(x-\frac12\Bigr)(x-1),\quad l_1=\frac{x(x-1)}{(\frac12)(-\frac12)}=4x(1-x),\quad l_2=2x\Bigl(x-\frac12\Bigr).$$
+<p>在 \([0,\frac12]\) 上 \(l_0\ge0,l_1\ge0,l_2\le0\)，故</p>
+$$\sum|l_i|=l_0+l_1-l_2=2x^2-3x+1+4x-4x^2-(2x^2-x)=-4x^2+2x+1,$$
+<p>在 \(x=\frac14\) 取最大值 \(-4\cdot\frac1{16}+\frac12+1=\frac54\)。\([\frac12,1]\) 上由对称性也是 \(\frac54\)，所以 \(\Lambda_2=\frac54\)。</p>
+<p>(2) 在 \(x_*=\frac14\)：</p>
+$$l_0\Bigl(\frac14\Bigr)=\frac38,\qquad l_1\Bigl(\frac14\Bigr)=\frac34,\qquad l_2\Bigl(\frac14\Bigr)=-\frac18.$$
+<p>扰动误差 \(\delta(x_*)=\sum\delta_i l_i(x_*)\)（\(\delta_i\) 为节点值误差）：只扰动 \(y_0\)：\(\frac38\varepsilon\)；只扰动 \(y_1\)：\(\frac34\varepsilon\)；只扰动 \(y_2\)：\(-\frac18\varepsilon\)（绝对值 \(\frac18\varepsilon\)）；按 \((\varepsilon,\varepsilon,-\varepsilon)\)：</p>
+$$\delta\Bigl(\frac14\Bigr)=\varepsilon\Bigl(\frac38+\frac34+\frac18\Bigr)=\frac54\varepsilon.$$
+<p>恰好达到上界 \(\Lambda_2\varepsilon\)：扰动符号与 \(l_i(x_*)\) 同号（\(+,+,-\)）。</p>
+<p>(3) 对一般 \(a&lt;x_1&lt;b\)，取 \(x=\frac{a+b}{2}\)，则</p>
+$$|l_1(x)|=\frac{|x-a||x-b|}{(x_1-a)(x_1-b)}=\frac{(b-a)^2}{4(x_1-a)(b-x_1)}.$$
+<p>当 \(x_1\to a\) 或 \(x_1\to b\) 时分母 \(\to0^+\)，故 \(|l_1(x)|\to\infty\)，从而 \(\Lambda_2(X)\ge|l_1(x)|\to\infty\)。这说明「等距三点」这个特殊取法已经是最优之一；节点一挤到端点，三点插值也不稳定。</p>
+<p class="key"><b>答案：</b>(1) \(\Lambda_2=\frac54\)；(2) 误差依次为 \(\frac38\varepsilon,\frac34\varepsilon,\frac18\varepsilon\)（绝对值）和 \(\frac54\varepsilon\)；(3) 见上，下界 \(\frac{(b-a)^2}{4(x_1-a)(b-x_1)}\to\infty\)。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 A4</span>用 \(\Lambda_{10},\Lambda_{30}\) 做数值估计：为什么「加密」反而更糟<span class="ck">★★★★ · 依据课件数值 / Z1 实测表</span></h3>
+<div class="qbox"><b>预测题面</b>已知 \([0,1]\) 上等距节点：\(n=10\) 个区间（11 个节点）时 \(\Lambda_{10}\approx29.9\)，\(n=30\) 时 \(\Lambda_{30}\approx6.6\times10^6\)。(1) 若每个节点值误差不超过 \(10^{-6}\)，两种节点下插值函数在 \([0,1]\) 上的误差上界分别是多少？(2) 若要求误差不超过 \(10^{-4}\)，采用 \(n=30\) 时节点值误差最多允许多大？(3) 这说明了什么，正确的改进方向是什么？</div>
+<p><b>解.</b> (1) 由 \(\|\tilde P_n-P_n\|_\infty\le\Lambda_n\varepsilon\)：</p>
+$$\Lambda_{10}\cdot10^{-6}\approx2.99\times10^{-5},\qquad \Lambda_{30}\cdot10^{-6}\approx6.6.$$
+<p>后者误差界已经超过函数本身常见的量级（例如 \(|f|\le1\) 时完全不可用）。</p>
+<p>(2) 要 \(\Lambda_{30}\varepsilon\le10^{-4}\)，需</p>
+$$\varepsilon\le\frac{10^{-4}}{6.6\times10^6}\approx1.52\times10^{-11},$$
+<p>即节点值必须精确到约 11 位小数。</p>
+<p>(3) 说明等距高次插值的不稳定来自 \(\Lambda_n\) 的指数增长：加密节点（\(n\) 增大）不但不帮助控制数据误差，反而把误差放大到 \(O(2^n)\) 倍。正确做法是<b>换节点</b>（Chebyshev 节点，\(\Lambda_n=O(\ln n)\)，\(n=30\) 时约 3.15）或<b>改分段低次</b>（分段线性 \(\Lambda=1\)，误差 \(O(h^2)\)）。</p>
+<p class="key"><b>答案：</b>(1) \(2.99\times10^{-5}\) 与 \(6.6\)；(2) \(\approx1.52\times10^{-11}\)；(3) 数据误差的放大由 \(\Lambda_n\) 决定，不能用「加节点」来压；换 Chebyshev 或分段。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 A5</span>比较等距 Lagrange、Chebyshev 节点 Lagrange、分段线性三种插值的稳定性<span class="ck">★★★★ · 依据模拟卷三 Q1 / 2025 Q1 补救</span></h3>
+<div class="qbox"><b>预测题面</b>比较等距节点 Lagrange 插值、Chebyshev 节点 Lagrange 插值、分段线性插值的稳定性，说明为什么分段低次插值在数值上更稳定。</div>
+<p><b>解.</b> 三者都用同一个判据 \(\|I_h-\tilde I_h\|_\infty\le\Lambda_h\varepsilon\)，区别在 Lebesgue 常数的增长：</p>
+<div class="tw">
+<table class="grid" style="min-width:520px;font-size:13px">
+<thead><tr><th>方法</th><th>Lebesgue 常数</th><th>随 n 行为</th><th>原因</th></tr></thead>
+<tbody>
+<tr><td>等距 Lagrange</td><td>Λₙ = max Σ|lₖ|</td><td>~ 2ⁿ⁺¹/(e·n ln n)，指数增长</td><td>节点均匀，端点附近基函数叠加共振；Runge 现象</td></tr>
+<tr><td>Chebyshev 节点 Lagrange</td><td>Λₙ = O(ln n)</td><td>对数增长（n=30 约 3.15）</td><td>端点加密，节点多项式 ωₙ₊₁=2⁻ⁿTₙ₊₁ 被压到 2⁻ⁿ</td></tr>
+<tr><td>分段线性</td><td>Λh = 1</td><td>恒为 1（与 h 无关）</td><td>每个区间只有两个非负帽函数非零且和为 1</td></tr>
+</tbody>
+</table>
+</div>
+<p>分段线性稳定的证明：设节点 \(x_0&lt;\cdots&lt;x_n\)，帽函数 \(\varphi_k\) 满足 \(\varphi_k\ge0\)、\(\sum\varphi_k\equiv1\)。若节点值受扰 \(\delta y_k\)，则</p>
+$$\Bigl|\sum_k\delta y_k\varphi_k(x)\Bigr|\le\max_k|\delta y_k|\sum_k\varphi_k(x)=\max_k|\delta y_k|,$$
+<p>所以扰动不被放大（\(\Lambda=1\)）。代价是精度只有 \(O(h^2)\)（每段线性插值误差 \(\le\frac{h^2}{8}\|f''\|_\infty\)），且节点处导数一般不连续。</p>
+<p class="key"><b>答案：</b>等距 Lagrange 指数放大（不稳定）；Chebyshev 节点 \(O(\ln n)\)（稳定）；分段线性 \(\Lambda=1\)（稳定，代价是精度低、导数不连续）。这说明「稳定性」靠的是节点分布/分段，而不是增加节点个数。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 B1</span>证明等距 \(\Lambda_n\) 的指数下界（不引用渐近式）<span class="ck">★★★ · 依据 2025 Q1 深问 / Z1 §05</span></h3>
+<div class="qbox"><b>预测题面</b>在 \([0,1]\) 上取等距节点 \(x_k=\frac{k}{n}\)。证明</div>
+$$\Lambda_n\ge\frac{2^n-1}{(2n+1)\,2n}.$$
+<p>并由此说明 \(\Lambda_n\) 至少按指数增长。</p>
+<p><b>证.</b> 取第一段中点 \(x_*=\frac1{2n}\)。记 \(l_k\) 为节点 \(x_k\) 的 Lagrange 基函数。分别计算其分子与分母：</p>
+$$\prod_{j\ne k}\Bigl|x_k-x_j\Bigr|=\frac{k!\,(n-k)!}{n^n}.$$
+<p>而对 \(x_*=\frac1{2n}\)，\(|x_*-\frac{j}{n}|=\frac{2j-1}{2n}\)，得</p>
+$$|l_0(x_*)|=\prod_{j=1}^n\frac{2j-1}{2j}=\frac{\binom{2n}{n}}{4^n},\qquad
+|l_k(x_*)|=\frac{\binom{2n}{n}\binom{n}{k}}{4^n(2k-1)}\quad(k\ge1).$$
+<p>求和并用 \(2k-1&lt;2n\)：</p>
+$$\sum_{k=0}^n|l_k(x_*)|\ge\frac{\binom{2n}{n}}{4^n}\Bigl(1+\frac{1}{2n}\sum_{k=1}^n\binom{n}{k}\Bigr)=\frac{\binom{2n}{n}}{4^n}\Bigl(1+\frac{2^n-1}{2n}\Bigr).$$
+<p>二项式定理 \((1+1)^{2n}\) 展开有 \(2n+1\) 项、最大项为中心项 \(\binom{2n}{n}\)，故 \(4^n\le(2n+1)\binom{2n}{n}\)，即 \(\frac{\binom{2n}{n}}{4^n}\ge\frac{1}{2n+1}\)。代回并丢掉正项 1：</p>
+$$\Lambda_n\ge\sum_{k=0}^n|l_k(x_*)|\ge\frac{1}{2n+1}\cdot\frac{2^n-1}{2n}.$$
+<p>分母为 \(2n(2n+1)=O(n^2)\)，分子是 \(2^n\)，故随 \(n\) 至少指数增长（三行结束，无 Stirling、无积分估计）。</p>
+<p class="key"><b>答案：</b>见上；这只是下界（n 小时很松：n=2 给 3/20，而实测 \(\Lambda_2=5/4\)），但足以证明「指数增长」。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 B2</span>Runge 现象：为什么等距发散？Chebyshev 节点为什么能救？<span class="ck">★★★☆ · 依据课件 / 教材 §2.5 / HW3 Q3</span></h3>
+<div class="qbox"><b>预测题面</b>(1) 用等距节点增加 \(n\) 来插值 \(R(x)=\frac1{1+x^2}\)（\(x\in[-5,5]\)），误差会趋于 0 吗？为什么？(2) 改用 \([a,b]\) 上的 Chebyshev 零点 \(x_k=\frac{a+b}{2}+\frac{b-a}{2}\cos\frac{(2k+1)\pi}{2(n+1)}\)，求 \(\max|\omega_{n+1}(x)|\)，并说明 Chebyshev 插值如何控制误差。</div>
+<p><b>解.</b> (1) <b>不会；这是 Runge 现象。</b>\(R\) 在复平面上有奇点 \(z=\pm i\)，等距节点加密时复平面上的收敛圆不覆盖整个实区间，端点附近误差反而增大。课件给出的定量估计：对等距节点步长 \(h\)，若 \(x\) 落在相邻节点之间，则 \(|x-x_j||x-x_{j+1}|\le\frac{h^2}{4}\)，从而</p>
+$$|\omega_{n+1}(x)|\le\frac{h^{n+1}n!}{4},\qquad |R_n(x)|\le\frac{h^{n+1}}{4(n+1)}\max_{[-a,a]}|f^{(n+1)}|;$$
+<p>代入 \(R\) 的导数增长并用 Stirling 公式，在 \(n+1\) 为偶、\(2a&gt;e\) 时误差界按 \(\sqrt{\frac{a^2\pi}{2}}\,\frac{(2a/e)^n}{\sqrt n}\to\infty\) 增长（对 \(a=5\)，\(2a/e&gt;1\)，故发散）。</p>
+<p>(2) 令 \(t=\frac{2x-a-b}{b-a}\in[-1,1]\)，节点对应 \(t_k=\cos\frac{(2k+1)\pi}{2(n+1)}\)，于是</p>
+$$\omega_{n+1}(x)=\Bigl(\frac{b-a}{2}\Bigr)^{n+1}\prod_{k=0}^n(t-t_k)=\Bigl(\frac{b-a}{2}\Bigr)^{n+1}2^{-n}T_{n+1}(t).$$
+<p>因为 \(|T_{n+1}|\le1\)，所以</p>
+$$\max_{a\le x\le b}|\omega_{n+1}(x)|=\Bigl(\frac{b-a}{2}\Bigr)^{n+1}2^{-n};$$
+<p>特别 \( [a,b]=[-1,1] \) 时就是 \(2^{-n}\)。插值余项 \(f(x)-L_nf(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\omega_{n+1}(x)\)，故</p>
+$$|f(x)-L_nf(x)|\le\frac{1}{(n+1)!}\Bigl(\frac{b-a}{2}\Bigr)^{n+1}2^{-n}\max_{[a,b]}|f^{(n+1)}|.$$
+<p>对在包含 \([a,b]\) 的某复邻域内解析的函数，右端按几何速度趋于 0（奇点离区间足够远时 Chebyshev 插值收敛；例如 \([-1,1]\) 上的 \(\frac1{1+25x^2}\)，奇点 \(\pm i/5\) 不在区间上）；同时 Chebyshev 节点的 Lebesgue 常数只有 \(O(\ln n)\)，数据误差不会被指数放大。这就是「换节点」能救 Runge 的两层原因：余项因子 \(2^{-n}\) 小 + \(\Lambda_n\) 小。</p>
+<p class="key"><b>答案：</b>(1) 不会趋于 0，Runge 现象；奇点 \(\pm i\) 与等距节点使余项界随 \((2a/e)^n/\sqrt n\to\infty\)。(2) \(\max|\omega_{n+1}|=(\frac{b-a}{2})^{n+1}2^{-n}\)，\([-1,1]\) 上为 \(2^{-n}\)（\(n=30\) 时约 \(9.31\times10^{-10}\)）；余项界 \(\frac{1}{(n+1)!}(\frac{b-a}{2})^{n+1}2^{-n}\max|f^{(n+1)}|\)。补救：Chebyshev 节点或分段低次。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 B3</span>分段线性插值的稳定性（\(\Lambda=1\)）与误差 \(O(h^2)\)<span class="ck">★★★☆ · 依据 HW3 Q2(1)</span></h3>
+<div class="qbox"><b>预测题面</b>设 \(a=x_0&lt;x_1&lt;\cdots&lt;x_n=b\)，\(I_hf\) 是基于节点 \(x_i\) 的分段线性插值（每个 \([x_i,x_{i+1}]\) 上为一次多项式）。(1) 证明 \(I_h\) 对节点值扰动 \(\delta_i f\) 是稳定的，并求其 Lebesgue 常数；(2) 若 \(f\in C^2[a,b]\)，证明 \(\|f-I_hf\|_\infty\le\frac{h^2}{8}\|f''\|_\infty\)（\(h=\max h_i\)）。</div>
+<p><b>解.</b> (1) 记 \(\varphi_i\) 为分段线性插值的帽函数：\(\varphi_i(x_j)=\delta_{ij}\)，在 \([x_{i-1},x_i]\) 与 \([x_i,x_{i+1}]\) 上分别线性，其余区间为 0。则 \(I_hf=\sum_{i=0}^n f(x_i)\varphi_i\)。因为 \(\varphi_i\ge0\)、\(\sum_{i=0}^n\varphi_i\equiv1\)（在每一小段 \([x_k,x_{k+1}]\) 上只有 \(\varphi_k,\varphi_{k+1}\) 非零且和为 1），若节点值带误差 \(|\delta_i f|\le\varepsilon\)，则</p>
+$$|I_h\tilde f(x)-I_hf(x)|=\Bigl|\sum_{i=0}^n\delta_i f\,\varphi_i(x)\Bigr|\le\varepsilon\sum_{i=0}^n\varphi_i(x)=\varepsilon.$$
+<p>所以 \(\|I_h\tilde f-I_hf\|_\infty\le\varepsilon\)，Lebesgue 常数 \(\Lambda_h=\max_x\sum|\varphi_i(x)|=1\)，与节点数、步长无关——稳定。</p>
+<p>(2) 在每个子区间 \([x_i,x_{i+1}]\) 上，线性插值余项为 \(\frac{f''(\xi_i)}{2}(x-x_i)(x-x_{i+1})\)。于是</p>
+$$|f(x)-I_hf(x)|\le\frac{\|f''\|_\infty}{2}\cdot\frac{(x_{i+1}-x_i)^2}{4}\le\frac{h^2}{8}\|f''\|_\infty,$$
+<p>取最大即得结论。</p>
+<p class="key"><b>答案：</b>\(\Lambda_h=1\)（帽函数非负且单位分解）；\(\|f-I_hf\|_\infty\le\frac{h^2}{8}\|f''\|_\infty\)。与高次多项式插值的指数 \(\Lambda_n\) 对比：分段线性稳定的代价是只有二阶精度、节点处导数不连续。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 B4</span>课件结论速答：任意节点都不稳吗？Faber 与 Marcinkiewicz 定理分别说什么？<span class="ck">★★ · 依据课件第 2.1 讲</span></h3>
+<div class="qbox"><b>预测题面</b>(1) 「只有等距节点才不稳定，换任意节点阵就稳定」对吗？(2) 课件中的下界 \(\Lambda_n(X)&gt;\frac{\ln(n+1)}{8\sqrt{\pi}}\)（\([-1,1]\) 上任意插值节点阵）说明什么？(3) Faber 定理与 Marcinkiewicz 定理各说明什么？</div>
+<p><b>答.</b> (1) 不对。任意节点阵的 Lebesgue 常数都有对数下界 \(\Lambda_n(X)&gt;\frac{\ln(n+1)}{8\sqrt{\pi}}\to\infty\)，所以<b>所有</b>固定节点三角阵当 \(n\to\infty\) 时 \(\Lambda_n\) 都趋于无穷；区别只是速度——等距是指数级最坏，Chebyshev 是 \(O(\ln n)\) 最好。</p>
+<p>(2) 该下界说明不存在「全局有界」的节点阵：节点再多再匀，\(\Lambda_n\) 至少对数发散；它只保证「至少」多大，不代表充分（等距比它大得多）。</p>
+<p>(3) <b>Faber 定理：</b>对任意给定的节点三角阵，总存在 \([a,b]\) 上的连续函数 \(f\)，使其插值多项式序列在该节点阵下不一致收敛于 \(f\)。——不存在对所有连续函数都一致收敛的「万能节点阵」。<b>Marcinkiewicz 定理：</b>对任意给定的 \(f\in C[a,b]\)，总存在一个专门针对 \(f\) 的节点三角阵，使插值多项式序列一致收敛于 \(f\)。——节点阵可以依赖 \(f\) 来选；两条合起来说明「一致收敛」是节点阵与函数匹配的问题，不是 \(n\) 大就自然成立。</p>
+<p class="key"><b>答案：</b>见上。这两个定理只要求能复述／判断，课件没有给出证明，考试不会让你证。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 C1</span>概念辨析五连（判断对错 + 一句理由）<span class="ck">★★★ · 依据红线 / 教材</span></h3>
+<div class="qbox"><b>预测题面</b>判断下列说法的对错并说明理由：(a) 只要插值余项 \(|R_n(x)|\to0\)，插值结果就可靠；(b) 重心 Lagrange 公式数值稳定，所以高次 Lagrange 插值稳定；(c) 改用 Newton 形式计算就能避免不稳定；(d) 只要 \(f\) 无穷次可微，等距节点下增大 \(n\) 插值就收敛；(e) 解 Vandermonde 方程组不稳定，说明不稳定只是「解法」问题。</div>
+<p><b>答.</b> (a) <b>错。</b>余项 \(R_n=f-P_n\) 是截断误差（由 \(f^{(n+1)}\) 与 \(\omega_{n+1}\) 决定）；数据误差传播是另一项 \(\Lambda_n\varepsilon\)。即使 \(R_n\to0\)，只要 \(\Lambda_n\) 指数增长，节点值的微小误差仍可被放大到不可用。</p>
+<p>(b) <b>错。</b>重心公式只是给定节点值后<b>稳定求值</b>的算法（避免大数相除），它不改变插值算子 \(L_n\) 的范数 \(\Lambda_n\)——问题本身的病态不会被算法救回来。</p>
+<p>(c) <b>错。</b>Lagrange 形式与 Newton 形式是同一个插值多项式的两种写法，节点值到插值多项式的映射相同，范数都是 \(\Lambda_n\)；教材也指出高次 Newton 与 Lagrange 形式数值稳定性都差。</p>
+<p>(d) <b>错。</b>Runge 函数 \(R(x)=\frac1{1+x^2}\)（或 \([-1,1]\) 上的 \(\frac1{1+25x^2}\)）无穷次可微，但等距节点插值在端点附近发散；Faber 定理也说明光滑性不能保证任意节点阵的收敛。</p>
+<p>(e) <b>错。</b>不稳定有多个独立思考的来源：节点数据扰动被 \(\Lambda_n\) 放大（问题病态，与解法无关）、截断余项、以及 Vandermonde 矩阵病态导致的求解误差。换 Newton／重心只是改算法，不能消除 \(\Lambda_n\) 指数增长。</p>
+<p class="key"><b>答案：</b>全部错；每条的「错因」见上。</p>
+</div>
+
+<div class="sol">
+<h3><span class="pt">预测 C2</span>Chebyshev 零点型节点：证明 \(\omega_{n+1}=2^{-n}T_{n+1}\)，求 \(\max|\omega_{n+1}|\)<span class="ck">★★ · 依据课件 / Z1 §06</span></h3>
+<div class="qbox"><b>预测题面</b>设 \(x_k=\cos\frac{(2k+1)\pi}{2(n+1)}\)（\(k=0,1,\dots,n\)）。证明节点多项式 \(\omega_{n+1}(x)=\prod_{k=0}^n(x-x_k)=2^{-n}T_{n+1}(x)\)，并求 \(\max_{[-1,1]}|\omega_{n+1}|\)。</div>
+<p><b>证.</b> 记 \(\theta_k=\frac{(2k+1)\pi}{2(n+1)}\)，则 \((n+1)\theta_k=(2k+1)\frac\pi2\)，所以 \(T_{n+1}(x_k)=\cos((n+1)\theta_k)=0\)。故 \(x_0,\dots,x_n\) 是 \(n+1\) 次多项式 \(T_{n+1}\) 的全部零点（互异）。\(T_{n+1}\) 的首项系数是 \(2^n\)（由递推 \(T_{m+1}=2xT_m-T_{m-1}\) 与 \(T_1=x\) 归纳），所以 \(2^{-n}T_{n+1}\) 是首项系数 1 的 \(n+1\) 次多项式，零点也为这些 \(x_k\)。首一的根分解唯一，故</p>
+$$\omega_{n+1}(x)=2^{-n}T_{n+1}(x).$$
+<p>由 \(T_{n+1}(x)=\cos((n+1)\arccos x)\) 在 \([-1,1]\) 上取值于 \([-1,1]\)，且在 \(\arccos x=\frac{j\pi}{n+1}\) 处取到 \(\pm1\)，所以</p>
+$$\max_{[-1,1]}|\omega_{n+1}|=2^{-n}.$$
+<p>例如 \(n=30\) 时 \(2^{-30}=\frac1{1073741824}\approx9.31\times10^{-10}\)。</p>
+<p class="key"><b>答案：</b>\(\omega_{n+1}=2^{-n}T_{n+1}\)，\(\max|\omega_{n+1}|=2^{-n}\)；这也解释了 Chebyshev 节点为什么把余项界压到很小，同时 \(\Lambda_n=O(\ln n)\)。</p>
+</div>
+
+<h2 id="s4"><span class="no">04</span>考前 30 分钟：背这 5 行就够写第 1 题</h2>
+<div class="note"><b>三条公式链</b><br>
+① \(\Lambda_n(X)=\max_{a\le x\le b}\sum_{i=0}^n|l_i(x)|\)，\(\|P_n-\tilde P_n\|_\infty\le\Lambda_n(X)\varepsilon\)，最坏扰动 \(\varepsilon_i=\varepsilon\operatorname{sgn}l_i(x_*)\) 取等号。<br>
+② 等距：\(\Lambda_n\sim\frac{2^{n+1}}{e\,n\ln n}\to\infty\)（指数级）；Chebyshev 零点：\(\Lambda_n=O(\ln n)\)；分段线性：\(\Lambda=1\)。<br>
+③ Chebyshev 节点 \(\omega_{n+1}=2^{-n}T_{n+1}\)，\(\max|\omega|=2^{-n}\)；分段线性误差 \(\le\frac{h^2}{8}\|f''\|_\infty\)。<br>
+<b>三个数字（备查）</b>：\(\Lambda_2=\frac54\)（三点等距）；\(\Lambda_{10}\approx29.9\)、\(\Lambda_{30}\approx6.6\times10^6\)；\(2^{-30}\approx9.31\times10^{-10}\)。<br>
+<b>三个避开</b>：只写 Runge 不写 \(\Lambda_n\)；把「重心公式稳定」当插值稳定；把余项小当成数值结果可靠。</div>
+
+<h2 id="s5"><span class="no">05</span>配套入口</h2>
+<ul>
+<li><a href="./2025真题全解-题型对比与复习计划.html">NA-R2 · 2025 真题全解</a>：Q1 原题、教材 vs 课件对照、问答卡（Λ_n 下界、掌握层级）。</li>
+<li><a href="./零基础专题1-插值与Hermite.html">NA-Z1 · 零基础专题 1（插值与 Hermite）</a>：§05 的 Λ_n 推导与实测表、§06 Chebyshev 节点、§07 Hermite。</li>
+<li><a href="./模拟卷三套-按2025题型.html">NA-R3 · 三套模拟卷</a>：卷一 Q1 原题、卷二 Q1 证界、卷三 Q1 比较分段线性。</li>
+<li><a href="./2026四次测试与作业对比-题型修订与12题训练卷.html">NA-R4 · 2026 测试与作业对比</a>：HW2/HW3 在整张复习里的位置。</li>
+<li><a href="./作业与测试同型题-对照2025八题型的详解.html">NA-R5 · 作业与测试同型题</a>：HW2 Q3、T1 Q1 的详细解答（本专题 A3、A2 的源头）。</li>
+</ul>
+
+<details class="qa"><summary>问题卡 · NA-P1 预测专题：可先问的方向</summary>
+<p>暂无提问记录。可先问：如果题目说「取 \(n=20\) 个等距节点、误差 \(10^{-4}\)，是否稳定」怎么答？Chebyshev 节点下的 \(\Lambda_n\) 要不要背常数？Runge 函数在 \([-1,1]\) 与 \([-5,5]\) 两种写法哪个对？HW3 Q2 的「最优 \(h\)」怎么和稳定性连起来？</p>
+</details>
+
+<footer>
+<p><b>本页数值与公式核对：</b><code>verify_na_p1.js</code>（Λ₂、扰动、Λ₁₀/Λ₃₀ 估计、2 的幂、三点等距误差界）· <code>verify_formulas.js</code>（公式编译）· <code>audit_layout.py</code>（窄屏溢出）。本页是复习件（NA-P1）——预测专题，不是教学页。</p>
+<p>← <a href="./index.html">返回数值分析</a> · <a href="./2025真题全解-题型对比与复习计划.html">NA-R2 八题全解</a></p>
+</footer>
+</div>
+</body>
+</html>

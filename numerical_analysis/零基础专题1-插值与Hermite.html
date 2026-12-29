@@ -472,6 +472,17 @@ $$\omega_{n+1}(x)=\prod_{k=0}^{n}(x-x_k)=2^{-n}T_{n+1}(x),\qquad \max_{x\in[-1,1
 <summary>问题卡 · Z1 自测 Q5 里的「Chebyshev 节点」是什么？</summary>
 <p><b>问：</b>自测 Q5 的答案说「换成 Chebyshev 节点」，它具体指什么节点？怎么记、为什么好？</p>
 <p><b>答：</b>指 \([-1,1]\) 上 \(T_{n+1}(x)=\cos((n+1)\arccos x)\) 的 \(n+1\) 个零点 \(x_k=\cos\frac{(2k+1)\pi}{2(n+1)}\)；\([a,b]\) 上用 \(x_k=\frac{a+b}{2}+\frac{b-a}{2}\cos\frac{(2k+1)\pi}{2(n+1)}\)。几何上把上半圆等角点投影到横轴，所以两端密、中间疏。由 \(\omega_{n+1}=2^{-n}T_{n+1}\) 得 \(\max|\omega_{n+1}|=2^{-n}\)（首一多项式中最小），\(\Lambda_n=O(\ln n)\)，Runge 消失。见 §06 第 1 条的「定义 + 小例子」。</p>
+<p><b>问：</b>Chebyshev 节点的 Lebesgue 常数为什么是 \(O(\ln n)\) 级别？</p>
+<p><b>答：</b>取零点型节点 \(x_k=\cos\theta_k\)，\(\theta_k=\frac{(2k+1)\pi}{2(n+1)}\)。节点多项式 \(\omega_{n+1}=2^{-n}T_{n+1}\)，且</p>
+$$T_{n+1}'(x_k)=(-1)^k\frac{n+1}{\sqrt{1-x_k^2}},$$
+<p>所以 Lagrange 基函数可写成</p>
+$$l_k(x)=\frac{\omega_{n+1}(x)}{(x-x_k)\omega_{n+1}'(x_k)}
+=\frac{(-1)^k}{n+1}\frac{\sqrt{1-x_k^2}\,T_{n+1}(x)}{x-x_k}.$$
+<p>用 \(|T_{n+1}(x)|\le1\) 并令 \(x=\cos\theta\)：</p>
+$$|l_k(\cos\theta)|\le\frac1{n+1}\frac{\sin\theta_k}{2\sin\frac{\theta+\theta_k}{2}\left|\sin\frac{\theta-\theta_k}{2}\right|}.$$
+<p>固定 \(\theta\)。贴着 \(\theta=\theta_k\) 的一两项给 O(1)；\(\theta_k\) 的网格间距约 \(\frac{\pi}{n+1}\)，远离时右端约为 \(\frac{1}{n+1}\cdot\frac{1}{|\theta-\theta_k|}\)，对网格求和是调和级数 \(\sim\ln n\)。严格估计为</p>
+$$\Lambda_n\le\frac{2}{\pi}\ln(n+1)+1=O(\ln n).$$
+<p><b>直觉：</b>Chebyshev 节点把圆周等角点投影到横轴，端点附近密到 \(O(1/n^2)\)、中间稀到 \(O(1/n)\)；对任意 \(x\)，只有最近一两个基函数取到 O(1) 峰值，其余按「1/距离」衰减，求和就是调和级数 \(\ln n\)。等距节点相反：靠近端点时许多基函数同时变大，叠加成指数级 \(\Lambda_n\sim2^{n+1}/(e\,n\ln n)\)。数值：\(n=30\) 时 \(\frac2\pi\ln31+1\approx3.19\)，实测约 3.15；等距同一 \(n\) 已是 \(6.6\times10^6\)。</p>
 </details>
 
 <h2 id="s7"><span class="no">07</span>2025 Q3：Hermite 插值——把导数值也当作条件</h2>

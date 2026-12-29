@@ -225,6 +225,17 @@ $$
 <summary>问题卡 · 第1题：Λ_n 指数增长怎么推？要掌握到什么程度？</summary>
 <p><b>问：</b>等距节点的拉格朗日常数（Lebesgue 常数）指数增长，怎么推出来的？要掌握到什么程度？</p>
 <p><b>答：</b>初等推法三步：取第一段中点 \(x_*=\frac1{2n}\)，算出 \(k=0\) 时 \(|l_0(x_*)|=\frac{\binom{2n}{n}}{4^n}\)，\(k\ge1\) 时 \(|l_k(x_*)|=\frac{\binom{2n}{n}\binom nk}{4^n(2k-1)}\)；用 \(2k-1&lt;2n\) 放大并二项式求和，再用 \(\binom{2n}{n}\ge\frac{4^n}{2n+1}\)，得 \(\Lambda_n\ge\frac{2^n-1}{(2n+1)\,2n}\)（分母仅 \(n^2\) 量级，分子 \(2^n\)）。掌握要求：必会写「定义 + 误差放大 \(\le\Lambda_n\varepsilon\) + 指数增长结论 + 换 Chebyshev/分段」；建议会复述下界思路与三个关键式；不用会 Stirling 渐近式 \(\frac{2^{n+1}}{e\,n\ln n}\) 的系数推导，知道“比任何多项式快”即可。详见零基础专题1 §05。</p>
+<p><b>问：</b>Chebyshev 节点的 Lebesgue 常数为什么是 \(O(\ln n)\) 级别？</p>
+<p><b>答：</b>取零点型节点 \(x_k=\cos\theta_k\)，\(\theta_k=\frac{(2k+1)\pi}{2(n+1)}\)。节点多项式 \(\omega_{n+1}=2^{-n}T_{n+1}\)，且</p>
+$$T_{n+1}'(x_k)=(-1)^k\frac{n+1}{\sqrt{1-x_k^2}},$$
+<p>所以 Lagrange 基函数可写成</p>
+$$l_k(x)=\frac{\omega_{n+1}(x)}{(x-x_k)\omega_{n+1}'(x_k)}
+=\frac{(-1)^k}{n+1}\frac{\sqrt{1-x_k^2}\,T_{n+1}(x)}{x-x_k}.$$
+<p>用 \(|T_{n+1}(x)|\le1\) 并令 \(x=\cos\theta\)：</p>
+$$|l_k(\cos\theta)|\le\frac1{n+1}\frac{\sin\theta_k}{2\sin\frac{\theta+\theta_k}{2}\left|\sin\frac{\theta-\theta_k}{2}\right|}.$$
+<p>固定 \(\theta\)。贴着 \(\theta=\theta_k\) 的一两项给 O(1)；\(\theta_k\) 的网格间距约 \(\frac{\pi}{n+1}\)，远离时右端约为 \(\frac{1}{n+1}\cdot\frac{1}{|\theta-\theta_k|}\)，对网格求和是调和级数 \(\sim\ln n\)。严格估计为</p>
+$$\Lambda_n\le\frac{2}{\pi}\ln(n+1)+1=O(\ln n).$$
+<p><b>直觉：</b>Chebyshev 节点把圆周等角点投影到横轴，端点附近密到 \(O(1/n^2)\)、中间稀到 \(O(1/n)\)；对任意 \(x\)，只有最近一两个基函数取到 O(1) 峰值，其余按「1/距离」衰减，求和就是调和级数 \(\ln n\)。等距节点相反：靠近端点时许多基函数同时变大，叠加成指数级 \(\Lambda_n\sim2^{n+1}/(e\,n\ln n)\)。数值：\(n=30\) 时 \(\frac2\pi\ln31+1\approx3.19\)，实测约 3.15；等距同一 \(n\) 已是 \(6.6\times10^6\)。</p>
 </details>
 <div class="note"><b>教材 vs 课件：Lagrange 插值稳定性各自怎么讲（2026-12-28 补）</b>
 <p>两边结论一致：<b>等距节点高次 Lagrange 插值不稳定、不收敛</b>。但论证路线不同——教材用「一个基函数被放大 + Runge 例子」，课件用「Lebesgue 常数 \(\Lambda_n\) + 最坏扰动 + 数值演示」。</p>

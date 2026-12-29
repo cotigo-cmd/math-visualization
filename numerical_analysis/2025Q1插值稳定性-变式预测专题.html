@@ -265,20 +265,40 @@ $$\Bigl|\sum_k\delta y_k\varphi_k(x)\Bigr|\le\max_k|\delta y_k|\sum_k\varphi_k(x
 
 <div class="sol">
 <h3><span class="pt">预测 B1</span>证明等距 \(\Lambda_n\) 的指数下界（不引用渐近式）<span class="ck">★★★ · 依据 2025 Q1 深问 / Z1 §05</span></h3>
-<div class="qbox"><b>预测题面</b>在 \([0,1]\) 上取等距节点 \(x_k=\frac{k}{n}\)。证明</div>
-$$\Lambda_n\ge\frac{2^n-1}{(2n+1)\,2n}.$$
+<div class="qbox"><b>预测题面</b>在 \([0,1]\) 上取等距节点 \(x_k=\frac{k}{n}\)（\(k=0,1,\dots,n\)）。证明</div>
+$$\Lambda_n\ge\frac{2^n-1}{(2n+1)\,2n},$$
 <p>并由此说明 \(\Lambda_n\) 至少按指数增长。</p>
-<p><b>证.</b> 取第一段中点 \(x_*=\frac1{2n}\)。记 \(l_k\) 为节点 \(x_k\) 的 Lagrange 基函数。分别计算其分子与分母：</p>
-$$\prod_{j\ne k}\Bigl|x_k-x_j\Bigr|=\frac{k!\,(n-k)!}{n^n}.$$
-<p>而对 \(x_*=\frac1{2n}\)，\(|x_*-\frac{j}{n}|=\frac{2j-1}{2n}\)，得</p>
-$$|l_0(x_*)|=\prod_{j=1}^n\frac{2j-1}{2j}=\frac{\binom{2n}{n}}{4^n},\qquad
-|l_k(x_*)|=\frac{\binom{2n}{n}\binom{n}{k}}{4^n(2k-1)}\quad(k\ge1).$$
-<p>求和并用 \(2k-1&lt;2n\)：</p>
-$$\sum_{k=0}^n|l_k(x_*)|\ge\frac{\binom{2n}{n}}{4^n}\Bigl(1+\frac{1}{2n}\sum_{k=1}^n\binom{n}{k}\Bigr)=\frac{\binom{2n}{n}}{4^n}\Bigl(1+\frac{2^n-1}{2n}\Bigr).$$
-<p>二项式定理 \((1+1)^{2n}\) 展开有 \(2n+1\) 项、最大项为中心项 \(\binom{2n}{n}\)，故 \(4^n\le(2n+1)\binom{2n}{n}\)，即 \(\frac{\binom{2n}{n}}{4^n}\ge\frac{1}{2n+1}\)。代回并丢掉正项 1：</p>
-$$\Lambda_n\ge\sum_{k=0}^n|l_k(x_*)|\ge\frac{1}{2n+1}\cdot\frac{2^n-1}{2n}.$$
-<p>分母为 \(2n(2n+1)=O(n^2)\)，分子是 \(2^n\)，故随 \(n\) 至少指数增长（三行结束，无 Stirling、无积分估计）。</p>
-<p class="key"><b>答案：</b>见上；这只是下界（n 小时很松：n=2 给 3/20，而实测 \(\Lambda_2=5/4\)），但足以证明「指数增长」。</p>
+<p><b>证.</b> Lagrange 基函数为 \(l_k(x)=\prod_{j\ne k}\frac{x-x_j}{x_k-x_j}\)。取第一段中点 \(x_*=\frac1{2n}\)，下面只算 \(|l_k(x_*)|\)。</p>
+<p><b>第一步：分母（节点间距离的乘积）。</b>对 \(x_k=\frac{k}{n}\)，</p>
+$$\prod_{j\ne k}|x_k-x_j|=\frac1{n^n}\Bigl(\prod_{j=0}^{k-1}(k-j)\Bigr)\Bigl(\prod_{j=k+1}^{n}(j-k)\Bigr)=\frac{k!\,(n-k)!}{n^n}.$$
+<p>（左右各 \(k\) 个、\(n-k\) 个因子，正好是 \(k!\) 与 \((n-k)!\)；共 \(n\) 个因子，每个带 \(\frac1n\)。）</p>
+<p><b>第二步：分子。</b>对 \(j=0\)，\(|x_*-\frac0n|=\frac1{2n}\)；对 \(j\ge1\)，\(|x_*-\frac jn|=\frac{2j-1}{2n}\)。统一写 \(|x_*-\frac jn|=\frac{|2j-1|}{2n}\)。</p>
+<p><b>第三步：\(k=0\)。</b>分子 \(\prod_{j=1}^n\frac{2j-1}{2n}\)，分母 \(\frac{n!}{n^n}\)，相除时 \(\frac{n^n}{n!}=\frac{n^n}{1\cdot2\cdots n}\) 与分子每个 \(\frac1{2n}\) 约去，得</p>
+$$|l_0(x_*)|=\prod_{j=1}^n\frac{2j-1}{2j}=\frac{(2n-1)!!}{(2n)!!}.$$
+<p>用 \((2n-1)!!=\frac{(2n)!}{2^n n!}\)、\((2n)!!=2^n n!\)：</p>
+$$|l_0(x_*)|=\frac{(2n)!}{2^n n!\cdot2^n n!}=\frac{(2n)!}{4^n(n!)^2}=\frac{\binom{2n}{n}}{4^n}.$$
+<p><b>第四步：\(k\ge1\)。</b>分子是全部 \(n+1\) 个 \(|2j-1|\) 的乘积再除以 \(|2k-1|=2k-1\)：</p>
+$$\prod_{j\ne k}\Bigl|x_*-\frac jn\Bigr|=\frac{(2n-1)!!}{(2k-1)(2n)^n}.$$
+<p>它与分母 \(\frac{k!(n-k)!}{n^n}\) 相除：</p>
+$$|l_k(x_*)|=\frac{(2n-1)!!\,n^n}{(2k-1)(2n)^n\,k!(n-k)!}.$$
+<p>代入 \((2n-1)!!=\frac{(2n)!}{2^n n!}\) 与 \((2n)^n=2^n n^n\)：</p>
+$$|l_k(x_*)|=\frac{(2n)!\,n^n}{2^n n!\,(2k-1)\,2^n n^n\,k!(n-k)!}
+=\frac{(2n)!}{4^n\,n!\,k!(n-k)!\,(2k-1)}.$$
+<p>再把 \(\frac{(2n)!}{n!k!(n-k)!}\) 写成两个组合数：</p>
+$$\frac{(2n)!}{n!\,k!(n-k)!}=\frac{(2n)!}{n!\,n!}\cdot\frac{n!}{k!(n-k)!}=\binom{2n}{n}\binom{n}{k},$$
+<p>所以</p>
+$$|l_k(x_*)|=\frac{\binom{2n}{n}\binom{n}{k}}{4^n(2k-1)}\qquad(k\ge1).$$
+<p>组合数就是这一步由阶乘约分出来的：\((2n)!/(n!n!)=\binom{2n}{n}\)，\(n!/(k!(n-k)!)=\binom{n}{k}\)。</p>
+<p><b>第五步：求和并放大。</b></p>
+$$\sum_{k=0}^n|l_k(x_*)|=\frac{\binom{2n}{n}}{4^n}\left(1+\sum_{k=1}^n\frac{\binom{n}{k}}{2k-1}\right).$$
+<p>对 \(1\le k\le n\)，\(2k-1\le2n-1&lt;2n\)，故 \(\frac{1}{2k-1}&gt;\frac{1}{2n}\)；又 \(\sum_{k=1}^n\binom{n}{k}=(1+1)^n-1=2^n-1\)：</p>
+$$\sum_{k=0}^n|l_k(x_*)|\ge\frac{\binom{2n}{n}}{4^n}\left(1+\frac{1}{2n}\sum_{k=1}^n\binom{n}{k}\right)=\frac{\binom{2n}{n}}{4^n}\left(1+\frac{2^n-1}{2n}\right).$$
+<p><b>第六步：消去中心二项式系数。</b>由 \((1+1)^{2n}=\sum_{j=0}^{2n}\binom{2n}{j}\)，右边共 \(2n+1\) 项，最大项是中间项 \(\binom{2n}{n}\)，所以</p>
+$$4^n=\sum_{j=0}^{2n}\binom{2n}{j}\le(2n+1)\binom{2n}{n}\quad\Longrightarrow\quad\frac{\binom{2n}{n}}{4^n}\ge\frac1{2n+1}.$$
+<p>代回并丢掉正项 \(1\)：</p>
+$$\boxed{\ \Lambda_n\ge\sum_{k=0}^n|l_k(x_*)|\ge\frac1{2n+1}\cdot\frac{2^n-1}{2n}\ }$$
+<p>分母 \(2n(2n+1)=O(n^2)\)，分子 \(2^n\)，故随 \(n\) 至少按指数增长。全程只用阶乘恒等式与二项式定理，不用 Stirling、不用积分估计。</p>
+<p class="key"><b>答案：</b>见上；这只是下界（\(n=2\) 给 \(3/20\)，而实测 \(\Lambda_2=5/4\)），但足以证明「指数增长」。</p>
 </div>
 
 <div class="sol">

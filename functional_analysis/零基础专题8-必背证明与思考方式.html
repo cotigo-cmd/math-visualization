@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>零基础专题 8 · 必背证明与思考方式 · 泛函分析</title>
+<!--
+  维护说明：FA-Z8（2027-01-02）。回答“教材哪些证明要掌握、考试到底考什么”。
+  结构：§00 四问 → §01 两卷重合矩阵 → §02 三级清单（A 必背 12 个短动作 / B 会用 10 个长定理 / C 不背）
+        → §03 七把锤子（题干信号→第一动作）→ §04 六个长定理的一行骨架 → §05 三天背法 → §06 口述自测 → 收束。
+  依据：2024A、2025-A 两卷 14 题逐题反推；只写章节与定理编号（一律以定理号为准）。
+  配套：模拟卷两套-按真题题型.html（卷 I 按 2025 型、卷 II 按 2024 型）。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:46px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:6px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+.box{border:1px solid var(--line);border-radius:10px;background:var(--card);margin:14px 0;padding:12px 18px 14px}
+.box .h{display:flex;flex-wrap:wrap;align-items:baseline;gap:9px;margin:0 0 6px}
+.box .n{font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--indigo);
+ border-radius:4px;padding:1px 7px;flex:none}
+.box .t{font-size:14.6px;font-weight:680}
+.box.def{border-left:3px solid var(--indigo)}
+.box.thm{border-left:3px solid var(--violet)}
+.box.thm .n{background:var(--violet)}
+.box.use{border-left:3px solid var(--amber);background:var(--amber-soft)}
+.box.use .n{background:var(--amber)}
+.box.use .t{font-size:14px}
+.box p{margin:5px 0}
+.box ol,.box ul{margin:6px 0;padding-left:22px}
+.box .pf{font-size:13.2px;color:#3c4260;background:#f7f8fd;border-radius:7px;padding:7px 12px;margin:8px 0 2px}
+.box .pf b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:8px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:7px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans p{font-size:13.2px;margin:5px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;
+ border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;
+ border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+.lv{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;color:#fff;background:var(--indigo)}
+.lv.a{background:#8a2f2f}
+.lv.b{background:var(--indigo)}
+.lv.c{background:#6b7280}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .box{padding:10px 13px 12px}
+}
+@media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-Z8</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">专题</p><p class="v">必背证明与思考方式（考法地图）</p></div>
+ <div class="cell"><p class="k">前置</p><p class="v">Z1–Z7 · R1 · T1</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>教材那么多证明，到底背哪些</h1>
+<p class="lead">两卷真题 14 题看下来，结论很干脆：<strong>长定理的完整证明几乎不考</strong>——考的是「短证明的构造能力」和「把长定理当黑箱搬出来」的判断力。本专题把教材证明分成三级（<span class="lv a">A 必背</span> <span class="lv b">B 会用</span> <span class="lv c">C 不背</span>），再给出两卷的重合矩阵和七把"题干信号 → 第一动作"的锤子。</p>
+<p class="kp"><b>考法辐射面</b><span>14 题全部落在本页</span><span>A 级 12 个短证明</span><span>B 级 10 个长定理</span><span>两卷重合 6 类动作</span><span>配套 2 套模拟卷</span></p>
+<p class="hint">约定：定理按章节与定理号引用（如 ch03 定理 3.7；如写「2.3」即该章定理 2.3）。两卷真题 = 2024A、2025-A。</p>
+
+<div class="note b"><p style="margin:0"><strong>本专题解决四件事：</strong>① 教材几十个定理，哪些证明考场要能自己写？② 哪些只需记结论、当黑箱用？③ 两卷真题的重合到底在哪——什么东西反复在考？④ 看到题怎么三秒认出打法、写第一行？</p></div>
+<p><strong>主线：</strong>两卷 14 题 → 只考 6 类动作、反复用 7 把锤子 → 真正要背的证明只有 A 级 12 个（每个 3–5 行）→ 6 个长定理只背「条件 + 结论 + 一句为什么」→ 用两套模拟卷按锤子归类错题。</p>
+
+<h2 id="s01"><span class="no">01</span>先看重合：两卷 14 题其实在考同一批东西</h2>
+
+<p>机械地按题号看，两卷 14 个题好像各不相同；按「证法动作」重排，重合度高得惊人。下表每一行是一个<strong>反复出现的动作</strong>，不是一道题。</p>
+
+<table class="tb">
+<tr><th style="width:19%">反复出现的动作</th><th style="width:26%">2024A 哪里考</th><th style="width:28%">2025-A 哪里考</th><th>本质是同一句话</th></tr>
+<tr><td><strong>Baire 放大 / 第一纲</strong></td><td>七（8 分）：闭集列之并 → 第一纲或全空间</td><td>二(2)（15 分）：ℓᵖ 在 ℓ^q 中第一纲</td><td>把集合写成可数个闭集之并：某块有内点就「平移齐次」放大，否则就是第一纲。</td></tr>
+<tr><td><strong>闭算子 / 闭图像</strong></td><td>二（15 分）：有界 ⇔ 闭算子 ⇔ 图形闭</td><td>五（10 分）：对偶刻画连续（缺的正是闭图像）</td><td>直接估范数难 → 改证图形闭 → 由闭图像定理把范数「借」回来。</td></tr>
+<tr><td><strong>Hahn–Banach / 对偶</strong></td><td>四（10 分）：把 F 穿过 T 延拓成 f∘T</td><td>一（15 分）：核的余维 1；五：分离点</td><td>在子空间上造好泛函 → 保范延拓；要证 x=y 就让所有 f 去分辨它。</td></tr>
+<tr><td><strong>紧算子与抽子列</strong></td><td>五（10 分）：自反空间上紧算子范数可达</td><td>四（15 分）：Teₙ→0 与造 xₙ；七（10 分）：紧扰动刻画</td><td>紧 = 有界列必有强收敛子列；紧算子把弱收敛升成强收敛；紧与「下有界」互斥。</td></tr>
+<tr><td><strong>下有界三连</strong></td><td>四（10 分）：T 下有界 ⇒ 任意 F 穿得过 T</td><td>六(2)（15 分）：TT*−εI 严格正 ⇔ 下有界；四(2)：紧算子不能下有界</td><td>‖Tx‖≥c‖x‖ ⇒ 单射 + 值域闭 + 逆有界——三道题的同一个起点。</td></tr>
+<tr><td><strong>极化恒等式还原算子</strong></td><td>六（12 分）：‖Tx‖=‖T*x‖ ⇒ 正规</td><td>六（15 分）：正算子 ⇒ 自伴；谱非负</td><td>范数等式或 (Tx,x) 条件 → 极化恒等式 → 「对角为零 ⇒ 算子为零」。</td></tr>
+<tr><td><strong>谱半径 + 谱归属</strong></td><td>三（20 分）：加权移位，σₚ=∅，σ={0}</td><td>六（15 分）：正算子的谱落在 [0,∞)</td><td>先用谱半径公式框住 σ，再用「不满射 / 近似特征值 / 正性」把每个 λ 归位。</td></tr>
+<tr><td><strong>Riesz 引理造单位列</strong></td><td>一(3)：eₙ 反例；六(2)：特征向量正交</td><td>四(2)：造 xₙ 使 Txₙ→0</td><td>逐次在「离已有张成空间 &gt;1/2」的方向取单位向量 ⇒ 两两距离有下界 ⇒ 无 Cauchy 子列。</td></tr>
+</table>
+
+<div class="box use">
+<div class="h"><span class="n">结论</span><span class="t">两卷 14 题 = 6 种动作换衣服</span></div>
+<ol>
+<li><strong>验定义</strong>：有界 / 闭 / 紧 / 正 / 弱收敛——把定义的量词写出来就是第一段分。</li>
+<li><strong>Baire 放大</strong>：做不出的「处处有界」类证明，答案几乎都是把空间写成 ∪Fₘ，找有内点的那块再线性放大（2024 七、2025 二）。</li>
+<li><strong>延拓与分离</strong>：题目里出现「对任意 F / 存在 x₀ / 核 / 对偶」→ Hahn–Banach（2024 四、2025 一、2025 五）。</li>
+<li><strong>难估范数就换空间</strong>：证有界难 → 造 Banach 空间 G(T)、ker P 或正交补，用开映射 / 逆算子（2024 二、2025 七、2025 六(2)）。</li>
+<li><strong>紧性抽子列</strong>：有界列 + 紧算子 → 抽强收敛子列；反证里抽出的子列一定配上「Bessel / 弱收敛 / 下有界」三选一制造矛盾（2024 五、2025 四、2025 七）。</li>
+<li><strong>极化还锤</strong>：范数等式、实二次型条件 → 极化恒等式还原内积或算子（2024 六、2025 六）。</li>
+</ol>
+</div>
+
+<p class="hint">读法：下面 §02 告诉你「背哪一级」，§03 告诉你「看到什么信号用哪把锤」，§04 是长定理压缩包，§05 是三天背法，§06 是 6 道口述自测。</p>
+
+<h2 id="s02"><span class="no">02</span>三级清单：背 / 用 / 懂</h2>
+
+<p><strong>分级标准：</strong>A 级 = 考场上可能要求你<em>从零写出来</em>且长度 ≤5 行的证明；B 级 = 只能用它的<em>结论</em>，证明可以不写（写了不加分，但条件写错必扣）；C 级 = 连结论都只在背景里出现，不考证明。<strong>一张卷 100 分里，A 级动作撑起所有证明题的第一步，B 级定理提供「为什么这一步合法」。</strong></p>
+
+<h3>A 级 · 必背的 12 个短动作</h3>
+
+<table class="tb">
+<tr><th class="c" style="width:6%">#</th><th style="width:37%">要能默写的命题（教材位置）</th><th>题干信号（看到它就想起它）</th></tr>
+<tr><td class="c">A1</td><td>线性算子有界 ⇔ 连续（ch01 定理 7.1；ch03 命题 3.1）</td><td>「证明 T 有界 / 连续 / 在某点连续」；任何需要 ‖Tx‖≤C‖x‖ 的地方</td></tr>
+<tr><td class="c">A2</td><td>Baire 纲定理（ch03 定理 3.1）</td><td>完备空间、可数个闭集之并、第一纲、无处稠密</td></tr>
+<tr><td class="c">A3</td><td>一致有界原理（ch03 定理 3.2）</td><td>「∀x 有界 ⇒ 一致有界」、limsup‖Tₙx‖、弱收敛 ⇒ 范数有界</td></tr>
+<tr><td class="c">A4</td><td>闭图像定理的三步推导（ch03 定理 3.7）</td><td>题给「闭算子 / 图形闭 / 极限交换」而要证有界</td></tr>
+<tr><td class="c">A5</td><td>Hahn–Banach 的保范推论：∃f, ‖f‖=1, f(x₀)=‖x₀‖（ch03 命题 2.1）</td><td>要分开 x≠y、要证核真、要「对所有 φ」推出算子相等</td></tr>
+<tr><td class="c">A6</td><td>下有界 ⇒ 单射 + 值域闭 + 逆有界（三连引理）</td><td>题设出现 ‖Tx‖≥c‖x‖；TT*−εI 严格正；紧算子反证</td></tr>
+<tr><td class="c">A7</td><td>Riesz 引理（ch01 定理 7.2）及其「单位球不列紧」推论</td><td>要造「几乎正交」的单位列、证某算子不是紧的、单位球反例</td></tr>
+<tr><td class="c">A8</td><td>Bessel 不等式（ch02 定理 1.1）与 Parseval</td><td>正规正交列 {eₙ} 与任意 x 的内积；(Teₙ,x) 趋于 0</td></tr>
+<tr><td class="c">A9</td><td>极化恒等式（ch02 定理 1.3）与「(Sx,x)≡0 ⇒ S=0」</td><td>给范数等式要证正规/自伴；给二次型非负要证正算子</td></tr>
+<tr><td class="c">A10</td><td>射影定理（ch02 定理 3.1）+ Fréchet–Riesz 表现定理（定理 3.2）</td><td>Hilbert 中最佳逼近、存在唯一；把有界泛函写成内积</td></tr>
+<tr><td class="c">A11</td><td>伴随算子 T* 的存在与性质（ch02 定理 4.1）</td><td>题里出现 T*、‖Tx‖=‖T*x‖、TT*−εI</td></tr>
+<tr><td class="c">A12</td><td>紧算子反证模板：Teₙ→0；紧算子不下有界（ch04 定理 3.3 的用法）</td><td>紧算子 + 正交列 / 单位球面 / 「存在 xₙ 使 Txₙ→0」</td></tr>
+</table>
+
+<p class="hint">下面把 12 个动作的<strong>证明全文（默写版）</strong>逐条列出。每个都 ≤5 行；先遮住文字自己口述一遍，再对。</p>
+
+<div class="box thm">
+<div class="h"><span class="n">A1</span><span class="t">有界 ⇔ 连续（线性算子）</span></div>
+<p class="pf"><b>证</b>「⇒」若 ‖Tx‖≤M‖x‖，则 ‖Tx−Ty‖≤M‖x−y‖，连续。「⇐」设 T 在 0 连续：取 ε=1，存在 δ&gt;0 使 ‖z‖≤δ ⇒ ‖Tz‖≤1。任给 x≠0，令 z=δx/‖x‖（‖z‖=δ），得 (δ/‖x‖)‖Tx‖≤1，即 ‖Tx‖≤(1/δ)‖x‖。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A2</span><span class="t">Baire 纲定理</span></div>
+<p class="pf"><b>证</b>设 Fₙ 闭且无内点，证 ∪Fₙ≠X 且不稠密。任取开球 B(x₀,r₀)。由 F₁ 无内点，取 x₁、0&lt;r₁&lt;min{r₀/2,1/2} 使闭球 B̄(x₁,r₁)⊂B(x₀,r₀)\F₁。归纳：已有 xₙ,rₙ，由 Fₙ₊₁ 无内点，存在 xₙ₊₁ 与 0&lt;rₙ₊₁&lt;2⁻⁽ⁿ⁺¹⁾ 使 B̄(xₙ₊₁,rₙ₊₁)⊂B(xₙ,rₙ)\Fₙ₊₁。于是 {xₙ} 是 Cauchy 列（m&gt;n 时 xₘ∈B̄(xₙ,rₙ) ⇒ d(xₘ,xₙ)&lt;rₙ→0）；完备性给 xₙ→x。对每个 n，所有 m≥n 的 xₘ∈B̄(xₙ,rₙ) 且闭球闭，故 x∈B̄(xₙ,rₙ)⊂X\Fₙ，于是 x∈B(x₀,r₀)\∪Fₙ。任意开球里都有 ∪Fₙ 之外的点 ⇒ ∪Fₙ 不稠密，更不等 X。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A3</span><span class="t">一致有界原理（Baire 放大四步）</span></div>
+<p class="pf"><b>证</b>令 Fₘ={x∈X: supₙ‖Tₙx‖≤m}=∩ₙ{x: ‖Tₙx‖≤m}。每个 Tₙ 连续 ⇒ Fₘ 闭；由「∀x 有」得 X=∪ₘFₘ。<strong>①</strong> 若所有 Fₘ 无内点，则 X 是第一纲，与 Baire（X 完备、第二纲）矛盾。<strong>②</strong> 于是某个 Fₘ 含开球 B(x₀,r)。<strong>③</strong> 平移：‖h‖&lt;r 时 x₀+h∈B(x₀,r)⊂Fₘ，而 x₀∈Fₘ，故 ‖Tₙh‖≤‖Tₙ(x₀+h)‖+‖Tₙx₀‖≤2m。<strong>④</strong> 齐次放大：任给 x≠0，h=r x/(2‖x‖) 满足 ‖h‖=r/2&lt;r，故 ‖Tₙx‖≤(4m/r)‖x‖ 对一切 n，即 supₙ‖Tₙ‖≤4m/r&lt;∞。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A4</span><span class="t">闭图像：图形闭 ⇒ 有界（三步）</span></div>
+<p class="pf"><b>证</b>设 X,Y Banach，G(T) 在 X×Y 中闭（‖(x,y)‖=‖x‖+‖y‖）。<strong>①</strong> 闭线性子空间完备 ⇒ G(T) 是 Banach 空间。<strong>②</strong> 投影 p:G(T)→X, p(x,Tx)=x 是线性连续双射（‖p‖≤1，显然满、由图形单）。<strong>③</strong> 由开映射定理（或逆算子定理）p⁻¹ 连续：∃C, ‖(x,Tx)‖≤C‖x‖，于是 ‖Tx‖≤‖x‖+‖Tx‖≤C‖x‖。∎ 另两个方向：有界 ⇒ 连续 ⇒ 极限唯一 ⇒ 图形闭；闭算子 ⇔ 图形闭是定义。</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A5</span><span class="t">Hahn–Banach 推论：保范「打点」泛函</span></div>
+<p class="pf"><b>证</b>任给 x₀≠0。在子空间 G=span{x₀} 上令 f(tx₀)=t‖x₀‖。<strong>①</strong> 线性；<strong>②</strong> ‖f‖_G = sup_{t≠0} |t|‖x₀‖/(|t|‖x₀‖)=1；<strong>③</strong> 由 HB 定理（定理 2.3）延拓成 F∈X′ 且 ‖F‖=‖f‖_G=1；<strong>④</strong> F(x₀)=‖x₀‖。推论：x≠y 时对 z=x−y 用此命题得 F(x)−F(y)=‖x−y‖≠0。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A6</span><span class="t">下有界三连：单射 + 值域闭 + 逆有界</span></div>
+<p class="pf"><b>证</b>设 c‖x‖≤‖Tx‖ 对一切 x。<strong>①</strong> 单射：Tx=0 ⇒ c‖x‖≤0 ⇒ x=0。<strong>②</strong> 值域闭：若 Txₙ→y，则 ‖xₙ−xₘ‖≤c⁻¹‖Txₙ−Txₘ‖→0，{xₙ} Cauchy，完备性给 xₙ→x；T 连续（有界）⇒ Txₙ→Tx，极限唯一 ⇒ y=Tx∈R(T)。<strong>③</strong> 逆有界：对 y=Tx，‖T⁻¹y‖=‖x‖≤c⁻¹‖Tx‖=c⁻¹‖y‖。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A7</span><span class="t">Riesz 引理及其推论</span></div>
+<p class="pf"><b>证</b>M 真闭子空间，取 y∉M，d:=dist(y,M)&gt;0，0&lt;ε&lt;1。由下确界定义取 m₀∈M 使 ‖y−m₀‖&lt;d/(1−ε)。令 x=(y−m₀)/‖y−m₀‖，则 ‖x‖=1。对任意 m∈M，m₀+‖y−m₀‖m∈M，故 ‖y−(m₀+‖y−m₀‖m)‖≥d，两边除以 ‖y−m₀‖ 得 ‖x−m‖≥d/‖y−m₀‖&gt;1−ε；对 m 取下确界得 dist(x,M)&gt;1−ε。<strong>推论</strong>：在无穷维空间取 M=span{x₁,…,xₙ₋₁}，ε=1/2 逐次造出 ‖xₙ‖=1 且 dist(xₙ,M)&gt;1/2，于是 m≠n 时 ‖xₘ−xₙ‖&gt;1/2，无 Cauchy 子列，单位球不列紧。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A8</span><span class="t">Bessel 不等式（与 Parseval）</span></div>
+<p class="pf"><b>证</b>{eₖ} 正规正交，s_N=Σ_{k≤N}(x,eₖ)eₖ。直接展开：‖x−s_N‖²=‖x‖²−Σ_{k≤N}|(x,eₖ)|²≥0，故 Σ_{k≤N}|(x,eₖ)|²≤‖x‖²；令 N→∞ 得 Bessel。等号对一切 x 成立 ⇔ {eₖ} 完备（Parseval）。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A9</span><span class="t">极化恒等式与「对角为零 ⇒ 算子为零」</span></div>
+<p class="pf"><b>证</b>实空间：\((x,y)=\frac14(\|x+y\|^2-\|x-y\|^2)\)，展开即得。复空间（对内积第一变量线性）：
+$$
+(x,y)=\frac14\sum_{k=0}^{3} i^k\|x+i^ky\|^2 .
+$$
+推论：若 (Sz,z)=0 对一切 z，则对任意 x,y 把 z 换成 x+y、x−y、x+iy、x−iy 代入极化公式的逆命题得 (Sx,y)=0，于是 S=0。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A10</span><span class="t">射影定理 + Fréchet–Riesz 表现定理</span></div>
+<p class="pf"><b>证（射影）</b>M 闭子空间，x∈H，d=dist(x,M)，取 yₙ∈M 使 ‖x−yₙ‖→d。对 (yₙ+yₘ)/2∈M 用极小性 + 平行四边形：‖yₙ−yₘ‖²=2‖x−yₙ‖²+2‖x−yₘ‖²−4‖x−(yₙ+yₘ)/2‖²≤2‖x−yₙ‖²+2‖x−yₘ‖²−4d²→0，故 yₙ Cauchy，极限 y∈M，x−y⊥M；唯一性由「x−y 与 x−y′ 都在 M^⊥ 且差在 M」得差为 0。<br><b>证（Riesz）</b>f∈H′。若 f=0 取 e=0；若 f≠0，由射影定理 H=ker f⊕(ker f)^⊥，后者 1 维（f 在它上面是到 ℝ/ℂ 的同构），取单位向量 e∈(ker f)^⊥，则 f(x)=f(Px)=f((x,e)e)=(x,e)f(e)，令 y=f(e)‾e 即 f(x)=(x,y)；唯一性：若 (x,y−y′)=0 ∀x 则 y=y′。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A11</span><span class="t">伴随算子存在与基本性质</span></div>
+<p class="pf"><b>证</b>固定 y∈H，x↦(Tx,y) 是有界线性泛函（|(Tx,y)|≤‖T‖‖x‖‖y‖）。由 Riesz 表现定理存在唯一 z 使 (Tx,y)=(x,z) ∀x；记 z=T*y。映射 y↦T*y 线性（由唯一性 + 极化：两边对 y 线性），且 ‖T*y‖=sup_{‖x‖=1}|(x,T*y)|=sup_{‖x‖=1}|(Tx,y)|≤‖T‖‖y‖，故 T* 有界且 ‖T*‖≤‖T‖，对称地 ‖T‖=‖T**‖≤‖T*‖ 取等。∎</p>
+</div>
+
+<div class="box thm">
+<div class="h"><span class="n">A12</span><span class="t">紧算子反证模板（Teₙ→0；紧算子不「下有界」）</span></div>
+<p class="pf"><b>证（Teₙ→0）</b>H 中 {eₙ} 正规正交，K 紧。若 Keₙ↛0，取子列 ‖Keₙₖ‖≥ε。{eₙₖ} 有界，K 紧 ⇒ 再取子列 Keₙₖⱼ→y 强收敛。对任意 x∈H，由 Bessel（对 {eₙ}）：|(Keₙₖⱼ,x)|=|(eₙₖⱼ,K*x)|≤(Σ_{n&gt;N}|(eₙ,K*x)|²)^½→0，故 (y,x)=0 ∀x ⇒ y=0，与 ‖y‖≥ε 矛盾。所以 Keₙ→0。<br><b>（紧算子不下有界）</b>若 ‖Kx‖≥c‖x‖，由 A6 值域闭；取 Riesz 引理造 ‖xₙ‖=1 且 dist(xₙ,span{x₁,…,xₙ₋₁})&gt;1/2，则 m&gt;n 时 ‖Kxₘ−Kxₙ‖≥c‖xₘ−xₙ‖≥c/2，{Kxₙ} 无 Cauchy 子列，与 K 紧矛盾。∎</p>
+</div>
+
+<h3>B 级 · 会用就行（证明不背，条件要会核对）</h3>
+
+<table class="tb">
+<tr><th style="width:24%">长定理（教材位置）</th><th style="width:34%">考场上写什么</th><th>不能忘的条件 / 备注</th></tr>
+<tr><td><strong>Hahn–Banach 延拓定理</strong>（ch03 定理 2.3）</td><td>「在 G 上定义好 f，由 HB 定理延拓为 X 上 f，且 ‖f‖=‖f‖_G」</td><td>G 是子空间；f 在 G 上有界。Δ证明长在 Zorn + 实复转换，不考。</td></tr>
+<tr><td><strong>开映射定理</strong>（ch03 定理 3.5）</td><td>「T 是 Banach 到 Banach 的有界满射，由开映射定理 T 把开集映成开集」</td><td>定义域、值域都完备；满射。证明是 Baire 放大，记 A3 即可。</td></tr>
+<tr><td><strong>Banach 逆算子定理</strong>（ch03 定理 3.6）</td><td>「T 是 Banach 间有界双射，由逆算子定理 T⁻¹ 有界」</td><td>双射 + 两端 Banach；直接由开映射推出。</td></tr>
+<tr><td><strong>谱半径公式</strong>（ch04 定理 1.7）</td><td>「r(T)=lim‖Tⁿ‖^{1/n}，故 σ(T)⊂{λ:|λ|≤r(T)}」</td><td>先算 ‖Tⁿ‖（移位/对角最好算）；λ∈σ 还要另找理由（不满射/近似特征值）。</td></tr>
+<tr><td><strong>自伴算子的谱定理</strong>（ch04 定理 4.4–4.5）</td><td>「T 自伴 ⇒ σ(T)⊂ℝ；T 正 ⇔ 自伴 + σ(T)⊂[0,∞)」</td><td>证明用谱族/多项式逼近，长；考场上引用结论 + 必要时用近似特征值证一步。</td></tr>
+<tr><td><strong>紧算子的谱性质</strong>（ch04 定理 3.3、3.9、3.12）</td><td>「弱收敛 xₙ⇀x ⇒ Kxₙ→Kx（强）」「紧算子 Fredholm 两择一」</td><td>λ≠0 时 Riesz–Schauder 两择一；0 是紧算子谱的唯一可能聚点。</td></tr>
+<tr><td><strong>自反空间单位球弱列紧</strong>（ch03 定理 7.2；Alaoglu 7.4）</td><td>「X 自反 ⇒ 单位球弱列紧，取弱收敛子列 xₙₖ⇀x」</td><td>自反 + 有界；凸闭集弱闭。24-5 的整题就靠它。</td></tr>
+<tr><td><strong>Arzelà–Ascoli</strong>（ch01 定理 6.4）</td><td>「一致有界 + 等度连续 ⇒ 列紧」/ 对角线抽子列</td><td>C¹ 有界集在 C 中：用中值定理得等度连续（24-1(2)）。</td></tr>
+<tr><td><strong>可分的两个标准构造</strong></td><td>C[0,1]：Weierstrass 多项式 + 有理系数可数；ℓᵖ：有限支撑有理坐标</td><td>24-1(1)、模拟卷 I 一/卷二一。不是定理，但要能自己写。</td></tr>
+<tr><td><strong>共轭空间的具体表示</strong>（ch03 定理 4.2–4.5）</td><td>「(ℓᵖ)′=ℓᵠ，(Lᵖ)′=Lᵠ，(C[0,1])′=有界变差」</td><td>只需记结论并在题里直接用；证明（Radon–Nikodym 等）不考。</td></tr>
+</table>
+
+<h3>C 级 · 只需知道（不考证明，别花时间）</h3>
+
+<table class="tb">
+<tr><th style="width:36%">内容（教材位置）</th><th>为什么可以不背</th></tr>
+<tr><td>Zorn 引理 / Hamel 基（ch01 §1–§2）</td><td>证明工具，考试只可能以「用 Zorn 引理」一句带过；题库不考其证明。</td></tr>
+<tr><td>完备化定理（ch01 定理 5.1）</td><td>构造长（Cauchy 列等价类），两卷未考。</td></tr>
+<tr><td>F-空间 §8*、弱拓扑 §8*</td><td>带 * 选学，考纲外。</td></tr>
+<tr><td>自伴算子的谱测度与函数演算（ch04 §5）</td><td>整章技术性构造；只记谱定理结论（B 级）。</td></tr>
+<tr><td>Lax–Milgram（ch02 定理 4.3）</td><td>PDE 用得多，泛函期末未考；只记「⟨f,v⟩=B(u,v)」的结论。</td></tr>
+<tr><td>Montel、Hellinger–Toeplitz、闭值域定理、C[0,1]′≅BV 的证明</td><td>只需结论，证明超出期末范围。</td></tr>
+</table>
+
+<h2 id="s03"><span class="no">03</span>七把锤子：看到题干信号，第一行动作是什么</h2>
+
+<p>「抽象、不知道在考什么」多半不是不会某个定理，而是<strong>没有把题干的句子翻译成动作</strong>。下表每一行给一个「信号 → 第一动作」的固定反射。</p>
+
+<table class="tb">
+<tr><th style="width:14%">锤子</th><th style="width:29%">题干信号（原话长这样）</th><th style="width:26%">第一动作</th><th>心法 / 真题</th></tr>
+<tr><td><strong>H1 定义直译</strong></td><td>「证明 T 有界 / 是闭算子 / 是紧算子 / 是正算子 / xₙ⇀x」</td><td>把定义逐字写成量词，先拿下这一段分</td><td>有界：∃M ‖Tx‖≤M‖x‖；闭：极限进来。24-2(1)、25-5 正向、25-6</td></tr>
+<tr><td><strong>H2 Baire 放大</strong></td><td>「可数个闭集之并」「第一纲」「∀x 有界」「limsup<∞」</td><td>写 Fₘ={x: 界 ≤ m}，证闭；若全无内点 → 第一纲；否则某 Fₘ 含开球 → 平移 + 齐次放大</td><td>四步固定：闭 → 内点 → 平移 → 齐次。24-7、25-2(2)</td></tr>
+<tr><td><strong>H3 延拓 / 分离</strong></td><td>「∀F∈X′ 存在 f」「核」「余维 1」「对一切 φ」</td><td>先在子空间（R(T)、ker 的补、span{x₀}）上定义好，再用 HB 保范延拓</td><td>要分离两向量就用 A5；要证算子相等就让所有 φ 都同意。24-4、25-1、25-5</td></tr>
+<tr><td><strong>H4 闭图像 — 投影</strong></td><td>题设给了「闭/值域闭/核有限维」而要证有界、可逆、有限维</td><td>造一个 Banach 空间（G(T)、ker P），把 T 变成双射，再用开映射/逆算子</td><td>「直接估不出范数就换个空间让定理替你做」。24-2、25-7、25-6(2)</td></tr>
+<tr><td><strong>H5 紧性抽子列</strong></td><td>「紧算子」「自反」「有界列」「正规正交列」</td><td>抽子列：紧给强收敛，自反给弱收敛，正交列用 Bessel 说内积→0</td><td>反证假设不成立 → 抽子列 → 用三件套之一造矛盾。24-5、25-4、25-7</td></tr>
+<tr><td><strong>H6 极化还原</strong></td><td>「‖Tx‖=‖T*x‖」「(Tx,x)≥0」「(Tx,x)∈ℝ」</td><td>把范数等式/二次型条件用极化展开，化成 (Sx,x)=0 或 (Sx,y) 的等式</td><td>对角为零 ⇒ 算子为零（A9）。24-6、25-6</td></tr>
+<tr><td><strong>H7 谱半径定界</strong></td><td>「求 σ(T)、σₚ(T)」或「证明谱落在某范围」</td><td>算 ‖Tⁿ‖ → r(T)=lim‖Tⁿ‖^{1/n} 框住 σ；再对每个 λ 判「不满射 / 有特征向量 / 近似特征值」</td><td>先框后归位。24-3（r=0 ⇒ σ={0}）、25-6（正 ⇒ σ⊂[0,∞)）</td></tr>
+</table>
+
+<div class="note a"><p style="margin:0"><strong>反面信号（也会考）：</strong>题干给了一个「下有界」‖Tx‖≥c‖x‖，三连立刻上手（A6），接下来必是它三个推论之一：单射 → 可定义 g(Tx)=F(x)（24-4）；值域闭 → 满射/双射（25-6(2)、25-7）；与紧性矛盾（25-4(2)）。</p></div>
+
+<h2 id="s04"><span class="no">04</span>六个长定理：只背「一行骨架 + 一句为什么」</h2>
+
+<p>下面这些定理的完整证明（各 1–3 页）<strong>两卷 14 题里没有任何一题要求复述</strong>；它们只以「由……定理」的形式出现在解答里。所以你的任务是：记住<em>条件、结论、以及它为什么长</em>（知道哪一步是技术活，就不会在考场上试图硬拼）。</p>
+
+<table class="tb">
+<tr><th style="width:22%">定理（教材位置）</th><th style="width:26%">长在哪（不必拼）</th><th>压缩成一行骨架 / 考场写什么</th></tr>
+<tr><td><strong>Hahn–Banach 延拓</strong>（2.3）</td><td>Zorn 引理做归纳延拓 + 实形式转复形式</td><td>写「由 HB 定理保范延拓」；自己做的只有：验证子空间上的泛函有界、算出 ‖f‖_G。</td></tr>
+<tr><td><strong>开映射定理</strong>（3.5）</td><td>Baire 纲找内点 + 闭球吸收 + 平移齐次</td><td>写「T 满射、两端 Banach ⇒ T 是开映射」；若题目要你证，照 A3 的 Baire 放大模板改写即可。</td></tr>
+<tr><td><strong>逆算子定理</strong>（3.6）</td><td>直接由开映射推出</td><td>「T 有界双射 Banach→Banach ⇒ T⁻¹ 有界」；常与闭图像并用：双射的连续线性映射逆有界。</td></tr>
+<tr><td><strong>谱半径公式</strong>（1.7）</td><td>预解式 R(λ,T) 的 Laurent 展开 + 复分析收敛半径（Cauchy–Hadamard）</td><td>只背结论 r(T)=lim‖Tⁿ‖^{1/n} 与「|λ|&gt;r(T) ⇒ λ∈ρ(T)」；计算题只用到这两句。</td></tr>
+<tr><td><strong>自伴算子谱定理</strong>（4.4–4.5）</td><td>经谱族/多项式逼近造函数演算</td><td>「T 自伴 ⇒ σ(T)⊂ℝ、‖T‖=sup|(Tx,x)|；T 正 ⇔ 自伴 + σ(T)⊂[0,∞)」；证明细节不写，用近似特征值代替。</td></tr>
+<tr><td><strong>紧算子两择一 / Fredholm</strong>（3.9、3.12/182）</td><td>Riesz 引理 + 有限维核 + 商空间</td><td>写「λ≠0 时：要么 λI−A 可逆，要么 λ 是特征值，且解的唯一性 ⇔ 存在性」；考的是结论 + 构造，不背整个证明。</td></tr>
+</table>
+
+<h2 id="s05"><span class="no">05</span>三天背法：只背「触发信号 + 第一步 + 关键一句」</h2>
+
+<ol>
+<li><strong>每个 A 级动作做一张三行卡：</strong>① 题干信号（一句话）；② 第一行写什么；③ 关键一句（最容易忘/最值分的那一步，如 A4 的「G(T) 是 Banach」、A7 的「m₀+‖y−m₀‖m∈M」）。遮住 ②③ 口述，卡壳就回去看全文。</li>
+<li><strong>长定理只做「条件卡片」：</strong>HB 要子空间 + 有界；开映射要满射 + 两端 Banach；逆算子要双射；谱半径要 Banach 空间（预解式用 Neumann 级数）；谱定理要自伴；Pettis 要自反。考场上这些条件漏写一个就是扣分点。</li>
+<li><strong>错题按锤子归因（不是按章节）：</strong>每道做错的题只归三类之一——<em>看不出用哪把锤</em>（识别问题：回看 §03 信号表）、<em>某一步写不出来</em>（动作问题：回看 A 级对应条）、<em>忘了定理条件</em>（定理问题：回看 B 级表）。</li>
+<li><strong>时间安排（考前 3 天）：</strong>第 1 天 A1–A6 口述 + 自测 1–3；第 2 天 A7–A12 + 模拟卷 I 限时 150 分钟；第 3 天模拟卷 II + 只回看 §03 表与错题归因，不再开新证明。</li>
+</ol>
+
+<h2 id="s06"><span class="no">06</span>口述自测：6 题（30 秒/题，能说清就算过）</h2>
+
+<details class="ans"><summary>1. 闭图像定理「图形闭 ⇒ 有界」的三步，哪一步用开映射？</summary><p>① G(T) 闭 ⇒ 是 X×Y 的闭子空间 ⇒ 按乘法范数是 Banach；② 投影 p(x,Tx)=x 是 Banach 空间之间的连续双射；③ 由开映射（或逆算子）p⁻¹ 连续 ⇒ ‖(x,Tx)‖≤C‖x‖ ⇒ ‖Tx‖≤C‖x‖。开映射用在第 ③ 步。</p></details>
+<details class="ans"><summary>2. 一致有界原理证明中，哪一步用了 Baire？放大时 4m/r 的 4 从哪来？</summary><p>Baire 用在：若所有 Fₘ={x: supₙ‖Tₙx‖≤m} 无内点，则 X=∪Fₘ 成第一纲，矛盾——故某 Fₘ 含球 B(x₀,r)。放大：‖h‖&lt;r 时 ‖Tₙh‖≤‖Tₙ(x₀+h)‖+‖Tₙx₀‖≤2m（两项各 m），再对任意 x 取 h=rx/(2‖x‖) 得 ‖Tₙx‖≤(2‖x‖/r)·2m=(4m/r)‖x‖。</p></details>
+<details class="ans"><summary>3. 由 ‖Tx‖=‖T*x‖（∀x）证 T 正规，极化用在哪？</summary><p>‖Tx‖²=(T*Tx,x)，‖T*x‖²=(TT*x,x)，相减得 ((T*T−TT*)x,x)=0 ∀x。令 S=T*T−TT*，它自伴（(T*T)*=T*T，(TT*)*=TT*），由 A9 的「(Sz,z)≡0 ⇒ S=0」得 T*T=TT*。极化就是把范数平方差写成二次型。</p></details>
+<details class="ans"><summary>4. 25-4(1)：紧算子 K、正规正交列 eₙ，为什么 Keₙ→0？反证里 Bessel 在哪？</summary><p>反证取子列 ‖Keₙₖ‖≥ε；K 紧从有界列 {eₙₖ} 抽出 Keₙₖⱼ→y。对每个 x，|(Keₙₖⱼ,x)|=|(eₙₖⱼ,K*x)|→0：这是把 K*x 展开的 Bessel 不等式的尾部趋于 0（Σ|(eₙ,K*x)|²≤‖K*x‖² 收敛 ⇒ 通项→0）。故 (y,x)=0 ∀x ⇒ y=0，与 ‖y‖≥ε 矛盾。</p></details>
+<details class="ans"><summary>5. Riesz 引理证明里为什么取 m₀ 使 ‖y−m₀‖&lt;d/(1−ε)，而不是 d/ε？</summary><p>最后要的是 ‖x−m‖≥d/‖y−m₀‖&gt;1−ε。要让 d/‖y−m₀‖&gt;1−ε 等价于 ‖y−m₀‖&lt;d/(1−ε)。若误取 d/ε 只能推出 &gt;ε，当 ε&lt;1/2 时比 1−ε 弱，证不出结论（详见 Z1 定理 4.4 易错点）。</p></details>
+<details class="ans"><summary>6. T 自伴且 (Tx,x)≥0：为什么 ‖T‖=sup_{‖x‖=1}(Tx,x)？</summary><p>记 M=sup_{‖x‖=1}(Tx,x)。T 自伴且正 ⇒ (Tx,y) 是半正定 Hermite 型，Cauchy–Schwarz：|(Tx,y)|²≤(Tx,x)(Ty,y)。于是 |(Tx,y)|≤M‖x‖‖y‖；对 y 取 sup（‖y‖=1）得 ‖Tx‖≤M‖x‖ ⇒ ‖T‖≤M；反向 M≤‖T‖ 显然。</p></details>
+
+<h2 id="wrap"><span class="no">收束</span>一条问题链：从「看不懂考什么」到「写得出第一步」</h2>
+
+<div class="box def">
+<div class="h"><span class="n">问题链</span><span class="t">两卷 14 题 → 6 类动作 → 7 把锤子 → 12 个短证明 → 6 个长定理</span></div>
+<ol>
+<li><strong>两卷考了什么？</strong>14 题全是证明题，但只有 6 种动作：验定义、Baire 放大、延拓分离、闭图像换空间、紧性抽列、极化还原。重合不是按章节，是按<em>动作</em>。</li>
+<li><strong>什么必须背？</strong>A 级 12 个短动作（3–5 行）；它们直接出现在 14 题的第一步。</li>
+<li><strong>什么不用背？</strong>B 级 10 个长定理只记条件 + 结论 + 一句为什么；C 级（Zorn、谱测度、Lax–Milgram 等）看都不必看证明。</li>
+<li><strong>怎么认出来？</strong>看题干信号：&gt;1/2 距离、闭图形、可数并、核、下有界、‖Tx‖=‖T*x‖、求 σ——每个信号对应一把锤子（§03）。</li>
+</ol>
+</div>
+
+<div class="note a"><p style="margin:0"><strong>三条易错：</strong>① 长定理的条件别漏（开映射：满射；逆算子：双射；闭图像：两端 Banach）；② A 级短证明要写全量词，只写结论句拿不到分；③ 不要把「下有界」和「紧」混用——紧蕴含「不满足下有界」的反面结论，方向别反。</p></div>
+
+<p class="rel"><b>相关</b> <a href="期末复习指南.html">FA-R1 期末复习指南（真题三块式）</a> · <a href="五大定理-内容用法与真题.html">FA-T1 五大定理</a> · <a href="概念与定理词典.html">FA-D1 概念与定理词典</a> · <a href="模拟卷两套-按真题题型.html">两套模拟卷（按真题题型）</a> · <a href="零基础专题0-学习路线与专题地图.html">FA-Z0 学习路线</a></p>
+
+<details class="qa">
+<summary>本专题问题卡 · 已记录 1 个问题</summary>
+<p><b>已记录的问题</b>（2027-01-02）：教材哪些定理的推导过程需要掌握？很多证明太长没时间；考试到底考察什么？</p>
+<p><b>精简回答</b>：两卷 14 题只考「短证明动作 + 把长定理当黑箱用」。必背 A 级 12 个（每个 ≤5 行）：有界⇔连续、Baire、一致有界、闭图像三步、HB 保范推论、下有界三连、Riesz 引理、Bessel、极化、射影+Riesz 表示、伴随存在、紧算子反证模板。长定理（HB 本体、开映射、逆算子、谱半径公式、自伴谱定理、紧算子两择一）只背「条件 + 结论 + 一句为什么」，两卷从未要求复述其完整证明。</p>
+<p><b>可先问</b>：为什么长证明不考？· 某个 A 级动作的某一步为什么合法？· 模拟卷的错题该归到哪把锤子？</p>
+</details>
+
+<footer>
+<p>FA-Z8 · 教材必背证明与思考方式地图；所有 14 题落点取自 2024A、2025-A 两卷真题的逐题对照。配套：两套模拟卷（卷 I 按 2025 型、卷 II 按 2024 型），见 <a href="模拟卷两套-按真题题型.html">模拟卷两套</a>。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题7-自伴正规正算子与谱定理.html">← FA-Z7 自伴、正规、正算子与谱定理</a>
+<a href="模拟卷两套-按真题题型.html">两套模拟卷 →</a>
+</div>
+
+</div>
+</body>
+</html>

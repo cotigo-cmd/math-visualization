@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>模拟卷两套 · 按真题题型 · 泛函分析</title>
+<!--
+  维护说明：FA-M1（2027-01-02）。两套模拟卷，各 7 题 100 分 150 分钟：
+    卷 I  = 按 2025-A 题型（核·余维1 / 可分+列紧 / 弱收敛 / 紧算子 / 对偶刻画 / 正算子 / Fredholm 型）
+    卷 II = 按 2024-A 题型（可分·列紧·反例 25 / 闭图像 15 / 加权移位谱 20 / 紧+自反 10 / 下有界+HB 10 / 正规酉 12 / Baire 8）
+  答案与评分要点在每卷后的 details.ans。题目全部在教材范围内，解答只引用含 Z8 的 A/B 级定理。
+  配套讲法：零基础专题8-必背证明与思考方式.html（错误按“七把锤子”归因）。
+-->
+<script>
+window.MathJax = {
+  tex: { inlineMath: [["\\(", "\\)"]], displayMath: [["$$", "$$"]] },
+  svg: { fontCache: "local" },
+  options: { enableMenu: false }
+};
+</script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.1/es5/tex-svg.js"></script>
+<style>
+:root{
+ --paper:#f4f5fa; --card:#ffffff; --ink:#1e2440; --ink2:#5a6078;
+ --line:#d8dcee; --line2:#b9c0dd; --grid:#e7eaf4;
+ --indigo:#3d4fa3; --indigo-soft:#e9ecfa;
+ --violet:#7a4fa3; --violet-soft:#f1eaf8;
+ --amber:#9a6b1f; --amber-soft:#fbf3e2;
+ --mono:ui-monospace,"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+ font:15px/1.85 system-ui,-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:56px 22px 64px}
+.crumb{font-size:13px;margin:0 0 16px}
+.crumb a{color:var(--indigo);text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.sheet{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;
+ overflow:hidden;margin:0 0 14px;background:var(--card)}
+.sheet .cell{padding:10px 16px;border-right:1px solid var(--line);flex:1 1 auto}
+.sheet .cell:last-child{border-right:none}
+.sheet .k{font-size:11px;letter-spacing:.12em;color:var(--ink2);margin:0 0 2px;font-weight:600}
+.sheet .v{font-size:14.5px;margin:0;font-weight:600}
+.sheet .no{font-family:var(--mono);color:var(--indigo)}
+h1{font-size:26px;margin:6px 0 8px;font-weight:680;letter-spacing:-.01em}
+p.lead{color:#3c4260;font-size:15px;margin:0 0 8px;max-width:72ch}
+h2{font-size:17px;font-weight:680;margin:42px 0 12px;padding-bottom:8px;
+ border-bottom:1.5px solid var(--ink);display:flex;align-items:baseline;gap:10px}
+h2 .no{font-family:var(--mono);font-size:12.5px;color:var(--indigo);font-weight:600}
+h3{font-size:15px;font-weight:680;margin:24px 0 6px}
+p{margin:10px 0}
+ul,ol{margin:10px 0;padding-left:24px}
+li{margin:6px 0}
+.mono{font-family:var(--mono)}
+.note{border-left:3px solid var(--violet);background:var(--violet-soft);padding:10px 16px;margin:16px 0;
+ border-radius:0 8px 8px 0;font-size:14px}
+.note.b{border-left-color:var(--indigo);background:#eef1fb}
+.note.a{border-left-color:var(--amber);background:var(--amber-soft)}
+mjx-container[jax="SVG"]{max-width:100%}
+mjx-container[jax="SVG"][display="true"]{overflow-x:auto;overflow-y:hidden;padding:3px 0;font-size:.93em}
+mjx-container[display="true"]{min-width:0 !important}
+table.tb{border-collapse:collapse;margin:12px 0;font-size:13.2px;width:100%}
+table.tb td,table.tb th{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+table.tb th{background:var(--card);font-weight:650;font-size:12.8px;color:#232a4e}
+table.tb td.c,table.tb th.c{text-align:center;white-space:nowrap}
+details.ans{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:10px 0;background:#fbfcff}
+details.ans>summary{cursor:pointer;padding:8px 0;font-size:13.5px;font-weight:650;color:var(--indigo);list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.ans[open]>summary::before{content:"▾"}
+details.ans .body{padding:2px 0 8px}
+details.ans p{font-size:13.4px;margin:6px 0}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:14px 0 2px;background:#fbfcff}
+details.qa>summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:650;color:var(--indigo);list-style:none}
+details.qa>summary::-webkit-details-marker{display:none}
+details.qa>summary::before{content:"▸";margin-right:6px;font-size:10px}
+details.qa[open]>summary::before{content:"▾"}
+details.qa p{font-size:13.1px;margin:5px 0}
+.kp{font-size:12.4px;margin:12px 0 0;line-height:1.9}
+.kp b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.kp span{display:inline-block;font-size:11.4px;padding:0 7px;margin:2px 4px 2px 0;border-radius:999px;background:var(--indigo-soft);color:#26306a;border:1px solid #c8cfea}
+.rel{font-size:12.6px;margin:8px 0 0;padding:6px 10px;border-radius:7px;background:#f7f8fd;border:1px dashed var(--line2);color:#3c4260;line-height:1.8}
+.rel b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--violet)}
+.rel a{font-weight:600;text-decoration:none;color:var(--indigo);border-bottom:1px solid #b9c4e8}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--ink2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 0;flex-wrap:wrap}
+.pager a{color:var(--indigo);text-decoration:none;font-size:13.5px}
+.pager a:hover{text-decoration:underline}
+.hint{font-size:12.5px;color:var(--ink2);margin:8px 0 0}
+.paper{border:1.5px solid var(--ink);border-radius:12px;background:var(--card);margin:18px 0 12px;padding:16px 22px 20px}
+.paper .ph{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--ink2);margin:0 0 4px}
+.paper ol.qs{padding-left:26px;margin:10px 0 4px}
+.paper ol.qs>li{margin:12px 0 16px;font-size:14.4px}
+.pt{display:inline-block;font-family:var(--mono);font-size:11px;font-weight:700;color:#fff;background:var(--ink);border-radius:4px;padding:0 6px;margin-right:6px}
+.sm{font-size:12.5px;color:var(--ink2)}
+@media(max-width:640px){
+ table.tb{font-size:12.2px}
+ .paper{padding:12px 12px 14px}
+ .paper ol.qs{padding-left:20px}
+}
+@media print{h2{page-break-after:avoid}.paper,details.ans{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<p class="crumb"><a href="../index.html">← 数学可视化 · 全部学科</a> / <a href="./index.html">泛函分析</a> / <a href="零基础专题0-学习路线与专题地图.html">零基础专题 0</a></p>
+
+<div class="sheet">
+ <div class="cell"><p class="k">图号</p><p class="v no">FA-M1</p></div>
+ <div class="cell" style="flex:2 1 220px"><p class="k">内容</p><p class="v">模拟卷两套 · 按真题题型</p></div>
+ <div class="cell"><p class="k">配合</p><p class="v">FA-Z8 · FA-R1</p></div>
+ <div class="cell"><p class="k">状态</p><p class="v">已上线</p></div>
+</div>
+
+<h1>两套模拟卷：按真题题型配题</h1>
+<p class="lead">每套 <strong>7 题 / 100 分 / 150 分钟</strong>（闭卷）。<strong>卷 I</strong> 按 2025-A 的题型顺序配题；<strong>卷 II</strong> 按 2024-A 的题型顺序配题（一题三小问的 25 分大题 + 谱计算 + Baire）。题目换过数据与对象，但每一题都对准 <a href="零基础专题8-必背证明与思考方式.html">FA-Z8</a> 的 A 级动作与七把锤子。</p>
+<p class="kp"><b>用法</b><span>先做卷 I</span><span>隔天卷 II</span><span>答案在每卷后折叠</span><span>错题按七把锤子归因</span></p>
+
+<h2 id="map"><span class="no">00</span>命题对照：每道题考什么、对应哪把锤子</h2>
+
+<table class="tb">
+<tr><th style="width:12%">卷·题</th><th class="c" style="width:8%">分值</th><th style="width:28%">本卷考什么</th><th style="width:22%">对应真题题型</th><th>主锤（FA-Z8 §03）</th></tr>
+<tr><td>I·一</td><td class="c">15</td><td>核的余维 1；核相同 ⇒ 泛函成比例；余维 1 闭子空间是某个泛函的核</td><td>2025 一（15）</td><td>H3 延拓/分离 + 定义直译</td></tr>
+<tr><td>I·二</td><td class="c">15</td><td>ℓ² 可分；加权盒子 A=∏[-1/k,1/k] 紧</td><td>2024 一(1)(2) 型</td><td>构造可数稠密集 + 完全有界</td></tr>
+<tr><td>I·三</td><td class="c">20</td><td>sin(2πnt) 在 Lᵖ 中弱收敛不强收敛；弱收敛的「有界 + 积分尾」判据</td><td>2025 三（20）</td><td>H2 一致有界 + 阶梯函数稠密</td></tr>
+<tr><td>I·四</td><td class="c">15</td><td>紧算子：正交列 Teₙ→0；无穷维里紧算子不可逆（0∈σ）</td><td>2025 四（15）</td><td>H5 紧性抽子列 + Bessel 反证</td></tr>
+<tr><td>I·五</td><td class="c">10</td><td>T 有界 ⇔ 共轭算子 T* 有界，且 ‖T‖=‖T*‖</td><td>2025 五（10）</td><td>H3 分离点 + A4 闭图像</td></tr>
+<tr><td>I·六</td><td class="c">15</td><td>自伴 ⇔ (Tx,x)∈ℝ；正算子 ‖T‖=sup(Tx,x)；可逆正算子的逆也正</td><td>2025 六（15）型</td><td>H6 极化还原 + A9/A10</td></tr>
+<tr><td>I·七</td><td class="c">10</td><td>Fredholm 型刻画：N(T) 有限维 + R(T) 闭 ⇔ 紧扰动下有下界估计</td><td>2025 七（10）</td><td>H4 换空间投影 + H5 紧性反证</td></tr>
+<tr><td>II·一</td><td class="c">25</td><td>(1) ℓᵖ 可分；(2) ℓ^∞ 不可分；(3) ℓ² 中有界不列紧集</td><td>2024 一（25）</td><td>构造 + 反例 {eₙ}</td></tr>
+<tr><td>II·二</td><td class="c">15</td><td>有界 ⇔ 闭算子 ⇔ 图形闭（Banach 间）</td><td>2024 二（15）</td><td>H4 闭图像—投影</td></tr>
+<tr><td>II·三</td><td class="c">20</td><td>右移算子 S 的范数、点谱、谱（σ=闭单位盘）</td><td>2024 三（20）</td><td>H7 谱半径 + 不满射</td></tr>
+<tr><td>II·四</td><td class="c">10</td><td>自反空间上紧算子的范数可达</td><td>2024 五（10）</td><td>H5 弱列紧 + 紧升强收敛</td></tr>
+<tr><td>II·五</td><td class="c">10</td><td>下有界 T：∀F∈X′ 存在 f∈X′ 使 F=f∘T</td><td>2024 四（10）</td><td>A6 三连 + H3 HB 延拓</td></tr>
+<tr><td>II·六</td><td class="c">12</td><td>‖Tx‖=‖T*x‖ ⇒ 正规；不同特征值特征向量正交；T*=UT（U 酉）</td><td>2024 六（12）</td><td>H6 极化 + A10/A11</td></tr>
+<tr><td>II·七</td><td class="c">8</td><td>B={x: limsup‖Tₙx‖&lt;∞} 第一纲或全空间</td><td>2024 七（8）</td><td>H2 Baire 放大四步</td></tr>
+</table>
+
+<h2 id="p1"><span class="no">卷 I</span>模拟卷一（按 2025 题型）</h2>
+
+<div class="paper">
+<p class="ph">MOCK I · 150 分钟 · 100 分 · 闭卷</p>
+<ol class="qs">
+<li><span class="pt">15 分</span>设 \(X\) 是赋范线性空间，\(f\in X'\) 非零，记 \(M=\ker f=\{x\in X:f(x)=0\}\)。
+<br>(1) 证明 \(M\) 是 \(X\) 的闭线性子空间且 \(\operatorname{codim}M=1\)；
+<br>(2) 设 \(g\in X'\) 也非零，证明 \(M=\ker g\) 当且仅当存在 \(c\ne0\) 使 \(g=cf\)；
+<br>(3) 反过来，设 \(M\) 是 \(X\) 的余维 1 闭线性子空间，证明存在 \(f\in X'\) 非零使 \(M=\ker f\)。</li>
+
+<li><span class="pt">15 分</span>设 \(\ell^2\) 是平方可和列空间，\(\|x\|_2=(\sum_{k=1}^{\infty}|x_k|^2)^{1/2}\)。
+<br>(1) 证明 \(\ell^2\) 是可分的（写出一个可数稠密子集并证明稠密）；
+<br>(2) 令 \(A=\{x\in\ell^2:|x_k|\le 1/k,\ \forall k\ge1\}\)。证明 \(A\) 是 \(\ell^2\) 中的紧集。</li>
+
+<li><span class="pt">20 分</span>设 \(X=L^p[0,1]\)（\(1&lt;p&lt;\infty\)），\(q\) 是它的共轭指标（\(1/p+1/q=1\)）。
+<br>(1) 证明 \(x_n(t)=\sin(2\pi nt)\)（\(n\ge1\)）在 \(X\) 中弱收敛于 \(0\)，但不在 \(X\) 中强收敛于 \(0\)；
+<br>(2) 证明：\(x_n,x\in L^p[0,1]\) 满足 \(x_n\rightharpoonup x\)，当且仅当
+<br>(a) \(\sup_n\|x_n\|_p&lt;\infty\)； (b) 对每个 \(t\in[0,1]\)，\(\int_0^t x_n(s)\,ds\to\int_0^t x(s)\,ds\)。</li>
+
+<li><span class="pt">15 分</span>设 \(H\) 是 Hilbert 空间，\(K\in L(H)\) 是紧算子。
+<br>(1) 设 \(\{e_n\}_{n=1}^\infty\) 是 \(H\) 的正规正交列（\(\|e_n\|=1\)，两两正交），证明 \(Ke_n\to0\)（强收敛）；
+<br>(2) 设 \(\dim H=\infty\)，证明 \(K\) 不可逆，即 \(0\in\sigma(K)\)。</li>
+
+<li><span class="pt">10 分</span>设 \(X,Y\) 是 Banach 空间，\(T:X\to Y\) 是线性算子，定义共轭算子 \(T^*:Y'\to X'\) 为 \((T^*\varphi)(x)=\varphi(Tx)\)。证明：\(T\) 有界当且仅当 \(T^*\) 有界；并且此时 \(\|T^*\|=\|T\|\)。</li>
+
+<li><span class="pt">15 分</span>设 \(H\) 是复 Hilbert 空间，\(T\in L(H)\)。
+<br>(1) 证明 \(T\) 自伴（\(T=T^*\)）当且仅当 \((Tx,x)\in\mathbb R\) 对一切 \(x\in H\)；
+<br>(2) 设 \(T\) 自伴且 \((Tx,x)\ge0\) 对一切 \(x\in H\)，证明 \(\|T\|=\sup_{\|x\|=1}(Tx,x)\)；
+<br>(3) 设 \(T\) 是正算子且可逆，证明 \(T^{-1}\) 也是正算子。</li>
+
+<li><span class="pt">10 分</span>设 \(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\)。证明下述条件等价：
+<br>(1) \(N(T)\) 是有限维空间且 \(R(T)\) 是闭的；
+<br>(2) 存在 Banach 空间 \(Z\)、紧算子 \(S\in L(X,Z)\) 以及常数 \(C&gt;0\)，使 \(\|x\|_X\le C(\|Tx\|_Y+\|Sx\|_Z)\) 对一切 \(x\in X\) 成立。</li>
+</ol>
+</div>
+
+<details class="ans">
+<summary>模拟卷一 · 答案与评分要点（点击展开）</summary>
+<div class="body">
+<p><b>1</b>（15 分）(1) \(M\) 线性显然；\(f\) 连续 ⇒ \(M=f^{-1}(\{0\})\) 闭。\(f\ne0\) 取 \(x_0\) 使 \(f(x_0)=1\)，则任意 \(x=x-f(x)x_0+f(x)x_0\in M+\mathrm{span}\{x_0\}\)；若 \(tx_0\in M\) 则 \(t=f(tx_0)=0\)，故直和 \(X=M\oplus\mathrm{span}\{x_0\}\)，余维 1。（6 分）<br>
+(2) 「⇐」显然。「⇒」取 \(x_0\) 使 \(f(x_0)=1\)，令 \(c=g(x_0)\)。因 \(\ker g=\ker f\)，\(x_0\notin M\) ⇒ \(c\ne0\)。对任意 \(x\)，\(x-f(x)x_0\in\ker f=\ker g\)，故 \(0=g(x)-f(x)g(x_0)=g(x)-cf(x)\)，即 \(g=cf\)。（5 分）<br>
+(3) 写 \(X=M\oplus\mathrm{span}\{x_0\}\)，\(M\) 闭且 \(x_0\notin M\) ⇒ \(d:=\mathrm{dist}(x_0,M)&gt;0\)。定义 \(f(m+tx_0)=t\)。线性；若 \(x=m+tx_0\)，\(t\ne0\)，则 \(\|x\|=|t|\,\|x_0+m/t\|\ge|t|d\)，故 \(|f(x)|=|t|\le\|x\|/d\)，\(f\in X'\)；\(\ker f=M\) 且 \(f\ne0\)。（4 分）</p>
+
+<p><b>2</b>（15 分）(1) 令 \(D=\{(r_1,\dots,r_N,0,0,\dots):N\ge1,\ r_k\in\mathbb Q\}\)，可数。任给 \(x\in\ell^2\)、\(\varepsilon&gt;0\)，取 \(N\) 使 \(\sum_{k&gt;N}|x_k|^2&lt;\varepsilon^2/2\)，再取有理数 \(r_k\) 使 \(\sum_{k\le N}|x_k-r_k|^2&lt;\varepsilon^2/2\)，令 \(y=(r_1,\dots,r_N,0,\dots)\in D\)，则 \(\|x-y\|_2&lt;\varepsilon\)。故 \(D\) 可数稠密。（7 分）<br>
+(2) ① \(A\) 闭：每个坐标泛函 \(x\mapsto x_k\) 连续，\(A=\bigcap_k\{x:|x_k|\le1/k\}\) 是闭集之交。② 完全有界：任给 \(\varepsilon&gt;0\)，取 \(N\) 使 \(\sum_{k&gt;N}1/k^2&lt;\varepsilon^2/4\)。盒子 \(K_N=\prod_{k\le N}[-1/k,1/k]\) 是 \(\mathbb R^N\) 中紧集，取它的有限 \(\varepsilon/2\)-网 \(\{z^{(j)}\}_{j=1}^m\subset K_N\)（尾补 0）。对任意 \(x\in A\)，存在 \(j\) 使前 \(N\) 坐标差平方和 \(&lt;\varepsilon^2/4\)，于是
+$$
+\|x-z^{(j)}\|_2^2\le \frac{\varepsilon^2}{4}+\sum_{k&gt;N}\frac1{k^2}&lt;\frac{\varepsilon^2}{2},
+$$
+即有限个半径 \(\varepsilon\) 的球盖住 \(A\)。③ \(\ell^2\) 完备、\(A\) 闭且完全有界 ⇒ \(A\) 列紧、即紧。（8 分）</p>
+
+<p><b>3</b>（20 分）(1) 有界：\(\|x_n\|_p\le1\)（\(|x_n|\le1\)）。对 \(g\in L^q\)，由 Riemann–Lebesgue 引理（或：阶梯函数在 \(L^q\) 中稠密，对阶梯函数直接积分 →0，再取极限）得 \(\int_0^1 x_n g\to0\)，故 \(x_n\rightharpoonup0\)。不强收敛：
+$$
+\begin{aligned}\|x_n\|_p^p&=\int_0^1|\sin 2\pi nt|^p\,dt\\&=\frac1{2\pi}\int_0^{2\pi}|\sin s|^p\,ds=:c_p&gt;0\end{aligned}
+$$
+与 \(n\) 无关，\(\|x_n\|_p=c_p^{1/p}\not\to0\)。（8 分）<br>
+(2) 「⇒」：弱收敛列有界（对任意 \(g\in L^q\)，\(|\int x_n g|\) 有界，由一致有界原理的推论或共鸣定理得 \(\sup_n\|x_n\|_p&lt;\infty\)）；取 \(g=\mathbf 1_{[0,t]}\in L^q\) 得 (b)。<br>
+「⇐」：令 \(y_n=x_n-x\)，则 \(\sup\|y_n\|_p\le M\) 且 \(\int_0^t y_n\to0\)。任给 \(g\in L^q\) 与 \(\varepsilon&gt;0\)，取阶梯函数 \(s=\sum_{j=1}^m c_j\mathbf 1_{(t_{j-1},t_j]}\) 使 \(\|g-s\|_q&lt;\varepsilon\)。则
+$$
+\Bigl|\int_0^1 y_n g\Bigr|\le\sum_j|c_j|\Bigl|\int_{t_{j-1}}^{t_j}y_n\Bigr|+M\varepsilon\to0+M\varepsilon .
+$$
+先令 \(n\to\infty\) 再令 \(\varepsilon\to0\)，得 \(\int y_ng\to0\)，即 \(x_n\rightharpoonup x\)。（12 分）</p>
+
+<p><b>4</b>（15 分）(1) 反证：若 \(Ke_n\not\to0\)，取子列 \(n_k\) 与 \(\varepsilon&gt;0\) 使 \(\|Ke_{n_k}\|\ge\varepsilon\)。\(\{e_{n_k}\}\) 有界，\(K\) 紧 ⇒ 有子列 \(Ke_{n_{k_j}}\to y\) 强收敛。对任意 \(x\in H\)，由 Bessel 不等式（\(\sum_n|(e_n,K^*x)|^2\le\|K^*x\|^2\)）得 \(|(Ke_{n_{k_j}},x)|=|(e_{n_{k_j}},K^*x)|\to0\)，故 \((y,x)=0\) 对一切 \(x\)，即 \(y=0\)，与 \(\|y\|\ge\varepsilon\) 矛盾。所以 \(Ke_n\to0\)。（8 分）<br>
+(2) 若 \(K\) 可逆，则 \(K^{-1}\in L(H)\)；恒等算子 \(I=K\circ K^{-1}\) 是「紧算子 ∘ 有界算子」⇒ \(I\) 紧；于是闭单位球 \(I(B_H)\) 相对紧，而单位球闭，故单位球紧，从而 \(\dim H&lt;\infty\)，与假设矛盾。故 \(K\) 不可逆，\(0\in\sigma(K)\)。（7 分）</p>
+
+<p><b>5</b>（10 分）「⇒」：\(|(T^*\varphi)(x)|=|\varphi(Tx)|\le\|\varphi\|\|T\|\|x\|\)，故 \(\|T^*\varphi\|\le\|T\|\|\varphi\|\)，\(\|T^*\|\le\|T\|\)。<br>
+「⇐」：设 \(T^*\in L(Y',X')\)。验证 \(T\) 闭：若 \(x_n\to x\)，\(Tx_n\to y\)，则对任意 \(\varphi\in Y'\)，
+$$
+\begin{aligned}\varphi(y)&=\lim_n\varphi(Tx_n)=\lim_n(T^*\varphi)(x_n)\\&=(T^*\varphi)(x)=\varphi(Tx),\end{aligned}
+$$
+故 \(\varphi(y-Tx)=0\) 对一切 \(\varphi\in Y'\)。若 \(z=y-Tx\ne0\)，由 HB 推论（命题 2.1）存在 \(\varphi\in Y'\) 使 \(\varphi(z)=\|z\|\ne0\)，矛盾；所以 \(y=Tx\)，\(G(T)\) 闭。由闭图像定理（\(X,Y\) 都是 Banach），\(T\) 有界。
+最后证范数等号：任给 \(x\in X\)，若 \(Tx\ne0\)，由命题 2.1 取 \(\varphi\in Y'\)，\(\|\varphi\|=1\)，\(\varphi(Tx)=\|Tx\|\)，则 \(\|Tx\|=\varphi(Tx)=(T^*\varphi)(x)\le\|T^*\|\|x\|\)；故 \(\|T\|\le\|T^*\|\)。结合前者 \(\|T\|=\|T^*\|\)。（10 分）</p>
+
+<p><b>6</b>（15 分）(1) 若 \(T=T^*\)，则 \(\overline{(Tx,x)}=(x,Tx)=(T^*x,x)=(Tx,x)\)，故为实数。反之若 \((Tx,x)\in\mathbb R\)，则 \((Tx,x)=(x,Tx)=(T^*x,x)\)，故 \(((T-T^*)x,x)=0\) 对一切 \(x\)。极化恒等式（A9）给出 \((T-T^*)x,y=0\) 对一切 \(x,y\)，故 \(T=T^*\)。（6 分）<br>
+(2) 记 \(M=\sup_{\|x\|=1}(Tx,x)\)。由 (1) 及 \((Tx,x)\ge0\)，\((x,y)\mapsto(Tx,y)\) 是半正定 Hermite 型，Cauchy–Schwarz：
+$$
+|(Tx,y)|^2\le(Tx,x)(Ty,y)\le M^2\|x\|^2\|y\|^2 .
+$$
+对 \(\|y\|=1\) 取 sup 得 \(\|Tx\|\le M\|x\|\)，故 \(\|T\|\le M\)；另一方面 \((Tx,x)\le\|T\|\|x\|^2\) 给出 \(M\le\|T\|\)。故 \(\|T\|=M\)。（5 分）<br>
+(3) \(T\) 正 ⇒ 自伴（由 (1)）。\(T\) 可逆 ⇒ \(T^{-1}\) 也自伴：\((T^{-1})^*=(T^*)^{-1}=T^{-1}\)。任给 \(y\in H\)，写 \(y=Tx\)，则
+$$
+(T^{-1}y,y)=(x,Tx)=(Tx,x)\ge0,
+$$
+故 \(T^{-1}\) 是正算子。（4 分）</p>
+
+<p><b>7</b>（10 分）(1)⇒(2)：\(N(T)\) 有限维闭 ⇒ 存在有界投影 \(P:X\to N(T)\)（在 \(N(T)\) 上恒等、在某个补空间上取 0）；有限秩 ⇒ \(P\) 紧。令 \(Q=I-P\)，则 \(X=N(T)\oplus\ker P\)，且 \(Tx=TQx\)。在 \(\ker P\) 上 \(T\) 单射：若 \(TQx=0\)，则 \(Qx\in N(T)\cap\ker P=\{0\}\)；又 \(R(T|_{\ker P})=R(T)\) 闭。由逆算子定理，\(T|_{\ker P}:\ker P\to R(T)\) 是 Banach 双射，逆有界：\(\|Qx\|\le c\|Tx\|\)。于是 \(\|x\|\le\|Px\|+\|Qx\|\le\|Sx\|+c\|Tx\|\)，取 \(S=P\)、\(Z=X\)、\(C=\max\{1,c\}\)。（5 分）<br>
+(2)⇒(1)：先证 \(\dim N(T)&lt;\infty\)。对 \(x\in N(T)\) 有 \(\|x\|\le C\|Sx\|\)，故 \(S\) 在 \(N(T)\) 上单射且单位球被 \(S\) 映成相对紧集、逆有界；于是 \(N(T)\) 的单位球相对紧，\(N(T)\) 闭 ⇒ 单位球紧 ⇒ \(\dim N(T)&lt;\infty\)。<br>
+再证 \(R(T)\) 闭。设 \(Tx_n\to y\)。令 \(d_n=\mathrm{dist}(x_n,N(T))\)，取 \(w_n\in N(T)\) 使 \(\|x_n-w_n\|\le2d_n\)，记 \(u_n=x_n-w_n\)（则 \(Tu_n\to y\)）。若 \(\{d_n\}\) 无界，取子列 \(d_{n_j}\to\infty\)，令 \(v_j=u_{n_j}/d_{n_j}\)：则 \(\|v_j\|\le2\)、\(\mathrm{dist}(v_j,N(T))=1\)、\(Tv_j\to0\)。\(S\) 紧给子列 \(Sv_j\to z\) 强收敛；对差用 (2) 得该子列 Cauchy，故 \(v_j\to v\)。由 \(Tv=0\) 得 \(v\in N(T)\)，但 \(\mathrm{dist}(\cdot,N(T))\) 是 1-Lipschitz 的，\(\mathrm{dist}(v_j,N(T))=1\Rightarrow\mathrm{dist}(v,N(T))=1\)，矛盾。所以 \(\{d_n\}\) 有界：\(\{u_n\}\) 有界，紧性取子列 \(Su_{n_k}\to z\)；再由 (2) 对差得 \(\{u_{n_k}\}\) Cauchy，极限记 \(u\)，\(Tu=y\)，即 \(y\in R(T)\)。故 \(R(T)\) 闭。（5 分）</p>
+</div>
+</details>
+
+<h2 id="p2"><span class="no">卷 II</span>模拟卷二（按 2024 题型）</h2>
+
+<div class="paper">
+<p class="ph">MOCK II · 150 分钟 · 100 分 · 闭卷</p>
+<ol class="qs">
+<li><span class="pt">25 分</span>(1) 证明：对 \(1\le p&lt;\infty\)，\(\ell^p\) 是可分的；
+<br>(2) 证明：\(\ell^\infty\) 是不可分的；
+<br>(3) 举出 \(\ell^2\) 中一个有界但不列紧的子集，并证明你的例子确实不列紧。</li>
+
+<li><span class="pt">15 分</span>设 \(X,Y\) 是 Banach 空间，\(T:X\to Y\) 是线性算子。证明下述条件等价：
+<br>(1) \(T\) 有界； (2) \(T\) 是闭算子（即 \(x_n\to x\) 且 \(Tx_n\to y\) 蕴含 \(y=Tx\)）； (3) 图形 \(G(T)=\{(x,Tx):x\in X\}\) 在乘积空间 \(X\times Y\) 中闭，其中 \(\|(x,y)\|=\|x\|_X+\|y\|_Y\)。</li>
+
+<li><span class="pt">20 分</span>在 \(\ell^2\) 上定义右移算子 \(S(x_1,x_2,x_3,\dots)=(0,x_1,x_2,\dots)\)。
+<br>(1) 证明 \(S\in L(\ell^2)\) 且 \(\|S\|=1\)；
+<br>(2) 求点谱 \(\sigma_p(S)\)；
+<br>(3) 求谱 \(\sigma(S)\)（并说明理由）。</li>
+
+<li><span class="pt">10 分</span>设 \(X\) 是自反 Banach 空间，\(T\in L(X)\) 是紧算子。证明存在 \(x\in X\)，\(\|x\|\le1\)，使 \(\|Tx\|=\|T\|\)。</li>
+
+<li><span class="pt">10 分</span>设 \(X\) 是 Banach 空间，\(T\in L(X)\) 是下有界的：存在 \(c&gt;0\) 使 \(\|Tx\|\ge c\|x\|\) 对一切 \(x\in X\)。证明：对任意 \(F\in X'\)，存在 \(f\in X'\) 使 \(F(x)=f(Tx)\) 对一切 \(x\in X\)。</li>
+
+<li><span class="pt">12 分</span>设 \(H\) 是复 Hilbert 空间，\(T\in L(H)\) 满足 \(\|Tx\|=\|T^*x\|\) 对一切 \(x\in H\)。证明：
+<br>(1) \(T\) 是正规算子，即 \(T^*T=TT^*\)；
+<br>(2) \(T\) 的相应于不同特征值的特征向量相互正交；
+<br>(3) 存在酉算子 \(U\in L(H)\) 使 \(T^*=UT\)。</li>
+
+<li><span class="pt">8 分</span>设 \(X\) 为 Banach 空间，\(Y_n\) 是一列赋范空间，\(T_n\in L(X,Y_n)\) 是一列有界线性算子。证明集合
+$$
+B=\bigl\{x\in X:\limsup_{n\to\infty}\|T_nx\|&lt;\infty\bigr\}
+$$
+或者是 \(X\) 中的第一纲集，或者等于 \(X\)。</li>
+</ol>
+</div>
+
+<details class="ans">
+<summary>模拟卷二 · 答案与评分要点（点击展开）</summary>
+<div class="body">
+<p><b>1</b>（25 分）(1) 令 \(D=\{\)有限支撑、坐标为有理数的列\(\}\)，可数。任给 \(x\in\ell^p\)、\(\varepsilon&gt;0\)，取 \(N\) 使 \(\sum_{k&gt;N}|x_k|^p&lt;\varepsilon^p/2\)，再取有理数 \(r_k\) 使 \(\sum_{k\le N}|x_k-r_k|^p&lt;\varepsilon^p/2\)，令 \(y=(r_1,\dots,r_N,0,\dots)\in D\)，则 \(\|x-y\|_p&lt;\varepsilon\)。故 \(D\) 可数稠密，\(\ell^p\) 可分。（8 分）<br>
+(2) 对每个子集 \(A\subset\mathbb N\)，令 \(\chi_A=(1_A(1),1_A(2),\dots)\in\ell^\infty\)。若 \(A\ne B\)，取 \(k\in A\triangle B\)，则 \(\|\chi_A-\chi_B\|_\infty=1\)。若 \(\ell^\infty\) 有可数稠密集 \(D\)，则对每个 \(A\) 开球 \(B(\chi_A,1/3)\) 两两不交（否则球内一点同时距两者 \(&lt;2/3&lt;1\)）；稠密性保证每个球内有 \(d_A\in D\)，且 \(A\ne B\Rightarrow d_A\ne d_B\)。于是 \(\{A:A\subset\mathbb N\}\) 与 \(D\) 的一个子集一一对应，但左端不可数，矛盾。故 \(\ell^\infty\) 不可分。（8 分）<br>
+(3) 取 \(E=\{e_n:n\ge1\}\)（\(e_n\) 为标准基）。\(\|e_n\|_2=1\)，故有界。任意 \(m\ne n\)，\(\|e_m-e_n\|_2=\sqrt2\)，所以 \(\{e_n\}\) 中没有 Cauchy 子列，从而没有收敛子列；在距离空间中列紧集必须列紧（任何序列有收敛子列），故 \(E\) 不列紧（它还是有界闭集）。（9 分）</p>
+
+<p><b>2</b>（15 分）(1)⇒(2)：若 \(x_n\to x\)，\(Tx_n\to y\)，由 \(T\) 连续得 \(Tx_n\to Tx\)，极限唯一故 \(y=Tx\)。
+(2)⇒(3)：设 \((x_n,Tx_n)\to(x,y)\) 于 \(X\times Y\)，则 \(x_n\to x\)、\(Tx_n\to y\)，由 (2) \(y=Tx\)，故 \((x,y)\in G(T)\)；\(G(T)\) 是线性子空间，所以闭。
+(3)⇒(1)：\(G(T)\) 是 \(X\times Y\) 的闭线性子空间，按乘法范数完备，是 Banach 空间。投影 \(p:G(T)\to X\)，\(p(x,Tx)=x\) 满足 \(\|p(x,Tx)\|=\|x\|\le\|(x,Tx)\|\)，故 \(p\in L(G(T),X)\)；\(p\) 满（每个 \(x\) 有 \((x,Tx)\)）、单（图形定义）。由开映射定理（或逆算子定理）\(p^{-1}\) 连续：存在 \(C&gt;0\) 使 \(\|(x,Tx)\|\le C\|x\|\)，于是 \(\|Tx\|\le\|x\|+\|Tx\|\le C\|x\|\)，\(T\) 有界。（15 分，关键分在「\(G(T)\) 是 Banach」与投影双射）</p>
+
+<p><b>3</b>（20 分）(1) 线性显然；\(\|Sx\|^2=\sum_{k\ge1}|x_k|^2=\|x\|^2\)，故 \(S\) 是等距，\(\|S\|=1\)（取 \(x=e_1\) 得 \(\|Se_1\|=1\)）。（5 分）<br>
+(2) 解 \(Sx=\lambda x\)。若 \(\lambda=0\)，\(Sx=0\Rightarrow x=0\)。若 \(\lambda\ne0\)，第一个坐标 \(0=\lambda x_1\Rightarrow x_1=0\)；第 \(k+1\) 个坐标 \(x_k=\lambda x_{k+1}\)，归纳得 \(x_k=0\) 对一切 \(k\)，\(x=0\)。故无特征值，\(\sigma_p(S)=\varnothing\)。（7 分）<br>
+(3) \(S^n\) 仍是等距（右移 \(n\) 位），\(\|S^n\|=1\)，由谱半径公式
+$$
+\begin{aligned}r(S)&=\lim_{n\to\infty}\|S^n\|^{1/n}=1,\\ \sigma(S)&\subset\{\lambda:|\lambda|\le1\}.\end{aligned}
+$$
+若 \(|\lambda|&lt;1\)，证 \(e_1\notin R(S-\lambda I)\)：若 \((S-\lambda I)x=e_1\)，即 \(-\lambda x_1=1\)、\(x_k-\lambda x_{k+1}=0\)（\(k\ge1\)），则 \(x_1=-1/\lambda\)，\(x_k=-1/\lambda^k\)，\(|x_k|=|\lambda|^{-k}\to\infty\)，与 \(x\in\ell^2\) 矛盾。故 \(S-\lambda I\) 不满射，\(\lambda\in\sigma(S)\)。于是开单位圆盘 \(\subset\sigma(S)\)；谱是闭集（定理 1.2），取闭包得闭单位圆盘 \(\subset\sigma(S)\)。结合 \(\sigma(S)\subset\) 闭单位圆盘，\(\sigma(S)=\{\lambda\in\mathbb C:|\lambda|\le1\}\)。（8 分）</p>
+
+<p><b>4</b>（10 分）若 \(T=0\)，任取 \(\|x\|=1\) 即有 \(\|Tx\|=0=\|T\|\)。设 \(T\ne0\)：由范数定义取 \(x_n\in X\)，\(\|x_n\|\le1\)，使 \(\|Tx_n\|\to\|T\|\)。\(X\) 自反 ⇒ 闭单位球弱列紧（Pettis 定理 7.2），存在子列 \(x_{n_k}\rightharpoonup x\)；范数弱下半连续（或 \(x=\text{弱极限}\) 属闭单位球，因单位球凸闭弱闭）⇒ \(\|x\|\le\liminf\|x_{n_k}\|\le1\)。\(T\) 紧算子把弱收敛列变成强收敛列（定理 3.3）⇒ \(Tx_{n_k}\to Tx\) 强，故
+$$
+\|Tx\|=\lim_k\|Tx_{n_k}\|=\|T\|.
+$$
+（10 分）</p>
+
+<p><b>5</b>（10 分）由下有界：\(Tx=0\Rightarrow x=0\)，\(T\) 单射（A6）。在 \(R(T)\) 上定义 \(g(Tx):=F(x)\)：若 \(Tx=Tx'\)，由单射 \(x=x'\)，故 \(g\) 良定义；线性由 \(T\) 线性。对 \(x\in X\)，
+$$
+|g(Tx)|=|F(x)|\le\|F\|\|x\|\le\frac{\|F\|}{c}\|Tx\|,
+$$
+故 \(g\in (R(T))'\)，\(\|g\|\le\|F\|/c\)。因 \(R(T)\) 是 \(X\) 的子空间，由 Hahn–Banach 延拓定理（定理 2.3）存在 \(f\in X'\) 使 \(f|_{R(T)}=g\) 且 \(\|f\|=\|g\|\)。于是对一切 \(x\)，\(f(Tx)=g(Tx)=F(x)\)，即 \(F=f\circ T\)。（10 分）</p>
+
+<p><b>6</b>（12 分）(1) \(\|Tx\|^2=(T^*Tx,x)\)，\(\|T^*x\|^2=(TT^*x,x)\)，相等对一切 \(x\) ⇒ \(((T^*T-TT^*)x,x)=0\)。\(S:=T^*T-TT^*\) 自伴（\((T^*T)^*=T^*T\)，\((TT^*)^*=TT^*\)），由极化恒等式（A9）「\((Sx,x)\equiv0\Rightarrow S=0\)」得 \(T^*T=TT^*\)。（4 分）<br>
+(2) 设 \(Tx=\lambda x\)，\(Ty=\mu y\)，\(x,y\ne0\)，\(\lambda\ne\mu\)。\(T\) 正规 ⇒ 对任意 \(\alpha\)，\(T-\alpha I\) 也正规，故 \(\|(T-\alpha I)^*y\|=\|(T-\alpha I)y\|\)。取 \(\alpha=\mu\)：\((T-\mu I)y=0\Rightarrow (T^*-\bar\mu I)y=0\)，即 \(T^*y=\bar\mu y\)。于是
+$$
+\lambda(x,y)=(Tx,y)=(x,T^*y)=\mu(x,y),
+$$
+故 \((\lambda-\mu)(x,y)=0\)，\(\lambda\ne\mu\Rightarrow (x,y)=0\)。（4 分）<br>
+(3) 由 \(\|Tx\|=\|T^*x\|\) 得 \(N(T)=N(T^*)\)。在 \(R(T)\) 上定义 \(U_0(Tx)=T^*x\)：若 \(Tx=0\) 则 \(x\in N(T)=N(T^*)\)，\(T^*x=0\)，故良定义；且 \(\|U_0(Tx)\|=\|T^*x\|=\|Tx\|\)，\(U_0\) 是 \(R(T)\) 到 \(R(T^*)\) 的等距线性映射，延拓为 \(\overline{R(T)}\) 到 \(\overline{R(T^*)}\) 的等距算子 \(U_1\)。注意 \(R(T^*){}^\perp=N(T^{**})=N(T)\)，故 \(\overline{R(T^*)}=N(T)^\perp\)；同理 \(\overline{R(T)}=N(T^*)^\perp=N(T)^\perp\)。于是 \(U_1\) 是 \(N(T)^\perp\) 上的酉算子；在正交补 \(N(T)\) 上令 \(U=I\)，拼得 \(H\) 上的酉算子 \(U\)。对任意 \(x\)，\(Tx\in R(T)\)，\(U(Tx)=U_0(Tx)=T^*x\)，即 \(T^*=UT\)。（4 分）</p>
+
+<p><b>7</b>（8 分）对 \(m\ge1\) 令
+$$
+\begin{aligned}F_m&=\bigl\{x\in X:/|T_nx/|_{Y_n}/le m,\ \forall n\ge1\bigr\}\\&=\bigcap_{n\ge1}T_n^{-1}\bigl(\bar B_{Y_n}(0,m)\bigr).\end{aligned}
+$$
+每个 \(T_n\) 连续、闭球闭，故 \(F_m\) 是闭集；由 \(\limsup\|T_nx\|&lt;\infty\) 知 \(B=\bigcup_{m\ge1}F_m\)。若某个 \(F_m\) 有内点，取 \(B(x_0,r)\subset F_m\)。对 \(\|h\|&lt;r\)，\(x_0+h\in F_m\) 而 \(x_0\in F_m\)，故 \(\|T_nh\|\le\|T_n(x_0+h)\|+\|T_nx_0\|\le2m\)；对任意 \(x\ne0\) 取 \(h=rx/(2\|x\|)\) 得 \(\|T_nx\|\le(4m/r)\|x\|\) 对一切 \(n\)，故 \(\sup_n\|T_nx\|&lt;\infty\)，即 \(B=X\)。若每个 \(F_m\) 都无内点，则每个 \(F_m\) 闭且无处稠密，\(B=\bigcup_mF_m\) 是第一纲集。两种情形穷尽。（8 分）</p>
+</div>
+</details>
+
+<h2 id="tip"><span class="no">01</span>做完之后：错题归因，而不是重抄答案</h2>
+<ol>
+<li><strong>限时：</strong>每卷一次坐满 150 分钟，不翻书；卡住超过 8 分钟的题先跳过并做标记。</li>
+<li><strong>按锤子归因（FA-Z8 §03）：</strong>每题只判一类——看不出用哪把锤（回看信号表）／某一步写不出来（回看 A 级对应条）／忘了定理条件（回看 B 级表）。</li>
+<li><strong>同一把锤错两次：</strong>把该锤的 A 级动作默写三遍，并在下一套卷里只看这一题的「第一行」。<strong>不要</strong>把整份答案抄一遍——那是在背答案，不是在练证法。</li>
+<li><strong>分数参考：</strong>卷 I + 卷 II 平均 ≥75 且错题集中在变式而非 A 级动作 ⇒ 证明题已达考试要求；若 A 级动作错 ≥3 个，优先回到 <a href="零基础专题8-必背证明与思考方式.html#s02">FA-Z8 §02</a> 的默写清单。</li>
+</ol>
+
+<div class="note a"><p style="margin:0"><strong>提示：</strong>两套卷的每道题都能在 FA-Z8 的 §03 找到对应的「题干信号 → 第一动作」，在 §04 找到所需长定理的一行骨架；做完只看这两节，不必重开新题。</p></div>
+
+<p class="rel"><b>相关</b> <a href="零基础专题8-必背证明与思考方式.html">FA-Z8 必背证明与思考方式</a> · <a href="期末复习指南.html">FA-R1 期末复习指南（两卷真题）</a> · <a href="五大定理-内容用法与真题.html">FA-T1 五大定理</a> · <a href="概念与定理词典.html">FA-D1 词典</a> · <a href="零基础专题0-学习路线与专题地图.html">FA-Z0 学习路线</a></p>
+
+<details class="qa">
+<summary>本页问题卡 · 已记录 1 个问题</summary>
+<p><b>已记录的问题</b>（2027-01-02）：再出 2 套模拟卷。</p>
+<p><b>简短回答</b>：已出两套，各 7 题 100 分 150 分钟。卷 I 按 2025-A 题型（核余维 1 / ℓ² 可分+盒子紧 / Lᵖ 弱收敛 / 紧算子 / 对偶刻画 / 正算子 / Fredholm 型）；卷 II 按 2024-A 题型（可分·不可分·反例 25 / 闭图像 15 / 右移谱 20 / 紧+自反 10 / 下有界+HB 10 / 正规酉 12 / Baire 8）。答案在后面折叠区，做完按 FA-Z8 的七把锤子归因。</p>
+<p><b>可先问</b>：某题为什么第一步走这条路？· 某题的评分点怎么分？· 还有没有同型变式？</p>
+</details>
+
+<footer>
+<p>FA-M1 · 两套模拟卷（按 2024A / 2025-A 真题题型配题）；答案与评分要点在每卷后的折叠区。题目与解答只用教材结论，A/B 级分工见 <a href="零基础专题8-必背证明与思考方式.html">FA-Z8</a>。</p>
+</footer>
+
+<div class="pager">
+<a href="零基础专题8-必背证明与思考方式.html">← FA-Z8 必背证明与思考方式</a>
+<a href="./index.html">泛函分析索引 →</a>
+</div>
+
+</div>
+</body>
+</html>

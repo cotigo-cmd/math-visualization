@@ -205,7 +205,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <div class="box thm">
 <div class="h"><span class="n">A4</span><span class="t">闭图像：图形闭 ⇒ 有界（三步）</span></div>
-<p class="pf"><b>证</b>设 X,Y Banach，G(T) 在 X×Y 中闭（‖(x,y)‖=‖x‖+‖y‖）。<strong>①</strong> 闭线性子空间完备 ⇒ G(T) 是 Banach 空间。<strong>②</strong> 投影 p:G(T)→X, p(x,Tx)=x 是线性连续双射（‖p‖≤1，显然满、由图形单）。<strong>③</strong> 由开映射定理（或逆算子定理）p⁻¹ 连续：∃C, ‖(x,Tx)‖≤C‖x‖，于是 ‖Tx‖≤‖x‖+‖Tx‖≤C‖x‖。∎ 另两个方向：有界 ⇒ 连续 ⇒ 极限唯一 ⇒ 图形闭；闭算子 ⇔ 图形闭是定义。</p>
+<p class="pf"><b>证</b>设 X,Y Banach，G(T) 在 X×Y 中闭（‖(x,y)‖=‖x‖+‖y‖）。<strong>①</strong> G(T) 是 Banach 空间（两行写全：若 (xₙ,Txₙ) 在乘积范数下 Cauchy，则 xₙ、Txₙ 分别在 X、Y 中 Cauchy ⇒ 有极限 x、y；G(T) 闭 ⇒ (x,y)∈G(T) 即 y=Tx；于是 ‖(xₙ,Txₙ)−(x,Tx)‖→0。闭性只在最后"极限留在图里"用一次）。<strong>②</strong> 投影 p:G(T)→X, p(x,Tx)=x 是线性连续双射（‖p‖≤1，显然满、由图形单）。<strong>③</strong> 由开映射定理（或逆算子定理）p⁻¹ 连续：∃C, ‖(x,Tx)‖≤C‖x‖，于是 ‖Tx‖≤‖x‖+‖Tx‖≤C‖x‖。∎ 另两个方向：有界 ⇒ 连续 ⇒ 极限唯一 ⇒ 图形闭；闭算子 ⇔ 图形闭是定义。<br><b>与书上 3.7 的关系</b>：同一个证明换了包装。x↦(x,Tx) 把 (X, ‖x‖+‖Tx‖) 等距同构到 G(T)（乘积范数）；① 就是书上「新范数下的 Cauchy 列 → 两个极限 → 闭性」；③ 就是书上命题 3.4 的一行证明（恒等映射的逆算子定理）。两处都靠逆算子/开映射，谁都没省掉这把大锤。</p>
 </div>
 
 <div class="box thm">

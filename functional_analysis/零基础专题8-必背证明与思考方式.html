@@ -6,7 +6,7 @@
 <title>零基础专题 8 · 必背证明与思考方式 · 泛函分析</title>
 <!--
   维护说明：FA-Z8（2027-01-02）。回答“教材哪些证明要掌握、考试到底考什么”。
-  结构：§00 四问 → §01 两卷重合矩阵 → §02 三级清单（A 必背 12 个短动作 / B 会用 10 个长定理 / C 不背）
+  结构：§00 四问 → §01 两卷重合矩阵 → §02 三级清单（A 必背 12 个短动作：每条先「陈述」后折叠「证明」；B 会用 10 个长定理 / C 不背）
         → §03 七把锤子（题干信号→第一动作）→ §04 六个长定理的一行骨架 → §05 三天背法 → §06 口述自测 → 收束。
   依据：2024A、2025-A 两卷 14 题逐题反推；只写章节与定理编号（一律以定理号为准）。
   配套：模拟卷两套-按真题题型.html（卷 I 按 2025 型、卷 II 按 2024 型）。
@@ -112,6 +112,11 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
  .box{padding:10px 13px 12px}
 }
 @media print{h2{page-break-after:avoid}.box,table.tb{page-break-inside:avoid}}
+.box .st{font-size:13.6px;background:#fbfcff;border-left:3px solid var(--indigo);padding:6px 11px;margin:6px 0 8px;border-radius:0 6px 6px 0}
+.box .st b{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--indigo)}
+.box .alias{font-size:12.6px;color:#3c4260;background:var(--amber-soft);border-radius:6px;padding:6px 11px;margin:4px 0 8px}
+.box details.ans{margin:2px 0 0;background:#fbfcff}
+.box details.ans .pf{background:transparent;padding:2px 0;margin:2px 0}
 </style>
 </head>
 <body>
@@ -170,13 +175,15 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <h3>A 级 · 必背的 12 个短动作</h3>
 
+<p class="hint" style="margin:0 0 6px">读法：每个方框里 <b>陈述</b> 是考场上要能逐字复述的定理原文（可见）；<b>证明</b> 折叠在下面，点开默写对答案。先背陈述，再背证明。</p>
+
 <table class="tb">
-<tr><th class="c" style="width:6%">#</th><th style="width:37%">要能默写的命题（教材位置）</th><th>题干信号（看到它就想起它）</th></tr>
-<tr><td class="c">A1</td><td>线性算子有界 ⇔ 连续（ch01 定理 7.1；ch03 命题 3.1）</td><td>「证明 T 有界 / 连续 / 在某点连续」；任何需要 ‖Tx‖≤C‖x‖ 的地方</td></tr>
+<tr><th class="c" style="width:6%">#</th><th style="width:40%">要能默写的命题（教材位置）</th><th>题干信号（看到它就想起它）</th></tr>
+<tr><td class="c">A1</td><td>线性算子有界 ⇔ 连续 ⇔ 在 0 连续（ch01 定理 7.1；ch03 命题 3.1）</td><td>「证明 T 有界 / 连续 / 在某点连续」；任何需要 ‖Tx‖≤C‖x‖ 的地方</td></tr>
 <tr><td class="c">A2</td><td>Baire 纲定理（ch03 定理 3.1）</td><td>完备空间、可数个闭集之并、第一纲、无处稠密</td></tr>
-<tr><td class="c">A3</td><td>一致有界原理（ch03 定理 3.2）</td><td>「∀x 有界 ⇒ 一致有界」、limsup‖Tₙx‖、弱收敛 ⇒ 范数有界</td></tr>
-<tr><td class="c">A4</td><td>闭图像定理的三步推导（ch03 定理 3.7）</td><td>题给「闭算子 / 图形闭 / 极限交换」而要证有界</td></tr>
-<tr><td class="c">A5</td><td>Hahn–Banach 的保范推论：∃f, ‖f‖=1, f(x₀)=‖x₀‖（ch03 命题 2.1）</td><td>要分开 x≠y、要证核真、要「对所有 φ」推出算子相等</td></tr>
+<tr><td class="c">A3</td><td>一致有界原理 / 共鸣定理（ch03 定理 3.2）</td><td>「∀x 有界 ⇒ 一致有界」、limsup‖Tₙx‖、弱收敛 ⇒ 范数有界</td></tr>
+<tr><td class="c">A4</td><td>闭图像定理（ch03 定理 3.7）</td><td>题给「闭算子 / 图形闭 / 极限交换」而要证有界</td></tr>
+<tr><td class="c">A5</td><td>Hahn–Banach 推论（ch03 命题 2.1）：保范「打点」泛函</td><td>要分开 x≠y、要证核真、要「对所有 φ」推出算子相等</td></tr>
 <tr><td class="c">A6</td><td>下有界 ⇒ 单射 + 值域闭 + 逆有界（三连引理）</td><td>题设出现 ‖Tx‖≥c‖x‖；TT*−εI 严格正；紧算子反证</td></tr>
 <tr><td class="c">A7</td><td>Riesz 引理（ch01 定理 7.2）及其「单位球不列紧」推论</td><td>要造「几乎正交」的单位列、证某算子不是紧的、单位球反例</td></tr>
 <tr><td class="c">A8</td><td>Bessel 不等式（ch02 定理 1.1）与 Parseval</td><td>正规正交列 {eₙ} 与任意 x 的内积；(Teₙ,x) 趋于 0</td></tr>
@@ -186,70 +193,81 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 <tr><td class="c">A12</td><td>紧算子反证模板：Teₙ→0；紧算子不下有界（ch04 定理 3.3 的用法）</td><td>紧算子 + 正交列 / 单位球面 / 「存在 xₙ 使 Txₙ→0」</td></tr>
 </table>
 
-<p class="hint">下面把 12 个动作的<strong>证明全文（默写版）</strong>逐条列出。每个都 ≤5 行；先遮住文字自己口述一遍，再对。</p>
-
 <div class="box thm">
-<div class="h"><span class="n">A1</span><span class="t">有界 ⇔ 连续（线性算子）</span></div>
-<p class="pf"><b>证</b>「⇒」若 ‖Tx‖≤M‖x‖，则 ‖Tx−Ty‖≤M‖x−y‖，连续。「⇐」设 T 在 0 连续：取 ε=1，存在 δ&gt;0 使 ‖z‖≤δ ⇒ ‖Tz‖≤1。任给 x≠0，令 z=δx/‖x‖（‖z‖=δ），得 (δ/‖x‖)‖Tx‖≤1，即 ‖Tx‖≤(1/δ)‖x‖。∎</p>
+<div class="h"><span class="n">A1</span><span class="t">有界 ⇔ 连续 ⇔ 在 0 连续（线性算子）</span></div>
+<p class="st"><b>陈述</b> 设 \(X,Y\) 是赋范线性空间，\(T:X\to Y\) 线性。下列三条等价：(1) \(T\) 有界：存在 \(M\ge0\) 使 \(\|Tx\|\le M\|x\|\) 对一切 \(x\in X\)；(2) \(T\) 连续：\(x_n\to x\Rightarrow Tx_n\to Tx\)；(3) \(T\) 在 \(0\) 处连续。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>「(1)⇒(2)」若 ‖Tx‖≤M‖x‖，则 ‖Tx−Ty‖≤M‖x−y‖，连续；因而在 0 连续。「(3)⇒(1)」设 T 在 0 连续：取 ε=1，存在 δ&gt;0 使 ‖z‖≤δ ⇒ ‖Tz‖≤1。任给 x≠0，令 z=δx/‖x‖（‖z‖=δ），得 (δ/‖x‖)‖Tx‖≤1，即 ‖Tx‖≤(1/δ)‖x‖。∎</p></details>
 </div>
 
 <div class="box thm">
 <div class="h"><span class="n">A2</span><span class="t">Baire 纲定理</span></div>
-<p class="pf"><b>证</b>设 Fₙ 闭且无内点，证 ∪Fₙ≠X 且不稠密。任取开球 B(x₀,r₀)。由 F₁ 无内点，取 x₁、0&lt;r₁&lt;min{r₀/2,1/2} 使闭球 B̄(x₁,r₁)⊂B(x₀,r₀)\F₁。归纳：已有 xₙ,rₙ，由 Fₙ₊₁ 无内点，存在 xₙ₊₁ 与 0&lt;rₙ₊₁&lt;2⁻⁽ⁿ⁺¹⁾ 使 B̄(xₙ₊₁,rₙ₊₁)⊂B(xₙ,rₙ)\Fₙ₊₁。于是 {xₙ} 是 Cauchy 列（m&gt;n 时 xₘ∈B̄(xₙ,rₙ) ⇒ d(xₘ,xₙ)&lt;rₙ→0）；完备性给 xₙ→x。对每个 n，所有 m≥n 的 xₘ∈B̄(xₙ,rₙ) 且闭球闭，故 x∈B̄(xₙ,rₙ)⊂X\Fₙ，于是 x∈B(x₀,r₀)\∪Fₙ。任意开球里都有 ∪Fₙ 之外的点 ⇒ ∪Fₙ 不稠密，更不等 X。∎</p>
+<p class="st"><b>陈述</b> 完备的距离空间 \(X\) 是第二纲的：若 \(X=\bigcup_{n=1}^{\infty}F_n\) 且每个 \(F_n\) 闭，则至少有一个 \(F_n\) 含内点。等价说法：可数个无处稠密集之并不能盖住 \(X\)；可数个稠密开集之交仍稠密。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>设 Fₙ 闭且无内点，证 ∪Fₙ≠X 且不稠密。任取开球 B(x₀,r₀)。由 F₁ 无内点，取 x₁、0&lt;r₁&lt;min{r₀/2,1/2} 使闭球 B̄(x₁,r₁)⊂B(x₀,r₀)\F₁。归纳：已有 xₙ,rₙ，由 Fₙ₊₁ 无内点，存在 xₙ₊₁ 与 0&lt;rₙ₊₁&lt;2⁻⁽ⁿ⁺¹⁾ 使 B̄(xₙ₊₁,rₙ₊₁)⊂B(xₙ,rₙ)\Fₙ₊₁。于是 {xₙ} 是 Cauchy 列（m&gt;n 时 xₘ∈B̄(xₙ,rₙ) ⇒ d(xₘ,xₙ)&lt;rₙ→0）；完备性给 xₙ→x。对每个 n，所有 m≥n 的 xₘ∈B̄(xₙ,rₙ) 且闭球闭，故 x∈B̄(xₙ,rₙ)⊂X\Fₙ，于是 x∈B(x₀,r₀)\∪Fₙ。任意开球里都有 ∪Fₙ 之外的点 ⇒ ∪Fₙ 不稠密，更不等 X。∎</p></details>
 </div>
 
 <div class="box thm">
-<div class="h"><span class="n">A3</span><span class="t">一致有界原理（Baire 放大四步）</span></div>
-<p class="pf"><b>证</b>令 Fₘ={x∈X: supₙ‖Tₙx‖≤m}=∩ₙ{x: ‖Tₙx‖≤m}。每个 Tₙ 连续 ⇒ Fₘ 闭；由「∀x 有」得 X=∪ₘFₘ。<strong>①</strong> 若所有 Fₘ 无内点，则 X 是第一纲，与 Baire（X 完备、第二纲）矛盾。<strong>②</strong> 于是某个 Fₘ 含开球 B(x₀,r)。<strong>③</strong> 平移：‖h‖&lt;r 时 x₀+h∈B(x₀,r)⊂Fₘ，而 x₀∈Fₘ，故 ‖Tₙh‖≤‖Tₙ(x₀+h)‖+‖Tₙx₀‖≤2m。<strong>④</strong> 齐次放大：任给 x≠0，h=r x/(2‖x‖) 满足 ‖h‖=r/2&lt;r，故 ‖Tₙx‖≤(4m/r)‖x‖ 对一切 n，即 supₙ‖Tₙ‖≤4m/r&lt;∞。∎</p>
+<div class="h"><span class="n">A3</span><span class="t">一致有界原理（共鸣定理，Baire 放大四步）</span></div>
+<p class="st"><b>陈述</b> 设 \(X\) 是 Banach 空间，\(Y\) 是赋范线性空间，\(\{T_n\}\subset L(X,Y)\)。若对每个 \(x\in X\) 有 \(\sup_n\|T_nx\|&lt;\infty\)，则 \(\sup_n\|T_n\|&lt;\infty\)。（一族 \(\{T_\lambda\}\) 同证。）</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>令 Fₘ={x∈X: supₙ‖Tₙx‖≤m}=∩ₙ{x: ‖Tₙx‖≤m}。每个 Tₙ 连续 ⇒ Fₘ 闭；由「∀x 有」得 X=∪ₘFₘ。<strong>①</strong> 若所有 Fₘ 无内点，则 X 是第一纲，与 Baire（X 完备、第二纲）矛盾。<strong>②</strong> 于是某个 Fₘ 含开球 B(x₀,r)。<strong>③</strong> 平移：‖h‖&lt;r 时 x₀+h∈B(x₀,r)⊂Fₘ，而 x₀∈Fₘ，故 ‖Tₙh‖≤‖Tₙ(x₀+h)‖+‖Tₙx₀‖≤2m。<strong>④</strong> 齐次放大：任给 x≠0，h=r x/(2‖x‖) 满足 ‖h‖=r/2&lt;r，故 ‖Tₙx‖≤(4m/r)‖x‖ 对一切 n，即 supₙ‖Tₙ‖≤4m/r&lt;∞。∎</p></details>
 </div>
 
 <div class="box thm">
-<div class="h"><span class="n">A4</span><span class="t">闭图像：图形闭 ⇒ 有界（三步）</span></div>
-<p class="pf"><b>证</b>设 X,Y Banach，G(T) 在 X×Y 中闭（‖(x,y)‖=‖x‖+‖y‖）。<strong>①</strong> G(T) 是 Banach 空间（两行写全：若 (xₙ,Txₙ) 在乘积范数下 Cauchy，则 xₙ、Txₙ 分别在 X、Y 中 Cauchy ⇒ 有极限 x、y；G(T) 闭 ⇒ (x,y)∈G(T) 即 y=Tx；于是 ‖(xₙ,Txₙ)−(x,Tx)‖→0。闭性只在最后"极限留在图里"用一次）。<strong>②</strong> 投影 p:G(T)→X, p(x,Tx)=x 是线性连续双射（‖p‖≤1，显然满、由图形单）。<strong>③</strong> 由开映射定理（或逆算子定理）p⁻¹ 连续：∃C, ‖(x,Tx)‖≤C‖x‖，于是 ‖Tx‖≤‖x‖+‖Tx‖≤C‖x‖。∎ 另两个方向：有界 ⇒ 连续 ⇒ 极限唯一 ⇒ 图形闭；闭算子 ⇔ 图形闭是定义。<br><b>与书上 3.7 的关系</b>：同一个证明换了包装。x↦(x,Tx) 把 (X, ‖x‖+‖Tx‖) 等距同构到 G(T)（乘积范数）；① 就是书上「新范数下的 Cauchy 列 → 两个极限 → 闭性」；③ 就是书上命题 3.4 的一行证明（恒等映射的逆算子定理）。两处都靠逆算子/开映射，谁都没省掉这把大锤。</p>
+<div class="h"><span class="n">A4</span><span class="t">闭图像定理（图形闭 ⇒ 有界）</span></div>
+<p class="st"><b>陈述</b> 设 \(X,Y\) 是 Banach 空间，\(T:X\to Y\) 是处处有定义的线性算子。若 \(T\) 是闭算子（\(x_n\to x\) 且 \(Tx_n\to y\) ⇒ \(y=Tx\)；等价地图形 \(G(T)=\{(x,Tx):x\in X\}\) 在乘积空间 \(X\times Y\) 中闭，\(\|(x,y)\|=\|x\|+\|y\|\)），则 \(T\) 有界。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>设 X,Y Banach，G(T) 在 X×Y 中闭（‖(x,y)‖=‖x‖+‖y‖）。<strong>①</strong> G(T) 是 Banach 空间（两行写全：若 (xₙ,Txₙ) 在乘积范数下 Cauchy，则 xₙ、Txₙ 分别在 X、Y 中 Cauchy ⇒ 有极限 x、y；G(T) 闭 ⇒ (x,y)∈G(T) 即 y=Tx；于是 ‖(xₙ,Txₙ)−(x,Tx)‖→0。闭性只在最后「极限留在图里」用一次）。<strong>②</strong> 投影 p:G(T)→X, p(x,Tx)=x 是线性连续双射（‖p‖≤1，显然满、由图形单）。<strong>③</strong> 由开映射定理（或逆算子定理）p⁻¹ 连续：∃C, ‖(x,Tx)‖≤C‖x‖，于是 ‖Tx‖≤‖x‖+‖Tx‖≤C‖x‖。∎ 另两个方向：有界 ⇒ 连续 ⇒ 极限唯一 ⇒ 图形闭；闭算子 ⇔ 图形闭是定义。<br><b>与书上 3.7 的关系</b>：同一个证明换了包装。x↦(x,Tx) 把 (X, ‖x‖+‖Tx‖) 等距同构到 G(T)（乘积范数）；① 就是书上「新范数下的 Cauchy 列 → 两个极限 → 闭性」；③ 就是书上命题 3.4 的一行证明（恒等映射的逆算子定理）。两处都靠逆算子/开映射，谁都没省掉这把大锤。</p></details>
 </div>
 
 <div class="box thm">
-<div class="h"><span class="n">A5</span><span class="t">Hahn–Banach 推论：保范「打点」泛函</span></div>
-<p class="pf"><b>证</b>任给 x₀≠0。在子空间 G=span{x₀} 上令 f(tx₀)=t‖x₀‖。<strong>①</strong> 线性；<strong>②</strong> ‖f‖_G = sup_{t≠0} |t|‖x₀‖/(|t|‖x₀‖)=1；<strong>③</strong> 由 HB 定理（定理 2.3）延拓成 F∈X′ 且 ‖F‖=‖f‖_G=1；<strong>④</strong> F(x₀)=‖x₀‖。推论：x≠y 时对 z=x−y 用此命题得 F(x)−F(y)=‖x−y‖≠0。∎</p>
+<div class="h"><span class="n">A5</span><span class="t">Hahn–Banach 推论（命题 2.1）：保范「打点」泛函</span></div>
+<div class="alias"><b>名字是什么意思</b>：<em>保范</em> = 延拓后范数不损失（\(\|F\|=\|f\|_G\)）；<em>打点</em> = 俗称，指在给定点 \(x_0\) 上达到最优值 \(f(x_0)=\|x_0\|\) —— 用单位泛函去「顶住」x₀，把它的范数打满。几何上：单位球面每一点都被某个单位泛函支撑（对偶球面在 x₀ 方向取到极大值）。</div>
+<p class="st"><b>陈述</b> 设 \(X\) 是赋范线性空间，\(x_0\in X\)，\(x_0\ne0\)。则存在 \(f\in X'\)，使 \(\|f\|=1\) 且 \(f(x_0)=\|x_0\|\)。等价地，\(\|x_0\|=\max_{\|g\|\le1}|g(x_0)|\)，最大值在 \(f\) 处取到。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>任给 x₀≠0。在子空间 G=span{x₀} 上令 f(tx₀)=t‖x₀‖。<strong>①</strong> 线性；<strong>②</strong> ‖f‖_G = sup_{t≠0} |t|‖x₀‖/(|t|‖x₀‖)=1；<strong>③</strong> 由 HB 定理（定理 2.3）延拓成 F∈X′ 且 ‖F‖=‖f‖_G=1；<strong>④</strong> F(x₀)=‖x₀‖。推论：x≠y 时对 z=x−y 用此命题得 F(x)−F(y)=‖x−y‖≠0。∎</p></details>
 </div>
 
 <div class="box thm">
 <div class="h"><span class="n">A6</span><span class="t">下有界三连：单射 + 值域闭 + 逆有界</span></div>
-<p class="pf"><b>证</b>设 c‖x‖≤‖Tx‖ 对一切 x。<strong>①</strong> 单射：Tx=0 ⇒ c‖x‖≤0 ⇒ x=0。<strong>②</strong> 值域闭：若 Txₙ→y，则 ‖xₙ−xₘ‖≤c⁻¹‖Txₙ−Txₘ‖→0，{xₙ} Cauchy，完备性给 xₙ→x；T 连续（有界）⇒ Txₙ→Tx，极限唯一 ⇒ y=Tx∈R(T)。<strong>③</strong> 逆有界：对 y=Tx，‖T⁻¹y‖=‖x‖≤c⁻¹‖Tx‖=c⁻¹‖y‖。∎</p>
+<p class="st"><b>陈述</b> 设 \(X\) 是 Banach 空间，\(Y\) 是赋范线性空间，\(T\in L(X,Y)\)，且存在 \(c&gt;0\) 使 \(\|Tx\|\ge c\|x\|\) 对一切 \(x\in X\)（称 \(T\) 下有界）。则：① \(T\) 单射；② \(R(T)\) 是 \(Y\) 的闭子空间；③ \(T^{-1}:R(T)\to X\) 有界，且 \(\|T^{-1}\|\le1/c\)。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>设 c‖x‖≤‖Tx‖ 对一切 x。<strong>①</strong> 单射：Tx=0 ⇒ c‖x‖≤0 ⇒ x=0。<strong>②</strong> 值域闭：若 Txₙ→y，则 ‖xₙ−xₘ‖≤c⁻¹‖Txₙ−Txₘ‖→0，{xₙ} Cauchy，完备性给 xₙ→x；T 连续（有界）⇒ Txₙ→Tx，极限唯一 ⇒ y=Tx∈R(T)。<strong>③</strong> 逆有界：对 y=Tx，‖T⁻¹y‖=‖x‖≤c⁻¹‖Tx‖=c⁻¹‖y‖。∎</p></details>
 </div>
 
 <div class="box thm">
 <div class="h"><span class="n">A7</span><span class="t">Riesz 引理及其推论</span></div>
-<p class="pf"><b>证</b>M 真闭子空间，取 y∉M，d:=dist(y,M)&gt;0，0&lt;ε&lt;1。由下确界定义取 m₀∈M 使 ‖y−m₀‖&lt;d/(1−ε)。令 x=(y−m₀)/‖y−m₀‖，则 ‖x‖=1。对任意 m∈M，m₀+‖y−m₀‖m∈M，故 ‖y−(m₀+‖y−m₀‖m)‖≥d，两边除以 ‖y−m₀‖ 得 ‖x−m‖≥d/‖y−m₀‖&gt;1−ε；对 m 取下确界得 dist(x,M)&gt;1−ε。<strong>推论</strong>：在无穷维空间取 M=span{x₁,…,xₙ₋₁}，ε=1/2 逐次造出 ‖xₙ‖=1 且 dist(xₙ,M)&gt;1/2，于是 m≠n 时 ‖xₘ−xₙ‖&gt;1/2，无 Cauchy 子列，单位球不列紧。∎</p>
+<p class="st"><b>陈述</b> 设 \(X\) 是赋范线性空间，\(M\subsetneq X\) 是真闭线性子空间，\(0&lt;\varepsilon&lt;1\)。则存在 \(x\in X\)，\(\|x\|=1\)，使 \(\operatorname{dist}(x,M)=\inf_{m\in M}\|x-m\|&gt;1-\varepsilon\)。推论：若 \(X\) 无穷维，则存在 \(\{x_n\}\subset X\)，\(\|x_n\|=1\)，使 \(\operatorname{dist}(x_n,\operatorname{span}\{x_1,\dots,x_{n-1}\})&gt;1/2\)；于是 \(m\ne n\) 时 \(\|x_m-x_n\|&gt;1/2\)，单位球不列紧。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>M 真闭子空间，取 y∉M，d:=dist(y,M)&gt;0，0&lt;ε&lt;1。由下确界定义取 m₀∈M 使 ‖y−m₀‖&lt;d/(1−ε)。令 x=(y−m₀)/‖y−m₀‖，则 ‖x‖=1。对任意 m∈M，m₀+‖y−m₀‖m∈M，故 ‖y−(m₀+‖y−m₀‖m)‖≥d，两边除以 ‖y−m₀‖ 得 ‖x−m‖≥d/‖y−m₀‖&gt;1−ε；对 m 取下确界得 dist(x,M)&gt;1−ε。<strong>推论</strong>：在无穷维空间取 M=span{x₁,…,xₙ₋₁}，ε=1/2 逐次造出 ‖xₙ‖=1 且 dist(xₙ,M)&gt;1/2，于是 m≠n 时 ‖xₘ−xₙ‖&gt;1/2，无 Cauchy 子列，单位球不列紧。∎</p></details>
 </div>
 
 <div class="box thm">
-<div class="h"><span class="n">A8</span><span class="t">Bessel 不等式（与 Parseval）</span></div>
-<p class="pf"><b>证</b>{eₖ} 正规正交，s_N=Σ_{k≤N}(x,eₖ)eₖ。直接展开：‖x−s_N‖²=‖x‖²−Σ_{k≤N}|(x,eₖ)|²≥0，故 Σ_{k≤N}|(x,eₖ)|²≤‖x‖²；令 N→∞ 得 Bessel。等号对一切 x 成立 ⇔ {eₖ} 完备（Parseval）。∎</p>
+<div class="h"><span class="n">A8</span><span class="t">Bessel 不等式（与 Parseval 等式）</span></div>
+<p class="st"><b>陈述</b> 设 \(H\) 是 Hilbert 空间，\(\{e_k\}\) 是正规正交列（有限或可数）。则对任意 \(x\in H\)：
+$$
+\sum_k |(x,e_k)|^2\le\|x\|^2 .
+$$
+若 \(\{e_k\}\) 完备（\(\{e_k\}^{\perp}=\{0\}\)），则对一切 \(x\) 取等号，且 \(x=\sum_k(x,e_k)e_k\)（Parseval）。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>{eₖ} 正规正交，s_N=Σ_{k≤N}(x,eₖ)eₖ。直接展开：‖x−s_N‖²=‖x‖²−Σ_{k≤N}|(x,eₖ)|²≥0，故 Σ_{k≤N}|(x,eₖ)|²≤‖x‖²；令 N→∞ 得 Bessel。等号对一切 x 成立 ⇔ {eₖ} 完备（Parseval）。∎</p></details>
 </div>
 
 <div class="box thm">
 <div class="h"><span class="n">A9</span><span class="t">极化恒等式与「对角为零 ⇒ 算子为零」</span></div>
-<p class="pf"><b>证</b>实空间：\((x,y)=\frac14(\|x+y\|^2-\|x-y\|^2)\)，展开即得。复空间（对内积第一变量线性）：
-$$
-(x,y)=\frac14\sum_{k=0}^{3} i^k\|x+i^ky\|^2 .
-$$
-推论：若 (Sz,z)=0 对一切 z，则对任意 x,y 把 z 换成 x+y、x−y、x+iy、x−iy 代入极化公式的逆命题得 (Sx,y)=0，于是 S=0。∎</p>
+<p class="st"><b>陈述</b> 设 \(H\) 是内积空间，\(x,y\in H\)。实情形：\((x,y)=\frac14(\|x+y\|^2-\|x-y\|^2)\)；复情形（对内积第一变量线性）：\((x,y)=\frac14\sum_{k=0}^{3}i^k\|x+i^ky\|^2\)。推论：若 \(S\in L(H)\) 满足 \((Sx,x)=0\) 对一切 \(x\in H\)，则 \(S=0\)。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>实空间：把 ‖x±y‖² 展开相减即得。复空间：把 ‖x+iᵏy‖² 展开，除以 4 并按 k 加权求和即可。推论：由极化公式的逆命题，对任意 x,y，把 z=x+y、x−y、x+iy、x−iy 代入 (Sz,z)=0 联立得 (Sx,y)=0 对一切 x,y，故 S=0。∎</p></details>
 </div>
 
 <div class="box thm">
 <div class="h"><span class="n">A10</span><span class="t">射影定理 + Fréchet–Riesz 表现定理</span></div>
-<p class="pf"><b>证（射影）</b>M 闭子空间，x∈H，d=dist(x,M)，取 yₙ∈M 使 ‖x−yₙ‖→d。对 (yₙ+yₘ)/2∈M 用极小性 + 平行四边形：‖yₙ−yₘ‖²=2‖x−yₙ‖²+2‖x−yₘ‖²−4‖x−(yₙ+yₘ)/2‖²≤2‖x−yₙ‖²+2‖x−yₘ‖²−4d²→0，故 yₙ Cauchy，极限 y∈M，x−y⊥M；唯一性由「x−y 与 x−y′ 都在 M^⊥ 且差在 M」得差为 0。<br><b>证（Riesz）</b>f∈H′。若 f=0 取 e=0；若 f≠0，由射影定理 H=ker f⊕(ker f)^⊥，后者 1 维（f 在它上面是到 ℝ/ℂ 的同构），取单位向量 e∈(ker f)^⊥，则 f(x)=f(Px)=f((x,e)e)=(x,e)f(e)，令 y=f(e)‾e 即 f(x)=(x,y)；唯一性：若 (x,y−y′)=0 ∀x 则 y=y′。∎</p>
+<p class="st"><b>陈述①（射影定理）</b> 设 \(M\) 是 Hilbert 空间 \(H\) 的闭线性子空间。则每个 \(x\in H\) 可唯一地分解为 \(x=y+z\)，其中 \(y\in M\)，\(z\in M^{\perp}\)；且 \(y\) 是 \(M\) 中唯一离 \(x\) 最近的点：\(\|x-y\|=\operatorname{dist}(x,M)\)。当然 \(\|x\|^2=\|y\|^2+\|z\|^2\)。<br><b>陈述②（Fréchet–Riesz）</b> 设 \(f\in H'\)。则存在唯一的 \(y\in H\) 使 \(f(x)=(x,y)\) 对一切 \(x\in H\)，且 \(\|f\|=\|y\|\)。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证（射影）</b>M 闭子空间，x∈H，d=dist(x,M)，取 yₙ∈M 使 ‖x−yₙ‖→d。对 (yₙ+yₘ)/2∈M 用极小性 + 平行四边形：‖yₙ−yₘ‖²=2‖x−yₙ‖²+2‖x−yₘ‖²−4‖x−(yₙ+yₘ)/2‖²≤2‖x−yₙ‖²+2‖x−yₘ‖²−4d²→0，故 yₙ Cauchy，极限 y∈M，x−y⊥M；唯一性由「x−y 与 x−y′ 都在 M^⊥ 且差在 M」得差为 0。<br><b>证（Riesz）</b>f∈H′。若 f=0 取 e=0；若 f≠0，由射影定理 H=ker f⊕(ker f)^⊥，后者 1 维（f 在它上面是到 ℝ/ℂ 的同构），取单位向量 e∈(ker f)^⊥，则 f(x)=f(Px)=f((x,e)e)=(x,e)f(e)，令 y=f(e)‾e 即 f(x)=(x,y)；唯一性：若 (x,y−y′)=0 ∀x 则 y=y′。∎</p></details>
 </div>
 
 <div class="box thm">
-<div class="h"><span class="n">A11</span><span class="t">伴随算子存在与基本性质</span></div>
-<p class="pf"><b>证</b>固定 y∈H，x↦(Tx,y) 是有界线性泛函（|(Tx,y)|≤‖T‖‖x‖‖y‖）。由 Riesz 表现定理存在唯一 z 使 (Tx,y)=(x,z) ∀x；记 z=T*y。映射 y↦T*y 线性（由唯一性 + 极化：两边对 y 线性），且 ‖T*y‖=sup_{‖x‖=1}|(x,T*y)|=sup_{‖x‖=1}|(Tx,y)|≤‖T‖‖y‖，故 T* 有界且 ‖T*‖≤‖T‖，对称地 ‖T‖=‖T**‖≤‖T*‖ 取等。∎</p>
+<div class="h"><span class="n">A11</span><span class="t">伴随算子 T* 的存在与基本性质</span></div>
+<p class="st"><b>陈述</b> 设 \(H_1,H_2\) 是 Hilbert 空间，\(T\in L(H_1,H_2)\)。则存在唯一的 \(T^*\in L(H_2,H_1)\)，使 \((Tx,y)=(x,T^*y)\) 对一切 \(x\in H_1,\ y\in H_2\) 成立；且 \(\|T^*\|=\|T\|\)。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证</b>固定 y∈H，x↦(Tx,y) 是有界线性泛函（|(Tx,y)|≤‖T‖‖x‖‖y‖）。由 Riesz 表现定理存在唯一 z 使 (Tx,y)=(x,z) ∀x；记 z=T*y。映射 y↦T*y 线性（由唯一性 + 极化：两边对 y 线性），且 ‖T*y‖=sup_{‖x‖=1}|(x,T*y)|=sup_{‖x‖=1}|(Tx,y)|≤‖T‖‖y‖，故 T* 有界且 ‖T*‖≤‖T‖，对称地 ‖T‖=‖T**‖≤‖T*‖ 取等。∎</p></details>
 </div>
 
 <div class="box thm">
 <div class="h"><span class="n">A12</span><span class="t">紧算子反证模板（Teₙ→0；紧算子不「下有界」）</span></div>
-<p class="pf"><b>证（Teₙ→0）</b>H 中 {eₙ} 正规正交，K 紧。若 Keₙ↛0，取子列 ‖Keₙₖ‖≥ε。{eₙₖ} 有界，K 紧 ⇒ 再取子列 Keₙₖⱼ→y 强收敛。对任意 x∈H，由 Bessel（对 {eₙ}）：|(Keₙₖⱼ,x)|=|(eₙₖⱼ,K*x)|≤(Σ_{n&gt;N}|(eₙ,K*x)|²)^½→0，故 (y,x)=0 ∀x ⇒ y=0，与 ‖y‖≥ε 矛盾。所以 Keₙ→0。<br><b>（紧算子不下有界）</b>若 ‖Kx‖≥c‖x‖，由 A6 值域闭；取 Riesz 引理造 ‖xₙ‖=1 且 dist(xₙ,span{x₁,…,xₙ₋₁})&gt;1/2，则 m&gt;n 时 ‖Kxₘ−Kxₙ‖≥c‖xₘ−xₙ‖≥c/2，{Kxₙ} 无 Cauchy 子列，与 K 紧矛盾。∎</p>
+<p class="st"><b>陈述①</b> 设 \(H\) 是 Hilbert 空间，\(K\in L(H)\) 紧，\(\{e_n\}\) 是正规正交列，则 \(Ke_n\to0\)（强收敛）。<br><b>陈述②</b> 设 \(X\) 是无穷维 Banach 空间，\(K\in L(X)\) 紧，则 \(K\) 不能下有界：对任意 \(c&gt;0\) 存在 \(x\in X\)，\(\|x\|=1\)，\(\|Kx\|&lt;c\)（等价地，紧算子不可逆，\(0\in\sigma(K)\)）。</p>
+<details class="ans"><summary>证明（点击展开）</summary><p class="pf"><b>证①</b>H 中 {eₙ} 正规正交，K 紧。若 Keₙ↛0，取子列 ‖Keₙₖ‖≥ε。{eₙₖ} 有界，K 紧 ⇒ 再取子列 Keₙₖⱼ→y 强收敛。对任意 x∈H，由 Bessel（对 {eₙ}）：|(Keₙₖⱼ,x)|=|(eₙₖⱼ,K*x)|≤(Σ_{n&gt;N}|(eₙ,K*x)|²)^½→0，故 (y,x)=0 ∀x ⇒ y=0，与 ‖y‖≥ε 矛盾。所以 Keₙ→0。<br><b>证②</b>若 ‖Kx‖≥c‖x‖，由 A6 值域闭；取 Riesz 引理造 ‖xₙ‖=1 且 dist(xₙ,span{x₁,…,xₙ₋₁})&gt;1/2，则 m&gt;n 时 ‖Kxₘ−Kxₙ‖≥c‖xₘ−xₙ‖≥c/2，{Kxₙ} 无 Cauchy 子列，与 K 紧矛盾。∎</p></details>
 </div>
 
 <h3>B 级 · 会用就行（证明不背，条件要会核对）</h3>
@@ -257,7 +275,7 @@ $$
 <table class="tb">
 <tr><th style="width:24%">长定理（教材位置）</th><th style="width:34%">考场上写什么</th><th>不能忘的条件 / 备注</th></tr>
 <tr><td><strong>Hahn–Banach 延拓定理</strong>（ch03 定理 2.3）</td><td>「在 G 上定义好 f，由 HB 定理延拓为 X 上 f，且 ‖f‖=‖f‖_G」</td><td>G 是子空间；f 在 G 上有界。Δ证明长在 Zorn + 实复转换，不考。</td></tr>
-<tr><td><strong>开映射定理</strong>（ch03 定理 3.5）</td><td>「T 是 Banach 到 Banach 的有界满射，由开映射定理 T 把开集映成开集」</td><td>定义域、值域都完备；满射。证明是 Baire 放大，记 A3 即可。</td></tr>
+<tr><td><strong>开映射定理</strong>（ch03 定理 3.5）</td><td>「T 是 Banach 到 Banach 的有界算子，R(T) 第二纲（满射时自动），由开映射定理 T 把开集映成开集」</td><td>定义域、值域都完备；R(T) 第二纲（满射 ⇒ R(T)=Y 第二纲）。证明是 Baire 放大，记 A3 即可。</td></tr>
 <tr><td><strong>Banach 逆算子定理</strong>（ch03 定理 3.6）</td><td>「T 是 Banach 间有界双射，由逆算子定理 T⁻¹ 有界」</td><td>双射 + 两端 Banach；直接由开映射推出。</td></tr>
 <tr><td><strong>谱半径公式</strong>（ch04 定理 1.7）</td><td>「r(T)=lim‖Tⁿ‖^{1/n}，故 σ(T)⊂{λ:|λ|≤r(T)}」</td><td>先算 ‖Tⁿ‖（移位/对角最好算）；λ∈σ 还要另找理由（不满射/近似特征值）。</td></tr>
 <tr><td><strong>自伴算子的谱定理</strong>（ch04 定理 4.4–4.5）</td><td>「T 自伴 ⇒ σ(T)⊂ℝ；T 正 ⇔ 自伴 + σ(T)⊂[0,∞)」</td><td>证明用谱族/多项式逼近，长；考场上引用结论 + 必要时用近似特征值证一步。</td></tr>
@@ -311,6 +329,19 @@ $$
 <tr><td><strong>紧算子两择一 / Fredholm</strong>（3.9、3.12/182）</td><td>Riesz 引理 + 有限维核 + 商空间</td><td>写「λ≠0 时：要么 λI−A 可逆，要么 λ 是特征值，且解的唯一性 ⇔ 存在性」；考的是结论 + 构造，不背整个证明。</td></tr>
 </table>
 
+<details class="ans">
+<summary>六个长定理的原文陈述（准确版 · 点击展开；§04 的「一行骨架」配的就是这几条）</summary>
+<div class="body">
+<p><b>Hahn–Banach 延拓（ch03 定理 2.3）</b> 设 \(X\) 是赋范线性空间，\(G\) 是 \(X\) 的线性子空间，\(f\) 是 \(G\) 上的连续线性泛函。则存在 \(F\in X'\) 使 \(F|_G=f\) 且 \(\|F\|=\|f\|_G\)。（实形式 2.1、复形式 2.2、几何分离形式 2.4。）</p>
+<p><b>开映射定理（ch03 定理 3.5）</b> 设 \(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\)。若 \(R(T)\) 是第二纲的，则 \(T\) 是开映射：把 \(X\) 中开集映成 \(Y\) 中开集。（满射时 \(R(T)=Y\) 是第二纲，故「Banach 间有界满射是开映射」是特例。）</p>
+<p><b>Banach 逆算子定理（ch03 定理 3.6）</b> 设 \(X,Y\) 是 Banach 空间，\(T\in L(X,Y)\) 是一对一且满射的，则 \(T^{-1}\) 连续（即 \(T^{-1}\in L(Y,X)\)）。</p>
+<p><b>谱半径公式（ch04 定理 1.7）</b> 设 \(X\) 是 Banach 空间，\(T\in L(X)\)。则 \(r(T):=\sup\{|\lambda|:\lambda\in\sigma(T)\}=\lim_{n\to\infty}\|T^n\|^{1/n}\)。</p>
+<p><b>自伴算子谱定理（ch04 定理 4.4、4.5）</b> 设 \(H\) 是复 Hilbert 空间，\(A\in L(H)\) 自伴。则：定理 4.4——(1) \(\sigma(A)\subset\mathbb R\)；(2) 剩余谱 \(\sigma_r(A)=\varnothing\)；(3) 不同特征值的特征向量相互正交。定理 4.5——记 \(m=\inf_{\|x\|=1}(Ax,x)\)，\(M=\sup_{\|x\|=1}(Ax,x)\)，则 \(\sigma(A)\subset[m,M]\) 且 \(m,M\in\sigma(A)\)。</p>
+<p><b>紧算子两择一（ch04 定理 3.9）</b> 设 \(X\) 是 Banach 空间，\(A\in L(X)\) 紧，\(\lambda\ne0\)。则 \(\lambda\in\rho(A)\) 或 \(\lambda\in\sigma_p(A)\)（恰居其一：\(\lambda I-A\) 可逆，或 \(\lambda\) 是 \(A\) 的特征值）。</p>
+<p><b>Fredholm 交替定理（ch04 定理 3.12）</b> 设 \(X\) 是 Banach 空间，\(A\in L(X)\) 紧，\(\lambda\ne0\)。则非齐次方程 \((A-\lambda I)x=y\) 对每个 \(y\in X\) 恰有一解，当且仅当齐次方程 \((A-\lambda I)x=0\) 只有零解；且 \(\dim N(A-\lambda I)=\dim N(A'-\lambda I)\)；非齐次方程有解当且仅当 \(y\) 与伴随齐次方程 \((A'-\lambda I)f=0\) 的所有解「正交」，即 \(y\in N(A'-\lambda I)^\circ\)（零化子）。</p>
+</div>
+</details>
+
 <h2 id="s05"><span class="no">05</span>三天背法：只背「触发信号 + 第一步 + 关键一句」</h2>
 
 <ol>
@@ -346,10 +377,12 @@ $$
 <p class="rel"><b>相关</b> <a href="期末复习指南.html">FA-R1 期末复习指南（真题三块式）</a> · <a href="五大定理-内容用法与真题.html">FA-T1 五大定理</a> · <a href="概念与定理词典.html">FA-D1 概念与定理词典</a> · <a href="模拟卷两套-按真题题型.html">两套模拟卷（按真题题型）</a> · <a href="零基础专题0-学习路线与专题地图.html">FA-Z0 学习路线</a></p>
 
 <details class="qa">
-<summary>本专题问题卡 · 已记录 1 个问题</summary>
-<p><b>已记录的问题</b>（2027-01-02）：教材哪些定理的推导过程需要掌握？很多证明太长没时间；考试到底考察什么？</p>
-<p><b>精简回答</b>：两卷 14 题只考「短证明动作 + 把长定理当黑箱用」。必背 A 级 12 个（每个 ≤5 行）：有界⇔连续、Baire、一致有界、闭图像三步、HB 保范推论、下有界三连、Riesz 引理、Bessel、极化、射影+Riesz 表示、伴随存在、紧算子反证模板。长定理（HB 本体、开映射、逆算子、谱半径公式、自伴谱定理、紧算子两择一）只背「条件 + 结论 + 一句为什么」，两卷从未要求复述其完整证明。</p>
-<p><b>可先问</b>：为什么长证明不考？· 某个 A 级动作的某一步为什么合法？· 模拟卷的错题该归到哪把锤子？</p>
+<summary>本专题问题卡 · 已记录 2 个问题</summary>
+<p><b>已记录的问题 1</b>（2027-01-02）：教材哪些定理的推导过程需要掌握？很多证明太长没时间；考试到底考察什么？</p>
+<p><b>精简回答</b>：两卷 14 题只考「短证明动作 + 把长定理当黑箱用」。必背 A 级 12 个：有界⇔连续、Baire、一致有界、闭图像、HB 保范推论、下有界三连、Riesz 引理、Bessel、极化、射影+Riesz 表示、伴随存在、紧算子反证模板。长定理（HB 本体、开映射、逆算子、谱半径公式、自伴谱定理、紧算子两择一）只背「条件 + 结论 + 一句为什么」，两卷从未要求复述其完整证明。</p>
+<p><b>已记录的问题 2</b>（2027-01-02 晚）：A5 的「保范打点泛函」是什么名字、什么意思？为什么只给证明不给定理叙述？</p>
+<p><b>精简回答</b>：正式名字是 <strong>Hahn–Banach 定理的推论（教材 ch03 命题 2.1）</strong>：「<em>保范</em>」指延拓后范数不损失（‖F‖=‖f‖_G）；「<em>打点</em>」是俗称，指 f(x₀)=‖x₀‖ 在给定点取到最大值（等价 ‖x₀‖=max_{‖g‖≤1}|g(x₀)|），几何上是用单位泛函在 x₀ 处支撑单位球。已为 A1–A12 每条加「陈述」（必修原文）并把证明折叠；§04 后也折叠给出六个长定理的准确陈述（含开映射的原文条件 R(T) 第二纲、Fredholm 交替、自伴谱定理 4.4/4.5）。</p>
+<p><b>可先问</b>：为什么「打点」泛函要取范数 1？· 开映射为什么书上是「R(T) 第二纲」而不是「满射」？· 自伴谱定理 4.5 的 m、M 与正算子的关系？</p>
 </details>
 
 <footer>
